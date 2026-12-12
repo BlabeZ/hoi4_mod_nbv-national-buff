@@ -22,7 +22,10 @@ from validate_mod import Entry, ParseError, TOKEN, Token, parse_script
 
 
 VERIFIED_SUBMARINE_EOF_FILE = "common/doctrines/subdoctrines/sea/navy_submarine_doctrines.txt"
-VERIFIED_SUBMARINE_EOF_SHA256 = "b0fe32ce5ca0d8e0efba38f747cb1aa0851f29664d6594197d00869fc43fad38"
+VERIFIED_SUBMARINE_EOF_HASHES = {
+    "b0fe32ce5ca0d8e0efba38f747cb1aa0851f29664d6594197d00869fc43fad38",
+    "048ec87c20958312057e1d798cdf4e6fbbd65664a15194d74aebf9ae0ce422a1",
+}
 
 
 def parse_with_anonymous_blocks(text, filename):
@@ -84,7 +87,7 @@ def parse_with_anonymous_blocks(text, filename):
 def parse_doctrine_file(text, filename, sha256):
     """Recover one inspected vanilla EOF omission without changing the parser.
 
-    In shipped 1.19.3, the last long_range_submarines definition lacks its final
+    In the audited vanilla files, the last long_range_submarines definition lacks its final
     closing brace. Earlier doctrines in the same file are complete. Content
     fingerprinting prevents this adapter from repairing a different omission.
     """
@@ -92,7 +95,7 @@ def parse_doctrine_file(text, filename, sha256):
         return parse_with_anonymous_blocks(text, filename), None
     except ParseError as original:
         if (filename != VERIFIED_SUBMARINE_EOF_FILE
-                or sha256 != VERIFIED_SUBMARINE_EOF_SHA256
+                or sha256 not in VERIFIED_SUBMARINE_EOF_HASHES
                 or not str(original).endswith(": unclosed block")):
             raise
         tokens = [match for match in TOKEN.finditer(text)

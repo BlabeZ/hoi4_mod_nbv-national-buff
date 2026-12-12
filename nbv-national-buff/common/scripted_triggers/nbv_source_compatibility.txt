@@ -1,0 +1,45 @@
+# Vanilla source definitions require the vanilla ideology database.
+# Global ideology_groups and token membership do not dereference absent IDs.
+# This excludes KR without depending on its version, tags or startup flags.
+# A mod retaining these groups can still override vanilla definitions;
+# this is not a universal proof that its source values match vanilla.
+nbv_vanilla_sources_available = {
+    is_in_array = { array = global.ideology_groups value = token:democratic }
+    is_in_array = { array = global.ideology_groups value = token:fascism }
+    is_in_array = { array = global.ideology_groups value = token:communism }
+    is_in_array = { array = global.ideology_groups value = token:neutrality }
+    NOT = { OR = { is_in_array = { array = global.technology value = token:tech_anti_fortification_artillery } is_in_array = { array = global.technology value = token:tech_improved_field_hospitals } is_in_array = { array = global.technology value = token:tech_CHI_mortar } is_in_array = { array = global.technology value = token:tech_CHI_SJZZB } is_in_array = { array = global.technology value = token:afghan_jezail } is_in_array = { array = global.technology value = token:mau_mau_rifle } is_in_array = { array = global.technology value = token:vril_saucer } is_in_array = { array = global.technology value = token:improved_elite_recon_units_tech } is_in_array = { array = global.technology value = token:ABY_cavalry_tech } is_in_array = { array = global.technology value = token:BAR_knights } is_in_array = { array = global.technology value = token:tech_automat_great_war } is_in_array = { array = global.technology value = token:bioweapons_anthrax } } }
+}
+# Read-only database fingerprints; no startup flags or gameplay writes.
+nbv_dataset_kr = {
+    is_in_array = { array = global.technology value = token:tech_anti_fortification_artillery }
+    is_in_array = { array = global.technology value = token:tech_improved_field_hospitals }
+}
+nbv_dataset_lkmt = {
+    is_in_array = { array = global.technology value = token:tech_CHI_mortar }
+    is_in_array = { array = global.technology value = token:tech_CHI_SJZZB }
+}
+nbv_dataset_kx = {
+    is_in_array = { array = global.technology value = token:afghan_jezail }
+    is_in_array = { array = global.technology value = token:mau_mau_rifle }
+}
+nbv_dataset_kxx = {
+    is_in_array = { array = global.technology value = token:vril_saucer }
+    is_in_array = { array = global.technology value = token:improved_elite_recon_units_tech }
+}
+nbv_dataset_eaw = {
+    is_in_array = { array = global.technology value = token:ABY_cavalry_tech }
+    is_in_array = { array = global.technology value = token:BAR_knights }
+}
+nbv_dataset_pb = {
+    is_in_array = { array = global.technology value = token:tech_automat_great_war }
+    is_in_array = { array = global.technology value = token:bioweapons_anthrax }
+}
+nbv_sources_kr_available = { nbv_dataset_kr = yes NOT = { OR = { is_in_array = { array = global.technology value = token:tech_CHI_mortar } is_in_array = { array = global.technology value = token:tech_CHI_SJZZB } is_in_array = { array = global.technology value = token:afghan_jezail } is_in_array = { array = global.technology value = token:mau_mau_rifle } is_in_array = { array = global.technology value = token:vril_saucer } is_in_array = { array = global.technology value = token:improved_elite_recon_units_tech } is_in_array = { array = global.technology value = token:ABY_cavalry_tech } is_in_array = { array = global.technology value = token:BAR_knights } is_in_array = { array = global.technology value = token:tech_automat_great_war } is_in_array = { array = global.technology value = token:bioweapons_anthrax } } } }
+nbv_sources_kr_lkmt_available = { nbv_dataset_kr = yes nbv_dataset_lkmt = yes NOT = { OR = { is_in_array = { array = global.technology value = token:afghan_jezail } is_in_array = { array = global.technology value = token:mau_mau_rifle } is_in_array = { array = global.technology value = token:vril_saucer } is_in_array = { array = global.technology value = token:improved_elite_recon_units_tech } is_in_array = { array = global.technology value = token:ABY_cavalry_tech } is_in_array = { array = global.technology value = token:BAR_knights } is_in_array = { array = global.technology value = token:tech_automat_great_war } is_in_array = { array = global.technology value = token:bioweapons_anthrax } } } }
+nbv_sources_kx_available = { nbv_dataset_kx = yes NOT = { OR = { is_in_array = { array = global.technology value = token:tech_anti_fortification_artillery } is_in_array = { array = global.technology value = token:tech_improved_field_hospitals } is_in_array = { array = global.technology value = token:tech_CHI_mortar } is_in_array = { array = global.technology value = token:tech_CHI_SJZZB } is_in_array = { array = global.technology value = token:vril_saucer } is_in_array = { array = global.technology value = token:improved_elite_recon_units_tech } is_in_array = { array = global.technology value = token:ABY_cavalry_tech } is_in_array = { array = global.technology value = token:BAR_knights } is_in_array = { array = global.technology value = token:tech_automat_great_war } is_in_array = { array = global.technology value = token:bioweapons_anthrax } } } }
+nbv_sources_kx_kxx_available = { nbv_dataset_kx = yes nbv_dataset_kxx = yes NOT = { OR = { is_in_array = { array = global.technology value = token:tech_anti_fortification_artillery } is_in_array = { array = global.technology value = token:tech_improved_field_hospitals } is_in_array = { array = global.technology value = token:tech_CHI_mortar } is_in_array = { array = global.technology value = token:tech_CHI_SJZZB } is_in_array = { array = global.technology value = token:ABY_cavalry_tech } is_in_array = { array = global.technology value = token:BAR_knights } is_in_array = { array = global.technology value = token:tech_automat_great_war } is_in_array = { array = global.technology value = token:bioweapons_anthrax } } } }
+nbv_sources_eaw_available = { nbv_dataset_eaw = yes NOT = { OR = { is_in_array = { array = global.technology value = token:tech_anti_fortification_artillery } is_in_array = { array = global.technology value = token:tech_improved_field_hospitals } is_in_array = { array = global.technology value = token:tech_CHI_mortar } is_in_array = { array = global.technology value = token:tech_CHI_SJZZB } is_in_array = { array = global.technology value = token:afghan_jezail } is_in_array = { array = global.technology value = token:mau_mau_rifle } is_in_array = { array = global.technology value = token:vril_saucer } is_in_array = { array = global.technology value = token:improved_elite_recon_units_tech } is_in_array = { array = global.technology value = token:tech_automat_great_war } is_in_array = { array = global.technology value = token:bioweapons_anthrax } } } }
+nbv_sources_pb_available = { nbv_dataset_pb = yes NOT = { OR = { is_in_array = { array = global.technology value = token:tech_anti_fortification_artillery } is_in_array = { array = global.technology value = token:tech_improved_field_hospitals } is_in_array = { array = global.technology value = token:tech_CHI_mortar } is_in_array = { array = global.technology value = token:tech_CHI_SJZZB } is_in_array = { array = global.technology value = token:afghan_jezail } is_in_array = { array = global.technology value = token:mau_mau_rifle } is_in_array = { array = global.technology value = token:vril_saucer } is_in_array = { array = global.technology value = token:improved_elite_recon_units_tech } is_in_array = { array = global.technology value = token:ABY_cavalry_tech } is_in_array = { array = global.technology value = token:BAR_knights } } } }
+nbv_sources_kr_shared_available = { OR = { nbv_sources_kr_available = yes nbv_sources_kr_lkmt_available = yes } }
+nbv_sources_kx_shared_available = { OR = { nbv_sources_kx_available = yes nbv_sources_kx_kxx_available = yes } }

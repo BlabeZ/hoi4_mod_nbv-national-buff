@@ -1,0 +1,431 @@
+{
+  "game": "1.20.2.0",
+  "mod": "0.1.18",
+  "launcher_version": "Operation Postern v1.20.2.0.25c1 (1ca0)",
+  "baseline": {
+    "engine": "Operation Postern v1.20.2.0.25c1 (fb28)",
+    "error_log": [
+      "[16:12:22][no_game_date]: incorrect checksum for DLC"
+    ],
+    "complete": true
+  },
+  "tested_source_files": 359,
+  "tested_source_hash": "5a8d9ca81afb69e415bb8b3377e3dc6999bd47fd0f6f5f3c54210fe51de5ad2b",
+  "cases": {
+    "on": {
+      "dlc": "on",
+      "system_lists_ttbe": true,
+      "engine": "Operation Postern v1.20.2.0.25c1 (e2f0)",
+      "matching_totals": 559,
+      "rendered_tooltips": 528,
+      "pages": 6,
+      "samples": {
+        "opening": {
+          "source": "-0.1000",
+          "total": "-0.4000",
+          "tooltip": "新兴军工业 -10.0%"
+        },
+        "frozen": {
+          "source": "-0.1000",
+          "total": "-0.3500",
+          "tooltip": "新兴军工业 -10.0%"
+        },
+        "refreshed": {
+          "source": "-0.0500",
+          "total": "-0.3500",
+          "tooltip": "新兴军工业 -5.0%"
+        },
+        "removed": {
+          "source": "0.0000",
+          "total": "-0.3000",
+          "tooltip": ""
+        },
+        "tier2": {
+          "source": "0.0200",
+          "total": "-0.1300",
+          "tooltip": "国际关系 +2.0%"
+        },
+        "cleared": {
+          "source": "0.0000",
+          "total": "-0.1500",
+          "tooltip": ""
+        },
+        "gusti_initial": {
+          "source": "0.0000",
+          "total": "0.0000",
+          "tooltip": ""
+        },
+        "gusti_frozen": {
+          "source": "0.0000",
+          "total": "0.0200",
+          "tooltip": ""
+        },
+        "gusti_hired": {
+          "source": "0.0200",
+          "total": "0.0200",
+          "tooltip": "先驱派社会学家 +0.020%"
+        },
+        "gusti_dismissed": {
+          "source": "0.0000",
+          "total": "0.0000",
+          "tooltip": ""
+        },
+        "mobilization": {
+          "source": "0.5000",
+          "total": "0.3750",
+          "tooltip": "非常措施 +50.0%"
+        },
+        "training": {
+          "source": "-0.1000",
+          "total": "-0.1000",
+          "tooltip": "非常措施 -10.0%"
+        },
+        "sov_removed": {
+          "source": "0.0000",
+          "total": "-0.1250",
+          "tooltip": ""
+        },
+        "weather_initial": {
+          "source": "0.0000",
+          "total": "0.0000",
+          "tooltip": ""
+        },
+        "weather_active": {
+          "source": "-0.1000",
+          "total": "-0.1000",
+          "tooltip": "气象广播 -10.0%"
+        },
+        "weather_removed": {
+          "source": "0.0000",
+          "total": "0.0000",
+          "tooltip": ""
+        }
+      },
+      "opening_sources": {
+        "3": [
+          "格奥尔基·塔塔内斯库：机会主义者：+15.0%",
+          "有缺陷的民主 -10.0%"
+        ],
+        "5": [
+          "格奥尔基·塔塔内斯库：机会主义者：-5.0%",
+          "卡罗尔二世的为君之道 -10.0%"
+        ],
+        "12": [
+          "格奥尔基·塔塔内斯库：机会主义者：-25.0%"
+        ],
+        "4": [
+          "卡罗尔二世的为君之道 -0.05"
+        ],
+        "95": [
+          "卡罗尔二世的为君之道 +15.0%"
+        ],
+        "102": [
+          "新兴军工业 -10.0%"
+        ],
+        "160": [
+          "新兴军工业 +15.0%"
+        ]
+      },
+      "active_mods": [
+        "NBV",
+        "TTBE probe"
+      ],
+      "game_log_sha256": "ad2188fa82288881a968fc96bc176fd6b0262a5736b0d21f8bfd80dbc8896286",
+      "old_air_accidents": {
+        "initial": "0.0000",
+        "active": "0.0000",
+        "removed": "0.0000"
+      },
+      "native_compliance_text": "修正：\n每日顺从度增长: +0.02%",
+      "hired_advisor_metric_tooltip": "\u0013nbv_mi_compliance_gain_texticon 每日顺从度增长  +0.020%\n先驱派社会学家 +0.020%",
+      "error_log_timestamped_records": 1,
+      "error_log_physical_lines": 1,
+      "nbv_or_probe_errors": [],
+      "error_log": [
+        "[16:22:35][no_game_date]: incorrect checksum for DLC"
+      ],
+      "log_sha256": {
+        "game.log": "ad2188fa82288881a968fc96bc176fd6b0262a5736b0d21f8bfd80dbc8896286",
+        "error.log": "9a68c0a43398981ca5990f4351ad37b76f0bdf83d808dffc0523075a443d2a0f",
+        "system.log": "4cbb1e7dbc10a8347bfc22811870923674a5401bb682bfe016573019b20b91be"
+      },
+      "shared_config_check": "The runner compared SHA-256 for the installed launcher settings and daily dlc_load.json on exit; both matched."
+    },
+    "off": {
+      "dlc": "off",
+      "system_lists_ttbe": true,
+      "engine": "Operation Postern v1.20.2.0.25c1 (69ea)",
+      "matching_totals": 559,
+      "rendered_tooltips": 528,
+      "pages": 6,
+      "samples": {
+        "opening": {
+          "source": "0.0000",
+          "total": "-0.3000",
+          "tooltip": ""
+        },
+        "mobilization": {
+          "source": "0.5000",
+          "total": "0.3750",
+          "tooltip": "非常措施 +50.0%"
+        },
+        "training": {
+          "source": "-0.1000",
+          "total": "-0.1000",
+          "tooltip": "非常措施 -10.0%"
+        },
+        "sov_removed": {
+          "source": "0.0000",
+          "total": "-0.1250",
+          "tooltip": ""
+        },
+        "weather_initial": {
+          "source": "0.0000",
+          "total": "0.0000",
+          "tooltip": ""
+        },
+        "weather_active": {
+          "source": "-0.1000",
+          "total": "-0.1000",
+          "tooltip": "气象广播 -10.0%"
+        },
+        "weather_removed": {
+          "source": "0.0000",
+          "total": "0.0000",
+          "tooltip": ""
+        }
+      },
+      "opening_sources": {
+        "3": [
+          "格奥尔基·塔塔内斯库：机会主义者：+15.0%"
+        ],
+        "5": [
+          "格奥尔基·塔塔内斯库：机会主义者：-5.0%"
+        ],
+        "12": [
+          "格奥尔基·塔塔内斯库：机会主义者：-25.0%"
+        ]
+      },
+      "active_mods": [
+        "NBV",
+        "TTBE probe"
+      ],
+      "game_log_sha256": "c29ca6889c948ba22d870c1a025c6a0210f1149f907a71cff6add9c9819e2664",
+      "old_air_accidents": {
+        "initial": "0.0000",
+        "active": "0.0000",
+        "removed": "0.0000"
+      },
+      "native_compliance_text": "修正：\n每日顺从度增长: +0.02%",
+      "error_log_timestamped_records": 1,
+      "error_log_physical_lines": 1,
+      "nbv_or_probe_errors": [],
+      "error_log": [
+        "[16:24:03][no_game_date]: incorrect checksum for DLC"
+      ],
+      "log_sha256": {
+        "game.log": "c29ca6889c948ba22d870c1a025c6a0210f1149f907a71cff6add9c9819e2664",
+        "error.log": "43e0ee71d03b2b18f74302729638fd885cfc3969e4930515410419c75ce73081",
+        "system.log": "d00634ef12b111a60e3628834c6841b90e95d05eac5b85b4e25d4af5cb6ad52d"
+      },
+      "shared_config_hash_checks": [
+        {
+          "path": "E:\\Steam\\steamapps\\common\\Hearts of Iron IV\\launcher-settings.json",
+          "before": "A71E5B0AA7BEE0F3BBD2D59FED7609141A6CCECDEC8A836A6BD65237C81C6D34",
+          "after": "D93646B896DDBC30DC453F71E41F271C9ADC161460544A464CD1C5EB6D432B5F",
+          "matched": false
+        },
+        {
+          "path": "C:\\Users\\1\\Documents\\Paradox Interactive\\Hearts of Iron IV\\dlc_load.json",
+          "before": "887A524CFE0D1EC4AFE0FAE939D4A1B6D7A46E7719C7706F85856B1EE6DA3E5E",
+          "after": "887A524CFE0D1EC4AFE0FAE939D4A1B6D7A46E7719C7706F85856B1EE6DA3E5E",
+          "matched": true
+        }
+      ]
+    },
+    "playset": {
+      "dlc": "on",
+      "system_lists_ttbe": true,
+      "engine": "Operation Postern v1.20.2.0.25c1 (987d)",
+      "matching_totals": 559,
+      "rendered_tooltips": 528,
+      "pages": 6,
+      "samples": {
+        "opening": {
+          "source": "-0.1000",
+          "total": "-0.4000",
+          "tooltip": "新兴军工业 -10.0%"
+        },
+        "frozen": {
+          "source": "-0.1000",
+          "total": "-0.3500",
+          "tooltip": "新兴军工业 -10.0%"
+        },
+        "refreshed": {
+          "source": "-0.0500",
+          "total": "-0.3500",
+          "tooltip": "新兴军工业 -5.0%"
+        },
+        "removed": {
+          "source": "0.0000",
+          "total": "-0.3000",
+          "tooltip": ""
+        },
+        "tier2": {
+          "source": "0.0200",
+          "total": "-0.1300",
+          "tooltip": "国际关系 +2.0%"
+        },
+        "cleared": {
+          "source": "0.0000",
+          "total": "-0.1500",
+          "tooltip": ""
+        },
+        "gusti_initial": {
+          "source": "0.0000",
+          "total": "0.0000",
+          "tooltip": ""
+        },
+        "gusti_frozen": {
+          "source": "0.0000",
+          "total": "0.0200",
+          "tooltip": ""
+        },
+        "gusti_hired": {
+          "source": "0.0200",
+          "total": "0.0200",
+          "tooltip": "先驱派社会学家 +0.020%"
+        },
+        "gusti_dismissed": {
+          "source": "0.0000",
+          "total": "0.0000",
+          "tooltip": ""
+        },
+        "mobilization": {
+          "source": "0.5000",
+          "total": "0.3750",
+          "tooltip": "非常措施 +50.0%"
+        },
+        "training": {
+          "source": "-0.1000",
+          "total": "-0.1000",
+          "tooltip": "非常措施 -10.0%"
+        },
+        "sov_removed": {
+          "source": "0.0000",
+          "total": "-0.1250",
+          "tooltip": ""
+        },
+        "weather_initial": {
+          "source": "0.0000",
+          "total": "0.0000",
+          "tooltip": ""
+        },
+        "weather_active": {
+          "source": "-0.1000",
+          "total": "-0.1000",
+          "tooltip": "气象广播 -10.0%"
+        },
+        "weather_removed": {
+          "source": "0.0000",
+          "total": "0.0000",
+          "tooltip": ""
+        }
+      },
+      "opening_sources": {
+        "3": [
+          "格奥尔基·塔塔内斯库：机会主义者：+15.0%",
+          "有缺陷的民主 -10.0%"
+        ],
+        "5": [
+          "格奥尔基·塔塔内斯库：机会主义者：-5.0%",
+          "卡罗尔二世的为君之道 -10.0%"
+        ],
+        "12": [
+          "格奥尔基·塔塔内斯库：机会主义者：-25.0%"
+        ],
+        "4": [
+          "卡罗尔二世的为君之道 -0.05"
+        ],
+        "95": [
+          "卡罗尔二世的为君之道 +15.0%"
+        ],
+        "102": [
+          "新兴军工业 -10.0%"
+        ],
+        "160": [
+          "新兴军工业 +15.0%"
+        ]
+      },
+      "active_mods": [
+        "Anime History",
+        "Auto medal",
+        "Colored Railways",
+        "Colored Train Map Icons",
+        "Coloured Buttons",
+        "Division Icon Colors",
+        "Get Rid of Annoying Puppet‘s Troops",
+        "Globe Mod",
+        "Linear XP Gain",
+        "Modifier Icons CN ver.",
+        "NBV",
+        "Nicer Ideology Icons 2",
+        "TTBE probe",
+        "Toolpack without the Errors",
+        "more slots",
+        "人名和部队名称汉化补充",
+        "修改通用国策ai逻辑",
+        "取消最低生活消费品工厂限制",
+        "史实向汉化国名修正（全部国名全称）",
+        "国名全称汉化补全(官中)",
+        "国家实力排名",
+        "成就mod",
+        "汉仪粗宋简中字体",
+        "英式和平地图风格GFX"
+      ],
+      "game_log_sha256": "79987697e0ef6caa81f103ee897c75cd8f86a0b67c5df6e3bc8a1a2940592a11",
+      "old_air_accidents": {
+        "initial": "0.0000",
+        "active": "0.0000",
+        "removed": "0.0000"
+      },
+      "native_compliance_text": "修正：\n\u0013compliance_gain_texticon  每日顺从度增长: +0.02%",
+      "hired_advisor_metric_tooltip": "\u0013nbv_mi_compliance_gain_texticon 每日顺从度增长  +0.020%\n先驱派社会学家 +0.020%",
+      "error_log_timestamped_records": 561,
+      "error_log_physical_lines": 734,
+      "nbv_or_probe_errors": [],
+      "playset": {
+        "other_registrations_matched": 22,
+        "original_items": 23,
+        "order_preserved": true,
+        "disabled_dlcs": [],
+        "daily_load_sha256": "887a524cfe0d1ec4afe0fae939d4a1b6d7a46e7719c7706f85856b1ee6da3e5e"
+      },
+      "log_sha256": {
+        "game.log": "79987697e0ef6caa81f103ee897c75cd8f86a0b67c5df6e3bc8a1a2940592a11",
+        "error.log": "ceab23f6c181a78a2fecc39c87acb8843fecfd4c0c14bed2e60940ef7883e3ed",
+        "system.log": "dfe393b8801d163ab6d896f219dc871056fe9a8e967fa91ab00d7be46e17c5ea"
+      },
+      "shared_config_hash_checks": [
+        {
+          "path": "E:\\Steam\\steamapps\\common\\Hearts of Iron IV\\launcher-settings.json",
+          "before": "A71E5B0AA7BEE0F3BBD2D59FED7609141A6CCECDEC8A836A6BD65237C81C6D34",
+          "after": "52C46BB5997ACB73D080598C913EB7716A67FEFC75DFBFDD3787A52DD7DAC3D6",
+          "matched": false
+        },
+        {
+          "path": "C:\\Users\\1\\Documents\\Paradox Interactive\\Hearts of Iron IV\\dlc_load.json",
+          "before": "887A524CFE0D1EC4AFE0FAE939D4A1B6D7A46E7719C7706F85856B1EE6DA3E5E",
+          "after": "887A524CFE0D1EC4AFE0FAE939D4A1B6D7A46E7719C7706F85856B1EE6DA3E5E",
+          "matched": true
+        }
+      ]
+    }
+  },
+  "test_date": "2026-12-12",
+  "start_country": "ROM",
+  "start_date": "1936.1.1",
+  "language": "l_simp_chinese",
+  "source_hash_algorithm": "SHA-256 of UTF-8 JSON sorted by relative path, mapping each path to its file SHA-256, separators comma and colon",
+  "observations": "游戏引擎开局事件，实际六页、总值、提示文本和来源增减。未进行鼠标悬停或画面比对。"
+}

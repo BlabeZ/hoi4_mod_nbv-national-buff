@@ -1,2 +1,2 @@
 name="NBV isolated smoke test"
-supported_version="1.19.*"
+supported_version="1.20.2.*"

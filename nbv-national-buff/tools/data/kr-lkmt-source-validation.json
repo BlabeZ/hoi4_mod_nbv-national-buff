@@ -1,0 +1,444 @@
+{
+  "mod_version": "0.1.13",
+  "all_checks_passed": true,
+  "results": [
+    {
+      "mod_version": "0.1.13",
+      "dataset": "kr",
+      "run_id": "16bc231be9c543a0bfc1deeaf4318597",
+      "evidence": "nbv-test-workspace\\kr-sources\\runs\\20261025-220404-kr-16bc231b",
+      "all_checks_passed": true,
+      "checks": [
+        {
+          "check": "Completed current-version run and restored user configuration",
+          "passed": true
+        },
+        {
+          "check": "Tested production files match current build",
+          "passed": true
+        },
+        {
+          "check": "Actual active mod list matches tested stack",
+          "passed": true,
+          "actual": [
+            "KR NBV isolated regression",
+            "Kaiserreich",
+            "Kaiserreich(CN.Ver)",
+            "国家BUFF统计 UI"
+          ]
+        },
+        {
+          "check": "Separate real country event ROOTs exercised",
+          "passed": true,
+          "actual": [
+            "GER",
+            "CHI"
+          ]
+        },
+        {
+          "check": "All engine assertions pass",
+          "passed": true,
+          "count": 1079,
+          "failures": []
+        },
+        {
+          "check": "528 cells per country: IDs, names and values resolved",
+          "passed": true,
+          "count": 1056
+        },
+        {
+          "check": "528 complete tooltips per country resolve",
+          "passed": true,
+          "count": 1056
+        },
+        {
+          "check": "Other profile leaves stay empty",
+          "passed": true,
+          "profiles": [
+            "vanilla",
+            "kr_lkmt"
+          ]
+        },
+        {
+          "check": "Native lifecycle: shared_idea/added",
+          "passed": true,
+          "case": "shared_idea",
+          "phase": "added",
+          "expected_delta": 0.15,
+          "expected_source": 0.15,
+          "actual_delta": 0.15,
+          "source": "整肃军队纪律 +15.0%",
+          "tooltip": "\u0013nbv_mi_cn_organization_texticon 陆军师组织度 +15.0% 整肃军队纪律 +15.0%"
+        },
+        {
+          "check": "Native lifecycle: shared_idea/removed",
+          "passed": true,
+          "case": "shared_idea",
+          "phase": "removed",
+          "expected_delta": 0,
+          "expected_source": 0,
+          "actual_delta": 0.0,
+          "source": "",
+          "tooltip": "\u0013nbv_mi_cn_organization_texticon 陆军师组织度 0.0%"
+        },
+        {
+          "check": "Native lifecycle: shared_idea/restored",
+          "passed": true,
+          "case": "shared_idea",
+          "phase": "restored",
+          "expected_delta": 0.15,
+          "expected_source": 0.15,
+          "actual_delta": 0.15,
+          "source": "整肃军队纪律 +15.0%",
+          "tooltip": "\u0013nbv_mi_cn_organization_texticon 陆军师组织度 +15.0% 整肃军队纪律 +15.0%"
+        },
+        {
+          "check": "Native lifecycle: overridden_idea/added",
+          "passed": true,
+          "case": "overridden_idea",
+          "phase": "added",
+          "expected_delta": 0.15,
+          "expected_source": 0.15,
+          "actual_delta": 0.15,
+          "source": "党的法统：阁揆指导 +15.0%",
+          "tooltip": "\u0013nbv_mi_cn_stability_texticon 稳定度 +35.0% 威廉二世：旧世界的皇帝：+15.0% 党的法统：阁揆指导 +15.0%"
+        },
+        {
+          "check": "Native lifecycle: overridden_idea/removed",
+          "passed": true,
+          "case": "overridden_idea",
+          "phase": "removed",
+          "expected_delta": 0,
+          "expected_source": 0,
+          "actual_delta": 0.0,
+          "source": "",
+          "tooltip": "\u0013nbv_mi_cn_stability_texticon 稳定度 +20.0% 威廉二世：旧世界的皇帝：+15.0%"
+        },
+        {
+          "check": "Native lifecycle: overridden_idea/restored",
+          "passed": true,
+          "case": "overridden_idea",
+          "phase": "restored",
+          "expected_delta": 0.15,
+          "expected_source": 0.15,
+          "actual_delta": 0.15,
+          "source": "党的法统：阁揆指导 +15.0%",
+          "tooltip": "\u0013nbv_mi_cn_stability_texticon 稳定度 +35.0% 威廉二世：旧世界的皇帝：+15.0% 党的法统：阁揆指导 +15.0%"
+        },
+        {
+          "check": "Native lifecycle: dynamic/added",
+          "passed": true,
+          "case": "dynamic",
+          "phase": "added",
+          "expected_delta": 0.07,
+          "expected_source": 0.07,
+          "actual_delta": 0.07,
+          "source": "“幕府” +7.0%",
+          "tooltip": "\u0013nbv_mi_cn_organization_texticon 陆军师组织度 +7.0% “幕府” +7.0%"
+        },
+        {
+          "check": "Native lifecycle: dynamic/before_native_refresh",
+          "passed": true,
+          "case": "dynamic",
+          "phase": "before_native_refresh",
+          "expected_delta": 0.07,
+          "expected_source": 0.19,
+          "actual_delta": 0.07,
+          "source": "“幕府” +19.0%",
+          "tooltip": "\u0013nbv_mi_cn_organization_texticon 陆军师组织度 +7.0% “幕府” +19.0%"
+        },
+        {
+          "check": "Native lifecycle: dynamic/changed",
+          "passed": true,
+          "case": "dynamic",
+          "phase": "changed",
+          "expected_delta": 0.19,
+          "expected_source": 0.19,
+          "actual_delta": 0.19,
+          "source": "“幕府” +19.0%",
+          "tooltip": "\u0013nbv_mi_cn_organization_texticon 陆军师组织度 +19.0% “幕府” +19.0%"
+        },
+        {
+          "check": "Native lifecycle: dynamic/zero",
+          "passed": true,
+          "case": "dynamic",
+          "phase": "zero",
+          "expected_delta": 0,
+          "expected_source": 0,
+          "actual_delta": 0.0,
+          "source": "",
+          "tooltip": "\u0013nbv_mi_cn_organization_texticon 陆军师组织度 0.0%"
+        },
+        {
+          "check": "Native lifecycle: dynamic/removed",
+          "passed": true,
+          "case": "dynamic",
+          "phase": "removed",
+          "expected_delta": 0,
+          "expected_source": 0,
+          "actual_delta": 0.0,
+          "source": "",
+          "tooltip": "\u0013nbv_mi_cn_organization_texticon 陆军师组织度 0.0%"
+        },
+        {
+          "check": "No production or probe errors in engine error log",
+          "passed": true,
+          "errors": [],
+          "other_error_lines": 102
+        }
+      ],
+      "production_hashes": {
+        "common/scripted_effects/nbv_effects.txt": "0a0ec62da2d92ffa0bfcf1d0e37e417cec79f1a2f06006756956322aa118ca8c",
+        "common/scripted_guis/nbv_scripted_gui.txt": "75a742eaf23d81d7f7b6f64a68188af01808636201696b91c56647f823b0e779",
+        "common/scripted_localisation/nbv_scripted_localisation.txt": "daaccccb6bfcc1310f6e61d656b338eb79e78fef32f93579584f731af94d8791",
+        "common/scripted_localisation/nbv_source_localisation.txt": "2460440959c8b87cc1c920835f899830d7763ac764bde2fbaa750ab5b27c52fb",
+        "common/scripted_triggers/nbv_source_compatibility.txt": "4f9099a81524a9c2ffc4539cc2678672b3ab846be01ec51794403b790548761b",
+        "common/scripted_triggers/nbv_triggers.txt": "c2f07350c3dd8371afd887ea53c4296d3410b9caa1bf955a810bad90195a8ef2",
+        "common/synchronized_dynamic_tokens/nbv_tokens.txt": "6af69032a2f37853e43220d140f9c40307d55528e8ee1d3964457b6d525f3f91",
+        "interface/nbv.gfx": "83d87e3f75b9c25e4845e639a510ac4d5ba089b7a5d5a54577698c88625213a1",
+        "interface/nbv.gui": "2d894bbd0e48637d4a3e1806e4aaf3e18c5a9bb0ac3b861f42c2cc128d618142",
+        "interface/nbv_modifier_icons.gfx": "b1edfedc7d94ac0fa381877b7362f0486297d43114c42bafeb0afd306d209420",
+        "localisation/english/nbv_l_english.yml": "5c2e84bbd7b0aa11b19e32e45d3d8e2e3d1b3eb109f75673ff37ac65b1722d35",
+        "localisation/simp_chinese/nbv_l_simp_chinese.yml": "84fe9b432be09ee7b08c82d767d239eace83ae61883979da75afd9b82852423e"
+      },
+      "log_sha256": "40223d570af8d5c3d80b47cbb222efe110b28ff4768102a835ae3315f4bdd8d9",
+      "limitation": "Separate GER/CHI country event ROOTs, not an interactive player-tag switch. Script and text evaluation, not mouse/scroll or pixel-level visual acceptance. Candidate mappings are not exhaustive."
+    },
+    {
+      "mod_version": "0.1.13",
+      "dataset": "kr_lkmt",
+      "run_id": "767b836ff9df470c8f8c215bef74c59d",
+      "evidence": "nbv-test-workspace\\kr-sources\\runs\\20261025-221215-kr_lkmt-767b836f",
+      "all_checks_passed": true,
+      "checks": [
+        {
+          "check": "Completed current-version run and restored user configuration",
+          "passed": true
+        },
+        {
+          "check": "Tested production files match current build",
+          "passed": true
+        },
+        {
+          "check": "Actual active mod list matches tested stack",
+          "passed": true,
+          "actual": [
+            "KR NBV isolated regression",
+            "Kaiserreich",
+            "Kaiserreich(CN.Ver)",
+            "Kaiserreich：LKMT 内容拓展",
+            "国家BUFF统计 UI"
+          ]
+        },
+        {
+          "check": "Separate real country event ROOTs exercised",
+          "passed": true,
+          "actual": [
+            "GER",
+            "CHI"
+          ]
+        },
+        {
+          "check": "All engine assertions pass",
+          "passed": true,
+          "count": 1079,
+          "failures": []
+        },
+        {
+          "check": "528 cells per country: IDs, names and values resolved",
+          "passed": true,
+          "count": 1056
+        },
+        {
+          "check": "528 complete tooltips per country resolve",
+          "passed": true,
+          "count": 1056
+        },
+        {
+          "check": "Other profile leaves stay empty",
+          "passed": true,
+          "profiles": [
+            "vanilla",
+            "kr"
+          ]
+        },
+        {
+          "check": "Native lifecycle: shared_idea/added",
+          "passed": true,
+          "case": "shared_idea",
+          "phase": "added",
+          "expected_delta": 0.15,
+          "expected_source": 0.15,
+          "actual_delta": 0.15,
+          "source": "整肃军队纪律 +15.0%",
+          "tooltip": "\u0013nbv_mi_cn_organization_texticon 陆军师组织度 +15.0% 整肃军队纪律 +15.0%"
+        },
+        {
+          "check": "Native lifecycle: shared_idea/removed",
+          "passed": true,
+          "case": "shared_idea",
+          "phase": "removed",
+          "expected_delta": 0,
+          "expected_source": 0,
+          "actual_delta": 0.0,
+          "source": "",
+          "tooltip": "\u0013nbv_mi_cn_organization_texticon 陆军师组织度 0.0%"
+        },
+        {
+          "check": "Native lifecycle: shared_idea/restored",
+          "passed": true,
+          "case": "shared_idea",
+          "phase": "restored",
+          "expected_delta": 0.15,
+          "expected_source": 0.15,
+          "actual_delta": 0.15,
+          "source": "整肃军队纪律 +15.0%",
+          "tooltip": "\u0013nbv_mi_cn_organization_texticon 陆军师组织度 +15.0% 整肃军队纪律 +15.0%"
+        },
+        {
+          "check": "Native lifecycle: overridden_idea/added",
+          "passed": true,
+          "case": "overridden_idea",
+          "phase": "added",
+          "expected_delta": 0.2,
+          "expected_source": 0.2,
+          "actual_delta": 0.2,
+          "source": "党的法统：阁揆指导 +20.0%",
+          "tooltip": "\u0013nbv_mi_cn_stability_texticon 稳定度 +40.0% 威廉二世：旧世界的皇帝：+15.0% 党的法统：阁揆指导 +20.0%"
+        },
+        {
+          "check": "Native lifecycle: overridden_idea/removed",
+          "passed": true,
+          "case": "overridden_idea",
+          "phase": "removed",
+          "expected_delta": 0,
+          "expected_source": 0,
+          "actual_delta": 0.0,
+          "source": "",
+          "tooltip": "\u0013nbv_mi_cn_stability_texticon 稳定度 +20.0% 威廉二世：旧世界的皇帝：+15.0%"
+        },
+        {
+          "check": "Native lifecycle: overridden_idea/restored",
+          "passed": true,
+          "case": "overridden_idea",
+          "phase": "restored",
+          "expected_delta": 0.2,
+          "expected_source": 0.2,
+          "actual_delta": 0.2,
+          "source": "党的法统：阁揆指导 +20.0%",
+          "tooltip": "\u0013nbv_mi_cn_stability_texticon 稳定度 +40.0% 威廉二世：旧世界的皇帝：+15.0% 党的法统：阁揆指导 +20.0%"
+        },
+        {
+          "check": "Native lifecycle: extension_idea/added",
+          "passed": true,
+          "case": "extension_idea",
+          "phase": "added",
+          "expected_delta": 0.1,
+          "expected_source": 0.1,
+          "actual_delta": 0.1,
+          "source": "白日挂心头 +10.0%",
+          "tooltip": "\u0013nbv_mi_cn_organization_texticon 陆军师组织度 +10.0% 白日挂心头 +10.0%"
+        },
+        {
+          "check": "Native lifecycle: extension_idea/removed",
+          "passed": true,
+          "case": "extension_idea",
+          "phase": "removed",
+          "expected_delta": 0,
+          "expected_source": 0,
+          "actual_delta": 0.0,
+          "source": "",
+          "tooltip": "\u0013nbv_mi_cn_organization_texticon 陆军师组织度 0.0%"
+        },
+        {
+          "check": "Native lifecycle: extension_idea/restored",
+          "passed": true,
+          "case": "extension_idea",
+          "phase": "restored",
+          "expected_delta": 0.1,
+          "expected_source": 0.1,
+          "actual_delta": 0.1,
+          "source": "白日挂心头 +10.0%",
+          "tooltip": "\u0013nbv_mi_cn_organization_texticon 陆军师组织度 +10.0% 白日挂心头 +10.0%"
+        },
+        {
+          "check": "Native lifecycle: dynamic/added",
+          "passed": true,
+          "case": "dynamic",
+          "phase": "added",
+          "expected_delta": 0.07,
+          "expected_source": 0.07,
+          "actual_delta": 0.07,
+          "source": "“幕府” +7.0%",
+          "tooltip": "\u0013nbv_mi_cn_organization_texticon 陆军师组织度 +7.0% “幕府” +7.0%"
+        },
+        {
+          "check": "Native lifecycle: dynamic/before_native_refresh",
+          "passed": true,
+          "case": "dynamic",
+          "phase": "before_native_refresh",
+          "expected_delta": 0.07,
+          "expected_source": 0.19,
+          "actual_delta": 0.07,
+          "source": "“幕府” +19.0%",
+          "tooltip": "\u0013nbv_mi_cn_organization_texticon 陆军师组织度 +7.0% “幕府” +19.0%"
+        },
+        {
+          "check": "Native lifecycle: dynamic/changed",
+          "passed": true,
+          "case": "dynamic",
+          "phase": "changed",
+          "expected_delta": 0.19,
+          "expected_source": 0.19,
+          "actual_delta": 0.19,
+          "source": "“幕府” +19.0%",
+          "tooltip": "\u0013nbv_mi_cn_organization_texticon 陆军师组织度 +19.0% “幕府” +19.0%"
+        },
+        {
+          "check": "Native lifecycle: dynamic/zero",
+          "passed": true,
+          "case": "dynamic",
+          "phase": "zero",
+          "expected_delta": 0,
+          "expected_source": 0,
+          "actual_delta": 0.0,
+          "source": "",
+          "tooltip": "\u0013nbv_mi_cn_organization_texticon 陆军师组织度 0.0%"
+        },
+        {
+          "check": "Native lifecycle: dynamic/removed",
+          "passed": true,
+          "case": "dynamic",
+          "phase": "removed",
+          "expected_delta": 0,
+          "expected_source": 0,
+          "actual_delta": 0.0,
+          "source": "",
+          "tooltip": "\u0013nbv_mi_cn_organization_texticon 陆军师组织度 0.0%"
+        },
+        {
+          "check": "No production or probe errors in engine error log",
+          "passed": true,
+          "errors": [],
+          "other_error_lines": 1337
+        }
+      ],
+      "production_hashes": {
+        "common/scripted_effects/nbv_effects.txt": "0a0ec62da2d92ffa0bfcf1d0e37e417cec79f1a2f06006756956322aa118ca8c",
+        "common/scripted_guis/nbv_scripted_gui.txt": "75a742eaf23d81d7f7b6f64a68188af01808636201696b91c56647f823b0e779",
+        "common/scripted_localisation/nbv_scripted_localisation.txt": "daaccccb6bfcc1310f6e61d656b338eb79e78fef32f93579584f731af94d8791",
+        "common/scripted_localisation/nbv_source_localisation.txt": "2460440959c8b87cc1c920835f899830d7763ac764bde2fbaa750ab5b27c52fb",
+        "common/scripted_triggers/nbv_source_compatibility.txt": "4f9099a81524a9c2ffc4539cc2678672b3ab846be01ec51794403b790548761b",
+        "common/scripted_triggers/nbv_triggers.txt": "c2f07350c3dd8371afd887ea53c4296d3410b9caa1bf955a810bad90195a8ef2",
+        "common/synchronized_dynamic_tokens/nbv_tokens.txt": "6af69032a2f37853e43220d140f9c40307d55528e8ee1d3964457b6d525f3f91",
+        "interface/nbv.gfx": "83d87e3f75b9c25e4845e639a510ac4d5ba089b7a5d5a54577698c88625213a1",
+        "interface/nbv.gui": "2d894bbd0e48637d4a3e1806e4aaf3e18c5a9bb0ac3b861f42c2cc128d618142",
+        "interface/nbv_modifier_icons.gfx": "b1edfedc7d94ac0fa381877b7362f0486297d43114c42bafeb0afd306d209420",
+        "localisation/english/nbv_l_english.yml": "5c2e84bbd7b0aa11b19e32e45d3d8e2e3d1b3eb109f75673ff37ac65b1722d35",
+        "localisation/simp_chinese/nbv_l_simp_chinese.yml": "84fe9b432be09ee7b08c82d767d239eace83ae61883979da75afd9b82852423e"
+      },
+      "log_sha256": "dafd6de991a9d1432d3db0722ca0331d414f98892ff141218dc6f382bb4588d0",
+      "limitation": "Separate GER/CHI country event ROOTs, not an interactive player-tag switch. Script and text evaluation, not mouse/scroll or pixel-level visual acceptance. Candidate mappings are not exhaustive."
+    }
+  ]
+}

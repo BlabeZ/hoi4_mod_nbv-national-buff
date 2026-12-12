@@ -50,6 +50,8 @@ def _entries():
     manifest = json.loads((ROOT / "tools/data/source-display-manifest.json").read_text(encoding="utf-8"))
     by_pair = defaultdict(list)
     for row in manifest["records"]:
+        if row.get('profile', 'vanilla') != 'vanilla':
+            continue
         by_pair[row["source_id"], row["key"]].append(row)
     tables = {}
     for filename in ("source-bindings.json", "special-source-bindings.json"):

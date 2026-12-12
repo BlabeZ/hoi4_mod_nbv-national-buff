@@ -4,241 +4,241 @@ country_event = { id = nbv_special_probe.1 hidden = yes is_triggered_only = yes
   force_update_dynamic_modifier = yes
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { has_idea = trotskyite_plot_nsb } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=sov index=3026 phase=native country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@stability_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=sov index=3026 phase=native text=[NBVSource3026] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=sov index=9879 phase=native country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@stability_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=sov index=9879 phase=native text=[NBVSource9879] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 5 }
-  log = "NBV_SPECIAL_ROW kind=sov index=3026 phase=native text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=sov index=3026 phase=native text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=sov index=9879 phase=native text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=sov index=9879 phase=native text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { has_idea = trotskyite_plot_nsb } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=sov index=1253 phase=native country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@political_power_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=sov index=1253 phase=native text=[NBVSource1253] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=sov index=3385 phase=native country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@political_power_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=sov index=3385 phase=native text=[NBVSource3385] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 3 }
-  log = "NBV_SPECIAL_ROW kind=sov index=1253 phase=native text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=sov index=1253 phase=native text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=sov index=3385 phase=native text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=sov index=3385 phase=native text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   remove_ideas = trotskyite_plot_nsb
   force_update_dynamic_modifier = yes
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { has_idea = trotskyite_plot_nsb } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=sov index=3026 phase=removed country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@stability_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=sov index=3026 phase=removed text=[NBVSource3026] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=sov index=9879 phase=removed country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@stability_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=sov index=9879 phase=removed text=[NBVSource9879] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 5 }
-  log = "NBV_SPECIAL_ROW kind=sov index=3026 phase=removed text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=sov index=3026 phase=removed text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=sov index=9879 phase=removed text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=sov index=9879 phase=removed text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { has_idea = trotskyite_plot_nsb } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=sov index=1253 phase=removed country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@political_power_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=sov index=1253 phase=removed text=[NBVSource1253] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=sov index=3385 phase=removed country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@political_power_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=sov index=3385 phase=removed text=[NBVSource3385] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 3 }
-  log = "NBV_SPECIAL_ROW kind=sov index=1253 phase=removed text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=sov index=1253 phase=removed text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=sov index=3385 phase=removed text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=sov index=3385 phase=removed text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   add_ideas = trotskyite_plot_nsb
   force_update_dynamic_modifier = yes
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { has_idea = trotskyite_plot_nsb } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=sov index=3026 phase=restored country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@stability_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=sov index=3026 phase=restored text=[NBVSource3026] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=sov index=9879 phase=restored country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@stability_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=sov index=9879 phase=restored text=[NBVSource9879] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 5 }
-  log = "NBV_SPECIAL_ROW kind=sov index=3026 phase=restored text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=sov index=3026 phase=restored text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=sov index=9879 phase=restored text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=sov index=9879 phase=restored text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { has_idea = trotskyite_plot_nsb } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=sov index=1253 phase=restored country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@political_power_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=sov index=1253 phase=restored text=[NBVSource1253] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=sov index=3385 phase=restored country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@political_power_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=sov index=3385 phase=restored text=[NBVSource3385] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 3 }
-  log = "NBV_SPECIAL_ROW kind=sov index=1253 phase=restored text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=sov index=1253 phase=restored text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=sov index=3385 phase=restored text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=sov index=3385 phase=restored text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   force_update_dynamic_modifier = yes
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { has_idea = SOV_politicized_military } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=sov index=24565 phase=native country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@command_abilities_cost_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=sov index=24565 phase=native text=[NBVSource24565] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=sov index=79535 phase=native country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@command_abilities_cost_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=sov index=79535 phase=native text=[NBVSource79535] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 282 }
-  log = "NBV_SPECIAL_ROW kind=sov index=24565 phase=native text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=sov index=24565 phase=native text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=sov index=79535 phase=native text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=sov index=79535 phase=native text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { has_idea = SOV_politicized_military } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=sov index=22707 phase=native country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@land_doctrine_cost_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=sov index=22707 phase=native text=[NBVSource22707] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=sov index=72783 phase=native country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@land_doctrine_cost_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=sov index=72783 phase=native text=[NBVSource72783] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 238 }
-  log = "NBV_SPECIAL_ROW kind=sov index=22707 phase=native text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=sov index=22707 phase=native text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=sov index=72783 phase=native text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=sov index=72783 phase=native text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { has_idea = SOV_politicized_military } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=sov index=27852 phase=native country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@naval_doctrine_cost_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=sov index=27852 phase=native text=[NBVSource27852] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=sov index=90790 phase=native country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@naval_doctrine_cost_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=sov index=90790 phase=native text=[NBVSource90790] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 416 }
-  log = "NBV_SPECIAL_ROW kind=sov index=27852 phase=native text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=sov index=27852 phase=native text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=sov index=90790 phase=native text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=sov index=90790 phase=native text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { has_idea = SOV_politicized_military } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=sov index=29738 phase=native country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@air_doctrine_cost_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=sov index=29738 phase=native text=[NBVSource29738] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=sov index=95447 phase=native country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@air_doctrine_cost_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=sov index=95447 phase=native text=[NBVSource95447] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 491 }
-  log = "NBV_SPECIAL_ROW kind=sov index=29738 phase=native text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=sov index=29738 phase=native text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=sov index=95447 phase=native text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=sov index=95447 phase=native text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { has_idea = SOV_politicized_military } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=sov index=6333 phase=native country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@drift_defence_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=sov index=6333 phase=native text=[NBVSource6333] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=sov index=19188 phase=native country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@drift_defence_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=sov index=19188 phase=native text=[NBVSource19188] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 12 }
-  log = "NBV_SPECIAL_ROW kind=sov index=6333 phase=native text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=sov index=6333 phase=native text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=sov index=19188 phase=native text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=sov index=19188 phase=native text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { has_idea = SOV_politicized_military } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=sov index=20567 phase=native country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@army_core_defence_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=sov index=20567 phase=native text=[NBVSource20567] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=sov index=62921 phase=native country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@army_core_defence_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=sov index=62921 phase=native text=[NBVSource62921] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 218 }
-  log = "NBV_SPECIAL_ROW kind=sov index=20567 phase=native text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=sov index=20567 phase=native text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=sov index=62921 phase=native text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=sov index=62921 phase=native text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   remove_ideas = SOV_politicized_military
   force_update_dynamic_modifier = yes
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { has_idea = SOV_politicized_military } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=sov index=24565 phase=removed country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@command_abilities_cost_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=sov index=24565 phase=removed text=[NBVSource24565] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=sov index=79535 phase=removed country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@command_abilities_cost_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=sov index=79535 phase=removed text=[NBVSource79535] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 282 }
-  log = "NBV_SPECIAL_ROW kind=sov index=24565 phase=removed text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=sov index=24565 phase=removed text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=sov index=79535 phase=removed text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=sov index=79535 phase=removed text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { has_idea = SOV_politicized_military } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=sov index=22707 phase=removed country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@land_doctrine_cost_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=sov index=22707 phase=removed text=[NBVSource22707] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=sov index=72783 phase=removed country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@land_doctrine_cost_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=sov index=72783 phase=removed text=[NBVSource72783] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 238 }
-  log = "NBV_SPECIAL_ROW kind=sov index=22707 phase=removed text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=sov index=22707 phase=removed text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=sov index=72783 phase=removed text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=sov index=72783 phase=removed text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { has_idea = SOV_politicized_military } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=sov index=27852 phase=removed country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@naval_doctrine_cost_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=sov index=27852 phase=removed text=[NBVSource27852] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=sov index=90790 phase=removed country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@naval_doctrine_cost_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=sov index=90790 phase=removed text=[NBVSource90790] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 416 }
-  log = "NBV_SPECIAL_ROW kind=sov index=27852 phase=removed text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=sov index=27852 phase=removed text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=sov index=90790 phase=removed text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=sov index=90790 phase=removed text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { has_idea = SOV_politicized_military } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=sov index=29738 phase=removed country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@air_doctrine_cost_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=sov index=29738 phase=removed text=[NBVSource29738] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=sov index=95447 phase=removed country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@air_doctrine_cost_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=sov index=95447 phase=removed text=[NBVSource95447] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 491 }
-  log = "NBV_SPECIAL_ROW kind=sov index=29738 phase=removed text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=sov index=29738 phase=removed text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=sov index=95447 phase=removed text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=sov index=95447 phase=removed text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { has_idea = SOV_politicized_military } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=sov index=6333 phase=removed country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@drift_defence_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=sov index=6333 phase=removed text=[NBVSource6333] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=sov index=19188 phase=removed country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@drift_defence_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=sov index=19188 phase=removed text=[NBVSource19188] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 12 }
-  log = "NBV_SPECIAL_ROW kind=sov index=6333 phase=removed text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=sov index=6333 phase=removed text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=sov index=19188 phase=removed text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=sov index=19188 phase=removed text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { has_idea = SOV_politicized_military } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=sov index=20567 phase=removed country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@army_core_defence_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=sov index=20567 phase=removed text=[NBVSource20567] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=sov index=62921 phase=removed country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@army_core_defence_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=sov index=62921 phase=removed text=[NBVSource62921] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 218 }
-  log = "NBV_SPECIAL_ROW kind=sov index=20567 phase=removed text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=sov index=20567 phase=removed text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=sov index=62921 phase=removed text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=sov index=62921 phase=removed text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   add_ideas = SOV_politicized_military
   force_update_dynamic_modifier = yes
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { has_idea = SOV_politicized_military } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=sov index=24565 phase=restored country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@command_abilities_cost_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=sov index=24565 phase=restored text=[NBVSource24565] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=sov index=79535 phase=restored country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@command_abilities_cost_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=sov index=79535 phase=restored text=[NBVSource79535] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 282 }
-  log = "NBV_SPECIAL_ROW kind=sov index=24565 phase=restored text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=sov index=24565 phase=restored text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=sov index=79535 phase=restored text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=sov index=79535 phase=restored text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { has_idea = SOV_politicized_military } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=sov index=22707 phase=restored country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@land_doctrine_cost_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=sov index=22707 phase=restored text=[NBVSource22707] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=sov index=72783 phase=restored country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@land_doctrine_cost_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=sov index=72783 phase=restored text=[NBVSource72783] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 238 }
-  log = "NBV_SPECIAL_ROW kind=sov index=22707 phase=restored text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=sov index=22707 phase=restored text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=sov index=72783 phase=restored text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=sov index=72783 phase=restored text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { has_idea = SOV_politicized_military } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=sov index=27852 phase=restored country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@naval_doctrine_cost_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=sov index=27852 phase=restored text=[NBVSource27852] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=sov index=90790 phase=restored country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@naval_doctrine_cost_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=sov index=90790 phase=restored text=[NBVSource90790] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 416 }
-  log = "NBV_SPECIAL_ROW kind=sov index=27852 phase=restored text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=sov index=27852 phase=restored text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=sov index=90790 phase=restored text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=sov index=90790 phase=restored text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { has_idea = SOV_politicized_military } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=sov index=29738 phase=restored country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@air_doctrine_cost_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=sov index=29738 phase=restored text=[NBVSource29738] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=sov index=95447 phase=restored country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@air_doctrine_cost_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=sov index=95447 phase=restored text=[NBVSource95447] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 491 }
-  log = "NBV_SPECIAL_ROW kind=sov index=29738 phase=restored text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=sov index=29738 phase=restored text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=sov index=95447 phase=restored text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=sov index=95447 phase=restored text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { has_idea = SOV_politicized_military } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=sov index=6333 phase=restored country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@drift_defence_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=sov index=6333 phase=restored text=[NBVSource6333] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=sov index=19188 phase=restored country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@drift_defence_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=sov index=19188 phase=restored text=[NBVSource19188] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 12 }
-  log = "NBV_SPECIAL_ROW kind=sov index=6333 phase=restored text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=sov index=6333 phase=restored text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=sov index=19188 phase=restored text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=sov index=19188 phase=restored text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { has_idea = SOV_politicized_military } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=sov index=20567 phase=restored country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@army_core_defence_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=sov index=20567 phase=restored text=[NBVSource20567] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=sov index=62921 phase=restored country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@army_core_defence_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=sov index=62921 phase=restored text=[NBVSource62921] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 218 }
-  log = "NBV_SPECIAL_ROW kind=sov index=20567 phase=restored text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=sov index=20567 phase=restored text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=sov index=62921 phase=restored text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=sov index=62921 phase=restored text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
  }
 }
 country_event = { id = nbv_special_probe.2 hidden = yes is_triggered_only = yes
  immediate = {
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { has_idea = trotskyite_plot_nsb } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=sov_wrong_root index=3026 phase=absent country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@stability_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=sov_wrong_root index=3026 phase=absent text=[NBVSource3026] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=sov_wrong_root index=9879 phase=absent country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@stability_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=sov_wrong_root index=9879 phase=absent text=[NBVSource9879] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 5 }
-  log = "NBV_SPECIAL_ROW kind=sov_wrong_root index=3026 phase=absent text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=sov_wrong_root index=3026 phase=absent text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=sov_wrong_root index=9879 phase=absent text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=sov_wrong_root index=9879 phase=absent text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { has_idea = trotskyite_plot_nsb } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=sov_wrong_root index=1253 phase=absent country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@political_power_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=sov_wrong_root index=1253 phase=absent text=[NBVSource1253] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=sov_wrong_root index=3385 phase=absent country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@political_power_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=sov_wrong_root index=3385 phase=absent text=[NBVSource3385] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 3 }
-  log = "NBV_SPECIAL_ROW kind=sov_wrong_root index=1253 phase=absent text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=sov_wrong_root index=1253 phase=absent text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=sov_wrong_root index=3385 phase=absent text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=sov_wrong_root index=3385 phase=absent text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { has_idea = SOV_politicized_military } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=sov_wrong_root index=24565 phase=absent country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@command_abilities_cost_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=sov_wrong_root index=24565 phase=absent text=[NBVSource24565] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=sov_wrong_root index=79535 phase=absent country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@command_abilities_cost_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=sov_wrong_root index=79535 phase=absent text=[NBVSource79535] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 282 }
-  log = "NBV_SPECIAL_ROW kind=sov_wrong_root index=24565 phase=absent text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=sov_wrong_root index=24565 phase=absent text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=sov_wrong_root index=79535 phase=absent text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=sov_wrong_root index=79535 phase=absent text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { has_idea = SOV_politicized_military } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=sov_wrong_root index=22707 phase=absent country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@land_doctrine_cost_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=sov_wrong_root index=22707 phase=absent text=[NBVSource22707] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=sov_wrong_root index=72783 phase=absent country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@land_doctrine_cost_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=sov_wrong_root index=72783 phase=absent text=[NBVSource72783] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 238 }
-  log = "NBV_SPECIAL_ROW kind=sov_wrong_root index=22707 phase=absent text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=sov_wrong_root index=22707 phase=absent text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=sov_wrong_root index=72783 phase=absent text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=sov_wrong_root index=72783 phase=absent text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { has_idea = SOV_politicized_military } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=sov_wrong_root index=27852 phase=absent country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@naval_doctrine_cost_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=sov_wrong_root index=27852 phase=absent text=[NBVSource27852] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=sov_wrong_root index=90790 phase=absent country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@naval_doctrine_cost_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=sov_wrong_root index=90790 phase=absent text=[NBVSource90790] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 416 }
-  log = "NBV_SPECIAL_ROW kind=sov_wrong_root index=27852 phase=absent text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=sov_wrong_root index=27852 phase=absent text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=sov_wrong_root index=90790 phase=absent text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=sov_wrong_root index=90790 phase=absent text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { has_idea = SOV_politicized_military } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=sov_wrong_root index=29738 phase=absent country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@air_doctrine_cost_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=sov_wrong_root index=29738 phase=absent text=[NBVSource29738] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=sov_wrong_root index=95447 phase=absent country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@air_doctrine_cost_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=sov_wrong_root index=95447 phase=absent text=[NBVSource95447] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 491 }
-  log = "NBV_SPECIAL_ROW kind=sov_wrong_root index=29738 phase=absent text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=sov_wrong_root index=29738 phase=absent text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=sov_wrong_root index=95447 phase=absent text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=sov_wrong_root index=95447 phase=absent text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { has_idea = SOV_politicized_military } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=sov_wrong_root index=6333 phase=absent country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@drift_defence_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=sov_wrong_root index=6333 phase=absent text=[NBVSource6333] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=sov_wrong_root index=19188 phase=absent country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@drift_defence_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=sov_wrong_root index=19188 phase=absent text=[NBVSource19188] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 12 }
-  log = "NBV_SPECIAL_ROW kind=sov_wrong_root index=6333 phase=absent text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=sov_wrong_root index=6333 phase=absent text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=sov_wrong_root index=19188 phase=absent text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=sov_wrong_root index=19188 phase=absent text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { has_idea = SOV_politicized_military } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=sov_wrong_root index=20567 phase=absent country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@army_core_defence_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=sov_wrong_root index=20567 phase=absent text=[NBVSource20567] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=sov_wrong_root index=62921 phase=absent country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@army_core_defence_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=sov_wrong_root index=62921 phase=absent text=[NBVSource62921] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 218 }
-  log = "NBV_SPECIAL_ROW kind=sov_wrong_root index=20567 phase=absent text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=sov_wrong_root index=20567 phase=absent text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=sov_wrong_root index=62921 phase=absent text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=sov_wrong_root index=62921 phase=absent text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
  }
 }
 country_event = { id = nbv_special_probe.3 hidden = yes is_triggered_only = yes
@@ -483,360 +483,360 @@ country_event = { id = nbv_special_probe.4 hidden = yes is_triggered_only = yes
   force_update_dynamic_modifier = yes
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { AND = { has_stability < 0.5 } } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=stability index=13354 phase=neutral country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@industrial_capacity_factory|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=stability index=13354 phase=neutral text=[NBVSource13354] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=stability index=35271 phase=neutral country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@industrial_capacity_factory|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=stability index=35271 phase=neutral text=[NBVSource35271] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 98 }
-  log = "NBV_SPECIAL_ROW kind=stability index=13354 phase=neutral text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=stability index=13354 phase=neutral text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=stability index=35271 phase=neutral text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=stability index=35271 phase=neutral text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { AND = { has_stability < 0.5 } } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=stability index=12783 phase=neutral country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@industrial_capacity_dockyard|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=stability index=12783 phase=neutral text=[NBVSource12783] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=stability index=34372 phase=neutral country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@industrial_capacity_dockyard|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=stability index=34372 phase=neutral text=[NBVSource34372] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 97 }
-  log = "NBV_SPECIAL_ROW kind=stability index=12783 phase=neutral text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=stability index=12783 phase=neutral text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=stability index=34372 phase=neutral text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=stability index=34372 phase=neutral text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { AND = { has_stability < 0.5 } } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=stability index=2089 phase=neutral country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@political_power_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=stability index=2089 phase=neutral text=[NBVSource2089] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=stability index=4221 phase=neutral country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@political_power_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=stability index=4221 phase=neutral text=[NBVSource4221] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 3 }
-  log = "NBV_SPECIAL_ROW kind=stability index=2089 phase=neutral text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=stability index=2089 phase=neutral text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=stability index=4221 phase=neutral text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=stability index=4221 phase=neutral text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { AND = { has_stability > 0.5 } } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=stability index=13355 phase=neutral country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@industrial_capacity_factory|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=stability index=13355 phase=neutral text=[NBVSource13355] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=stability index=35272 phase=neutral country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@industrial_capacity_factory|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=stability index=35272 phase=neutral text=[NBVSource35272] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 98 }
-  log = "NBV_SPECIAL_ROW kind=stability index=13355 phase=neutral text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=stability index=13355 phase=neutral text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=stability index=35272 phase=neutral text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=stability index=35272 phase=neutral text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { AND = { has_stability > 0.5 } } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=stability index=12784 phase=neutral country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@industrial_capacity_dockyard|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=stability index=12784 phase=neutral text=[NBVSource12784] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=stability index=34373 phase=neutral country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@industrial_capacity_dockyard|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=stability index=34373 phase=neutral text=[NBVSource34373] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 97 }
-  log = "NBV_SPECIAL_ROW kind=stability index=12784 phase=neutral text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=stability index=12784 phase=neutral text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=stability index=34373 phase=neutral text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=stability index=34373 phase=neutral text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { AND = { has_stability > 0.5 } } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=stability index=12426 phase=neutral country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@consumer_goods_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=stability index=12426 phase=neutral text=[NBVSource12426] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=stability index=31408 phase=neutral country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@consumer_goods_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=stability index=31408 phase=neutral text=[NBVSource31408] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 95 }
-  log = "NBV_SPECIAL_ROW kind=stability index=12426 phase=neutral text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=stability index=12426 phase=neutral text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=stability index=31408 phase=neutral text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=stability index=31408 phase=neutral text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { AND = { has_stability > 0.5 } } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=stability index=2090 phase=neutral country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@political_power_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=stability index=2090 phase=neutral text=[NBVSource2090] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=stability index=4222 phase=neutral country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@political_power_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=stability index=4222 phase=neutral text=[NBVSource4222] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 3 }
-  log = "NBV_SPECIAL_ROW kind=stability index=2090 phase=neutral text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=stability index=2090 phase=neutral text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=stability index=4222 phase=neutral text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=stability index=4222 phase=neutral text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_stability = 0
   force_update_dynamic_modifier = yes
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { AND = { has_stability < 0.5 } } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=stability index=13354 phase=p000 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@industrial_capacity_factory|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=stability index=13354 phase=p000 text=[NBVSource13354] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=stability index=35271 phase=p000 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@industrial_capacity_factory|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=stability index=35271 phase=p000 text=[NBVSource35271] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 98 }
-  log = "NBV_SPECIAL_ROW kind=stability index=13354 phase=p000 text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=stability index=13354 phase=p000 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=stability index=35271 phase=p000 text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=stability index=35271 phase=p000 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { AND = { has_stability < 0.5 } } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=stability index=12783 phase=p000 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@industrial_capacity_dockyard|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=stability index=12783 phase=p000 text=[NBVSource12783] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=stability index=34372 phase=p000 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@industrial_capacity_dockyard|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=stability index=34372 phase=p000 text=[NBVSource34372] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 97 }
-  log = "NBV_SPECIAL_ROW kind=stability index=12783 phase=p000 text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=stability index=12783 phase=p000 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=stability index=34372 phase=p000 text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=stability index=34372 phase=p000 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { AND = { has_stability < 0.5 } } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=stability index=2089 phase=p000 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@political_power_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=stability index=2089 phase=p000 text=[NBVSource2089] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=stability index=4221 phase=p000 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@political_power_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=stability index=4221 phase=p000 text=[NBVSource4221] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 3 }
-  log = "NBV_SPECIAL_ROW kind=stability index=2089 phase=p000 text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=stability index=2089 phase=p000 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=stability index=4221 phase=p000 text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=stability index=4221 phase=p000 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { AND = { has_stability > 0.5 } } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=stability index=13355 phase=p000 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@industrial_capacity_factory|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=stability index=13355 phase=p000 text=[NBVSource13355] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=stability index=35272 phase=p000 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@industrial_capacity_factory|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=stability index=35272 phase=p000 text=[NBVSource35272] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 98 }
-  log = "NBV_SPECIAL_ROW kind=stability index=13355 phase=p000 text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=stability index=13355 phase=p000 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=stability index=35272 phase=p000 text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=stability index=35272 phase=p000 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { AND = { has_stability > 0.5 } } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=stability index=12784 phase=p000 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@industrial_capacity_dockyard|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=stability index=12784 phase=p000 text=[NBVSource12784] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=stability index=34373 phase=p000 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@industrial_capacity_dockyard|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=stability index=34373 phase=p000 text=[NBVSource34373] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 97 }
-  log = "NBV_SPECIAL_ROW kind=stability index=12784 phase=p000 text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=stability index=12784 phase=p000 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=stability index=34373 phase=p000 text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=stability index=34373 phase=p000 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { AND = { has_stability > 0.5 } } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=stability index=12426 phase=p000 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@consumer_goods_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=stability index=12426 phase=p000 text=[NBVSource12426] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=stability index=31408 phase=p000 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@consumer_goods_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=stability index=31408 phase=p000 text=[NBVSource31408] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 95 }
-  log = "NBV_SPECIAL_ROW kind=stability index=12426 phase=p000 text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=stability index=12426 phase=p000 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=stability index=31408 phase=p000 text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=stability index=31408 phase=p000 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { AND = { has_stability > 0.5 } } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=stability index=2090 phase=p000 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@political_power_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=stability index=2090 phase=p000 text=[NBVSource2090] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=stability index=4222 phase=p000 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@political_power_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=stability index=4222 phase=p000 text=[NBVSource4222] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 3 }
-  log = "NBV_SPECIAL_ROW kind=stability index=2090 phase=p000 text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=stability index=2090 phase=p000 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=stability index=4222 phase=p000 text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=stability index=4222 phase=p000 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_stability = 0.25
   force_update_dynamic_modifier = yes
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { AND = { has_stability < 0.5 } } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=stability index=13354 phase=p025 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@industrial_capacity_factory|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=stability index=13354 phase=p025 text=[NBVSource13354] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=stability index=35271 phase=p025 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@industrial_capacity_factory|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=stability index=35271 phase=p025 text=[NBVSource35271] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 98 }
-  log = "NBV_SPECIAL_ROW kind=stability index=13354 phase=p025 text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=stability index=13354 phase=p025 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=stability index=35271 phase=p025 text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=stability index=35271 phase=p025 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { AND = { has_stability < 0.5 } } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=stability index=12783 phase=p025 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@industrial_capacity_dockyard|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=stability index=12783 phase=p025 text=[NBVSource12783] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=stability index=34372 phase=p025 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@industrial_capacity_dockyard|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=stability index=34372 phase=p025 text=[NBVSource34372] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 97 }
-  log = "NBV_SPECIAL_ROW kind=stability index=12783 phase=p025 text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=stability index=12783 phase=p025 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=stability index=34372 phase=p025 text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=stability index=34372 phase=p025 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { AND = { has_stability < 0.5 } } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=stability index=2089 phase=p025 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@political_power_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=stability index=2089 phase=p025 text=[NBVSource2089] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=stability index=4221 phase=p025 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@political_power_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=stability index=4221 phase=p025 text=[NBVSource4221] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 3 }
-  log = "NBV_SPECIAL_ROW kind=stability index=2089 phase=p025 text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=stability index=2089 phase=p025 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=stability index=4221 phase=p025 text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=stability index=4221 phase=p025 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { AND = { has_stability > 0.5 } } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=stability index=13355 phase=p025 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@industrial_capacity_factory|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=stability index=13355 phase=p025 text=[NBVSource13355] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=stability index=35272 phase=p025 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@industrial_capacity_factory|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=stability index=35272 phase=p025 text=[NBVSource35272] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 98 }
-  log = "NBV_SPECIAL_ROW kind=stability index=13355 phase=p025 text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=stability index=13355 phase=p025 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=stability index=35272 phase=p025 text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=stability index=35272 phase=p025 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { AND = { has_stability > 0.5 } } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=stability index=12784 phase=p025 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@industrial_capacity_dockyard|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=stability index=12784 phase=p025 text=[NBVSource12784] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=stability index=34373 phase=p025 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@industrial_capacity_dockyard|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=stability index=34373 phase=p025 text=[NBVSource34373] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 97 }
-  log = "NBV_SPECIAL_ROW kind=stability index=12784 phase=p025 text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=stability index=12784 phase=p025 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=stability index=34373 phase=p025 text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=stability index=34373 phase=p025 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { AND = { has_stability > 0.5 } } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=stability index=12426 phase=p025 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@consumer_goods_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=stability index=12426 phase=p025 text=[NBVSource12426] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=stability index=31408 phase=p025 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@consumer_goods_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=stability index=31408 phase=p025 text=[NBVSource31408] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 95 }
-  log = "NBV_SPECIAL_ROW kind=stability index=12426 phase=p025 text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=stability index=12426 phase=p025 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=stability index=31408 phase=p025 text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=stability index=31408 phase=p025 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { AND = { has_stability > 0.5 } } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=stability index=2090 phase=p025 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@political_power_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=stability index=2090 phase=p025 text=[NBVSource2090] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=stability index=4222 phase=p025 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@political_power_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=stability index=4222 phase=p025 text=[NBVSource4222] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 3 }
-  log = "NBV_SPECIAL_ROW kind=stability index=2090 phase=p025 text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=stability index=2090 phase=p025 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=stability index=4222 phase=p025 text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=stability index=4222 phase=p025 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_stability = 0.5
   force_update_dynamic_modifier = yes
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { AND = { has_stability < 0.5 } } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=stability index=13354 phase=p050 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@industrial_capacity_factory|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=stability index=13354 phase=p050 text=[NBVSource13354] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=stability index=35271 phase=p050 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@industrial_capacity_factory|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=stability index=35271 phase=p050 text=[NBVSource35271] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 98 }
-  log = "NBV_SPECIAL_ROW kind=stability index=13354 phase=p050 text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=stability index=13354 phase=p050 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=stability index=35271 phase=p050 text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=stability index=35271 phase=p050 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { AND = { has_stability < 0.5 } } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=stability index=12783 phase=p050 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@industrial_capacity_dockyard|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=stability index=12783 phase=p050 text=[NBVSource12783] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=stability index=34372 phase=p050 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@industrial_capacity_dockyard|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=stability index=34372 phase=p050 text=[NBVSource34372] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 97 }
-  log = "NBV_SPECIAL_ROW kind=stability index=12783 phase=p050 text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=stability index=12783 phase=p050 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=stability index=34372 phase=p050 text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=stability index=34372 phase=p050 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { AND = { has_stability < 0.5 } } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=stability index=2089 phase=p050 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@political_power_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=stability index=2089 phase=p050 text=[NBVSource2089] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=stability index=4221 phase=p050 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@political_power_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=stability index=4221 phase=p050 text=[NBVSource4221] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 3 }
-  log = "NBV_SPECIAL_ROW kind=stability index=2089 phase=p050 text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=stability index=2089 phase=p050 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=stability index=4221 phase=p050 text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=stability index=4221 phase=p050 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { AND = { has_stability > 0.5 } } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=stability index=13355 phase=p050 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@industrial_capacity_factory|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=stability index=13355 phase=p050 text=[NBVSource13355] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=stability index=35272 phase=p050 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@industrial_capacity_factory|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=stability index=35272 phase=p050 text=[NBVSource35272] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 98 }
-  log = "NBV_SPECIAL_ROW kind=stability index=13355 phase=p050 text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=stability index=13355 phase=p050 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=stability index=35272 phase=p050 text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=stability index=35272 phase=p050 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { AND = { has_stability > 0.5 } } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=stability index=12784 phase=p050 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@industrial_capacity_dockyard|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=stability index=12784 phase=p050 text=[NBVSource12784] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=stability index=34373 phase=p050 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@industrial_capacity_dockyard|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=stability index=34373 phase=p050 text=[NBVSource34373] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 97 }
-  log = "NBV_SPECIAL_ROW kind=stability index=12784 phase=p050 text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=stability index=12784 phase=p050 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=stability index=34373 phase=p050 text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=stability index=34373 phase=p050 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { AND = { has_stability > 0.5 } } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=stability index=12426 phase=p050 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@consumer_goods_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=stability index=12426 phase=p050 text=[NBVSource12426] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=stability index=31408 phase=p050 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@consumer_goods_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=stability index=31408 phase=p050 text=[NBVSource31408] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 95 }
-  log = "NBV_SPECIAL_ROW kind=stability index=12426 phase=p050 text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=stability index=12426 phase=p050 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=stability index=31408 phase=p050 text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=stability index=31408 phase=p050 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { AND = { has_stability > 0.5 } } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=stability index=2090 phase=p050 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@political_power_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=stability index=2090 phase=p050 text=[NBVSource2090] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=stability index=4222 phase=p050 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@political_power_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=stability index=4222 phase=p050 text=[NBVSource4222] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 3 }
-  log = "NBV_SPECIAL_ROW kind=stability index=2090 phase=p050 text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=stability index=2090 phase=p050 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=stability index=4222 phase=p050 text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=stability index=4222 phase=p050 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_stability = 0.75
   force_update_dynamic_modifier = yes
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { AND = { has_stability < 0.5 } } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=stability index=13354 phase=p075 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@industrial_capacity_factory|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=stability index=13354 phase=p075 text=[NBVSource13354] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=stability index=35271 phase=p075 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@industrial_capacity_factory|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=stability index=35271 phase=p075 text=[NBVSource35271] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 98 }
-  log = "NBV_SPECIAL_ROW kind=stability index=13354 phase=p075 text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=stability index=13354 phase=p075 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=stability index=35271 phase=p075 text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=stability index=35271 phase=p075 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { AND = { has_stability < 0.5 } } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=stability index=12783 phase=p075 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@industrial_capacity_dockyard|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=stability index=12783 phase=p075 text=[NBVSource12783] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=stability index=34372 phase=p075 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@industrial_capacity_dockyard|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=stability index=34372 phase=p075 text=[NBVSource34372] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 97 }
-  log = "NBV_SPECIAL_ROW kind=stability index=12783 phase=p075 text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=stability index=12783 phase=p075 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=stability index=34372 phase=p075 text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=stability index=34372 phase=p075 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { AND = { has_stability < 0.5 } } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=stability index=2089 phase=p075 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@political_power_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=stability index=2089 phase=p075 text=[NBVSource2089] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=stability index=4221 phase=p075 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@political_power_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=stability index=4221 phase=p075 text=[NBVSource4221] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 3 }
-  log = "NBV_SPECIAL_ROW kind=stability index=2089 phase=p075 text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=stability index=2089 phase=p075 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=stability index=4221 phase=p075 text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=stability index=4221 phase=p075 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { AND = { has_stability > 0.5 } } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=stability index=13355 phase=p075 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@industrial_capacity_factory|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=stability index=13355 phase=p075 text=[NBVSource13355] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=stability index=35272 phase=p075 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@industrial_capacity_factory|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=stability index=35272 phase=p075 text=[NBVSource35272] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 98 }
-  log = "NBV_SPECIAL_ROW kind=stability index=13355 phase=p075 text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=stability index=13355 phase=p075 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=stability index=35272 phase=p075 text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=stability index=35272 phase=p075 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { AND = { has_stability > 0.5 } } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=stability index=12784 phase=p075 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@industrial_capacity_dockyard|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=stability index=12784 phase=p075 text=[NBVSource12784] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=stability index=34373 phase=p075 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@industrial_capacity_dockyard|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=stability index=34373 phase=p075 text=[NBVSource34373] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 97 }
-  log = "NBV_SPECIAL_ROW kind=stability index=12784 phase=p075 text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=stability index=12784 phase=p075 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=stability index=34373 phase=p075 text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=stability index=34373 phase=p075 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { AND = { has_stability > 0.5 } } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=stability index=12426 phase=p075 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@consumer_goods_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=stability index=12426 phase=p075 text=[NBVSource12426] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=stability index=31408 phase=p075 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@consumer_goods_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=stability index=31408 phase=p075 text=[NBVSource31408] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 95 }
-  log = "NBV_SPECIAL_ROW kind=stability index=12426 phase=p075 text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=stability index=12426 phase=p075 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=stability index=31408 phase=p075 text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=stability index=31408 phase=p075 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { AND = { has_stability > 0.5 } } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=stability index=2090 phase=p075 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@political_power_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=stability index=2090 phase=p075 text=[NBVSource2090] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=stability index=4222 phase=p075 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@political_power_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=stability index=4222 phase=p075 text=[NBVSource4222] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 3 }
-  log = "NBV_SPECIAL_ROW kind=stability index=2090 phase=p075 text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=stability index=2090 phase=p075 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=stability index=4222 phase=p075 text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=stability index=4222 phase=p075 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_stability = 1
   force_update_dynamic_modifier = yes
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { AND = { has_stability < 0.5 } } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=stability index=13354 phase=p100 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@industrial_capacity_factory|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=stability index=13354 phase=p100 text=[NBVSource13354] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=stability index=35271 phase=p100 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@industrial_capacity_factory|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=stability index=35271 phase=p100 text=[NBVSource35271] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 98 }
-  log = "NBV_SPECIAL_ROW kind=stability index=13354 phase=p100 text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=stability index=13354 phase=p100 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=stability index=35271 phase=p100 text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=stability index=35271 phase=p100 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { AND = { has_stability < 0.5 } } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=stability index=12783 phase=p100 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@industrial_capacity_dockyard|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=stability index=12783 phase=p100 text=[NBVSource12783] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=stability index=34372 phase=p100 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@industrial_capacity_dockyard|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=stability index=34372 phase=p100 text=[NBVSource34372] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 97 }
-  log = "NBV_SPECIAL_ROW kind=stability index=12783 phase=p100 text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=stability index=12783 phase=p100 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=stability index=34372 phase=p100 text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=stability index=34372 phase=p100 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { AND = { has_stability < 0.5 } } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=stability index=2089 phase=p100 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@political_power_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=stability index=2089 phase=p100 text=[NBVSource2089] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=stability index=4221 phase=p100 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@political_power_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=stability index=4221 phase=p100 text=[NBVSource4221] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 3 }
-  log = "NBV_SPECIAL_ROW kind=stability index=2089 phase=p100 text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=stability index=2089 phase=p100 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=stability index=4221 phase=p100 text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=stability index=4221 phase=p100 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { AND = { has_stability > 0.5 } } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=stability index=13355 phase=p100 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@industrial_capacity_factory|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=stability index=13355 phase=p100 text=[NBVSource13355] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=stability index=35272 phase=p100 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@industrial_capacity_factory|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=stability index=35272 phase=p100 text=[NBVSource35272] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 98 }
-  log = "NBV_SPECIAL_ROW kind=stability index=13355 phase=p100 text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=stability index=13355 phase=p100 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=stability index=35272 phase=p100 text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=stability index=35272 phase=p100 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { AND = { has_stability > 0.5 } } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=stability index=12784 phase=p100 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@industrial_capacity_dockyard|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=stability index=12784 phase=p100 text=[NBVSource12784] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=stability index=34373 phase=p100 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@industrial_capacity_dockyard|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=stability index=34373 phase=p100 text=[NBVSource34373] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 97 }
-  log = "NBV_SPECIAL_ROW kind=stability index=12784 phase=p100 text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=stability index=12784 phase=p100 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=stability index=34373 phase=p100 text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=stability index=34373 phase=p100 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { AND = { has_stability > 0.5 } } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=stability index=12426 phase=p100 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@consumer_goods_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=stability index=12426 phase=p100 text=[NBVSource12426] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=stability index=31408 phase=p100 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@consumer_goods_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=stability index=31408 phase=p100 text=[NBVSource31408] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 95 }
-  log = "NBV_SPECIAL_ROW kind=stability index=12426 phase=p100 text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=stability index=12426 phase=p100 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=stability index=31408 phase=p100 text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=stability index=31408 phase=p100 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { AND = { has_stability > 0.5 } } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=stability index=2090 phase=p100 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@political_power_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=stability index=2090 phase=p100 text=[NBVSource2090] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=stability index=4222 phase=p100 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@political_power_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=stability index=4222 phase=p100 text=[NBVSource4222] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 3 }
-  log = "NBV_SPECIAL_ROW kind=stability index=2090 phase=p100 text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=stability index=2090 phase=p100 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=stability index=4222 phase=p100 text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=stability index=4222 phase=p100 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_stability = nbv_special_saved_status
   set_popularities = { democratic = 100 }
   force_update_dynamic_modifier = yes
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { AND = { has_stability < 0.5 } } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=stability index=13354 phase=restored country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@industrial_capacity_factory|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=stability index=13354 phase=restored text=[NBVSource13354] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=stability index=35271 phase=restored country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@industrial_capacity_factory|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=stability index=35271 phase=restored text=[NBVSource35271] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 98 }
-  log = "NBV_SPECIAL_ROW kind=stability index=13354 phase=restored text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=stability index=13354 phase=restored text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=stability index=35271 phase=restored text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=stability index=35271 phase=restored text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { AND = { has_stability < 0.5 } } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=stability index=12783 phase=restored country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@industrial_capacity_dockyard|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=stability index=12783 phase=restored text=[NBVSource12783] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=stability index=34372 phase=restored country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@industrial_capacity_dockyard|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=stability index=34372 phase=restored text=[NBVSource34372] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 97 }
-  log = "NBV_SPECIAL_ROW kind=stability index=12783 phase=restored text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=stability index=12783 phase=restored text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=stability index=34372 phase=restored text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=stability index=34372 phase=restored text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { AND = { has_stability < 0.5 } } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=stability index=2089 phase=restored country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@political_power_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=stability index=2089 phase=restored text=[NBVSource2089] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=stability index=4221 phase=restored country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@political_power_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=stability index=4221 phase=restored text=[NBVSource4221] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 3 }
-  log = "NBV_SPECIAL_ROW kind=stability index=2089 phase=restored text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=stability index=2089 phase=restored text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=stability index=4221 phase=restored text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=stability index=4221 phase=restored text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { AND = { has_stability > 0.5 } } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=stability index=13355 phase=restored country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@industrial_capacity_factory|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=stability index=13355 phase=restored text=[NBVSource13355] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=stability index=35272 phase=restored country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@industrial_capacity_factory|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=stability index=35272 phase=restored text=[NBVSource35272] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 98 }
-  log = "NBV_SPECIAL_ROW kind=stability index=13355 phase=restored text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=stability index=13355 phase=restored text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=stability index=35272 phase=restored text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=stability index=35272 phase=restored text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { AND = { has_stability > 0.5 } } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=stability index=12784 phase=restored country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@industrial_capacity_dockyard|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=stability index=12784 phase=restored text=[NBVSource12784] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=stability index=34373 phase=restored country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@industrial_capacity_dockyard|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=stability index=34373 phase=restored text=[NBVSource34373] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 97 }
-  log = "NBV_SPECIAL_ROW kind=stability index=12784 phase=restored text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=stability index=12784 phase=restored text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=stability index=34373 phase=restored text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=stability index=34373 phase=restored text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { AND = { has_stability > 0.5 } } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=stability index=12426 phase=restored country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@consumer_goods_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=stability index=12426 phase=restored text=[NBVSource12426] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=stability index=31408 phase=restored country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@consumer_goods_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=stability index=31408 phase=restored text=[NBVSource31408] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 95 }
-  log = "NBV_SPECIAL_ROW kind=stability index=12426 phase=restored text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=stability index=12426 phase=restored text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=stability index=31408 phase=restored text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=stability index=31408 phase=restored text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { AND = { has_stability > 0.5 } } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=stability index=2090 phase=restored country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@political_power_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=stability index=2090 phase=restored text=[NBVSource2090] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=stability index=4222 phase=restored country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@political_power_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=stability index=4222 phase=restored text=[NBVSource4222] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 3 }
-  log = "NBV_SPECIAL_ROW kind=stability index=2090 phase=restored text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=stability index=2090 phase=restored text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=stability index=4222 phase=restored text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=stability index=4222 phase=restored text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
  }
 }
 country_event = { id = nbv_special_probe.5 hidden = yes is_triggered_only = yes
@@ -848,359 +848,359 @@ country_event = { id = nbv_special_probe.5 hidden = yes is_triggered_only = yes
   force_update_dynamic_modifier = yes
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { AND = { has_war_support < 0.5 } } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=war_support index=7858 phase=neutral country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@mobilization_speed|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=war_support index=7858 phase=neutral text=[NBVSource7858] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=war_support index=21316 phase=neutral country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@mobilization_speed|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=war_support index=21316 phase=neutral text=[NBVSource21316] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 19 }
-  log = "NBV_SPECIAL_ROW kind=war_support index=7858 phase=neutral text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=war_support index=7858 phase=neutral text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=war_support index=21316 phase=neutral text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=war_support index=21316 phase=neutral text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { AND = { has_war_support < 0.5 } } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=war_support index=21603 phase=neutral country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@command_power_gain_mult|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=war_support index=21603 phase=neutral text=[NBVSource21603] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=war_support index=66591 phase=neutral country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@command_power_gain_mult|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=war_support index=66591 phase=neutral text=[NBVSource66591] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 230 }
-  log = "NBV_SPECIAL_ROW kind=war_support index=21603 phase=neutral text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=war_support index=21603 phase=neutral text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=war_support index=66591 phase=neutral text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=war_support index=66591 phase=neutral text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { AND = { has_war_support < 0.5 } } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=war_support index=9576 phase=neutral country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@surrender_limit|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=war_support index=9576 phase=neutral text=[NBVSource9576] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=war_support index=25565 phase=neutral country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@surrender_limit|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=war_support index=25565 phase=neutral text=[NBVSource25565] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 31 }
-  log = "NBV_SPECIAL_ROW kind=war_support index=9576 phase=neutral text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=war_support index=9576 phase=neutral text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=war_support index=25565 phase=neutral text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=war_support index=25565 phase=neutral text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { AND = { has_war_support > 0.5 } } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=war_support index=7859 phase=neutral country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@mobilization_speed|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=war_support index=7859 phase=neutral text=[NBVSource7859] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=war_support index=21317 phase=neutral country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@mobilization_speed|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=war_support index=21317 phase=neutral text=[NBVSource21317] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 19 }
-  log = "NBV_SPECIAL_ROW kind=war_support index=7859 phase=neutral text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=war_support index=7859 phase=neutral text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=war_support index=21317 phase=neutral text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=war_support index=21317 phase=neutral text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { AND = { has_war_support > 0.5 } } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=war_support index=20410 phase=neutral country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@army_core_attack_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=war_support index=20410 phase=neutral text=[NBVSource20410] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=war_support index=62401 phase=neutral country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@army_core_attack_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=war_support index=62401 phase=neutral text=[NBVSource62401] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 217 }
-  log = "NBV_SPECIAL_ROW kind=war_support index=20410 phase=neutral text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=war_support index=20410 phase=neutral text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=war_support index=62401 phase=neutral text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=war_support index=62401 phase=neutral text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { AND = { has_war_support > 0.5 } } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=war_support index=20832 phase=neutral country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@army_core_defence_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=war_support index=20832 phase=neutral text=[NBVSource20832] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=war_support index=63186 phase=neutral country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@army_core_defence_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=war_support index=63186 phase=neutral text=[NBVSource63186] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 218 }
-  log = "NBV_SPECIAL_ROW kind=war_support index=20832 phase=neutral text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=war_support index=20832 phase=neutral text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=war_support index=63186 phase=neutral text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=war_support index=63186 phase=neutral text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { AND = { has_war_support > 0.5 } } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=war_support index=21604 phase=neutral country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@command_power_gain_mult|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=war_support index=21604 phase=neutral text=[NBVSource21604] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=war_support index=66592 phase=neutral country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@command_power_gain_mult|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=war_support index=66592 phase=neutral text=[NBVSource66592] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 230 }
-  log = "NBV_SPECIAL_ROW kind=war_support index=21604 phase=neutral text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=war_support index=21604 phase=neutral text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=war_support index=66592 phase=neutral text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=war_support index=66592 phase=neutral text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_war_support = 0
   force_update_dynamic_modifier = yes
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { AND = { has_war_support < 0.5 } } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=war_support index=7858 phase=p000 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@mobilization_speed|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=war_support index=7858 phase=p000 text=[NBVSource7858] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=war_support index=21316 phase=p000 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@mobilization_speed|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=war_support index=21316 phase=p000 text=[NBVSource21316] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 19 }
-  log = "NBV_SPECIAL_ROW kind=war_support index=7858 phase=p000 text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=war_support index=7858 phase=p000 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=war_support index=21316 phase=p000 text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=war_support index=21316 phase=p000 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { AND = { has_war_support < 0.5 } } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=war_support index=21603 phase=p000 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@command_power_gain_mult|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=war_support index=21603 phase=p000 text=[NBVSource21603] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=war_support index=66591 phase=p000 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@command_power_gain_mult|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=war_support index=66591 phase=p000 text=[NBVSource66591] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 230 }
-  log = "NBV_SPECIAL_ROW kind=war_support index=21603 phase=p000 text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=war_support index=21603 phase=p000 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=war_support index=66591 phase=p000 text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=war_support index=66591 phase=p000 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { AND = { has_war_support < 0.5 } } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=war_support index=9576 phase=p000 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@surrender_limit|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=war_support index=9576 phase=p000 text=[NBVSource9576] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=war_support index=25565 phase=p000 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@surrender_limit|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=war_support index=25565 phase=p000 text=[NBVSource25565] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 31 }
-  log = "NBV_SPECIAL_ROW kind=war_support index=9576 phase=p000 text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=war_support index=9576 phase=p000 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=war_support index=25565 phase=p000 text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=war_support index=25565 phase=p000 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { AND = { has_war_support > 0.5 } } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=war_support index=7859 phase=p000 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@mobilization_speed|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=war_support index=7859 phase=p000 text=[NBVSource7859] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=war_support index=21317 phase=p000 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@mobilization_speed|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=war_support index=21317 phase=p000 text=[NBVSource21317] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 19 }
-  log = "NBV_SPECIAL_ROW kind=war_support index=7859 phase=p000 text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=war_support index=7859 phase=p000 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=war_support index=21317 phase=p000 text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=war_support index=21317 phase=p000 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { AND = { has_war_support > 0.5 } } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=war_support index=20410 phase=p000 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@army_core_attack_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=war_support index=20410 phase=p000 text=[NBVSource20410] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=war_support index=62401 phase=p000 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@army_core_attack_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=war_support index=62401 phase=p000 text=[NBVSource62401] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 217 }
-  log = "NBV_SPECIAL_ROW kind=war_support index=20410 phase=p000 text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=war_support index=20410 phase=p000 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=war_support index=62401 phase=p000 text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=war_support index=62401 phase=p000 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { AND = { has_war_support > 0.5 } } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=war_support index=20832 phase=p000 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@army_core_defence_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=war_support index=20832 phase=p000 text=[NBVSource20832] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=war_support index=63186 phase=p000 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@army_core_defence_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=war_support index=63186 phase=p000 text=[NBVSource63186] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 218 }
-  log = "NBV_SPECIAL_ROW kind=war_support index=20832 phase=p000 text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=war_support index=20832 phase=p000 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=war_support index=63186 phase=p000 text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=war_support index=63186 phase=p000 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { AND = { has_war_support > 0.5 } } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=war_support index=21604 phase=p000 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@command_power_gain_mult|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=war_support index=21604 phase=p000 text=[NBVSource21604] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=war_support index=66592 phase=p000 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@command_power_gain_mult|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=war_support index=66592 phase=p000 text=[NBVSource66592] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 230 }
-  log = "NBV_SPECIAL_ROW kind=war_support index=21604 phase=p000 text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=war_support index=21604 phase=p000 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=war_support index=66592 phase=p000 text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=war_support index=66592 phase=p000 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_war_support = 0.25
   force_update_dynamic_modifier = yes
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { AND = { has_war_support < 0.5 } } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=war_support index=7858 phase=p025 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@mobilization_speed|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=war_support index=7858 phase=p025 text=[NBVSource7858] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=war_support index=21316 phase=p025 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@mobilization_speed|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=war_support index=21316 phase=p025 text=[NBVSource21316] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 19 }
-  log = "NBV_SPECIAL_ROW kind=war_support index=7858 phase=p025 text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=war_support index=7858 phase=p025 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=war_support index=21316 phase=p025 text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=war_support index=21316 phase=p025 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { AND = { has_war_support < 0.5 } } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=war_support index=21603 phase=p025 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@command_power_gain_mult|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=war_support index=21603 phase=p025 text=[NBVSource21603] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=war_support index=66591 phase=p025 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@command_power_gain_mult|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=war_support index=66591 phase=p025 text=[NBVSource66591] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 230 }
-  log = "NBV_SPECIAL_ROW kind=war_support index=21603 phase=p025 text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=war_support index=21603 phase=p025 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=war_support index=66591 phase=p025 text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=war_support index=66591 phase=p025 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { AND = { has_war_support < 0.5 } } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=war_support index=9576 phase=p025 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@surrender_limit|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=war_support index=9576 phase=p025 text=[NBVSource9576] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=war_support index=25565 phase=p025 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@surrender_limit|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=war_support index=25565 phase=p025 text=[NBVSource25565] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 31 }
-  log = "NBV_SPECIAL_ROW kind=war_support index=9576 phase=p025 text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=war_support index=9576 phase=p025 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=war_support index=25565 phase=p025 text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=war_support index=25565 phase=p025 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { AND = { has_war_support > 0.5 } } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=war_support index=7859 phase=p025 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@mobilization_speed|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=war_support index=7859 phase=p025 text=[NBVSource7859] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=war_support index=21317 phase=p025 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@mobilization_speed|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=war_support index=21317 phase=p025 text=[NBVSource21317] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 19 }
-  log = "NBV_SPECIAL_ROW kind=war_support index=7859 phase=p025 text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=war_support index=7859 phase=p025 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=war_support index=21317 phase=p025 text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=war_support index=21317 phase=p025 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { AND = { has_war_support > 0.5 } } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=war_support index=20410 phase=p025 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@army_core_attack_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=war_support index=20410 phase=p025 text=[NBVSource20410] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=war_support index=62401 phase=p025 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@army_core_attack_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=war_support index=62401 phase=p025 text=[NBVSource62401] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 217 }
-  log = "NBV_SPECIAL_ROW kind=war_support index=20410 phase=p025 text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=war_support index=20410 phase=p025 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=war_support index=62401 phase=p025 text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=war_support index=62401 phase=p025 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { AND = { has_war_support > 0.5 } } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=war_support index=20832 phase=p025 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@army_core_defence_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=war_support index=20832 phase=p025 text=[NBVSource20832] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=war_support index=63186 phase=p025 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@army_core_defence_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=war_support index=63186 phase=p025 text=[NBVSource63186] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 218 }
-  log = "NBV_SPECIAL_ROW kind=war_support index=20832 phase=p025 text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=war_support index=20832 phase=p025 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=war_support index=63186 phase=p025 text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=war_support index=63186 phase=p025 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { AND = { has_war_support > 0.5 } } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=war_support index=21604 phase=p025 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@command_power_gain_mult|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=war_support index=21604 phase=p025 text=[NBVSource21604] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=war_support index=66592 phase=p025 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@command_power_gain_mult|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=war_support index=66592 phase=p025 text=[NBVSource66592] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 230 }
-  log = "NBV_SPECIAL_ROW kind=war_support index=21604 phase=p025 text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=war_support index=21604 phase=p025 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=war_support index=66592 phase=p025 text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=war_support index=66592 phase=p025 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_war_support = 0.5
   force_update_dynamic_modifier = yes
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { AND = { has_war_support < 0.5 } } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=war_support index=7858 phase=p050 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@mobilization_speed|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=war_support index=7858 phase=p050 text=[NBVSource7858] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=war_support index=21316 phase=p050 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@mobilization_speed|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=war_support index=21316 phase=p050 text=[NBVSource21316] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 19 }
-  log = "NBV_SPECIAL_ROW kind=war_support index=7858 phase=p050 text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=war_support index=7858 phase=p050 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=war_support index=21316 phase=p050 text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=war_support index=21316 phase=p050 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { AND = { has_war_support < 0.5 } } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=war_support index=21603 phase=p050 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@command_power_gain_mult|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=war_support index=21603 phase=p050 text=[NBVSource21603] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=war_support index=66591 phase=p050 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@command_power_gain_mult|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=war_support index=66591 phase=p050 text=[NBVSource66591] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 230 }
-  log = "NBV_SPECIAL_ROW kind=war_support index=21603 phase=p050 text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=war_support index=21603 phase=p050 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=war_support index=66591 phase=p050 text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=war_support index=66591 phase=p050 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { AND = { has_war_support < 0.5 } } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=war_support index=9576 phase=p050 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@surrender_limit|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=war_support index=9576 phase=p050 text=[NBVSource9576] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=war_support index=25565 phase=p050 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@surrender_limit|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=war_support index=25565 phase=p050 text=[NBVSource25565] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 31 }
-  log = "NBV_SPECIAL_ROW kind=war_support index=9576 phase=p050 text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=war_support index=9576 phase=p050 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=war_support index=25565 phase=p050 text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=war_support index=25565 phase=p050 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { AND = { has_war_support > 0.5 } } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=war_support index=7859 phase=p050 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@mobilization_speed|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=war_support index=7859 phase=p050 text=[NBVSource7859] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=war_support index=21317 phase=p050 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@mobilization_speed|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=war_support index=21317 phase=p050 text=[NBVSource21317] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 19 }
-  log = "NBV_SPECIAL_ROW kind=war_support index=7859 phase=p050 text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=war_support index=7859 phase=p050 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=war_support index=21317 phase=p050 text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=war_support index=21317 phase=p050 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { AND = { has_war_support > 0.5 } } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=war_support index=20410 phase=p050 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@army_core_attack_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=war_support index=20410 phase=p050 text=[NBVSource20410] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=war_support index=62401 phase=p050 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@army_core_attack_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=war_support index=62401 phase=p050 text=[NBVSource62401] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 217 }
-  log = "NBV_SPECIAL_ROW kind=war_support index=20410 phase=p050 text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=war_support index=20410 phase=p050 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=war_support index=62401 phase=p050 text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=war_support index=62401 phase=p050 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { AND = { has_war_support > 0.5 } } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=war_support index=20832 phase=p050 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@army_core_defence_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=war_support index=20832 phase=p050 text=[NBVSource20832] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=war_support index=63186 phase=p050 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@army_core_defence_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=war_support index=63186 phase=p050 text=[NBVSource63186] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 218 }
-  log = "NBV_SPECIAL_ROW kind=war_support index=20832 phase=p050 text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=war_support index=20832 phase=p050 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=war_support index=63186 phase=p050 text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=war_support index=63186 phase=p050 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { AND = { has_war_support > 0.5 } } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=war_support index=21604 phase=p050 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@command_power_gain_mult|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=war_support index=21604 phase=p050 text=[NBVSource21604] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=war_support index=66592 phase=p050 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@command_power_gain_mult|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=war_support index=66592 phase=p050 text=[NBVSource66592] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 230 }
-  log = "NBV_SPECIAL_ROW kind=war_support index=21604 phase=p050 text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=war_support index=21604 phase=p050 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=war_support index=66592 phase=p050 text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=war_support index=66592 phase=p050 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_war_support = 0.75
   force_update_dynamic_modifier = yes
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { AND = { has_war_support < 0.5 } } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=war_support index=7858 phase=p075 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@mobilization_speed|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=war_support index=7858 phase=p075 text=[NBVSource7858] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=war_support index=21316 phase=p075 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@mobilization_speed|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=war_support index=21316 phase=p075 text=[NBVSource21316] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 19 }
-  log = "NBV_SPECIAL_ROW kind=war_support index=7858 phase=p075 text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=war_support index=7858 phase=p075 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=war_support index=21316 phase=p075 text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=war_support index=21316 phase=p075 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { AND = { has_war_support < 0.5 } } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=war_support index=21603 phase=p075 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@command_power_gain_mult|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=war_support index=21603 phase=p075 text=[NBVSource21603] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=war_support index=66591 phase=p075 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@command_power_gain_mult|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=war_support index=66591 phase=p075 text=[NBVSource66591] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 230 }
-  log = "NBV_SPECIAL_ROW kind=war_support index=21603 phase=p075 text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=war_support index=21603 phase=p075 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=war_support index=66591 phase=p075 text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=war_support index=66591 phase=p075 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { AND = { has_war_support < 0.5 } } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=war_support index=9576 phase=p075 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@surrender_limit|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=war_support index=9576 phase=p075 text=[NBVSource9576] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=war_support index=25565 phase=p075 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@surrender_limit|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=war_support index=25565 phase=p075 text=[NBVSource25565] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 31 }
-  log = "NBV_SPECIAL_ROW kind=war_support index=9576 phase=p075 text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=war_support index=9576 phase=p075 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=war_support index=25565 phase=p075 text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=war_support index=25565 phase=p075 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { AND = { has_war_support > 0.5 } } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=war_support index=7859 phase=p075 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@mobilization_speed|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=war_support index=7859 phase=p075 text=[NBVSource7859] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=war_support index=21317 phase=p075 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@mobilization_speed|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=war_support index=21317 phase=p075 text=[NBVSource21317] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 19 }
-  log = "NBV_SPECIAL_ROW kind=war_support index=7859 phase=p075 text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=war_support index=7859 phase=p075 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=war_support index=21317 phase=p075 text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=war_support index=21317 phase=p075 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { AND = { has_war_support > 0.5 } } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=war_support index=20410 phase=p075 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@army_core_attack_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=war_support index=20410 phase=p075 text=[NBVSource20410] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=war_support index=62401 phase=p075 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@army_core_attack_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=war_support index=62401 phase=p075 text=[NBVSource62401] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 217 }
-  log = "NBV_SPECIAL_ROW kind=war_support index=20410 phase=p075 text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=war_support index=20410 phase=p075 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=war_support index=62401 phase=p075 text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=war_support index=62401 phase=p075 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { AND = { has_war_support > 0.5 } } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=war_support index=20832 phase=p075 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@army_core_defence_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=war_support index=20832 phase=p075 text=[NBVSource20832] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=war_support index=63186 phase=p075 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@army_core_defence_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=war_support index=63186 phase=p075 text=[NBVSource63186] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 218 }
-  log = "NBV_SPECIAL_ROW kind=war_support index=20832 phase=p075 text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=war_support index=20832 phase=p075 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=war_support index=63186 phase=p075 text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=war_support index=63186 phase=p075 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { AND = { has_war_support > 0.5 } } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=war_support index=21604 phase=p075 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@command_power_gain_mult|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=war_support index=21604 phase=p075 text=[NBVSource21604] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=war_support index=66592 phase=p075 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@command_power_gain_mult|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=war_support index=66592 phase=p075 text=[NBVSource66592] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 230 }
-  log = "NBV_SPECIAL_ROW kind=war_support index=21604 phase=p075 text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=war_support index=21604 phase=p075 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=war_support index=66592 phase=p075 text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=war_support index=66592 phase=p075 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_war_support = 1
   force_update_dynamic_modifier = yes
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { AND = { has_war_support < 0.5 } } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=war_support index=7858 phase=p100 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@mobilization_speed|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=war_support index=7858 phase=p100 text=[NBVSource7858] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=war_support index=21316 phase=p100 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@mobilization_speed|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=war_support index=21316 phase=p100 text=[NBVSource21316] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 19 }
-  log = "NBV_SPECIAL_ROW kind=war_support index=7858 phase=p100 text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=war_support index=7858 phase=p100 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=war_support index=21316 phase=p100 text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=war_support index=21316 phase=p100 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { AND = { has_war_support < 0.5 } } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=war_support index=21603 phase=p100 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@command_power_gain_mult|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=war_support index=21603 phase=p100 text=[NBVSource21603] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=war_support index=66591 phase=p100 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@command_power_gain_mult|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=war_support index=66591 phase=p100 text=[NBVSource66591] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 230 }
-  log = "NBV_SPECIAL_ROW kind=war_support index=21603 phase=p100 text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=war_support index=21603 phase=p100 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=war_support index=66591 phase=p100 text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=war_support index=66591 phase=p100 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { AND = { has_war_support < 0.5 } } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=war_support index=9576 phase=p100 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@surrender_limit|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=war_support index=9576 phase=p100 text=[NBVSource9576] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=war_support index=25565 phase=p100 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@surrender_limit|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=war_support index=25565 phase=p100 text=[NBVSource25565] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 31 }
-  log = "NBV_SPECIAL_ROW kind=war_support index=9576 phase=p100 text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=war_support index=9576 phase=p100 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=war_support index=25565 phase=p100 text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=war_support index=25565 phase=p100 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { AND = { has_war_support > 0.5 } } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=war_support index=7859 phase=p100 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@mobilization_speed|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=war_support index=7859 phase=p100 text=[NBVSource7859] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=war_support index=21317 phase=p100 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@mobilization_speed|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=war_support index=21317 phase=p100 text=[NBVSource21317] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 19 }
-  log = "NBV_SPECIAL_ROW kind=war_support index=7859 phase=p100 text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=war_support index=7859 phase=p100 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=war_support index=21317 phase=p100 text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=war_support index=21317 phase=p100 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { AND = { has_war_support > 0.5 } } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=war_support index=20410 phase=p100 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@army_core_attack_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=war_support index=20410 phase=p100 text=[NBVSource20410] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=war_support index=62401 phase=p100 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@army_core_attack_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=war_support index=62401 phase=p100 text=[NBVSource62401] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 217 }
-  log = "NBV_SPECIAL_ROW kind=war_support index=20410 phase=p100 text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=war_support index=20410 phase=p100 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=war_support index=62401 phase=p100 text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=war_support index=62401 phase=p100 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { AND = { has_war_support > 0.5 } } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=war_support index=20832 phase=p100 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@army_core_defence_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=war_support index=20832 phase=p100 text=[NBVSource20832] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=war_support index=63186 phase=p100 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@army_core_defence_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=war_support index=63186 phase=p100 text=[NBVSource63186] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 218 }
-  log = "NBV_SPECIAL_ROW kind=war_support index=20832 phase=p100 text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=war_support index=20832 phase=p100 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=war_support index=63186 phase=p100 text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=war_support index=63186 phase=p100 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { AND = { has_war_support > 0.5 } } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=war_support index=21604 phase=p100 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@command_power_gain_mult|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=war_support index=21604 phase=p100 text=[NBVSource21604] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=war_support index=66592 phase=p100 country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@command_power_gain_mult|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=war_support index=66592 phase=p100 text=[NBVSource66592] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 230 }
-  log = "NBV_SPECIAL_ROW kind=war_support index=21604 phase=p100 text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=war_support index=21604 phase=p100 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=war_support index=66592 phase=p100 text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=war_support index=66592 phase=p100 text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_war_support = nbv_special_saved_status
   force_update_dynamic_modifier = yes
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { AND = { has_war_support < 0.5 } } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=war_support index=7858 phase=restored country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@mobilization_speed|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=war_support index=7858 phase=restored text=[NBVSource7858] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=war_support index=21316 phase=restored country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@mobilization_speed|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=war_support index=21316 phase=restored text=[NBVSource21316] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 19 }
-  log = "NBV_SPECIAL_ROW kind=war_support index=7858 phase=restored text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=war_support index=7858 phase=restored text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=war_support index=21316 phase=restored text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=war_support index=21316 phase=restored text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { AND = { has_war_support < 0.5 } } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=war_support index=21603 phase=restored country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@command_power_gain_mult|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=war_support index=21603 phase=restored text=[NBVSource21603] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=war_support index=66591 phase=restored country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@command_power_gain_mult|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=war_support index=66591 phase=restored text=[NBVSource66591] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 230 }
-  log = "NBV_SPECIAL_ROW kind=war_support index=21603 phase=restored text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=war_support index=21603 phase=restored text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=war_support index=66591 phase=restored text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=war_support index=66591 phase=restored text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { AND = { has_war_support < 0.5 } } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=war_support index=9576 phase=restored country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@surrender_limit|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=war_support index=9576 phase=restored text=[NBVSource9576] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=war_support index=25565 phase=restored country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@surrender_limit|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=war_support index=25565 phase=restored text=[NBVSource25565] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 31 }
-  log = "NBV_SPECIAL_ROW kind=war_support index=9576 phase=restored text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=war_support index=9576 phase=restored text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=war_support index=25565 phase=restored text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=war_support index=25565 phase=restored text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { AND = { has_war_support > 0.5 } } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=war_support index=7859 phase=restored country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@mobilization_speed|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=war_support index=7859 phase=restored text=[NBVSource7859] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=war_support index=21317 phase=restored country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@mobilization_speed|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=war_support index=21317 phase=restored text=[NBVSource21317] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 19 }
-  log = "NBV_SPECIAL_ROW kind=war_support index=7859 phase=restored text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=war_support index=7859 phase=restored text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=war_support index=21317 phase=restored text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=war_support index=21317 phase=restored text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { AND = { has_war_support > 0.5 } } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=war_support index=20410 phase=restored country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@army_core_attack_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=war_support index=20410 phase=restored text=[NBVSource20410] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=war_support index=62401 phase=restored country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@army_core_attack_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=war_support index=62401 phase=restored text=[NBVSource62401] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 217 }
-  log = "NBV_SPECIAL_ROW kind=war_support index=20410 phase=restored text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=war_support index=20410 phase=restored text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=war_support index=62401 phase=restored text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=war_support index=62401 phase=restored text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { AND = { has_war_support > 0.5 } } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=war_support index=20832 phase=restored country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@army_core_defence_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=war_support index=20832 phase=restored text=[NBVSource20832] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=war_support index=63186 phase=restored country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@army_core_defence_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=war_support index=63186 phase=restored text=[NBVSource63186] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 218 }
-  log = "NBV_SPECIAL_ROW kind=war_support index=20832 phase=restored text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=war_support index=20832 phase=restored text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=war_support index=63186 phase=restored text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=war_support index=63186 phase=restored text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { AND = { has_war_support > 0.5 } } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=war_support index=21604 phase=restored country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@command_power_gain_mult|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=war_support index=21604 phase=restored text=[NBVSource21604] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=war_support index=66592 phase=restored country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@command_power_gain_mult|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=war_support index=66592 phase=restored text=[NBVSource66592] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 230 }
-  log = "NBV_SPECIAL_ROW kind=war_support index=21604 phase=restored text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=war_support index=21604 phase=restored text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=war_support index=66592 phase=restored text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=war_support index=66592 phase=restored text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
  }
 }
 country_event = { id = nbv_special_probe.6 hidden = yes is_triggered_only = yes
@@ -1208,28 +1208,28 @@ country_event = { id = nbv_special_probe.6 hidden = yes is_triggered_only = yes
   force_update_dynamic_modifier = yes
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { has_war = no } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=peace index=31067 phase=peace country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@decryption_power_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=peace index=31067 phase=peace text=[NBVSource31067] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=peace index=99258 phase=peace country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@decryption_power_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=peace index=99258 phase=peace text=[NBVSource99258] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 517 }
-  log = "NBV_SPECIAL_ROW kind=peace index=31067 phase=peace text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=peace index=31067 phase=peace text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=peace index=99258 phase=peace text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=peace index=99258 phase=peace text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   declare_war_on = { target = HAI type = annex_everything }
   force_update_dynamic_modifier = yes
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { has_war = no } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=peace index=31067 phase=war country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@decryption_power_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=peace index=31067 phase=war text=[NBVSource31067] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=peace index=99258 phase=war country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@decryption_power_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=peace index=99258 phase=war text=[NBVSource99258] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 517 }
-  log = "NBV_SPECIAL_ROW kind=peace index=31067 phase=war text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=peace index=31067 phase=war text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=peace index=99258 phase=war text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=peace index=99258 phase=war text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
   white_peace = HAI
   force_update_dynamic_modifier = yes
   set_temp_variable = { nbv_special_active = 0 }
   if = { limit = { has_war = no } set_temp_variable = { nbv_special_active = 1 } }
-  log = "NBV_SPECIAL_VALUE kind=peace index=31067 phase=restored country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@decryption_power_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
-  log = "NBV_SPECIAL_TEXT kind=peace index=31067 phase=restored text=[NBVSource31067] END_SPECIAL_TEXT"
+  log = "NBV_SPECIAL_VALUE kind=peace index=99258 phase=restored country=[ROOT.GetTag] active=[?nbv_special_active|0] total=[?ROOT.modifier@decryption_power_factor|6] stability=[?ROOT.has_stability|6] war_support=[?ROOT.has_war_support|6] END_SPECIAL_VALUE"
+  log = "NBV_SPECIAL_TEXT kind=peace index=99258 phase=restored text=[NBVSource99258] END_SPECIAL_TEXT"
   set_temp_variable = { nbv_entry_id = 517 }
-  log = "NBV_SPECIAL_ROW kind=peace index=31067 phase=restored text=[NBVRowValue] END_SPECIAL_ROW"
-  log = "NBV_SPECIAL_TOOLTIP kind=peace index=31067 phase=restored text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
+  log = "NBV_SPECIAL_ROW kind=peace index=99258 phase=restored text=[NBVRowValue] END_SPECIAL_ROW"
+  log = "NBV_SPECIAL_TOOLTIP kind=peace index=99258 phase=restored text=[NBVRowTooltip] END_SPECIAL_TOOLTIP"
  }
 }

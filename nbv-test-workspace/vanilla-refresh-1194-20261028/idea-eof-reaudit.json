@@ -1,0 +1,110 @@
+[
+  {
+    "file": "common/ideas/SOV.txt",
+    "sha256": "900067e9ff5cec60ef747e9b6a560af6e1e4398e42bd2a65bdc2a8cd87f5e309",
+    "unclosed_openings": [
+      {
+        "prefix": [
+          "ideas",
+          "=",
+          "{"
+        ],
+        "line": 1
+      }
+    ],
+    "outer_roots": [
+      "ideas"
+    ],
+    "categories": [
+      {
+        "id": "country",
+        "definition_count": 152,
+        "line": 12
+      },
+      {
+        "id": "hidden_ideas",
+        "definition_count": 16,
+        "line": 3337
+      },
+      {
+        "id": "country",
+        "definition_count": 2,
+        "line": 3799
+      },
+      {
+        "id": "tank_manufacturer",
+        "definition_count": 41,
+        "line": 4384
+      },
+      {
+        "id": "naval_manufacturer",
+        "definition_count": 49,
+        "line": 5805
+      },
+      {
+        "id": "aircraft_manufacturer",
+        "definition_count": 33,
+        "line": 7580
+      },
+      {
+        "id": "materiel_manufacturer",
+        "definition_count": 26,
+        "line": 8764
+      },
+      {
+        "id": "industrial_concern",
+        "definition_count": 23,
+        "line": 9590
+      }
+    ]
+  },
+  {
+    "file": "common/ideas/switzerland.txt",
+    "sha256": "c7def6003291eaf8b40d2be5ac2287f8c391d9ead57e8e533683787b20fe64c0",
+    "unclosed_openings": [
+      {
+        "prefix": [
+          "ideas",
+          "=",
+          "{"
+        ],
+        "line": 1
+      }
+    ],
+    "outer_roots": [
+      "ideas"
+    ],
+    "categories": [
+      {
+        "id": "country",
+        "definition_count": 59,
+        "line": 4
+      },
+      {
+        "id": "naval_manufacturer",
+        "definition_count": 2,
+        "line": 855
+      },
+      {
+        "id": "aircraft_manufacturer",
+        "definition_count": 2,
+        "line": 872
+      },
+      {
+        "id": "materiel_manufacturer",
+        "definition_count": 6,
+        "line": 905
+      },
+      {
+        "id": "industrial_concern",
+        "definition_count": 1,
+        "line": 1026
+      },
+      {
+        "id": "tank_manufacturer",
+        "definition_count": 1,
+        "line": 1054
+      }
+    ]
+  }
+]

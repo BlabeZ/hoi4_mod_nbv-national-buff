@@ -1,0 +1,176 @@
+{
+  "comparison": "exact full row equality after removing only major profile and source.layer wrapper",
+  "builder_sha256": "9a0d9dfef419bf1f0a28566eeb74b82807041c443db46bfb35a84db25577560e",
+  "profiles": {
+    "kx": {
+      "old_major_table_sha256": "59ff07f5a09abb339712772a7b2317467541b72726905a4dac5606baba00808c",
+      "old_rows": 35255,
+      "new_rows": 35255,
+      "identical": true,
+      "added": [],
+      "removed": [],
+      "changed": [],
+      "old_statistics": {
+        "binding_count": 35255,
+        "covered_modifier_count": 208,
+        "source_idea_count": 12999,
+        "verified_slots": [
+          "chief_of_air_force",
+          "chief_of_army",
+          "chief_of_navy",
+          "chief_of_staff",
+          "head_of_government",
+          "person_of_influence"
+        ],
+        "candidate_count_by_slot": {
+          "head_of_government": 3391,
+          "person_of_influence": 7499,
+          "chief_of_staff": 1077,
+          "chief_of_army": 1088,
+          "chief_of_navy": 587,
+          "chief_of_air_force": 706
+        },
+        "component_count": 35258,
+        "parse_failure_count": 1,
+        "excluded_by_reason": {
+          "missing_or_ambiguous_localisation_name": 162,
+          "conditional_nested_or_unknown_trait": 1059,
+          "unsupported_idea_identifier": 94,
+          "no_selected_nonzero_modifier": 14,
+          "missing_duplicate_or_unverifiable_trait": 5,
+          "unresolved_dynamic_localisation_name": 15
+        }
+      },
+      "new_statistics": {
+        "binding_count": 35255,
+        "covered_modifier_count": 208,
+        "source_idea_count": 12999,
+        "verified_slots": [
+          "chief_of_air_force",
+          "chief_of_army",
+          "chief_of_navy",
+          "chief_of_staff",
+          "head_of_government",
+          "person_of_influence"
+        ],
+        "candidate_count_by_slot": {
+          "head_of_government": 3391,
+          "person_of_influence": 7499,
+          "chief_of_staff": 1077,
+          "chief_of_army": 1088,
+          "chief_of_navy": 587,
+          "chief_of_air_force": 706
+        },
+        "component_count": 35258,
+        "parse_failure_count": 1,
+        "excluded_by_reason": {
+          "missing_or_ambiguous_localisation_name": 162,
+          "conditional_nested_or_unknown_trait": 1059,
+          "unsupported_idea_identifier": 94,
+          "no_selected_nonzero_modifier": 14,
+          "missing_duplicate_or_unverifiable_trait": 5,
+          "unresolved_dynamic_localisation_name": 15
+        }
+      },
+      "old_parse_failures": [
+        {
+          "file": "common/ideas/Iroquois_ideas.txt",
+          "reason": "common/ideas/Iroquois_ideas.txt: unclosed block"
+        }
+      ],
+      "new_parse_failures": [
+        {
+          "file": "common/ideas/Iroquois_ideas.txt",
+          "reason": "common/ideas/Iroquois_ideas.txt: unclosed block"
+        }
+      ],
+      "seconds": 34.88
+    },
+    "kx_kxx": {
+      "old_major_table_sha256": "88092f8c02949694ab1676f3d41486030c91288cf5aa6a2bed6982f935d0918f",
+      "old_rows": 36747,
+      "new_rows": 36747,
+      "identical": true,
+      "added": [],
+      "removed": [],
+      "changed": [],
+      "old_statistics": {
+        "binding_count": 36747,
+        "covered_modifier_count": 213,
+        "source_idea_count": 13561,
+        "verified_slots": [
+          "chief_of_air_force",
+          "chief_of_army",
+          "chief_of_navy",
+          "chief_of_staff",
+          "head_of_government",
+          "person_of_influence"
+        ],
+        "candidate_count_by_slot": {
+          "head_of_government": 4113,
+          "person_of_influence": 8991,
+          "chief_of_staff": 1147,
+          "chief_of_army": 1149,
+          "chief_of_navy": 630,
+          "chief_of_air_force": 751
+        },
+        "component_count": 36755,
+        "parse_failure_count": 1,
+        "excluded_by_reason": {
+          "duplicate_or_unverifiable_idea": 1151,
+          "conditional_nested_or_unknown_trait": 1050,
+          "missing_or_ambiguous_localisation_name": 779,
+          "no_selected_nonzero_modifier": 55,
+          "unsupported_idea_identifier": 97,
+          "missing_duplicate_or_unverifiable_trait": 73,
+          "unresolved_dynamic_localisation_name": 15
+        }
+      },
+      "new_statistics": {
+        "binding_count": 36747,
+        "covered_modifier_count": 213,
+        "source_idea_count": 13561,
+        "verified_slots": [
+          "chief_of_air_force",
+          "chief_of_army",
+          "chief_of_navy",
+          "chief_of_staff",
+          "head_of_government",
+          "person_of_influence"
+        ],
+        "candidate_count_by_slot": {
+          "head_of_government": 4113,
+          "person_of_influence": 8991,
+          "chief_of_staff": 1147,
+          "chief_of_army": 1149,
+          "chief_of_navy": 630,
+          "chief_of_air_force": 751
+        },
+        "component_count": 36755,
+        "parse_failure_count": 1,
+        "excluded_by_reason": {
+          "duplicate_or_unverifiable_idea": 1151,
+          "conditional_nested_or_unknown_trait": 1050,
+          "missing_or_ambiguous_localisation_name": 779,
+          "no_selected_nonzero_modifier": 55,
+          "unsupported_idea_identifier": 97,
+          "missing_duplicate_or_unverifiable_trait": 73,
+          "unresolved_dynamic_localisation_name": 15
+        }
+      },
+      "old_parse_failures": [
+        {
+          "file": "common/ideas/Iroquois_ideas.txt",
+          "reason": "common/ideas/Iroquois_ideas.txt: unclosed block"
+        }
+      ],
+      "new_parse_failures": [
+        {
+          "file": "common/ideas/Iroquois_ideas.txt",
+          "reason": "common/ideas/Iroquois_ideas.txt: unclosed block"
+        }
+      ],
+      "seconds": 20.95
+    }
+  }
+}

@@ -2,7 +2,7 @@
   "schema_version": 2,
   "game_root": "E:\\Steam\\steamapps\\common\\Hearts of Iron IV",
   "input_index": {
-    "path": "D:\\projects\\hoi4_mod\\1\\hoi4-national-buff\\tools\\data\\metric-index.json",
+    "path": "D:\\projects\\hoi4_mod\\1\\nbv-national-buff\\tools\\data\\metric-index.json",
     "sha256": "01a80a16f0e227b2ff8ff700eee88adaef8b8815507fac847ebe787a9e14b14b"
   },
   "scope": "current_country_active_faction_rules_and_manifest_national_modifiers",
@@ -131,7 +131,7 @@
       "sha256": "e8994c4242eec8c814bd4a357ddaaa80cb20c5d2497a4cf7d26397d4320a8df0"
     },
     "common/factions/rules/call_to_war_rules.txt": {
-      "sha256": "63d06c4a20afec065e40d422842dc107fda4b4bd607c3112765ff48a5a310d03"
+      "sha256": "6f4cd4e25327fc8aa36c98e3e178609b76da70143f541754b915028913540912"
     },
     "common/factions/rules/change_leader_rules.txt": {
       "sha256": "61fea13b1bdab333a059448f0acbe8d626b1c0fe93f8f6daa1db490d4a2fe3bb"
@@ -158,7 +158,7 @@
       "sha256": "abf9df26d7578bb8ef58e0bec3c3385bdca98651b4f1ead177d61edeab571fc1"
     },
     "common/factions/rules/war_declaration_rules.txt": {
-      "sha256": "0bd3a33f04271b1e0341849ff8a3cb11c475fb287fd9b107731248f5e06817c5"
+      "sha256": "07c83b2367becbd99318b12d3e7c768118f112415c49eadaa6ddfe95f7b60385"
     },
     "common/factions/templates/allies.txt": {
       "sha256": "70fa5ffbadcdc96ef4b7166156ddea10a657c27785a1c0e3f626d9186b058b93"
@@ -203,13 +203,13 @@
       "sha256": "fef49eb3eeae9e77393fc1783b09f4f2a68d283bf7f8dbcc52e708cfe6b7cb06"
     },
     "documentation/triggers_documentation.md": {
-      "sha256": "7d27ed77dadaf3a213a4b3e2c624bf9c02dae495317abe8eee833b27c2d1de29"
+      "sha256": "a18ef0beabe99ecf97b07e8bc38bc731e31716d42e0bb43f9c5ee94f13bf03e0"
     },
     "documentation/dynamic_variables_documentation.md": {
-      "sha256": "538525747f0c285062c9ce8db14b4e07c3cf6bac1013115fa4f57291cb4ebdda"
+      "sha256": "b5db79bb75a0933ba7fe243ba81f062a367ea47db2754e4ea155898851c1462c"
     },
     "documentation/effects_documentation.md": {
-      "sha256": "2cdc93d26775990468eed167442f7a416b13059fb8fe07d139b54250b79209af"
+      "sha256": "94d55ffb68041abbb634366fbb39c542adfd9f6ba03178084a4c90e490c77029"
     }
   },
   "by_modifier": {
@@ -1696,7 +1696,7 @@
           "file": "common/factions/rules/call_to_war_rules.txt",
           "line": 61,
           "definition_line": 45,
-          "sha256": "63d06c4a20afec065e40d422842dc107fda4b4bd607c3112765ff48a5a310d03"
+          "sha256": "6f4cd4e25327fc8aa36c98e3e178609b76da70143f541754b915028913540912"
         },
         "runtime_validated": false
       },
@@ -1716,7 +1716,7 @@
           "file": "common/factions/rules/call_to_war_rules.txt",
           "line": 75,
           "definition_line": 69,
-          "sha256": "63d06c4a20afec065e40d422842dc107fda4b4bd607c3112765ff48a5a310d03"
+          "sha256": "6f4cd4e25327fc8aa36c98e3e178609b76da70143f541754b915028913540912"
         },
         "runtime_validated": false
       }
@@ -2019,7 +2019,7 @@
           "file": "common/factions/rules/war_declaration_rules.txt",
           "line": 67,
           "definition_line": 61,
-          "sha256": "0bd3a33f04271b1e0341849ff8a3cb11c475fb287fd9b107731248f5e06817c5"
+          "sha256": "07c83b2367becbd99318b12d3e7c768118f112415c49eadaa6ddfe95f7b60385"
         },
         "runtime_validated": false
       },
@@ -2039,7 +2039,7 @@
           "file": "common/factions/rules/war_declaration_rules.txt",
           "line": 82,
           "definition_line": 76,
-          "sha256": "0bd3a33f04271b1e0341849ff8a3cb11c475fb287fd9b107731248f5e06817c5"
+          "sha256": "07c83b2367becbd99318b12d3e7c768118f112415c49eadaa6ddfe95f7b60385"
         },
         "runtime_validated": false
       }
@@ -2430,14 +2430,14 @@
         "name_zh": "仅阵营领导者",
         "display_name_zh": "仅阵营领导者",
         "display_name_en": "Faction Leader Only",
-        "value": -0.1,
-        "value_literal": "-0.1",
+        "value": -0.05,
+        "value_literal": "-0.05",
         "activation_script": "AND = { is_in_faction = yes has_active_rule = call_to_war_rule_faction_leader_only }",
         "source": {
           "file": "common/factions/rules/call_to_war_rules.txt",
           "line": 15,
           "definition_line": 1,
-          "sha256": "63d06c4a20afec065e40d422842dc107fda4b4bd607c3112765ff48a5a310d03"
+          "sha256": "6f4cd4e25327fc8aa36c98e3e178609b76da70143f541754b915028913540912"
         },
         "runtime_validated": false
       },
@@ -2450,14 +2450,14 @@
         "name_zh": "仅主要国家",
         "display_name_zh": "仅主要国家",
         "display_name_en": "Major Countries Only",
-        "value": -0.05,
-        "value_literal": "-0.05",
+        "value": -0.025,
+        "value_literal": "-0.025",
         "activation_script": "AND = { is_in_faction = yes has_active_rule = call_to_war_rule_major_only }",
         "source": {
           "file": "common/factions/rules/call_to_war_rules.txt",
           "line": 32,
           "definition_line": 19,
-          "sha256": "63d06c4a20afec065e40d422842dc107fda4b4bd607c3112765ff48a5a310d03"
+          "sha256": "6f4cd4e25327fc8aa36c98e3e178609b76da70143f541754b915028913540912"
         },
         "runtime_validated": false
       }
@@ -2952,7 +2952,7 @@
           "file": "common/factions/rules/war_declaration_rules.txt",
           "line": 142,
           "definition_line": 131,
-          "sha256": "0bd3a33f04271b1e0341849ff8a3cb11c475fb287fd9b107731248f5e06817c5"
+          "sha256": "07c83b2367becbd99318b12d3e7c768118f112415c49eadaa6ddfe95f7b60385"
         },
         "runtime_validated": false
       },
@@ -2972,7 +2972,7 @@
           "file": "common/factions/rules/war_declaration_rules.txt",
           "line": 160,
           "definition_line": 148,
-          "sha256": "0bd3a33f04271b1e0341849ff8a3cb11c475fb287fd9b107731248f5e06817c5"
+          "sha256": "07c83b2367becbd99318b12d3e7c768118f112415c49eadaa6ddfe95f7b60385"
         },
         "runtime_validated": false
       },
@@ -2992,7 +2992,7 @@
           "file": "common/factions/rules/call_to_war_rules.txt",
           "line": 62,
           "definition_line": 45,
-          "sha256": "63d06c4a20afec065e40d422842dc107fda4b4bd607c3112765ff48a5a310d03"
+          "sha256": "6f4cd4e25327fc8aa36c98e3e178609b76da70143f541754b915028913540912"
         },
         "runtime_validated": false
       },
@@ -3012,7 +3012,7 @@
           "file": "common/factions/rules/call_to_war_rules.txt",
           "line": 76,
           "definition_line": 69,
-          "sha256": "63d06c4a20afec065e40d422842dc107fda4b4bd607c3112765ff48a5a310d03"
+          "sha256": "6f4cd4e25327fc8aa36c98e3e178609b76da70143f541754b915028913540912"
         },
         "runtime_validated": false
       },
@@ -3052,7 +3052,7 @@
           "file": "common/factions/rules/war_declaration_rules.txt",
           "line": 36,
           "definition_line": 26,
-          "sha256": "0bd3a33f04271b1e0341849ff8a3cb11c475fb287fd9b107731248f5e06817c5"
+          "sha256": "07c83b2367becbd99318b12d3e7c768118f112415c49eadaa6ddfe95f7b60385"
         },
         "runtime_validated": false
       },
@@ -3065,14 +3065,14 @@
         "name_zh": "发动战争的国家被认为是主要国家",
         "display_name_zh": "发动战争的国家被认为是主要国家",
         "display_name_en": "Declaring Country is Considered Major",
-        "value": -0.05,
-        "value_literal": "-0.05",
+        "value": -0.025,
+        "value_literal": "-0.025",
         "activation_script": "AND = { is_in_faction = yes has_active_rule = war_declaration_rule_major_only }",
         "source": {
           "file": "common/factions/rules/war_declaration_rules.txt",
           "line": 50,
           "definition_line": 40,
-          "sha256": "0bd3a33f04271b1e0341849ff8a3cb11c475fb287fd9b107731248f5e06817c5"
+          "sha256": "07c83b2367becbd99318b12d3e7c768118f112415c49eadaa6ddfe95f7b60385"
         },
         "runtime_validated": false
       }
@@ -3802,7 +3802,7 @@
           "file": "common/factions/rules/war_declaration_rules.txt",
           "line": 35,
           "definition_line": 26,
-          "sha256": "0bd3a33f04271b1e0341849ff8a3cb11c475fb287fd9b107731248f5e06817c5"
+          "sha256": "07c83b2367becbd99318b12d3e7c768118f112415c49eadaa6ddfe95f7b60385"
         },
         "runtime_validated": false
       },
@@ -3815,14 +3815,14 @@
         "name_zh": "发动战争的国家被认为是主要国家",
         "display_name_zh": "发动战争的国家被认为是主要国家",
         "display_name_en": "Declaring Country is Considered Major",
-        "value": -0.05,
-        "value_literal": "-0.05",
+        "value": -0.025,
+        "value_literal": "-0.025",
         "activation_script": "AND = { is_in_faction = yes has_active_rule = war_declaration_rule_major_only }",
         "source": {
           "file": "common/factions/rules/war_declaration_rules.txt",
           "line": 49,
           "definition_line": 40,
-          "sha256": "0bd3a33f04271b1e0341849ff8a3cb11c475fb287fd9b107731248f5e06817c5"
+          "sha256": "07c83b2367becbd99318b12d3e7c768118f112415c49eadaa6ddfe95f7b60385"
         },
         "runtime_validated": false
       }

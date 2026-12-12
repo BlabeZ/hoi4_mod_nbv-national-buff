@@ -4,6 +4,7 @@ import re
 
 MOD_DIRECTORY_NAME = 'nbv-national-buff'
 DEFAULT_DISPLAY_NAME = '国家BUFF统计 UI'
+SUPPORTED_GAME_VERSION = '1.20.2.*'
 
 
 def descriptor_text(path, version):
@@ -13,7 +14,7 @@ def descriptor_text(path, version):
         raise ValueError('Invalid build version.')
     if not path.exists():
         return (f'name="{DEFAULT_DISPLAY_NAME}"\nversion="{version}"\n'
-                'supported_version="1.19.*"\ntags={ "Utilities" "Gameplay" }\n')
+                f'supported_version="{SUPPORTED_GAME_VERSION}"\ntags={{ "Utilities" "Gameplay" }}\n')
     text = path.read_text(encoding='utf-8-sig')
     if len(re.findall(r'(?m)^[ \t]*name[ \t]*=', text)) != 1:
         raise ValueError('Existing descriptor must contain one display name.')

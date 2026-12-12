@@ -35,13 +35,13 @@ def root_expression(native):
     return None
 
 
-def build(game: Path, index_path: Path):
+def build(game: Path, index_path: Path, *, vanilla_name_functions=True):
     # Reuse the conservative adapter's current, fully rescanned audit. Its
     # variable exclusions have already passed ID, localisation, national-scope,
     # addition-site, duplicate-key, and current-native-enable validation. This
     # prevents accidentally reintroducing a targeted/state/conditional source
     # merely because it happens to use a variable rather than a literal.
-    audited = build_literal_audit(game, index_path)
+    audited = build_literal_audit(game, index_path, vanilla_name_functions=vanilla_name_functions)
     candidates = [row for row in audited["excluded"]
                   if row["reason"] == "dynamic_variable_cached_contribution_not_exposed"]
     names = localizations(game)
@@ -104,9 +104,9 @@ def build(game: Path, index_path: Path):
     literal_identity = {(key, row["source_id"]) for key, rows in audited["by_modifier"].items()
                         for row in rows if row["source_type"] == "dynamic_modifier"}
     assert not identity & literal_identity, "runtime adapter must not duplicate fixed dynamic bindings"
-    for key, variable in (("army_org_factor", "GER_military_army_org_factor"),
+    for key, variable in ((("army_org_factor", "GER_military_army_org_factor"),
                           ("planning_speed", "GER_military_planning_speed"),
-                          ("supply_consumption_factor", "GER_military_supply_consumption_factor")):
+                          ("supply_consumption_factor", "GER_military_supply_consumption_factor")) if vanilla_name_functions else ()):
         matches = [row for row in by_modifier[key] if row["source_id"] == "GER_army_modifier"]
         assert len(matches) == 1 and matches[0]["input_variable"] == variable, (key, matches)
     return {

@@ -2,7 +2,7 @@
   "schema_version": 1,
   "game_root": "E:\\Steam\\steamapps\\common\\Hearts of Iron IV",
   "input_index": {
-    "path": "D:\\projects\\hoi4_mod\\1\\hoi4-national-buff\\tools\\data\\metric-index.json",
+    "path": "D:\\projects\\hoi4_mod\\1\\nbv-national-buff\\tools\\data\\metric-index.json",
     "sha256": "01a80a16f0e227b2ff8ff700eee88adaef8b8815507fac847ebe787a9e14b14b"
   },
   "scope": "current_ruling_ideology_group_literal_national_modifiers",

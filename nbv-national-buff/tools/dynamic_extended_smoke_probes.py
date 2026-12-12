@@ -40,7 +40,7 @@ def _entries(include_conditional=False):
                     bindings[row["source_id"], key] = row
     rows, skipped = [], []
     for row in manifest["records"]:
-        if row["source_type"] not in TYPES:
+        if row["source_type"] not in TYPES or row.get('profile', 'vanilla') != 'vanilla':
             continue
         binding = bindings[row["source_id"], row["key"]]
         entry = dict(row, display_name=binding.get("display_name_zh", ""),

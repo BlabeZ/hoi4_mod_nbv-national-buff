@@ -2,13 +2,13 @@
   "schema_version": 1,
   "game_root": "E:\\Steam\\steamapps\\common\\Hearts of Iron IV",
   "input_index": {
-    "path": "D:\\projects\\hoi4_mod\\1\\hoi4-national-buff\\tools\\data\\metric-index.json",
+    "path": "D:\\projects\\hoi4_mod\\1\\nbv-national-buff\\tools\\data\\metric-index.json",
     "sha256": "01a80a16f0e227b2ff8ff700eee88adaef8b8815507fac847ebe787a9e14b14b"
   },
   "scope": "country_status_sources_and_audited_unavailable_landmarks",
   "assumptions": [
     "Scanned vanilla definitions must match the currently loaded game.",
-    "NO LANDMARK CANDIDATE IS A PRODUCTION SOURCE: all 26 native country-modifier bindings are retained only as unavailable audit candidates.",
+    "NO LANDMARK CANDIDATE IS A PRODUCTION SOURCE: all native country-modifier bindings are retained only as unavailable audit candidates.",
     "Native national totals still include the engine's true landmark effects; this adapter does not add, subtract, or replace totals.",
     "Only landmark country_modifiers were audited; no state or unit modifier is counted.",
     "Three engine probes found provincial landmark dynamic level queries return zero, STATE non_damaged_building_level rejects landmarks, native counts retain damaged copies, and COUNTRY has_damaged_buildings misses damaged provincial landmarks.",
@@ -29,14 +29,14 @@
     "covered_modifier_count": 10,
     "binding_count": 15,
     "source_count": 5,
-    "landmark_definition_count": 22,
+    "landmark_definition_count": 23,
     "landmark_binding_count": 0,
-    "unavailable_landmark_binding_count": 26,
-    "unavailable_landmark_source_count": 21,
+    "unavailable_landmark_binding_count": 28,
+    "unavailable_landmark_source_count": 22,
     "status_binding_count": 15,
     "parse_failure_count": 0,
     "excluded_by_reason": {
-      "provincial_landmark_health_unverifiable_with_tested_documented_queries": 26
+      "provincial_landmark_health_unverifiable_with_tested_documented_queries": 28
     }
   },
   "evidence": [
@@ -91,7 +91,7 @@
       "claim": "clamp_temp_variable is permitted in triggers; effect documentation line2681 specifies var/min/max syntax."
     },
     {
-      "file": "common/modifiers/00_static_modifiers.txt",
+      "file": "common/modifiers/MUN_power_balance_modifiers.txt",
       "line": 326,
       "claim": "Native stability curves are split at 50%; their literal endpoint effects are in the static definitions."
     }
@@ -103,7 +103,7 @@
       "native_value": "0.05",
       "reason": "dedicated_current_country_pride_of_fleet_query_not_found_in_shipped_public_docs",
       "source": {
-        "file": "common/modifiers/00_static_modifiers.txt",
+        "file": "common/modifiers/MUN_power_balance_modifiers.txt",
         "line": 523
       }
     },
@@ -113,7 +113,7 @@
       "native_value": "-0.10",
       "reason": "dedicated_current_country_sunk_pride_timer_query_not_found_in_shipped_public_docs",
       "source": {
-        "file": "common/modifiers/00_static_modifiers.txt",
+        "file": "common/modifiers/MUN_power_balance_modifiers.txt",
         "line": 527
       }
     },
@@ -132,7 +132,7 @@
       "modifier": "stability_factor",
       "reason": "wartime_curve_not_yet_engine_verified",
       "source": {
-        "file": "common/modifiers/00_static_modifiers.txt",
+        "file": "common/modifiers/MUN_power_balance_modifiers.txt",
         "line": 356
       }
     }
@@ -203,7 +203,7 @@
       "modifier": "stability_factor",
       "observation": "has_damaged_buildings = no remained true for partly and fully damaged landmarks while their native national contribution was zero; it became false only when an unrelated factory was damaged.",
       "rejected_predicate": "COUNTRY has_damaged_buildings = no cannot prove a provincial landmark is intact.",
-      "production_action": "All 26 landmark bindings are removed from by_modifier and retained only in unavailable_landmark_candidates; no residual or guessed substitute is displayed."
+      "production_action": "All landmark bindings are removed from by_modifier and retained only in unavailable_landmark_candidates; no residual or guessed substitute is displayed."
     }
   ],
   "unavailable_landmark_candidates": [
@@ -223,7 +223,7 @@
         "file": "common/buildings/01_landmark_buildings.txt",
         "line": 60,
         "definition_line": 37,
-        "sha256": "9528c42836e08ba01019d62d42607d0d5fb2473b8aa7aa7cb852d95e7a08002c",
+        "sha256": "f344431faa9c62cf875a1ec9b74633b9f5fb25c4983ac4c14dbf6cb8ae149739",
         "block_path": "country_modifiers/modifiers"
       },
       "runtime_validated": false,
@@ -254,7 +254,7 @@
         "file": "common/buildings/01_landmark_buildings.txt",
         "line": 88,
         "definition_line": 65,
-        "sha256": "9528c42836e08ba01019d62d42607d0d5fb2473b8aa7aa7cb852d95e7a08002c",
+        "sha256": "f344431faa9c62cf875a1ec9b74633b9f5fb25c4983ac4c14dbf6cb8ae149739",
         "block_path": "country_modifiers/modifiers"
       },
       "runtime_validated": false,
@@ -285,7 +285,7 @@
         "file": "common/buildings/01_landmark_buildings.txt",
         "line": 116,
         "definition_line": 93,
-        "sha256": "9528c42836e08ba01019d62d42607d0d5fb2473b8aa7aa7cb852d95e7a08002c",
+        "sha256": "f344431faa9c62cf875a1ec9b74633b9f5fb25c4983ac4c14dbf6cb8ae149739",
         "block_path": "country_modifiers/modifiers"
       },
       "runtime_validated": false,
@@ -316,7 +316,7 @@
         "file": "common/buildings/01_landmark_buildings.txt",
         "line": 144,
         "definition_line": 121,
-        "sha256": "9528c42836e08ba01019d62d42607d0d5fb2473b8aa7aa7cb852d95e7a08002c",
+        "sha256": "f344431faa9c62cf875a1ec9b74633b9f5fb25c4983ac4c14dbf6cb8ae149739",
         "block_path": "country_modifiers/modifiers"
       },
       "runtime_validated": false,
@@ -347,7 +347,7 @@
         "file": "common/buildings/01_landmark_buildings.txt",
         "line": 171,
         "definition_line": 149,
-        "sha256": "9528c42836e08ba01019d62d42607d0d5fb2473b8aa7aa7cb852d95e7a08002c",
+        "sha256": "f344431faa9c62cf875a1ec9b74633b9f5fb25c4983ac4c14dbf6cb8ae149739",
         "block_path": "country_modifiers/modifiers"
       },
       "runtime_validated": false,
@@ -378,7 +378,7 @@
         "file": "common/buildings/01_landmark_buildings.txt",
         "line": 172,
         "definition_line": 149,
-        "sha256": "9528c42836e08ba01019d62d42607d0d5fb2473b8aa7aa7cb852d95e7a08002c",
+        "sha256": "f344431faa9c62cf875a1ec9b74633b9f5fb25c4983ac4c14dbf6cb8ae149739",
         "block_path": "country_modifiers/modifiers"
       },
       "runtime_validated": false,
@@ -409,7 +409,7 @@
         "file": "common/buildings/01_landmark_buildings.txt",
         "line": 201,
         "definition_line": 178,
-        "sha256": "9528c42836e08ba01019d62d42607d0d5fb2473b8aa7aa7cb852d95e7a08002c",
+        "sha256": "f344431faa9c62cf875a1ec9b74633b9f5fb25c4983ac4c14dbf6cb8ae149739",
         "block_path": "country_modifiers/modifiers"
       },
       "runtime_validated": false,
@@ -440,7 +440,7 @@
         "file": "common/buildings/01_landmark_buildings.txt",
         "line": 229,
         "definition_line": 206,
-        "sha256": "9528c42836e08ba01019d62d42607d0d5fb2473b8aa7aa7cb852d95e7a08002c",
+        "sha256": "f344431faa9c62cf875a1ec9b74633b9f5fb25c4983ac4c14dbf6cb8ae149739",
         "block_path": "country_modifiers/modifiers"
       },
       "runtime_validated": false,
@@ -471,7 +471,7 @@
         "file": "common/buildings/01_landmark_buildings.txt",
         "line": 256,
         "definition_line": 234,
-        "sha256": "9528c42836e08ba01019d62d42607d0d5fb2473b8aa7aa7cb852d95e7a08002c",
+        "sha256": "f344431faa9c62cf875a1ec9b74633b9f5fb25c4983ac4c14dbf6cb8ae149739",
         "block_path": "country_modifiers/modifiers"
       },
       "runtime_validated": false,
@@ -502,7 +502,7 @@
         "file": "common/buildings/01_landmark_buildings.txt",
         "line": 283,
         "definition_line": 261,
-        "sha256": "9528c42836e08ba01019d62d42607d0d5fb2473b8aa7aa7cb852d95e7a08002c",
+        "sha256": "f344431faa9c62cf875a1ec9b74633b9f5fb25c4983ac4c14dbf6cb8ae149739",
         "block_path": "country_modifiers/modifiers"
       },
       "runtime_validated": false,
@@ -533,7 +533,7 @@
         "file": "common/buildings/01_landmark_buildings.txt",
         "line": 284,
         "definition_line": 261,
-        "sha256": "9528c42836e08ba01019d62d42607d0d5fb2473b8aa7aa7cb852d95e7a08002c",
+        "sha256": "f344431faa9c62cf875a1ec9b74633b9f5fb25c4983ac4c14dbf6cb8ae149739",
         "block_path": "country_modifiers/modifiers"
       },
       "runtime_validated": false,
@@ -564,7 +564,7 @@
         "file": "common/buildings/01_landmark_buildings.txt",
         "line": 312,
         "definition_line": 289,
-        "sha256": "9528c42836e08ba01019d62d42607d0d5fb2473b8aa7aa7cb852d95e7a08002c",
+        "sha256": "f344431faa9c62cf875a1ec9b74633b9f5fb25c4983ac4c14dbf6cb8ae149739",
         "block_path": "country_modifiers/modifiers"
       },
       "runtime_validated": false,
@@ -595,7 +595,7 @@
         "file": "common/buildings/01_landmark_buildings.txt",
         "line": 340,
         "definition_line": 317,
-        "sha256": "9528c42836e08ba01019d62d42607d0d5fb2473b8aa7aa7cb852d95e7a08002c",
+        "sha256": "f344431faa9c62cf875a1ec9b74633b9f5fb25c4983ac4c14dbf6cb8ae149739",
         "block_path": "country_modifiers/modifiers"
       },
       "runtime_validated": false,
@@ -626,7 +626,7 @@
         "file": "common/buildings/01_landmark_buildings.txt",
         "line": 368,
         "definition_line": 345,
-        "sha256": "9528c42836e08ba01019d62d42607d0d5fb2473b8aa7aa7cb852d95e7a08002c",
+        "sha256": "f344431faa9c62cf875a1ec9b74633b9f5fb25c4983ac4c14dbf6cb8ae149739",
         "block_path": "country_modifiers/modifiers"
       },
       "runtime_validated": false,
@@ -657,7 +657,7 @@
         "file": "common/buildings/01_landmark_buildings.txt",
         "line": 396,
         "definition_line": 373,
-        "sha256": "9528c42836e08ba01019d62d42607d0d5fb2473b8aa7aa7cb852d95e7a08002c",
+        "sha256": "f344431faa9c62cf875a1ec9b74633b9f5fb25c4983ac4c14dbf6cb8ae149739",
         "block_path": "country_modifiers/modifiers"
       },
       "runtime_validated": false,
@@ -689,7 +689,7 @@
         "file": "common/buildings/01_landmark_buildings.txt",
         "line": 424,
         "definition_line": 401,
-        "sha256": "9528c42836e08ba01019d62d42607d0d5fb2473b8aa7aa7cb852d95e7a08002c",
+        "sha256": "f344431faa9c62cf875a1ec9b74633b9f5fb25c4983ac4c14dbf6cb8ae149739",
         "block_path": "country_modifiers/modifiers"
       },
       "runtime_validated": false,
@@ -721,7 +721,7 @@
         "file": "common/buildings/01_landmark_buildings.txt",
         "line": 452,
         "definition_line": 429,
-        "sha256": "9528c42836e08ba01019d62d42607d0d5fb2473b8aa7aa7cb852d95e7a08002c",
+        "sha256": "f344431faa9c62cf875a1ec9b74633b9f5fb25c4983ac4c14dbf6cb8ae149739",
         "block_path": "country_modifiers/modifiers"
       },
       "runtime_validated": false,
@@ -753,7 +753,7 @@
         "file": "common/buildings/01_landmark_buildings.txt",
         "line": 480,
         "definition_line": 457,
-        "sha256": "9528c42836e08ba01019d62d42607d0d5fb2473b8aa7aa7cb852d95e7a08002c",
+        "sha256": "f344431faa9c62cf875a1ec9b74633b9f5fb25c4983ac4c14dbf6cb8ae149739",
         "block_path": "country_modifiers/modifiers"
       },
       "runtime_validated": false,
@@ -785,7 +785,7 @@
         "file": "common/buildings/01_landmark_buildings.txt",
         "line": 535,
         "definition_line": 513,
-        "sha256": "9528c42836e08ba01019d62d42607d0d5fb2473b8aa7aa7cb852d95e7a08002c",
+        "sha256": "f344431faa9c62cf875a1ec9b74633b9f5fb25c4983ac4c14dbf6cb8ae149739",
         "block_path": "country_modifiers/modifiers"
       },
       "runtime_validated": false,
@@ -816,7 +816,7 @@
         "file": "common/buildings/01_landmark_buildings.txt",
         "line": 562,
         "definition_line": 540,
-        "sha256": "9528c42836e08ba01019d62d42607d0d5fb2473b8aa7aa7cb852d95e7a08002c",
+        "sha256": "f344431faa9c62cf875a1ec9b74633b9f5fb25c4983ac4c14dbf6cb8ae149739",
         "block_path": "country_modifiers/modifiers"
       },
       "runtime_validated": false,
@@ -847,7 +847,7 @@
         "file": "common/buildings/01_landmark_buildings.txt",
         "line": 563,
         "definition_line": 540,
-        "sha256": "9528c42836e08ba01019d62d42607d0d5fb2473b8aa7aa7cb852d95e7a08002c",
+        "sha256": "f344431faa9c62cf875a1ec9b74633b9f5fb25c4983ac4c14dbf6cb8ae149739",
         "block_path": "country_modifiers/modifiers"
       },
       "runtime_validated": false,
@@ -878,7 +878,7 @@
         "file": "common/buildings/01_landmark_buildings.txt",
         "line": 590,
         "definition_line": 568,
-        "sha256": "9528c42836e08ba01019d62d42607d0d5fb2473b8aa7aa7cb852d95e7a08002c",
+        "sha256": "f344431faa9c62cf875a1ec9b74633b9f5fb25c4983ac4c14dbf6cb8ae149739",
         "block_path": "country_modifiers/modifiers"
       },
       "runtime_validated": false,
@@ -909,7 +909,7 @@
         "file": "common/buildings/01_landmark_buildings.txt",
         "line": 591,
         "definition_line": 568,
-        "sha256": "9528c42836e08ba01019d62d42607d0d5fb2473b8aa7aa7cb852d95e7a08002c",
+        "sha256": "f344431faa9c62cf875a1ec9b74633b9f5fb25c4983ac4c14dbf6cb8ae149739",
         "block_path": "country_modifiers/modifiers"
       },
       "runtime_validated": false,
@@ -940,7 +940,7 @@
         "file": "common/buildings/01_landmark_buildings.txt",
         "line": 618,
         "definition_line": 596,
-        "sha256": "9528c42836e08ba01019d62d42607d0d5fb2473b8aa7aa7cb852d95e7a08002c",
+        "sha256": "f344431faa9c62cf875a1ec9b74633b9f5fb25c4983ac4c14dbf6cb8ae149739",
         "block_path": "country_modifiers/modifiers"
       },
       "runtime_validated": false,
@@ -972,7 +972,7 @@
         "file": "common/buildings/01_landmark_buildings.txt",
         "line": 619,
         "definition_line": 596,
-        "sha256": "9528c42836e08ba01019d62d42607d0d5fb2473b8aa7aa7cb852d95e7a08002c",
+        "sha256": "f344431faa9c62cf875a1ec9b74633b9f5fb25c4983ac4c14dbf6cb8ae149739",
         "block_path": "country_modifiers/modifiers"
       },
       "runtime_validated": false,
@@ -1004,7 +1004,7 @@
         "file": "common/buildings/01_landmark_buildings.txt",
         "line": 646,
         "definition_line": 624,
-        "sha256": "9528c42836e08ba01019d62d42607d0d5fb2473b8aa7aa7cb852d95e7a08002c",
+        "sha256": "f344431faa9c62cf875a1ec9b74633b9f5fb25c4983ac4c14dbf6cb8ae149739",
         "block_path": "country_modifiers/modifiers"
       },
       "runtime_validated": false,
@@ -1019,6 +1019,68 @@
       "production_eligible": false,
       "candidate_status": "rejected_by_three_native_engine_health_probes",
       "exclusion_reason": "provincial_landmark_health_unverifiable_with_tested_documented_queries"
+    },
+    {
+      "id": "special:landmark_arcul_de_triumf:war_support_factor",
+      "source_id": "landmark_arcul_de_triumf",
+      "source_type": "landmark",
+      "source_category": "landmark",
+      "name_loc_key": "landmark_arcul_de_triumf",
+      "value": 0.05,
+      "value_literal": "0.05",
+      "activation_script": "AND = { has_dlc = \"To The Bitter End\" OR = { tag = ROM } has_damaged_buildings = no landmark_arcul_de_triumf > 0 landmark_arcul_de_triumf < 2 any_controlled_state = { is_fully_controlled_by = ROOT landmark_arcul_de_triumf > 0 } }",
+      "display_name_zh": "凯旋门",
+      "display_name_en": "Arch of Triumph",
+      "native_dynamic_name": false,
+      "source": {
+        "file": "common/buildings/01_landmark_buildings.txt",
+        "line": 674,
+        "definition_line": 651,
+        "sha256": "f344431faa9c62cf875a1ec9b74633b9f5fb25c4983ac4c14dbf6cb8ae149739",
+        "block_path": "country_modifiers/modifiers"
+      },
+      "runtime_validated": false,
+      "controllers": [
+        "ROM"
+      ],
+      "dlcs": [
+        "To The Bitter End"
+      ],
+      "eligibility": "one_building_in_a_fully_controlled_state_and_no_damaged_buildings_anywhere_in_country",
+      "production_eligible": false,
+      "candidate_status": "rejected_by_three_native_engine_health_probes",
+      "exclusion_reason": "provincial_landmark_health_unverifiable_with_tested_documented_queries"
+    },
+    {
+      "id": "special:landmark_arcul_de_triumf:surrender_limit",
+      "source_id": "landmark_arcul_de_triumf",
+      "source_type": "landmark",
+      "source_category": "landmark",
+      "name_loc_key": "landmark_arcul_de_triumf",
+      "value": 0.1,
+      "value_literal": "0.1",
+      "activation_script": "AND = { has_dlc = \"To The Bitter End\" OR = { tag = ROM } has_damaged_buildings = no landmark_arcul_de_triumf > 0 landmark_arcul_de_triumf < 2 any_controlled_state = { is_fully_controlled_by = ROOT landmark_arcul_de_triumf > 0 } }",
+      "display_name_zh": "凯旋门",
+      "display_name_en": "Arch of Triumph",
+      "native_dynamic_name": false,
+      "source": {
+        "file": "common/buildings/01_landmark_buildings.txt",
+        "line": 675,
+        "definition_line": 651,
+        "sha256": "f344431faa9c62cf875a1ec9b74633b9f5fb25c4983ac4c14dbf6cb8ae149739",
+        "block_path": "country_modifiers/modifiers"
+      },
+      "runtime_validated": false,
+      "controllers": [
+        "ROM"
+      ],
+      "dlcs": [
+        "To The Bitter End"
+      ],
+      "eligibility": "one_building_in_a_fully_controlled_state_and_no_damaged_buildings_anywhere_in_country",
+      "production_eligible": false,
+      "candidate_status": "rejected_by_three_native_engine_health_probes",
+      "exclusion_reason": "provincial_landmark_health_unverifiable_with_tested_documented_queries"
     }
   ],
   "source_files": {
@@ -1026,10 +1088,22 @@
       "sha256": "e94ef4dd06480ae0d34ee52b4abba1bbfd163c4a85c6e6e275c85971c8ec1598"
     },
     "common/buildings/01_landmark_buildings.txt": {
-      "sha256": "9528c42836e08ba01019d62d42607d0d5fb2473b8aa7aa7cb852d95e7a08002c"
+      "sha256": "f344431faa9c62cf875a1ec9b74633b9f5fb25c4983ac4c14dbf6cb8ae149739"
     },
     "common/modifiers/00_static_modifiers.txt": {
-      "sha256": "e38cf5c867170a175a9e56bd6ecd25f91c7e9e7682b1f31f330811bdf9ed292a"
+      "sha256": "c828b86fbc467666701f4dc3cfb525e16d043d454655a46416ac0a8c39826cba"
+    },
+    "common/modifiers/01_event_modifiers.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "common/modifiers/AAT_power_balance_modifiers.txt": {
+      "sha256": "abd9e1db82cced13e8285d4da97e81b770728e101130172c5f9afb9c7fbd1e76"
+    },
+    "common/modifiers/BBA_power_balance_modifiers.txt": {
+      "sha256": "fae5f39140784b43073b19e3eaf9678f4d53681f575a5a4e2252858a57f86dbe"
+    },
+    "common/modifiers/MUN_power_balance_modifiers.txt": {
+      "sha256": "8c736a2c56dbe3b8b6de2d0c2c0807daa277ba037255f29ffff2902659e2636b"
     }
   },
   "by_modifier": {
@@ -1115,7 +1189,7 @@
           "file": "common/modifiers/00_static_modifiers.txt",
           "line": 343,
           "definition_line": 341,
-          "sha256": "e38cf5c867170a175a9e56bd6ecd25f91c7e9e7682b1f31f330811bdf9ed292a",
+          "sha256": "c828b86fbc467666701f4dc3cfb525e16d043d454655a46416ac0a8c39826cba",
           "block_path": "static_modifier"
         },
         "runtime_validated": false,
@@ -1144,7 +1218,7 @@
           "file": "common/modifiers/00_static_modifiers.txt",
           "line": 344,
           "definition_line": 341,
-          "sha256": "e38cf5c867170a175a9e56bd6ecd25f91c7e9e7682b1f31f330811bdf9ed292a",
+          "sha256": "c828b86fbc467666701f4dc3cfb525e16d043d454655a46416ac0a8c39826cba",
           "block_path": "static_modifier"
         },
         "runtime_validated": false,
@@ -1231,7 +1305,7 @@
           "file": "common/modifiers/00_static_modifiers.txt",
           "line": 352,
           "definition_line": 348,
-          "sha256": "e38cf5c867170a175a9e56bd6ecd25f91c7e9e7682b1f31f330811bdf9ed292a",
+          "sha256": "c828b86fbc467666701f4dc3cfb525e16d043d454655a46416ac0a8c39826cba",
           "block_path": "static_modifier"
         },
         "runtime_validated": false,
@@ -1258,7 +1332,7 @@
           "file": "common/modifiers/00_static_modifiers.txt",
           "line": 345,
           "definition_line": 341,
-          "sha256": "e38cf5c867170a175a9e56bd6ecd25f91c7e9e7682b1f31f330811bdf9ed292a",
+          "sha256": "c828b86fbc467666701f4dc3cfb525e16d043d454655a46416ac0a8c39826cba",
           "block_path": "static_modifier"
         },
         "runtime_validated": false,
@@ -1296,7 +1370,7 @@
           "file": "common/modifiers/00_static_modifiers.txt",
           "line": 330,
           "definition_line": 327,
-          "sha256": "e38cf5c867170a175a9e56bd6ecd25f91c7e9e7682b1f31f330811bdf9ed292a",
+          "sha256": "c828b86fbc467666701f4dc3cfb525e16d043d454655a46416ac0a8c39826cba",
           "block_path": "static_modifier"
         },
         "runtime_validated": false,
@@ -1340,7 +1414,7 @@
           "file": "common/modifiers/00_static_modifiers.txt",
           "line": 548,
           "definition_line": 547,
-          "sha256": "e38cf5c867170a175a9e56bd6ecd25f91c7e9e7682b1f31f330811bdf9ed292a",
+          "sha256": "c828b86fbc467666701f4dc3cfb525e16d043d454655a46416ac0a8c39826cba",
           "block_path": "static_modifier"
         },
         "runtime_validated": false
@@ -1421,7 +1495,7 @@
           "file": "common/modifiers/00_static_modifiers.txt",
           "line": 337,
           "definition_line": 335,
-          "sha256": "e38cf5c867170a175a9e56bd6ecd25f91c7e9e7682b1f31f330811bdf9ed292a",
+          "sha256": "c828b86fbc467666701f4dc3cfb525e16d043d454655a46416ac0a8c39826cba",
           "block_path": "static_modifier"
         },
         "runtime_validated": false,
@@ -1448,7 +1522,7 @@
           "file": "common/modifiers/00_static_modifiers.txt",
           "line": 329,
           "definition_line": 327,
-          "sha256": "e38cf5c867170a175a9e56bd6ecd25f91c7e9e7682b1f31f330811bdf9ed292a",
+          "sha256": "c828b86fbc467666701f4dc3cfb525e16d043d454655a46416ac0a8c39826cba",
           "block_path": "static_modifier"
         },
         "runtime_validated": false,
@@ -1478,7 +1552,7 @@
           "file": "common/modifiers/00_static_modifiers.txt",
           "line": 336,
           "definition_line": 335,
-          "sha256": "e38cf5c867170a175a9e56bd6ecd25f91c7e9e7682b1f31f330811bdf9ed292a",
+          "sha256": "c828b86fbc467666701f4dc3cfb525e16d043d454655a46416ac0a8c39826cba",
           "block_path": "static_modifier"
         },
         "runtime_validated": false,
@@ -1505,7 +1579,7 @@
           "file": "common/modifiers/00_static_modifiers.txt",
           "line": 328,
           "definition_line": 327,
-          "sha256": "e38cf5c867170a175a9e56bd6ecd25f91c7e9e7682b1f31f330811bdf9ed292a",
+          "sha256": "c828b86fbc467666701f4dc3cfb525e16d043d454655a46416ac0a8c39826cba",
           "block_path": "static_modifier"
         },
         "runtime_validated": false,
@@ -1604,7 +1678,7 @@
           "file": "common/modifiers/00_static_modifiers.txt",
           "line": 349,
           "definition_line": 348,
-          "sha256": "e38cf5c867170a175a9e56bd6ecd25f91c7e9e7682b1f31f330811bdf9ed292a",
+          "sha256": "c828b86fbc467666701f4dc3cfb525e16d043d454655a46416ac0a8c39826cba",
           "block_path": "static_modifier"
         },
         "runtime_validated": false,
@@ -1631,7 +1705,7 @@
           "file": "common/modifiers/00_static_modifiers.txt",
           "line": 342,
           "definition_line": 341,
-          "sha256": "e38cf5c867170a175a9e56bd6ecd25f91c7e9e7682b1f31f330811bdf9ed292a",
+          "sha256": "c828b86fbc467666701f4dc3cfb525e16d043d454655a46416ac0a8c39826cba",
           "block_path": "static_modifier"
         },
         "runtime_validated": false,
@@ -1803,7 +1877,7 @@
           "file": "common/modifiers/00_static_modifiers.txt",
           "line": 338,
           "definition_line": 335,
-          "sha256": "e38cf5c867170a175a9e56bd6ecd25f91c7e9e7682b1f31f330811bdf9ed292a",
+          "sha256": "c828b86fbc467666701f4dc3cfb525e16d043d454655a46416ac0a8c39826cba",
           "block_path": "static_modifier"
         },
         "runtime_validated": false,
@@ -1830,7 +1904,7 @@
           "file": "common/modifiers/00_static_modifiers.txt",
           "line": 331,
           "definition_line": 327,
-          "sha256": "e38cf5c867170a175a9e56bd6ecd25f91c7e9e7682b1f31f330811bdf9ed292a",
+          "sha256": "c828b86fbc467666701f4dc3cfb525e16d043d454655a46416ac0a8c39826cba",
           "block_path": "static_modifier"
         },
         "runtime_validated": false,
@@ -1957,7 +2031,7 @@
           "file": "common/modifiers/00_static_modifiers.txt",
           "line": 353,
           "definition_line": 348,
-          "sha256": "e38cf5c867170a175a9e56bd6ecd25f91c7e9e7682b1f31f330811bdf9ed292a",
+          "sha256": "c828b86fbc467666701f4dc3cfb525e16d043d454655a46416ac0a8c39826cba",
           "block_path": "static_modifier"
         },
         "runtime_validated": false,
@@ -2184,6 +2258,20 @@
       "source_file": "common/buildings/01_landmark_buildings.txt",
       "source_line": 646,
       "modifier": "stability_factor",
+      "reason": "provincial_landmark_health_unverifiable_with_tested_documented_queries"
+    },
+    {
+      "source_id": "landmark_arcul_de_triumf",
+      "source_file": "common/buildings/01_landmark_buildings.txt",
+      "source_line": 674,
+      "modifier": "war_support_factor",
+      "reason": "provincial_landmark_health_unverifiable_with_tested_documented_queries"
+    },
+    {
+      "source_id": "landmark_arcul_de_triumf",
+      "source_file": "common/buildings/01_landmark_buildings.txt",
+      "source_line": 675,
+      "modifier": "surrender_limit",
       "reason": "provincial_landmark_health_unverifiable_with_tested_documented_queries"
     }
   ],

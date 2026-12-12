@@ -22,7 +22,7 @@ class DoctrineEofRecoveryTests(unittest.TestCase):
 
     def recover(self, text, approved=None, filename=None):
         approved_sha = self.digest(approved if approved is not None else text)
-        with patch.object(source, "VERIFIED_SUBMARINE_EOF_SHA256", approved_sha):
+        with patch.object(source, "VERIFIED_SUBMARINE_EOF_HASHES", {approved_sha}):
             return source.parse_doctrine_file(
                 text, filename or source.VERIFIED_SUBMARINE_EOF_FILE, self.digest(text))
 

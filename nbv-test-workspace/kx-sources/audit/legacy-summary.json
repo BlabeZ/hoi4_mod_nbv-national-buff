@@ -1,0 +1,2982 @@
+{
+  "kx": {
+    "statistics": {
+      "binding_count": 35255,
+      "covered_modifier_count": 208,
+      "source_idea_count": 12999,
+      "verified_slots": [
+        "chief_of_air_force",
+        "chief_of_army",
+        "chief_of_navy",
+        "chief_of_staff",
+        "head_of_government",
+        "person_of_influence"
+      ],
+      "candidate_count_by_slot": {
+        "head_of_government": 3391,
+        "person_of_influence": 7499,
+        "chief_of_staff": 1077,
+        "chief_of_army": 1088,
+        "chief_of_navy": 587,
+        "chief_of_air_force": 706
+      },
+      "component_count": 35258,
+      "parse_failure_count": 1,
+      "excluded_by_reason": {
+        "missing_or_ambiguous_localisation_name": 162,
+        "conditional_nested_or_unknown_trait": 1059,
+        "unsupported_idea_identifier": 94,
+        "no_selected_nonzero_modifier": 14,
+        "missing_duplicate_or_unverifiable_trait": 5,
+        "unresolved_dynamic_localisation_name": 15
+      }
+    },
+    "parse_failures": [
+      {
+        "file": "common/ideas/Iroquois_ideas.txt",
+        "reason": "common/ideas/Iroquois_ideas.txt: unclosed block"
+      }
+    ],
+    "german_samples": [
+      {
+        "id": "legacy_advisor_idea:GER_Franz_von_Papen_hog_sco:agency_upgrade_time",
+        "source_id": "GER_Franz_von_Papen_hog_sco",
+        "source_type": "legacy_advisor_idea",
+        "source_category": "head_of_government",
+        "name_loc_key": "GER_Franz_von_Papen_hog_sco",
+        "name_zh": "弗朗茨·冯·巴本",
+        "display_name_zh": "弗朗茨·冯·巴本",
+        "display_name_en": "弗朗茨·冯·巴本",
+        "native_dynamic_name": false,
+        "value": -0.15,
+        "value_literal": "-0.15",
+        "activation_script": "has_idea = GER_Franz_von_Papen_hog_sco",
+        "source": {
+          "file": "common/ideas/KX_Ministers.txt",
+          "line": 2390,
+          "idea_line": 2390,
+          "sha256": "aa54159379a652c3a99b2e861533ee49d65d25501cec9cb81e15082aeb27f151"
+        },
+        "contribution_evidence": [
+          {
+            "key": "agency_upgrade_time",
+            "value_literal": "-0.15",
+            "kind": "trait",
+            "trait_id": "hog_GER_Deal_Making_Aristocrat",
+            "file": "common/country_leader/minister_traits.txt",
+            "line": 772,
+            "sha256": "2229bfd9ade1d1c8c8b34141e4e16fd5732945b8d4b80d6f61e55631ccb2af1f"
+          }
+        ],
+        "slot_evidence": {
+          "category": "minister",
+          "file": "common/idea_tags/00_idea.txt",
+          "line": 36,
+          "sha256": "f5a573b75e769ffd12a403dbca559f0cf5c85cbcb23ffa594e121c07b9e7a08a"
+        },
+        "merged_component_count": 1,
+        "runtime_validated": false,
+        "key": "agency_upgrade_time"
+      },
+      {
+        "id": "legacy_advisor_idea:GER_Albert_Kesselring_cair_ade:air_ace_generation_chance_factor",
+        "source_id": "GER_Albert_Kesselring_cair_ade",
+        "source_type": "legacy_advisor_idea",
+        "source_category": "chief_of_air_force",
+        "name_loc_key": "GER_Albert_Kesselring_cair_ade",
+        "name_zh": "阿尔贝特·凯塞林",
+        "display_name_zh": "阿尔贝特·凯塞林",
+        "display_name_en": "阿尔贝特·凯塞林",
+        "native_dynamic_name": false,
+        "value": 0.1,
+        "value_literal": "0.1",
+        "activation_script": "has_idea = GER_Albert_Kesselring_cair_ade",
+        "source": {
+          "file": "common/ideas/_Ministers_ideas.txt",
+          "line": 101852,
+          "idea_line": 101852,
+          "sha256": "b05d568fc2424e834054065d4ebe717e133c2fc8315d49baf8c5ce8ca11f13e3"
+        },
+        "contribution_evidence": [
+          {
+            "key": "air_ace_generation_chance_factor",
+            "value_literal": "0.1",
+            "kind": "trait",
+            "trait_id": "cair_vertical_envelopment_doctrine",
+            "file": "common/country_leader/minister_traits.txt",
+            "line": 2704,
+            "sha256": "2229bfd9ade1d1c8c8b34141e4e16fd5732945b8d4b80d6f61e55631ccb2af1f"
+          }
+        ],
+        "slot_evidence": {
+          "category": "military_staff",
+          "file": "common/idea_tags/00_idea.txt",
+          "line": 50,
+          "sha256": "f5a573b75e769ffd12a403dbca559f0cf5c85cbcb23ffa594e121c07b9e7a08a"
+        },
+        "merged_component_count": 1,
+        "runtime_validated": false,
+        "key": "air_ace_generation_chance_factor"
+      },
+      {
+        "id": "legacy_advisor_idea:GER_Ernst_Udet_cair_ade:air_cas_efficiency",
+        "source_id": "GER_Ernst_Udet_cair_ade",
+        "source_type": "legacy_advisor_idea",
+        "source_category": "chief_of_air_force",
+        "name_loc_key": "GER_Ernst_Udet_cair_ade",
+        "name_zh": "恩斯特·乌德特",
+        "display_name_zh": "恩斯特·乌德特",
+        "display_name_en": "恩斯特·乌德特",
+        "native_dynamic_name": false,
+        "value": 0.03,
+        "value_literal": "0.03",
+        "activation_script": "has_idea = GER_Ernst_Udet_cair_ade",
+        "source": {
+          "file": "common/ideas/_Ministers_ideas.txt",
+          "line": 101884,
+          "idea_line": 101884,
+          "sha256": "b05d568fc2424e834054065d4ebe717e133c2fc8315d49baf8c5ce8ca11f13e3"
+        },
+        "contribution_evidence": [
+          {
+            "key": "air_cas_efficiency",
+            "value_literal": "0.03",
+            "kind": "trait",
+            "trait_id": "cair_battlefield_support_doctrine",
+            "file": "common/country_leader/minister_traits.txt",
+            "line": 2684,
+            "sha256": "2229bfd9ade1d1c8c8b34141e4e16fd5732945b8d4b80d6f61e55631ccb2af1f"
+          }
+        ],
+        "slot_evidence": {
+          "category": "military_staff",
+          "file": "common/idea_tags/00_idea.txt",
+          "line": 50,
+          "sha256": "f5a573b75e769ffd12a403dbca559f0cf5c85cbcb23ffa594e121c07b9e7a08a"
+        },
+        "merged_component_count": 1,
+        "runtime_validated": false,
+        "key": "air_cas_efficiency"
+      },
+      {
+        "id": "legacy_advisor_idea:GER_Ernst_Udet_cair_ade:air_cas_present_factor",
+        "source_id": "GER_Ernst_Udet_cair_ade",
+        "source_type": "legacy_advisor_idea",
+        "source_category": "chief_of_air_force",
+        "name_loc_key": "GER_Ernst_Udet_cair_ade",
+        "name_zh": "恩斯特·乌德特",
+        "display_name_zh": "恩斯特·乌德特",
+        "display_name_en": "恩斯特·乌德特",
+        "native_dynamic_name": false,
+        "value": 0.13,
+        "value_literal": "0.13",
+        "activation_script": "has_idea = GER_Ernst_Udet_cair_ade",
+        "source": {
+          "file": "common/ideas/_Ministers_ideas.txt",
+          "line": 101884,
+          "idea_line": 101884,
+          "sha256": "b05d568fc2424e834054065d4ebe717e133c2fc8315d49baf8c5ce8ca11f13e3"
+        },
+        "contribution_evidence": [
+          {
+            "key": "air_cas_present_factor",
+            "value_literal": "0.13",
+            "kind": "trait",
+            "trait_id": "cair_battlefield_support_doctrine",
+            "file": "common/country_leader/minister_traits.txt",
+            "line": 2685,
+            "sha256": "2229bfd9ade1d1c8c8b34141e4e16fd5732945b8d4b80d6f61e55631ccb2af1f"
+          }
+        ],
+        "slot_evidence": {
+          "category": "military_staff",
+          "file": "common/idea_tags/00_idea.txt",
+          "line": 50,
+          "sha256": "f5a573b75e769ffd12a403dbca559f0cf5c85cbcb23ffa594e121c07b9e7a08a"
+        },
+        "merged_component_count": 1,
+        "runtime_validated": false,
+        "key": "air_cas_present_factor"
+      },
+      {
+        "id": "legacy_advisor_idea:GER_Josef_Kammhuber_cair_mli:air_intercept_efficiency",
+        "source_id": "GER_Josef_Kammhuber_cair_mli",
+        "source_type": "legacy_advisor_idea",
+        "source_category": "chief_of_air_force",
+        "name_loc_key": "GER_Josef_Kammhuber_cair_mli",
+        "name_zh": "约瑟夫·卡姆胡柏",
+        "display_name_zh": "约瑟夫·卡姆胡柏",
+        "display_name_en": "约瑟夫·卡姆胡柏",
+        "native_dynamic_name": false,
+        "value": 0.03,
+        "value_literal": "0.03",
+        "activation_script": "has_idea = GER_Josef_Kammhuber_cair_mli",
+        "source": {
+          "file": "common/ideas/_Ministers_ideas.txt",
+          "line": 101836,
+          "idea_line": 101836,
+          "sha256": "b05d568fc2424e834054065d4ebe717e133c2fc8315d49baf8c5ce8ca11f13e3"
+        },
+        "contribution_evidence": [
+          {
+            "key": "air_intercept_efficiency",
+            "value_literal": "0.03",
+            "kind": "trait",
+            "trait_id": "cair_air_superiority_doctrine",
+            "file": "common/country_leader/minister_traits.txt",
+            "line": 2665,
+            "sha256": "2229bfd9ade1d1c8c8b34141e4e16fd5732945b8d4b80d6f61e55631ccb2af1f"
+          }
+        ],
+        "slot_evidence": {
+          "category": "military_staff",
+          "file": "common/idea_tags/00_idea.txt",
+          "line": 50,
+          "sha256": "f5a573b75e769ffd12a403dbca559f0cf5c85cbcb23ffa594e121c07b9e7a08a"
+        },
+        "merged_component_count": 1,
+        "runtime_validated": false,
+        "key": "air_intercept_efficiency"
+      },
+      {
+        "id": "legacy_advisor_idea:GER_Manfred_Freiherr_von_Richthofen_cair_ade:air_intercept_efficiency",
+        "source_id": "GER_Manfred_Freiherr_von_Richthofen_cair_ade",
+        "source_type": "legacy_advisor_idea",
+        "source_category": "chief_of_air_force",
+        "name_loc_key": "GER_Manfred_Freiherr_von_Richthofen_cair_ade",
+        "name_zh": "曼弗雷德·冯·里希特霍芬",
+        "display_name_zh": "曼弗雷德·冯·里希特霍芬",
+        "display_name_en": "曼弗雷德·冯·里希特霍芬",
+        "native_dynamic_name": false,
+        "value": 0.06,
+        "value_literal": "0.06",
+        "activation_script": "has_idea = GER_Manfred_Freiherr_von_Richthofen_cair_ade",
+        "source": {
+          "file": "common/ideas/_Ministers_ideas.txt",
+          "line": 101916,
+          "idea_line": 101916,
+          "sha256": "b05d568fc2424e834054065d4ebe717e133c2fc8315d49baf8c5ce8ca11f13e3"
+        },
+        "contribution_evidence": [
+          {
+            "key": "air_intercept_efficiency",
+            "value_literal": "0.06",
+            "kind": "trait",
+            "trait_id": "cair_the_red_baron",
+            "file": "common/country_leader/minister_traits.txt",
+            "line": 2721,
+            "sha256": "2229bfd9ade1d1c8c8b34141e4e16fd5732945b8d4b80d6f61e55631ccb2af1f"
+          }
+        ],
+        "slot_evidence": {
+          "category": "military_staff",
+          "file": "common/idea_tags/00_idea.txt",
+          "line": 50,
+          "sha256": "f5a573b75e769ffd12a403dbca559f0cf5c85cbcb23ffa594e121c07b9e7a08a"
+        },
+        "merged_component_count": 1,
+        "runtime_validated": false,
+        "key": "air_intercept_efficiency"
+      },
+      {
+        "id": "legacy_advisor_idea:GER_Josef_Kammhuber_cair_mli:air_interception_detect_factor",
+        "source_id": "GER_Josef_Kammhuber_cair_mli",
+        "source_type": "legacy_advisor_idea",
+        "source_category": "chief_of_air_force",
+        "name_loc_key": "GER_Josef_Kammhuber_cair_mli",
+        "name_zh": "约瑟夫·卡姆胡柏",
+        "display_name_zh": "约瑟夫·卡姆胡柏",
+        "display_name_en": "约瑟夫·卡姆胡柏",
+        "native_dynamic_name": false,
+        "value": 0.03,
+        "value_literal": "0.03",
+        "activation_script": "has_idea = GER_Josef_Kammhuber_cair_mli",
+        "source": {
+          "file": "common/ideas/_Ministers_ideas.txt",
+          "line": 101836,
+          "idea_line": 101836,
+          "sha256": "b05d568fc2424e834054065d4ebe717e133c2fc8315d49baf8c5ce8ca11f13e3"
+        },
+        "contribution_evidence": [
+          {
+            "key": "air_interception_detect_factor",
+            "value_literal": "0.03",
+            "kind": "trait",
+            "trait_id": "cair_air_superiority_doctrine",
+            "file": "common/country_leader/minister_traits.txt",
+            "line": 2666,
+            "sha256": "2229bfd9ade1d1c8c8b34141e4e16fd5732945b8d4b80d6f61e55631ccb2af1f"
+          }
+        ],
+        "slot_evidence": {
+          "category": "military_staff",
+          "file": "common/idea_tags/00_idea.txt",
+          "line": 50,
+          "sha256": "f5a573b75e769ffd12a403dbca559f0cf5c85cbcb23ffa594e121c07b9e7a08a"
+        },
+        "merged_component_count": 1,
+        "runtime_validated": false,
+        "key": "air_interception_detect_factor"
+      },
+      {
+        "id": "legacy_advisor_idea:GER_Manfred_Freiherr_von_Richthofen_cair_ade:air_interception_detect_factor",
+        "source_id": "GER_Manfred_Freiherr_von_Richthofen_cair_ade",
+        "source_type": "legacy_advisor_idea",
+        "source_category": "chief_of_air_force",
+        "name_loc_key": "GER_Manfred_Freiherr_von_Richthofen_cair_ade",
+        "name_zh": "曼弗雷德·冯·里希特霍芬",
+        "display_name_zh": "曼弗雷德·冯·里希特霍芬",
+        "display_name_en": "曼弗雷德·冯·里希特霍芬",
+        "native_dynamic_name": false,
+        "value": 0.06,
+        "value_literal": "0.06",
+        "activation_script": "has_idea = GER_Manfred_Freiherr_von_Richthofen_cair_ade",
+        "source": {
+          "file": "common/ideas/_Ministers_ideas.txt",
+          "line": 101916,
+          "idea_line": 101916,
+          "sha256": "b05d568fc2424e834054065d4ebe717e133c2fc8315d49baf8c5ce8ca11f13e3"
+        },
+        "contribution_evidence": [
+          {
+            "key": "air_interception_detect_factor",
+            "value_literal": "0.06",
+            "kind": "trait",
+            "trait_id": "cair_the_red_baron",
+            "file": "common/country_leader/minister_traits.txt",
+            "line": 2722,
+            "sha256": "2229bfd9ade1d1c8c8b34141e4e16fd5732945b8d4b80d6f61e55631ccb2af1f"
+          }
+        ],
+        "slot_evidence": {
+          "category": "military_staff",
+          "file": "common/idea_tags/00_idea.txt",
+          "line": 50,
+          "sha256": "f5a573b75e769ffd12a403dbca559f0cf5c85cbcb23ffa594e121c07b9e7a08a"
+        },
+        "merged_component_count": 1,
+        "runtime_validated": false,
+        "key": "air_interception_detect_factor"
+      },
+      {
+        "id": "legacy_advisor_idea:GER_Hugo_Sperrle_cair_ade:air_night_penalty",
+        "source_id": "GER_Hugo_Sperrle_cair_ade",
+        "source_type": "legacy_advisor_idea",
+        "source_category": "chief_of_air_force",
+        "name_loc_key": "GER_Hugo_Sperrle_cair_ade",
+        "name_zh": "胡戈·施佩勒",
+        "display_name_zh": "胡戈·施佩勒",
+        "display_name_en": "胡戈·施佩勒",
+        "native_dynamic_name": false,
+        "value": -0.1,
+        "value_literal": "-0.1",
+        "activation_script": "has_idea = GER_Hugo_Sperrle_cair_ade",
+        "source": {
+          "file": "common/ideas/_Ministers_ideas.txt",
+          "line": 101900,
+          "idea_line": 101900,
+          "sha256": "b05d568fc2424e834054065d4ebe717e133c2fc8315d49baf8c5ce8ca11f13e3"
+        },
+        "contribution_evidence": [
+          {
+            "key": "air_night_penalty",
+            "value_literal": "-0.1",
+            "kind": "trait",
+            "trait_id": "cair_carpet_bombing_doctrine",
+            "file": "common/country_leader/minister_traits.txt",
+            "line": 2695,
+            "sha256": "2229bfd9ade1d1c8c8b34141e4e16fd5732945b8d4b80d6f61e55631ccb2af1f"
+          }
+        ],
+        "slot_evidence": {
+          "category": "military_staff",
+          "file": "common/idea_tags/00_idea.txt",
+          "line": 50,
+          "sha256": "f5a573b75e769ffd12a403dbca559f0cf5c85cbcb23ffa594e121c07b9e7a08a"
+        },
+        "merged_component_count": 1,
+        "runtime_validated": false,
+        "key": "air_night_penalty"
+      },
+      {
+        "id": "legacy_advisor_idea:GER_Hugo_Sperrle_cair_ade:air_strategic_bomber_bombing_factor",
+        "source_id": "GER_Hugo_Sperrle_cair_ade",
+        "source_type": "legacy_advisor_idea",
+        "source_category": "chief_of_air_force",
+        "name_loc_key": "GER_Hugo_Sperrle_cair_ade",
+        "name_zh": "胡戈·施佩勒",
+        "display_name_zh": "胡戈·施佩勒",
+        "display_name_en": "胡戈·施佩勒",
+        "native_dynamic_name": false,
+        "value": 0.07,
+        "value_literal": "0.07",
+        "activation_script": "has_idea = GER_Hugo_Sperrle_cair_ade",
+        "source": {
+          "file": "common/ideas/_Ministers_ideas.txt",
+          "line": 101900,
+          "idea_line": 101900,
+          "sha256": "b05d568fc2424e834054065d4ebe717e133c2fc8315d49baf8c5ce8ca11f13e3"
+        },
+        "contribution_evidence": [
+          {
+            "key": "air_strategic_bomber_bombing_factor",
+            "value_literal": "0.07",
+            "kind": "trait",
+            "trait_id": "cair_carpet_bombing_doctrine",
+            "file": "common/country_leader/minister_traits.txt",
+            "line": 2692,
+            "sha256": "2229bfd9ade1d1c8c8b34141e4e16fd5732945b8d4b80d6f61e55631ccb2af1f"
+          }
+        ],
+        "slot_evidence": {
+          "category": "military_staff",
+          "file": "common/idea_tags/00_idea.txt",
+          "line": 50,
+          "sha256": "f5a573b75e769ffd12a403dbca559f0cf5c85cbcb23ffa594e121c07b9e7a08a"
+        },
+        "merged_component_count": 1,
+        "runtime_validated": false,
+        "key": "air_strategic_bomber_bombing_factor"
+      },
+      {
+        "id": "legacy_advisor_idea:GER_Josef_Kammhuber_cair_mli:air_superiority_efficiency",
+        "source_id": "GER_Josef_Kammhuber_cair_mli",
+        "source_type": "legacy_advisor_idea",
+        "source_category": "chief_of_air_force",
+        "name_loc_key": "GER_Josef_Kammhuber_cair_mli",
+        "name_zh": "约瑟夫·卡姆胡柏",
+        "display_name_zh": "约瑟夫·卡姆胡柏",
+        "display_name_en": "约瑟夫·卡姆胡柏",
+        "native_dynamic_name": false,
+        "value": 0.03,
+        "value_literal": "0.03",
+        "activation_script": "has_idea = GER_Josef_Kammhuber_cair_mli",
+        "source": {
+          "file": "common/ideas/_Ministers_ideas.txt",
+          "line": 101836,
+          "idea_line": 101836,
+          "sha256": "b05d568fc2424e834054065d4ebe717e133c2fc8315d49baf8c5ce8ca11f13e3"
+        },
+        "contribution_evidence": [
+          {
+            "key": "air_superiority_efficiency",
+            "value_literal": "0.03",
+            "kind": "trait",
+            "trait_id": "cair_air_superiority_doctrine",
+            "file": "common/country_leader/minister_traits.txt",
+            "line": 2664,
+            "sha256": "2229bfd9ade1d1c8c8b34141e4e16fd5732945b8d4b80d6f61e55631ccb2af1f"
+          }
+        ],
+        "slot_evidence": {
+          "category": "military_staff",
+          "file": "common/idea_tags/00_idea.txt",
+          "line": 50,
+          "sha256": "f5a573b75e769ffd12a403dbca559f0cf5c85cbcb23ffa594e121c07b9e7a08a"
+        },
+        "merged_component_count": 1,
+        "runtime_validated": false,
+        "key": "air_superiority_efficiency"
+      },
+      {
+        "id": "legacy_advisor_idea:GER_Manfred_Freiherr_von_Richthofen_cair_ade:air_superiority_efficiency",
+        "source_id": "GER_Manfred_Freiherr_von_Richthofen_cair_ade",
+        "source_type": "legacy_advisor_idea",
+        "source_category": "chief_of_air_force",
+        "name_loc_key": "GER_Manfred_Freiherr_von_Richthofen_cair_ade",
+        "name_zh": "曼弗雷德·冯·里希特霍芬",
+        "display_name_zh": "曼弗雷德·冯·里希特霍芬",
+        "display_name_en": "曼弗雷德·冯·里希特霍芬",
+        "native_dynamic_name": false,
+        "value": 0.03,
+        "value_literal": "0.03",
+        "activation_script": "has_idea = GER_Manfred_Freiherr_von_Richthofen_cair_ade",
+        "source": {
+          "file": "common/ideas/_Ministers_ideas.txt",
+          "line": 101916,
+          "idea_line": 101916,
+          "sha256": "b05d568fc2424e834054065d4ebe717e133c2fc8315d49baf8c5ce8ca11f13e3"
+        },
+        "contribution_evidence": [
+          {
+            "key": "air_superiority_efficiency",
+            "value_literal": "0.03",
+            "kind": "trait",
+            "trait_id": "cair_the_red_baron",
+            "file": "common/country_leader/minister_traits.txt",
+            "line": 2720,
+            "sha256": "2229bfd9ade1d1c8c8b34141e4e16fd5732945b8d4b80d6f61e55631ccb2af1f"
+          }
+        ],
+        "slot_evidence": {
+          "category": "military_staff",
+          "file": "common/idea_tags/00_idea.txt",
+          "line": 50,
+          "sha256": "f5a573b75e769ffd12a403dbca559f0cf5c85cbcb23ffa594e121c07b9e7a08a"
+        },
+        "merged_component_count": 1,
+        "runtime_validated": false,
+        "key": "air_superiority_efficiency"
+      },
+      {
+        "id": "legacy_advisor_idea:GER_Martin_Harlinghausen_cair:air_weather_penalty",
+        "source_id": "GER_Martin_Harlinghausen_cair",
+        "source_type": "legacy_advisor_idea",
+        "source_category": "chief_of_air_force",
+        "name_loc_key": "GER_Martin_Harlinghausen_cair",
+        "name_zh": "马丁·哈林豪森",
+        "display_name_zh": "马丁·哈林豪森",
+        "display_name_en": "马丁·哈林豪森",
+        "native_dynamic_name": false,
+        "value": -0.1,
+        "value_literal": "-0.1",
+        "activation_script": "has_idea = GER_Martin_Harlinghausen_cair",
+        "source": {
+          "file": "common/ideas/_Ministers_ideas.txt",
+          "line": 101868,
+          "idea_line": 101868,
+          "sha256": "b05d568fc2424e834054065d4ebe717e133c2fc8315d49baf8c5ce8ca11f13e3"
+        },
+        "contribution_evidence": [
+          {
+            "key": "air_weather_penalty",
+            "value_literal": "-0.1",
+            "kind": "trait",
+            "trait_id": "cair_naval_aviation_doctrine",
+            "file": "common/country_leader/minister_traits.txt",
+            "line": 2676,
+            "sha256": "2229bfd9ade1d1c8c8b34141e4e16fd5732945b8d4b80d6f61e55631ccb2af1f"
+          }
+        ],
+        "slot_evidence": {
+          "category": "military_staff",
+          "file": "common/idea_tags/00_idea.txt",
+          "line": 50,
+          "sha256": "f5a573b75e769ffd12a403dbca559f0cf5c85cbcb23ffa594e121c07b9e7a08a"
+        },
+        "merged_component_count": 1,
+        "runtime_validated": false,
+        "key": "air_weather_penalty"
+      },
+      {
+        "id": "legacy_advisor_idea:GER_Franz_von_Papen_hog_sco:aircraft_manufacturer_cost_factor",
+        "source_id": "GER_Franz_von_Papen_hog_sco",
+        "source_type": "legacy_advisor_idea",
+        "source_category": "head_of_government",
+        "name_loc_key": "GER_Franz_von_Papen_hog_sco",
+        "name_zh": "弗朗茨·冯·巴本",
+        "display_name_zh": "弗朗茨·冯·巴本",
+        "display_name_en": "弗朗茨·冯·巴本",
+        "native_dynamic_name": false,
+        "value": -0.25,
+        "value_literal": "-0.25",
+        "activation_script": "has_idea = GER_Franz_von_Papen_hog_sco",
+        "source": {
+          "file": "common/ideas/KX_Ministers.txt",
+          "line": 2390,
+          "idea_line": 2390,
+          "sha256": "aa54159379a652c3a99b2e861533ee49d65d25501cec9cb81e15082aeb27f151"
+        },
+        "contribution_evidence": [
+          {
+            "key": "aircraft_manufacturer_cost_factor",
+            "value_literal": "-0.25",
+            "kind": "trait",
+            "trait_id": "hog_GER_Deal_Making_Aristocrat",
+            "file": "common/country_leader/minister_traits.txt",
+            "line": 780,
+            "sha256": "2229bfd9ade1d1c8c8b34141e4e16fd5732945b8d4b80d6f61e55631ccb2af1f"
+          }
+        ],
+        "slot_evidence": {
+          "category": "minister",
+          "file": "common/idea_tags/00_idea.txt",
+          "line": 36,
+          "sha256": "f5a573b75e769ffd12a403dbca559f0cf5c85cbcb23ffa594e121c07b9e7a08a"
+        },
+        "merged_component_count": 1,
+        "runtime_validated": false,
+        "key": "aircraft_manufacturer_cost_factor"
+      },
+      {
+        "id": "legacy_advisor_idea:GER_Fritz_Kloppe_eco_npo:aircraft_manufacturer_cost_factor",
+        "source_id": "GER_Fritz_Kloppe_eco_npo",
+        "source_type": "legacy_advisor_idea",
+        "source_category": "person_of_influence",
+        "name_loc_key": "GER_Fritz_Kloppe_eco_npo",
+        "name_zh": "弗里茨·克洛佩",
+        "display_name_zh": "弗里茨·克洛佩",
+        "display_name_en": "弗里茨·克洛佩",
+        "native_dynamic_name": false,
+        "value": -0.25,
+        "value_literal": "-0.25",
+        "activation_script": "has_idea = GER_Fritz_Kloppe_eco_npo",
+        "source": {
+          "file": "common/ideas/KX_Ministers.txt",
+          "line": 7568,
+          "idea_line": 7568,
+          "sha256": "aa54159379a652c3a99b2e861533ee49d65d25501cec9cb81e15082aeb27f151"
+        },
+        "contribution_evidence": [
+          {
+            "key": "aircraft_manufacturer_cost_factor",
+            "value_literal": "-0.25",
+            "kind": "trait",
+            "trait_id": "eco_staunch_corporatist",
+            "file": "common/country_leader/minister_traits.txt",
+            "line": 953,
+            "sha256": "2229bfd9ade1d1c8c8b34141e4e16fd5732945b8d4b80d6f61e55631ccb2af1f"
+          }
+        ],
+        "slot_evidence": {
+          "category": "minister",
+          "file": "common/idea_tags/00_idea.txt",
+          "line": 39,
+          "sha256": "f5a573b75e769ffd12a403dbca559f0cf5c85cbcb23ffa594e121c07b9e7a08a"
+        },
+        "merged_component_count": 1,
+        "runtime_validated": false,
+        "key": "aircraft_manufacturer_cost_factor"
+      },
+      {
+        "id": "legacy_advisor_idea:GER_August_von_Mackensen_carm_pau:army_attack_factor",
+        "source_id": "GER_August_von_Mackensen_carm_pau",
+        "source_type": "legacy_advisor_idea",
+        "source_category": "chief_of_army",
+        "name_loc_key": "GER_August_von_Mackensen_carm_pau",
+        "name_zh": "奥古斯特·冯·马肯森",
+        "display_name_zh": "奥古斯特·冯·马肯森",
+        "display_name_en": "奥古斯特·冯·马肯森",
+        "native_dynamic_name": false,
+        "value": 0.1,
+        "value_literal": "0.1",
+        "activation_script": "has_idea = GER_August_von_Mackensen_carm_pau",
+        "source": {
+          "file": "common/ideas/_Ministers_ideas.txt",
+          "line": 101685,
+          "idea_line": 101685,
+          "sha256": "b05d568fc2424e834054065d4ebe717e133c2fc8315d49baf8c5ce8ca11f13e3"
+        },
+        "contribution_evidence": [
+          {
+            "key": "army_attack_factor",
+            "value_literal": "0.1",
+            "kind": "trait",
+            "trait_id": "carm_decisive_battle_doctrine",
+            "file": "common/country_leader/minister_traits.txt",
+            "line": 2506,
+            "sha256": "2229bfd9ade1d1c8c8b34141e4e16fd5732945b8d4b80d6f61e55631ccb2af1f"
+          }
+        ],
+        "slot_evidence": {
+          "category": "military_staff",
+          "file": "common/idea_tags/00_idea.txt",
+          "line": 48,
+          "sha256": "f5a573b75e769ffd12a403dbca559f0cf5c85cbcb23ffa594e121c07b9e7a08a"
+        },
+        "merged_component_count": 1,
+        "runtime_validated": false,
+        "key": "army_attack_factor"
+      },
+      {
+        "id": "legacy_advisor_idea:GER_Carl_Friedrich_Goerdeler_hog_pau:army_attack_factor",
+        "source_id": "GER_Carl_Friedrich_Goerdeler_hog_pau",
+        "source_type": "legacy_advisor_idea",
+        "source_category": "head_of_government",
+        "name_loc_key": "GER_Carl_Friedrich_Goerdeler_hog_pau",
+        "name_zh": "卡尔·弗里德里希·格德勒",
+        "display_name_zh": "卡尔·弗里德里希·格德勒",
+        "display_name_en": "卡尔·弗里德里希·格德勒",
+        "native_dynamic_name": false,
+        "value": 0.05,
+        "value_literal": "0.05",
+        "activation_script": "has_idea = GER_Carl_Friedrich_Goerdeler_hog_pau",
+        "source": {
+          "file": "common/ideas/KX_Ministers.txt",
+          "line": 2570,
+          "idea_line": 2570,
+          "sha256": "aa54159379a652c3a99b2e861533ee49d65d25501cec9cb81e15082aeb27f151"
+        },
+        "contribution_evidence": [
+          {
+            "key": "army_attack_factor",
+            "value_literal": "0.05",
+            "kind": "trait",
+            "trait_id": "hog_GER_Chosen_Marionette",
+            "file": "common/country_leader/minister_traits.txt",
+            "line": 857,
+            "sha256": "2229bfd9ade1d1c8c8b34141e4e16fd5732945b8d4b80d6f61e55631ccb2af1f"
+          }
+        ],
+        "slot_evidence": {
+          "category": "minister",
+          "file": "common/idea_tags/00_idea.txt",
+          "line": 36,
+          "sha256": "f5a573b75e769ffd12a403dbca559f0cf5c85cbcb23ffa594e121c07b9e7a08a"
+        },
+        "merged_component_count": 1,
+        "runtime_validated": false,
+        "key": "army_attack_factor"
+      },
+      {
+        "id": "legacy_advisor_idea:GER_Friedrich_Paulus_carm:army_attack_factor",
+        "source_id": "GER_Friedrich_Paulus_carm",
+        "source_type": "legacy_advisor_idea",
+        "source_category": "chief_of_army",
+        "name_loc_key": "GER_Friedrich_Paulus_carm",
+        "name_zh": "弗里德里希·保卢斯",
+        "display_name_zh": "弗里德里希·保卢斯",
+        "display_name_en": "弗里德里希·保卢斯",
+        "native_dynamic_name": false,
+        "value": 0.1,
+        "value_literal": "0.1",
+        "activation_script": "has_idea = GER_Friedrich_Paulus_carm",
+        "source": {
+          "file": "common/ideas/_Ministers_ideas.txt",
+          "line": 101605,
+          "idea_line": 101605,
+          "sha256": "b05d568fc2424e834054065d4ebe717e133c2fc8315d49baf8c5ce8ca11f13e3"
+        },
+        "contribution_evidence": [
+          {
+            "key": "army_attack_factor",
+            "value_literal": "0.1",
+            "kind": "trait",
+            "trait_id": "carm_decisive_battle_doctrine",
+            "file": "common/country_leader/minister_traits.txt",
+            "line": 2506,
+            "sha256": "2229bfd9ade1d1c8c8b34141e4e16fd5732945b8d4b80d6f61e55631ccb2af1f"
+          }
+        ],
+        "slot_evidence": {
+          "category": "military_staff",
+          "file": "common/idea_tags/00_idea.txt",
+          "line": 48,
+          "sha256": "f5a573b75e769ffd12a403dbca559f0cf5c85cbcb23ffa594e121c07b9e7a08a"
+        },
+        "merged_component_count": 1,
+        "runtime_validated": false,
+        "key": "army_attack_factor"
+      },
+      {
+        "id": "legacy_advisor_idea:GER_Herbert_von_Dirksen_for_ade:army_attack_factor",
+        "source_id": "GER_Herbert_von_Dirksen_for_ade",
+        "source_type": "legacy_advisor_idea",
+        "source_category": "person_of_influence",
+        "name_loc_key": "GER_Herbert_von_Dirksen_for_ade",
+        "name_zh": "赫伯特·冯·迪克森",
+        "display_name_zh": "赫伯特·冯·迪克森",
+        "display_name_en": "赫伯特·冯·迪克森",
+        "native_dynamic_name": false,
+        "value": 0.05,
+        "value_literal": "0.05",
+        "activation_script": "has_idea = GER_Herbert_von_Dirksen_for_ade",
+        "source": {
+          "file": "common/ideas/KX_Ministers.txt",
+          "line": 8146,
+          "idea_line": 8146,
+          "sha256": "aa54159379a652c3a99b2e861533ee49d65d25501cec9cb81e15082aeb27f151"
+        },
+        "contribution_evidence": [
+          {
+            "key": "army_attack_factor",
+            "value_literal": "0.05",
+            "kind": "trait",
+            "trait_id": "for_iron_fisted_brute",
+            "file": "common/country_leader/minister_traits.txt",
+            "line": 1394,
+            "sha256": "2229bfd9ade1d1c8c8b34141e4e16fd5732945b8d4b80d6f61e55631ccb2af1f"
+          }
+        ],
+        "slot_evidence": {
+          "category": "minister",
+          "file": "common/idea_tags/00_idea.txt",
+          "line": 39,
+          "sha256": "f5a573b75e769ffd12a403dbca559f0cf5c85cbcb23ffa594e121c07b9e7a08a"
+        },
+        "merged_component_count": 1,
+        "runtime_validated": false,
+        "key": "army_attack_factor"
+      },
+      {
+        "id": "legacy_advisor_idea:GER_Joachim_Ribbentrop_for_ade:army_attack_factor",
+        "source_id": "GER_Joachim_Ribbentrop_for_ade",
+        "source_type": "legacy_advisor_idea",
+        "source_category": "person_of_influence",
+        "name_loc_key": "GER_Joachim_Ribbentrop_for_ade",
+        "name_zh": "约阿希姆·里宾特洛甫",
+        "display_name_zh": "约阿希姆·里宾特洛甫",
+        "display_name_en": "约阿希姆·里宾特洛甫",
+        "native_dynamic_name": false,
+        "value": 0.05,
+        "value_literal": "0.05",
+        "activation_script": "has_idea = GER_Joachim_Ribbentrop_for_ade",
+        "source": {
+          "file": "common/ideas/KX_Ministers.txt",
+          "line": 8164,
+          "idea_line": 8164,
+          "sha256": "aa54159379a652c3a99b2e861533ee49d65d25501cec9cb81e15082aeb27f151"
+        },
+        "contribution_evidence": [
+          {
+            "key": "army_attack_factor",
+            "value_literal": "0.05",
+            "kind": "trait",
+            "trait_id": "for_iron_fisted_brute",
+            "file": "common/country_leader/minister_traits.txt",
+            "line": 1394,
+            "sha256": "2229bfd9ade1d1c8c8b34141e4e16fd5732945b8d4b80d6f61e55631ccb2af1f"
+          }
+        ],
+        "slot_evidence": {
+          "category": "minister",
+          "file": "common/idea_tags/00_idea.txt",
+          "line": 39,
+          "sha256": "f5a573b75e769ffd12a403dbca559f0cf5c85cbcb23ffa594e121c07b9e7a08a"
+        },
+        "merged_component_count": 1,
+        "runtime_validated": false,
+        "key": "army_attack_factor"
+      },
+      {
+        "id": "legacy_advisor_idea:GER_Kurt_von_Schleicher_hog_pau:army_attack_factor",
+        "source_id": "GER_Kurt_von_Schleicher_hog_pau",
+        "source_type": "legacy_advisor_idea",
+        "source_category": "head_of_government",
+        "name_loc_key": "GER_Kurt_von_Schleicher_hog_pau",
+        "name_zh": "库尔特·冯·施莱谢尔",
+        "display_name_zh": "库尔特·冯·施莱谢尔",
+        "display_name_en": "库尔特·冯·施莱谢尔",
+        "native_dynamic_name": false,
+        "value": 0.1,
+        "value_literal": "0.1",
+        "activation_script": "has_idea = GER_Kurt_von_Schleicher_hog_pau",
+        "source": {
+          "file": "common/ideas/KX_Ministers.txt",
+          "line": 2606,
+          "idea_line": 2606,
+          "sha256": "aa54159379a652c3a99b2e861533ee49d65d25501cec9cb81e15082aeb27f151"
+        },
+        "contribution_evidence": [
+          {
+            "key": "army_attack_factor",
+            "value_literal": "0.1",
+            "kind": "trait",
+            "trait_id": "hog_GER_The_Red_General",
+            "file": "common/country_leader/minister_traits.txt",
+            "line": 867,
+            "sha256": "2229bfd9ade1d1c8c8b34141e4e16fd5732945b8d4b80d6f61e55631ccb2af1f"
+          }
+        ],
+        "slot_evidence": {
+          "category": "minister",
+          "file": "common/idea_tags/00_idea.txt",
+          "line": 36,
+          "sha256": "f5a573b75e769ffd12a403dbca559f0cf5c85cbcb23ffa594e121c07b9e7a08a"
+        },
+        "merged_component_count": 1,
+        "runtime_validated": false,
+        "key": "army_attack_factor"
+      },
+      {
+        "id": "legacy_advisor_idea:GER_Josef_Kammhuber_cair_mli:army_bonus_air_superiority_factor",
+        "source_id": "GER_Josef_Kammhuber_cair_mli",
+        "source_type": "legacy_advisor_idea",
+        "source_category": "chief_of_air_force",
+        "name_loc_key": "GER_Josef_Kammhuber_cair_mli",
+        "name_zh": "约瑟夫·卡姆胡柏",
+        "display_name_zh": "约瑟夫·卡姆胡柏",
+        "display_name_en": "约瑟夫·卡姆胡柏",
+        "native_dynamic_name": false,
+        "value": 0.13,
+        "value_literal": "0.13",
+        "activation_script": "has_idea = GER_Josef_Kammhuber_cair_mli",
+        "source": {
+          "file": "common/ideas/_Ministers_ideas.txt",
+          "line": 101836,
+          "idea_line": 101836,
+          "sha256": "b05d568fc2424e834054065d4ebe717e133c2fc8315d49baf8c5ce8ca11f13e3"
+        },
+        "contribution_evidence": [
+          {
+            "key": "army_bonus_air_superiority_factor",
+            "value_literal": "0.13",
+            "kind": "trait",
+            "trait_id": "cair_air_superiority_doctrine",
+            "file": "common/country_leader/minister_traits.txt",
+            "line": 2662,
+            "sha256": "2229bfd9ade1d1c8c8b34141e4e16fd5732945b8d4b80d6f61e55631ccb2af1f"
+          }
+        ],
+        "slot_evidence": {
+          "category": "military_staff",
+          "file": "common/idea_tags/00_idea.txt",
+          "line": 50,
+          "sha256": "f5a573b75e769ffd12a403dbca559f0cf5c85cbcb23ffa594e121c07b9e7a08a"
+        },
+        "merged_component_count": 1,
+        "runtime_validated": false,
+        "key": "army_bonus_air_superiority_factor"
+      },
+      {
+        "id": "legacy_advisor_idea:GER_Manfred_Freiherr_von_Richthofen_cair_ade:army_bonus_air_superiority_factor",
+        "source_id": "GER_Manfred_Freiherr_von_Richthofen_cair_ade",
+        "source_type": "legacy_advisor_idea",
+        "source_category": "chief_of_air_force",
+        "name_loc_key": "GER_Manfred_Freiherr_von_Richthofen_cair_ade",
+        "name_zh": "曼弗雷德·冯·里希特霍芬",
+        "display_name_zh": "曼弗雷德·冯·里希特霍芬",
+        "display_name_en": "曼弗雷德·冯·里希特霍芬",
+        "native_dynamic_name": false,
+        "value": 0.06,
+        "value_literal": "0.06",
+        "activation_script": "has_idea = GER_Manfred_Freiherr_von_Richthofen_cair_ade",
+        "source": {
+          "file": "common/ideas/_Ministers_ideas.txt",
+          "line": 101916,
+          "idea_line": 101916,
+          "sha256": "b05d568fc2424e834054065d4ebe717e133c2fc8315d49baf8c5ce8ca11f13e3"
+        },
+        "contribution_evidence": [
+          {
+            "key": "army_bonus_air_superiority_factor",
+            "value_literal": "0.06",
+            "kind": "trait",
+            "trait_id": "cair_the_red_baron",
+            "file": "common/country_leader/minister_traits.txt",
+            "line": 2718,
+            "sha256": "2229bfd9ade1d1c8c8b34141e4e16fd5732945b8d4b80d6f61e55631ccb2af1f"
+          }
+        ],
+        "slot_evidence": {
+          "category": "military_staff",
+          "file": "common/idea_tags/00_idea.txt",
+          "line": 50,
+          "sha256": "f5a573b75e769ffd12a403dbca559f0cf5c85cbcb23ffa594e121c07b9e7a08a"
+        },
+        "merged_component_count": 1,
+        "runtime_validated": false,
+        "key": "army_bonus_air_superiority_factor"
+      },
+      {
+        "id": "legacy_advisor_idea:GER_Paul_von_Lettow_Vorbeck_hog_ade:army_core_defence_factor",
+        "source_id": "GER_Paul_von_Lettow_Vorbeck_hog_ade",
+        "source_type": "legacy_advisor_idea",
+        "source_category": "head_of_government",
+        "name_loc_key": "GER_Paul_von_Lettow_Vorbeck_hog_ade",
+        "name_zh": "保罗·冯·莱托-福尔贝克",
+        "display_name_zh": "保罗·冯·莱托-福尔贝克",
+        "display_name_en": "保罗·冯·莱托-福尔贝克",
+        "native_dynamic_name": false,
+        "value": 0.1,
+        "value_literal": "0.1",
+        "activation_script": "has_idea = GER_Paul_von_Lettow_Vorbeck_hog_ade",
+        "source": {
+          "file": "common/ideas/KX_Ministers.txt",
+          "line": 2534,
+          "idea_line": 2534,
+          "sha256": "aa54159379a652c3a99b2e861533ee49d65d25501cec9cb81e15082aeb27f151"
+        },
+        "contribution_evidence": [
+          {
+            "key": "army_core_defence_factor",
+            "value_literal": "0.1",
+            "kind": "trait",
+            "trait_id": "hog_the_lion_of_africa",
+            "file": "common/country_leader/minister_traits.txt",
+            "line": 691,
+            "sha256": "2229bfd9ade1d1c8c8b34141e4e16fd5732945b8d4b80d6f61e55631ccb2af1f"
+          }
+        ],
+        "slot_evidence": {
+          "category": "minister",
+          "file": "common/idea_tags/00_idea.txt",
+          "line": 36,
+          "sha256": "f5a573b75e769ffd12a403dbca559f0cf5c85cbcb23ffa594e121c07b9e7a08a"
+        },
+        "merged_component_count": 1,
+        "runtime_validated": false,
+        "key": "army_core_defence_factor"
+      },
+      {
+        "id": "legacy_advisor_idea:GER_Erwin_von_Witzleben_carm_ade:army_defence_factor",
+        "source_id": "GER_Erwin_von_Witzleben_carm_ade",
+        "source_type": "legacy_advisor_idea",
+        "source_category": "chief_of_army",
+        "name_loc_key": "GER_Erwin_von_Witzleben_carm_ade",
+        "name_zh": "埃尔温·冯·维茨勒本",
+        "display_name_zh": "埃尔温·冯·维茨勒本",
+        "display_name_en": "埃尔温·冯·维茨勒本",
+        "native_dynamic_name": false,
+        "value": 0.1,
+        "value_literal": "0.1",
+        "activation_script": "has_idea = GER_Erwin_von_Witzleben_carm_ade",
+        "source": {
+          "file": "common/ideas/_Ministers_ideas.txt",
+          "line": 101653,
+          "idea_line": 101653,
+          "sha256": "b05d568fc2424e834054065d4ebe717e133c2fc8315d49baf8c5ce8ca11f13e3"
+        },
+        "contribution_evidence": [
+          {
+            "key": "army_defence_factor",
+            "value_literal": "0.1",
+            "kind": "trait",
+            "trait_id": "carm_static_defence_doctrine",
+            "file": "common/country_leader/minister_traits.txt",
+            "line": 2497,
+            "sha256": "2229bfd9ade1d1c8c8b34141e4e16fd5732945b8d4b80d6f61e55631ccb2af1f"
+          }
+        ],
+        "slot_evidence": {
+          "category": "military_staff",
+          "file": "common/idea_tags/00_idea.txt",
+          "line": 48,
+          "sha256": "f5a573b75e769ffd12a403dbca559f0cf5c85cbcb23ffa594e121c07b9e7a08a"
+        },
+        "merged_component_count": 1,
+        "runtime_validated": false,
+        "key": "army_defence_factor"
+      }
+    ],
+    "multiple_component_samples": [
+      {
+        "id": "legacy_advisor_idea:CHI_Lin_Biao_2_carm:experience_gain_army",
+        "source_id": "CHI_Lin_Biao_2_carm",
+        "source_type": "legacy_advisor_idea",
+        "source_category": "chief_of_army",
+        "name_loc_key": "CHI_Lin_Biao_carm",
+        "name_zh": "林彪",
+        "display_name_zh": "林彪",
+        "display_name_en": "林彪",
+        "native_dynamic_name": false,
+        "value": 0.21,
+        "value_literal": "0.21",
+        "activation_script": "has_idea = CHI_Lin_Biao_2_carm",
+        "source": {
+          "file": "common/ideas/_Ministers_ideas.txt",
+          "line": 59193,
+          "idea_line": 59193,
+          "sha256": "b05d568fc2424e834054065d4ebe717e133c2fc8315d49baf8c5ce8ca11f13e3"
+        },
+        "contribution_evidence": [
+          {
+            "key": "experience_gain_army",
+            "value_literal": "0.09",
+            "kind": "trait",
+            "trait_id": "army_infantry_2",
+            "file": "common/country_leader/military_minister_traits.txt",
+            "line": 409,
+            "sha256": "b22cb44e165afdd67131762f99dcc84f99e90df97ca8c79fe3565558cddf4411"
+          },
+          {
+            "key": "experience_gain_army",
+            "value_literal": "0.12",
+            "kind": "trait",
+            "trait_id": "army_chief_organizational_3",
+            "file": "common/country_leader/military_minister_traits.txt",
+            "line": 163,
+            "sha256": "b22cb44e165afdd67131762f99dcc84f99e90df97ca8c79fe3565558cddf4411"
+          }
+        ],
+        "slot_evidence": {
+          "category": "military_staff",
+          "file": "common/idea_tags/00_idea.txt",
+          "line": 48,
+          "sha256": "f5a573b75e769ffd12a403dbca559f0cf5c85cbcb23ffa594e121c07b9e7a08a"
+        },
+        "merged_component_count": 2,
+        "runtime_validated": false,
+        "key": "experience_gain_army"
+      },
+      {
+        "id": "legacy_advisor_idea:AUS_kurt_schuschnigg_sec_pau:political_power_gain",
+        "source_id": "AUS_kurt_schuschnigg_sec_pau",
+        "source_type": "legacy_advisor_idea",
+        "source_category": "person_of_influence",
+        "name_loc_key": "AUS_kurt_schuschnigg_sec_pau",
+        "name_zh": "库尔特·舒施尼格",
+        "display_name_zh": "库尔特·舒施尼格",
+        "display_name_en": "库尔特·舒施尼格",
+        "native_dynamic_name": false,
+        "value": 0.06,
+        "value_literal": "0.06",
+        "activation_script": "has_idea = AUS_kurt_schuschnigg_sec_pau",
+        "source": {
+          "file": "common/ideas/KX_Ministers.txt",
+          "line": 6079,
+          "idea_line": 6079,
+          "sha256": "aa54159379a652c3a99b2e861533ee49d65d25501cec9cb81e15082aeb27f151"
+        },
+        "contribution_evidence": [
+          {
+            "key": "political_power_gain",
+            "value_literal": "-0.04",
+            "kind": "trait",
+            "trait_id": "sec_secret_police_chief",
+            "file": "common/country_leader/minister_traits.txt",
+            "line": 1610,
+            "sha256": "2229bfd9ade1d1c8c8b34141e4e16fd5732945b8d4b80d6f61e55631ccb2af1f"
+          },
+          {
+            "key": "political_power_gain",
+            "value_literal": "0.10",
+            "kind": "trait",
+            "trait_id": "int_political_specialist",
+            "file": "common/country_leader/minister_traits.txt",
+            "line": 1677,
+            "sha256": "2229bfd9ade1d1c8c8b34141e4e16fd5732945b8d4b80d6f61e55631ccb2af1f"
+          }
+        ],
+        "slot_evidence": {
+          "category": "minister",
+          "file": "common/idea_tags/00_idea.txt",
+          "line": 39,
+          "sha256": "f5a573b75e769ffd12a403dbca559f0cf5c85cbcb23ffa594e121c07b9e7a08a"
+        },
+        "merged_component_count": 2,
+        "runtime_validated": false,
+        "key": "political_power_gain"
+      },
+      {
+        "id": "legacy_advisor_idea:WAB_William_Saulis_sec_npo:political_power_gain",
+        "source_id": "WAB_William_Saulis_sec_npo",
+        "source_type": "legacy_advisor_idea",
+        "source_category": "person_of_influence",
+        "name_loc_key": "WAB_William_Saulis_sec_npo",
+        "name_zh": "威廉·索利斯",
+        "display_name_zh": "威廉·索利斯",
+        "display_name_en": "威廉·索利斯",
+        "native_dynamic_name": false,
+        "value": 0.06,
+        "value_literal": "0.06",
+        "activation_script": "has_idea = WAB_William_Saulis_sec_npo",
+        "source": {
+          "file": "common/ideas/KX_Ministers.txt",
+          "line": 6120,
+          "idea_line": 6120,
+          "sha256": "aa54159379a652c3a99b2e861533ee49d65d25501cec9cb81e15082aeb27f151"
+        },
+        "contribution_evidence": [
+          {
+            "key": "political_power_gain",
+            "value_literal": "-0.04",
+            "kind": "trait",
+            "trait_id": "sec_secret_police_chief",
+            "file": "common/country_leader/minister_traits.txt",
+            "line": 1610,
+            "sha256": "2229bfd9ade1d1c8c8b34141e4e16fd5732945b8d4b80d6f61e55631ccb2af1f"
+          },
+          {
+            "key": "political_power_gain",
+            "value_literal": "0.10",
+            "kind": "trait",
+            "trait_id": "int_political_specialist",
+            "file": "common/country_leader/minister_traits.txt",
+            "line": 1677,
+            "sha256": "2229bfd9ade1d1c8c8b34141e4e16fd5732945b8d4b80d6f61e55631ccb2af1f"
+          }
+        ],
+        "slot_evidence": {
+          "category": "minister",
+          "file": "common/idea_tags/00_idea.txt",
+          "line": 39,
+          "sha256": "f5a573b75e769ffd12a403dbca559f0cf5c85cbcb23ffa594e121c07b9e7a08a"
+        },
+        "merged_component_count": 2,
+        "runtime_validated": false,
+        "key": "political_power_gain"
+      }
+    ],
+    "excluded_samples": [
+      {
+        "source_id": "AAR_Generic_HOG_hog_tot",
+        "source_file": "common/ideas/Antarctic_Commune_ideas.txt",
+        "source_line": 26,
+        "category": "head_of_government",
+        "reason": "missing_or_ambiguous_localisation_name"
+      },
+      {
+        "source_id": "AAR_Generic_FOR_for_tot",
+        "source_file": "common/ideas/Antarctic_Commune_ideas.txt",
+        "source_line": 47,
+        "category": "person_of_influence",
+        "reason": "missing_or_ambiguous_localisation_name"
+      },
+      {
+        "source_id": "AAR_Generic_ECO_eco_tot",
+        "source_file": "common/ideas/Antarctic_Commune_ideas.txt",
+        "source_line": 66,
+        "category": "person_of_influence",
+        "reason": "missing_or_ambiguous_localisation_name"
+      },
+      {
+        "source_id": "AAR_Generic_SEC_sec_tot",
+        "source_file": "common/ideas/Antarctic_Commune_ideas.txt",
+        "source_line": 85,
+        "category": "person_of_influence",
+        "reason": "missing_or_ambiguous_localisation_name"
+      },
+      {
+        "source_id": "NVN_Naiche_eco_sco",
+        "source_file": "common/ideas/Breakaway_Ministers.txt",
+        "source_line": 1199,
+        "category": "person_of_influence",
+        "reason": "conditional_nested_or_unknown_trait"
+      },
+      {
+        "source_id": "FSA_James_L_Holloway_III_eco_sde",
+        "source_file": "common/ideas/Breakaway_Ministers.txt",
+        "source_line": 1220,
+        "category": "person_of_influence",
+        "reason": "conditional_nested_or_unknown_trait"
+      },
+      {
+        "source_id": "FSA_William_Robert_Anderson_eco_sli",
+        "source_file": "common/ideas/Breakaway_Ministers.txt",
+        "source_line": 1260,
+        "category": "person_of_influence",
+        "reason": "conditional_nested_or_unknown_trait"
+      },
+      {
+        "source_id": "FSA_Louise_Thaden_eco_mli",
+        "source_file": "common/ideas/Breakaway_Ministers.txt",
+        "source_line": 1340,
+        "category": "person_of_influence",
+        "reason": "conditional_nested_or_unknown_trait"
+      },
+      {
+        "source_id": "FSA_Albert_B_Chandler_eco_sco",
+        "source_file": "common/ideas/Breakaway_Ministers.txt",
+        "source_line": 1380,
+        "category": "person_of_influence",
+        "reason": "conditional_nested_or_unknown_trait"
+      },
+      {
+        "source_id": "FSA_Burnett_Rhett_Maybank_eco_sco",
+        "source_file": "common/ideas/Breakaway_Ministers.txt",
+        "source_line": 1400,
+        "category": "person_of_influence",
+        "reason": "conditional_nested_or_unknown_trait"
+      },
+      {
+        "source_id": "FSA_Carl_Bailey_eco_sco",
+        "source_file": "common/ideas/Breakaway_Ministers.txt",
+        "source_line": 1420,
+        "category": "person_of_influence",
+        "reason": "conditional_nested_or_unknown_trait"
+      },
+      {
+        "source_id": "FSA_David_Sholtz_eco_sco",
+        "source_file": "common/ideas/Breakaway_Ministers.txt",
+        "source_line": 1460,
+        "category": "person_of_influence",
+        "reason": "conditional_nested_or_unknown_trait"
+      },
+      {
+        "source_id": "FSA_Frederick_Preston_Cone_eco_sco",
+        "source_file": "common/ideas/Breakaway_Ministers.txt",
+        "source_line": 1480,
+        "category": "person_of_influence",
+        "reason": "conditional_nested_or_unknown_trait"
+      },
+      {
+        "source_id": "FSA_Harry_Hill_McAllister_eco_sco",
+        "source_file": "common/ideas/Breakaway_Ministers.txt",
+        "source_line": 1520,
+        "category": "person_of_influence",
+        "reason": "conditional_nested_or_unknown_trait"
+      },
+      {
+        "source_id": "FSA_Olin_DeWitt_Johnston_eco_sco",
+        "source_file": "common/ideas/Breakaway_Ministers.txt",
+        "source_line": 1620,
+        "category": "person_of_influence",
+        "reason": "conditional_nested_or_unknown_trait"
+      },
+      {
+        "source_id": "FSA_Spessard_Lindsay_Holland_eco_sco",
+        "source_file": "common/ideas/Breakaway_Ministers.txt",
+        "source_line": 1640,
+        "category": "person_of_influence",
+        "reason": "conditional_nested_or_unknown_trait"
+      },
+      {
+        "source_id": "FSA_Roscoe_Murray_cos_sco",
+        "source_file": "common/ideas/Breakaway_Ministers.txt",
+        "source_line": 2400,
+        "category": "chief_of_staff",
+        "reason": "conditional_nested_or_unknown_trait"
+      },
+      {
+        "source_id": "FSA_William_W_Austin_cos_sco",
+        "source_file": "common/ideas/Breakaway_Ministers.txt",
+        "source_line": 2438,
+        "category": "chief_of_staff",
+        "reason": "conditional_nested_or_unknown_trait"
+      },
+      {
+        "source_id": "FSA_John_J_Williams_carm_sco",
+        "source_file": "common/ideas/Breakaway_Ministers.txt",
+        "source_line": 2523,
+        "category": "chief_of_army",
+        "reason": "conditional_nested_or_unknown_trait"
+      },
+      {
+        "source_id": "FSA_Sid_McMath_cnav_sli",
+        "source_file": "common/ideas/Breakaway_Ministers.txt",
+        "source_line": 2589,
+        "category": "chief_of_navy",
+        "reason": "conditional_nested_or_unknown_trait"
+      },
+      {
+        "source_id": "FSA_George_Rappleyea_cnav_mli",
+        "source_file": "common/ideas/Breakaway_Ministers.txt",
+        "source_line": 2631,
+        "category": "chief_of_navy",
+        "reason": "conditional_nested_or_unknown_trait"
+      },
+      {
+        "source_id": "FSA_Simeon_Slavens_Willis_cnav_sco",
+        "source_file": "common/ideas/Breakaway_Ministers.txt",
+        "source_line": 2736,
+        "category": "chief_of_navy",
+        "reason": "conditional_nested_or_unknown_trait"
+      },
+      {
+        "source_id": "CGL_Talbert_Abrams_hog_mli",
+        "source_file": "common/ideas/Breakaway_Ministers.txt",
+        "source_line": 3350,
+        "category": "head_of_government",
+        "reason": "conditional_nested_or_unknown_trait"
+      },
+      {
+        "source_id": "CGL_William_G_Milliken_hog_mli",
+        "source_file": "common/ideas/Breakaway_Ministers.txt",
+        "source_line": 3370,
+        "category": "head_of_government",
+        "reason": "conditional_nested_or_unknown_trait"
+      },
+      {
+        "source_id": "CGL_Kenneth_H_Dahlberg_eco_sde",
+        "source_file": "common/ideas/Breakaway_Ministers.txt",
+        "source_line": 3712,
+        "category": "person_of_influence",
+        "reason": "conditional_nested_or_unknown_trait"
+      }
+    ]
+  },
+  "kx_kxx": {
+    "statistics": {
+      "binding_count": 36747,
+      "covered_modifier_count": 213,
+      "source_idea_count": 13561,
+      "verified_slots": [
+        "chief_of_air_force",
+        "chief_of_army",
+        "chief_of_navy",
+        "chief_of_staff",
+        "head_of_government",
+        "person_of_influence"
+      ],
+      "candidate_count_by_slot": {
+        "head_of_government": 4113,
+        "person_of_influence": 8991,
+        "chief_of_staff": 1147,
+        "chief_of_army": 1149,
+        "chief_of_navy": 630,
+        "chief_of_air_force": 751
+      },
+      "component_count": 36755,
+      "parse_failure_count": 1,
+      "excluded_by_reason": {
+        "duplicate_or_unverifiable_idea": 1151,
+        "conditional_nested_or_unknown_trait": 1050,
+        "missing_or_ambiguous_localisation_name": 779,
+        "no_selected_nonzero_modifier": 55,
+        "unsupported_idea_identifier": 97,
+        "missing_duplicate_or_unverifiable_trait": 73,
+        "unresolved_dynamic_localisation_name": 15
+      }
+    },
+    "parse_failures": [
+      {
+        "file": "common/ideas/Iroquois_ideas.txt",
+        "reason": "common/ideas/Iroquois_ideas.txt: unclosed block"
+      }
+    ],
+    "german_samples": [
+      {
+        "id": "legacy_advisor_idea:GER_Albert_Kesselring_cair_ade:air_ace_generation_chance_factor",
+        "source_id": "GER_Albert_Kesselring_cair_ade",
+        "source_type": "legacy_advisor_idea",
+        "source_category": "chief_of_air_force",
+        "name_loc_key": "GER_Albert_Kesselring_cair_ade",
+        "name_zh": "阿尔贝特·凯塞林",
+        "display_name_zh": "阿尔贝特·凯塞林",
+        "display_name_en": "阿尔贝特·凯塞林",
+        "native_dynamic_name": false,
+        "value": 0.1,
+        "value_literal": "0.1",
+        "activation_script": "has_idea = GER_Albert_Kesselring_cair_ade",
+        "source": {
+          "file": "common/ideas/_Ministers_ideas.txt",
+          "line": 101852,
+          "idea_line": 101852,
+          "sha256": "b05d568fc2424e834054065d4ebe717e133c2fc8315d49baf8c5ce8ca11f13e3"
+        },
+        "contribution_evidence": [
+          {
+            "key": "air_ace_generation_chance_factor",
+            "value_literal": "0.1",
+            "kind": "trait",
+            "trait_id": "cair_vertical_envelopment_doctrine",
+            "file": "common/country_leader/minister_traits.txt",
+            "line": 2667,
+            "sha256": "d2cb28a7fc03a20b7b98896e101aab5760378e62abcadbb1977e128c6e0cee8b"
+          }
+        ],
+        "slot_evidence": {
+          "category": "military_staff",
+          "file": "common/idea_tags/00_idea.txt",
+          "line": 50,
+          "sha256": "f5a573b75e769ffd12a403dbca559f0cf5c85cbcb23ffa594e121c07b9e7a08a"
+        },
+        "merged_component_count": 1,
+        "runtime_validated": false,
+        "key": "air_ace_generation_chance_factor"
+      },
+      {
+        "id": "legacy_advisor_idea:GER_Ernst_Udet_cair_ade:air_cas_efficiency",
+        "source_id": "GER_Ernst_Udet_cair_ade",
+        "source_type": "legacy_advisor_idea",
+        "source_category": "chief_of_air_force",
+        "name_loc_key": "GER_Ernst_Udet_cair_ade",
+        "name_zh": "恩斯特·乌德特",
+        "display_name_zh": "恩斯特·乌德特",
+        "display_name_en": "恩斯特·乌德特",
+        "native_dynamic_name": false,
+        "value": 0.03,
+        "value_literal": "0.03",
+        "activation_script": "has_idea = GER_Ernst_Udet_cair_ade",
+        "source": {
+          "file": "common/ideas/_Ministers_ideas.txt",
+          "line": 101884,
+          "idea_line": 101884,
+          "sha256": "b05d568fc2424e834054065d4ebe717e133c2fc8315d49baf8c5ce8ca11f13e3"
+        },
+        "contribution_evidence": [
+          {
+            "key": "air_cas_efficiency",
+            "value_literal": "0.03",
+            "kind": "trait",
+            "trait_id": "cair_battlefield_support_doctrine",
+            "file": "common/country_leader/minister_traits.txt",
+            "line": 2647,
+            "sha256": "d2cb28a7fc03a20b7b98896e101aab5760378e62abcadbb1977e128c6e0cee8b"
+          }
+        ],
+        "slot_evidence": {
+          "category": "military_staff",
+          "file": "common/idea_tags/00_idea.txt",
+          "line": 50,
+          "sha256": "f5a573b75e769ffd12a403dbca559f0cf5c85cbcb23ffa594e121c07b9e7a08a"
+        },
+        "merged_component_count": 1,
+        "runtime_validated": false,
+        "key": "air_cas_efficiency"
+      },
+      {
+        "id": "legacy_advisor_idea:GER_Ernst_Udet_cair_ade:air_cas_present_factor",
+        "source_id": "GER_Ernst_Udet_cair_ade",
+        "source_type": "legacy_advisor_idea",
+        "source_category": "chief_of_air_force",
+        "name_loc_key": "GER_Ernst_Udet_cair_ade",
+        "name_zh": "恩斯特·乌德特",
+        "display_name_zh": "恩斯特·乌德特",
+        "display_name_en": "恩斯特·乌德特",
+        "native_dynamic_name": false,
+        "value": 0.13,
+        "value_literal": "0.13",
+        "activation_script": "has_idea = GER_Ernst_Udet_cair_ade",
+        "source": {
+          "file": "common/ideas/_Ministers_ideas.txt",
+          "line": 101884,
+          "idea_line": 101884,
+          "sha256": "b05d568fc2424e834054065d4ebe717e133c2fc8315d49baf8c5ce8ca11f13e3"
+        },
+        "contribution_evidence": [
+          {
+            "key": "air_cas_present_factor",
+            "value_literal": "0.13",
+            "kind": "trait",
+            "trait_id": "cair_battlefield_support_doctrine",
+            "file": "common/country_leader/minister_traits.txt",
+            "line": 2648,
+            "sha256": "d2cb28a7fc03a20b7b98896e101aab5760378e62abcadbb1977e128c6e0cee8b"
+          }
+        ],
+        "slot_evidence": {
+          "category": "military_staff",
+          "file": "common/idea_tags/00_idea.txt",
+          "line": 50,
+          "sha256": "f5a573b75e769ffd12a403dbca559f0cf5c85cbcb23ffa594e121c07b9e7a08a"
+        },
+        "merged_component_count": 1,
+        "runtime_validated": false,
+        "key": "air_cas_present_factor"
+      },
+      {
+        "id": "legacy_advisor_idea:GER_Josef_Kammhuber_cair_mli:air_intercept_efficiency",
+        "source_id": "GER_Josef_Kammhuber_cair_mli",
+        "source_type": "legacy_advisor_idea",
+        "source_category": "chief_of_air_force",
+        "name_loc_key": "GER_Josef_Kammhuber_cair_mli",
+        "name_zh": "约瑟夫·卡姆胡柏",
+        "display_name_zh": "约瑟夫·卡姆胡柏",
+        "display_name_en": "约瑟夫·卡姆胡柏",
+        "native_dynamic_name": false,
+        "value": 0.03,
+        "value_literal": "0.03",
+        "activation_script": "has_idea = GER_Josef_Kammhuber_cair_mli",
+        "source": {
+          "file": "common/ideas/_Ministers_ideas.txt",
+          "line": 101836,
+          "idea_line": 101836,
+          "sha256": "b05d568fc2424e834054065d4ebe717e133c2fc8315d49baf8c5ce8ca11f13e3"
+        },
+        "contribution_evidence": [
+          {
+            "key": "air_intercept_efficiency",
+            "value_literal": "0.03",
+            "kind": "trait",
+            "trait_id": "cair_air_superiority_doctrine",
+            "file": "common/country_leader/minister_traits.txt",
+            "line": 2628,
+            "sha256": "d2cb28a7fc03a20b7b98896e101aab5760378e62abcadbb1977e128c6e0cee8b"
+          }
+        ],
+        "slot_evidence": {
+          "category": "military_staff",
+          "file": "common/idea_tags/00_idea.txt",
+          "line": 50,
+          "sha256": "f5a573b75e769ffd12a403dbca559f0cf5c85cbcb23ffa594e121c07b9e7a08a"
+        },
+        "merged_component_count": 1,
+        "runtime_validated": false,
+        "key": "air_intercept_efficiency"
+      },
+      {
+        "id": "legacy_advisor_idea:GER_Manfred_Freiherr_von_Richthofen_cair_ade:air_intercept_efficiency",
+        "source_id": "GER_Manfred_Freiherr_von_Richthofen_cair_ade",
+        "source_type": "legacy_advisor_idea",
+        "source_category": "chief_of_air_force",
+        "name_loc_key": "GER_Manfred_Freiherr_von_Richthofen_cair_ade",
+        "name_zh": "曼弗雷德·冯·里希特霍芬",
+        "display_name_zh": "曼弗雷德·冯·里希特霍芬",
+        "display_name_en": "曼弗雷德·冯·里希特霍芬",
+        "native_dynamic_name": false,
+        "value": 0.06,
+        "value_literal": "0.06",
+        "activation_script": "has_idea = GER_Manfred_Freiherr_von_Richthofen_cair_ade",
+        "source": {
+          "file": "common/ideas/_Ministers_ideas.txt",
+          "line": 101916,
+          "idea_line": 101916,
+          "sha256": "b05d568fc2424e834054065d4ebe717e133c2fc8315d49baf8c5ce8ca11f13e3"
+        },
+        "contribution_evidence": [
+          {
+            "key": "air_intercept_efficiency",
+            "value_literal": "0.06",
+            "kind": "trait",
+            "trait_id": "cair_the_red_baron",
+            "file": "common/country_leader/minister_traits.txt",
+            "line": 2684,
+            "sha256": "d2cb28a7fc03a20b7b98896e101aab5760378e62abcadbb1977e128c6e0cee8b"
+          }
+        ],
+        "slot_evidence": {
+          "category": "military_staff",
+          "file": "common/idea_tags/00_idea.txt",
+          "line": 50,
+          "sha256": "f5a573b75e769ffd12a403dbca559f0cf5c85cbcb23ffa594e121c07b9e7a08a"
+        },
+        "merged_component_count": 1,
+        "runtime_validated": false,
+        "key": "air_intercept_efficiency"
+      },
+      {
+        "id": "legacy_advisor_idea:GER_Josef_Kammhuber_cair_mli:air_interception_detect_factor",
+        "source_id": "GER_Josef_Kammhuber_cair_mli",
+        "source_type": "legacy_advisor_idea",
+        "source_category": "chief_of_air_force",
+        "name_loc_key": "GER_Josef_Kammhuber_cair_mli",
+        "name_zh": "约瑟夫·卡姆胡柏",
+        "display_name_zh": "约瑟夫·卡姆胡柏",
+        "display_name_en": "约瑟夫·卡姆胡柏",
+        "native_dynamic_name": false,
+        "value": 0.03,
+        "value_literal": "0.03",
+        "activation_script": "has_idea = GER_Josef_Kammhuber_cair_mli",
+        "source": {
+          "file": "common/ideas/_Ministers_ideas.txt",
+          "line": 101836,
+          "idea_line": 101836,
+          "sha256": "b05d568fc2424e834054065d4ebe717e133c2fc8315d49baf8c5ce8ca11f13e3"
+        },
+        "contribution_evidence": [
+          {
+            "key": "air_interception_detect_factor",
+            "value_literal": "0.03",
+            "kind": "trait",
+            "trait_id": "cair_air_superiority_doctrine",
+            "file": "common/country_leader/minister_traits.txt",
+            "line": 2629,
+            "sha256": "d2cb28a7fc03a20b7b98896e101aab5760378e62abcadbb1977e128c6e0cee8b"
+          }
+        ],
+        "slot_evidence": {
+          "category": "military_staff",
+          "file": "common/idea_tags/00_idea.txt",
+          "line": 50,
+          "sha256": "f5a573b75e769ffd12a403dbca559f0cf5c85cbcb23ffa594e121c07b9e7a08a"
+        },
+        "merged_component_count": 1,
+        "runtime_validated": false,
+        "key": "air_interception_detect_factor"
+      },
+      {
+        "id": "legacy_advisor_idea:GER_Manfred_Freiherr_von_Richthofen_cair_ade:air_interception_detect_factor",
+        "source_id": "GER_Manfred_Freiherr_von_Richthofen_cair_ade",
+        "source_type": "legacy_advisor_idea",
+        "source_category": "chief_of_air_force",
+        "name_loc_key": "GER_Manfred_Freiherr_von_Richthofen_cair_ade",
+        "name_zh": "曼弗雷德·冯·里希特霍芬",
+        "display_name_zh": "曼弗雷德·冯·里希特霍芬",
+        "display_name_en": "曼弗雷德·冯·里希特霍芬",
+        "native_dynamic_name": false,
+        "value": 0.06,
+        "value_literal": "0.06",
+        "activation_script": "has_idea = GER_Manfred_Freiherr_von_Richthofen_cair_ade",
+        "source": {
+          "file": "common/ideas/_Ministers_ideas.txt",
+          "line": 101916,
+          "idea_line": 101916,
+          "sha256": "b05d568fc2424e834054065d4ebe717e133c2fc8315d49baf8c5ce8ca11f13e3"
+        },
+        "contribution_evidence": [
+          {
+            "key": "air_interception_detect_factor",
+            "value_literal": "0.06",
+            "kind": "trait",
+            "trait_id": "cair_the_red_baron",
+            "file": "common/country_leader/minister_traits.txt",
+            "line": 2685,
+            "sha256": "d2cb28a7fc03a20b7b98896e101aab5760378e62abcadbb1977e128c6e0cee8b"
+          }
+        ],
+        "slot_evidence": {
+          "category": "military_staff",
+          "file": "common/idea_tags/00_idea.txt",
+          "line": 50,
+          "sha256": "f5a573b75e769ffd12a403dbca559f0cf5c85cbcb23ffa594e121c07b9e7a08a"
+        },
+        "merged_component_count": 1,
+        "runtime_validated": false,
+        "key": "air_interception_detect_factor"
+      },
+      {
+        "id": "legacy_advisor_idea:GER_Hugo_Sperrle_cair_ade:air_night_penalty",
+        "source_id": "GER_Hugo_Sperrle_cair_ade",
+        "source_type": "legacy_advisor_idea",
+        "source_category": "chief_of_air_force",
+        "name_loc_key": "GER_Hugo_Sperrle_cair_ade",
+        "name_zh": "胡戈·施佩勒",
+        "display_name_zh": "胡戈·施佩勒",
+        "display_name_en": "胡戈·施佩勒",
+        "native_dynamic_name": false,
+        "value": -0.1,
+        "value_literal": "-0.1",
+        "activation_script": "has_idea = GER_Hugo_Sperrle_cair_ade",
+        "source": {
+          "file": "common/ideas/_Ministers_ideas.txt",
+          "line": 101900,
+          "idea_line": 101900,
+          "sha256": "b05d568fc2424e834054065d4ebe717e133c2fc8315d49baf8c5ce8ca11f13e3"
+        },
+        "contribution_evidence": [
+          {
+            "key": "air_night_penalty",
+            "value_literal": "-0.1",
+            "kind": "trait",
+            "trait_id": "cair_carpet_bombing_doctrine",
+            "file": "common/country_leader/minister_traits.txt",
+            "line": 2658,
+            "sha256": "d2cb28a7fc03a20b7b98896e101aab5760378e62abcadbb1977e128c6e0cee8b"
+          }
+        ],
+        "slot_evidence": {
+          "category": "military_staff",
+          "file": "common/idea_tags/00_idea.txt",
+          "line": 50,
+          "sha256": "f5a573b75e769ffd12a403dbca559f0cf5c85cbcb23ffa594e121c07b9e7a08a"
+        },
+        "merged_component_count": 1,
+        "runtime_validated": false,
+        "key": "air_night_penalty"
+      },
+      {
+        "id": "legacy_advisor_idea:GER_Hugo_Sperrle_cair_ade:air_strategic_bomber_bombing_factor",
+        "source_id": "GER_Hugo_Sperrle_cair_ade",
+        "source_type": "legacy_advisor_idea",
+        "source_category": "chief_of_air_force",
+        "name_loc_key": "GER_Hugo_Sperrle_cair_ade",
+        "name_zh": "胡戈·施佩勒",
+        "display_name_zh": "胡戈·施佩勒",
+        "display_name_en": "胡戈·施佩勒",
+        "native_dynamic_name": false,
+        "value": 0.07,
+        "value_literal": "0.07",
+        "activation_script": "has_idea = GER_Hugo_Sperrle_cair_ade",
+        "source": {
+          "file": "common/ideas/_Ministers_ideas.txt",
+          "line": 101900,
+          "idea_line": 101900,
+          "sha256": "b05d568fc2424e834054065d4ebe717e133c2fc8315d49baf8c5ce8ca11f13e3"
+        },
+        "contribution_evidence": [
+          {
+            "key": "air_strategic_bomber_bombing_factor",
+            "value_literal": "0.07",
+            "kind": "trait",
+            "trait_id": "cair_carpet_bombing_doctrine",
+            "file": "common/country_leader/minister_traits.txt",
+            "line": 2655,
+            "sha256": "d2cb28a7fc03a20b7b98896e101aab5760378e62abcadbb1977e128c6e0cee8b"
+          }
+        ],
+        "slot_evidence": {
+          "category": "military_staff",
+          "file": "common/idea_tags/00_idea.txt",
+          "line": 50,
+          "sha256": "f5a573b75e769ffd12a403dbca559f0cf5c85cbcb23ffa594e121c07b9e7a08a"
+        },
+        "merged_component_count": 1,
+        "runtime_validated": false,
+        "key": "air_strategic_bomber_bombing_factor"
+      },
+      {
+        "id": "legacy_advisor_idea:GER_Josef_Kammhuber_cair_mli:air_superiority_efficiency",
+        "source_id": "GER_Josef_Kammhuber_cair_mli",
+        "source_type": "legacy_advisor_idea",
+        "source_category": "chief_of_air_force",
+        "name_loc_key": "GER_Josef_Kammhuber_cair_mli",
+        "name_zh": "约瑟夫·卡姆胡柏",
+        "display_name_zh": "约瑟夫·卡姆胡柏",
+        "display_name_en": "约瑟夫·卡姆胡柏",
+        "native_dynamic_name": false,
+        "value": 0.03,
+        "value_literal": "0.03",
+        "activation_script": "has_idea = GER_Josef_Kammhuber_cair_mli",
+        "source": {
+          "file": "common/ideas/_Ministers_ideas.txt",
+          "line": 101836,
+          "idea_line": 101836,
+          "sha256": "b05d568fc2424e834054065d4ebe717e133c2fc8315d49baf8c5ce8ca11f13e3"
+        },
+        "contribution_evidence": [
+          {
+            "key": "air_superiority_efficiency",
+            "value_literal": "0.03",
+            "kind": "trait",
+            "trait_id": "cair_air_superiority_doctrine",
+            "file": "common/country_leader/minister_traits.txt",
+            "line": 2627,
+            "sha256": "d2cb28a7fc03a20b7b98896e101aab5760378e62abcadbb1977e128c6e0cee8b"
+          }
+        ],
+        "slot_evidence": {
+          "category": "military_staff",
+          "file": "common/idea_tags/00_idea.txt",
+          "line": 50,
+          "sha256": "f5a573b75e769ffd12a403dbca559f0cf5c85cbcb23ffa594e121c07b9e7a08a"
+        },
+        "merged_component_count": 1,
+        "runtime_validated": false,
+        "key": "air_superiority_efficiency"
+      },
+      {
+        "id": "legacy_advisor_idea:GER_Manfred_Freiherr_von_Richthofen_cair_ade:air_superiority_efficiency",
+        "source_id": "GER_Manfred_Freiherr_von_Richthofen_cair_ade",
+        "source_type": "legacy_advisor_idea",
+        "source_category": "chief_of_air_force",
+        "name_loc_key": "GER_Manfred_Freiherr_von_Richthofen_cair_ade",
+        "name_zh": "曼弗雷德·冯·里希特霍芬",
+        "display_name_zh": "曼弗雷德·冯·里希特霍芬",
+        "display_name_en": "曼弗雷德·冯·里希特霍芬",
+        "native_dynamic_name": false,
+        "value": 0.03,
+        "value_literal": "0.03",
+        "activation_script": "has_idea = GER_Manfred_Freiherr_von_Richthofen_cair_ade",
+        "source": {
+          "file": "common/ideas/_Ministers_ideas.txt",
+          "line": 101916,
+          "idea_line": 101916,
+          "sha256": "b05d568fc2424e834054065d4ebe717e133c2fc8315d49baf8c5ce8ca11f13e3"
+        },
+        "contribution_evidence": [
+          {
+            "key": "air_superiority_efficiency",
+            "value_literal": "0.03",
+            "kind": "trait",
+            "trait_id": "cair_the_red_baron",
+            "file": "common/country_leader/minister_traits.txt",
+            "line": 2683,
+            "sha256": "d2cb28a7fc03a20b7b98896e101aab5760378e62abcadbb1977e128c6e0cee8b"
+          }
+        ],
+        "slot_evidence": {
+          "category": "military_staff",
+          "file": "common/idea_tags/00_idea.txt",
+          "line": 50,
+          "sha256": "f5a573b75e769ffd12a403dbca559f0cf5c85cbcb23ffa594e121c07b9e7a08a"
+        },
+        "merged_component_count": 1,
+        "runtime_validated": false,
+        "key": "air_superiority_efficiency"
+      },
+      {
+        "id": "legacy_advisor_idea:GER_Martin_Harlinghausen_cair:air_weather_penalty",
+        "source_id": "GER_Martin_Harlinghausen_cair",
+        "source_type": "legacy_advisor_idea",
+        "source_category": "chief_of_air_force",
+        "name_loc_key": "GER_Martin_Harlinghausen_cair",
+        "name_zh": "马丁·哈林豪森",
+        "display_name_zh": "马丁·哈林豪森",
+        "display_name_en": "马丁·哈林豪森",
+        "native_dynamic_name": false,
+        "value": -0.1,
+        "value_literal": "-0.1",
+        "activation_script": "has_idea = GER_Martin_Harlinghausen_cair",
+        "source": {
+          "file": "common/ideas/_Ministers_ideas.txt",
+          "line": 101868,
+          "idea_line": 101868,
+          "sha256": "b05d568fc2424e834054065d4ebe717e133c2fc8315d49baf8c5ce8ca11f13e3"
+        },
+        "contribution_evidence": [
+          {
+            "key": "air_weather_penalty",
+            "value_literal": "-0.1",
+            "kind": "trait",
+            "trait_id": "cair_naval_aviation_doctrine",
+            "file": "common/country_leader/minister_traits.txt",
+            "line": 2639,
+            "sha256": "d2cb28a7fc03a20b7b98896e101aab5760378e62abcadbb1977e128c6e0cee8b"
+          }
+        ],
+        "slot_evidence": {
+          "category": "military_staff",
+          "file": "common/idea_tags/00_idea.txt",
+          "line": 50,
+          "sha256": "f5a573b75e769ffd12a403dbca559f0cf5c85cbcb23ffa594e121c07b9e7a08a"
+        },
+        "merged_component_count": 1,
+        "runtime_validated": false,
+        "key": "air_weather_penalty"
+      },
+      {
+        "id": "legacy_advisor_idea:GER_Fritz_Kloppe_eco_npo:aircraft_manufacturer_cost_factor",
+        "source_id": "GER_Fritz_Kloppe_eco_npo",
+        "source_type": "legacy_advisor_idea",
+        "source_category": "person_of_influence",
+        "name_loc_key": "GER_Fritz_Kloppe_eco_npo",
+        "name_zh": "弗里茨·克洛佩",
+        "display_name_zh": "弗里茨·克洛佩",
+        "display_name_en": "弗里茨·克洛佩",
+        "native_dynamic_name": false,
+        "value": -0.25,
+        "value_literal": "-0.25",
+        "activation_script": "has_idea = GER_Fritz_Kloppe_eco_npo",
+        "source": {
+          "file": "common/ideas/KX_Ministers.txt",
+          "line": 7568,
+          "idea_line": 7568,
+          "sha256": "aa54159379a652c3a99b2e861533ee49d65d25501cec9cb81e15082aeb27f151"
+        },
+        "contribution_evidence": [
+          {
+            "key": "aircraft_manufacturer_cost_factor",
+            "value_literal": "-0.25",
+            "kind": "trait",
+            "trait_id": "eco_staunch_corporatist",
+            "file": "common/country_leader/minister_traits.txt",
+            "line": 974,
+            "sha256": "d2cb28a7fc03a20b7b98896e101aab5760378e62abcadbb1977e128c6e0cee8b"
+          }
+        ],
+        "slot_evidence": {
+          "category": "minister",
+          "file": "common/idea_tags/00_idea.txt",
+          "line": 39,
+          "sha256": "f5a573b75e769ffd12a403dbca559f0cf5c85cbcb23ffa594e121c07b9e7a08a"
+        },
+        "merged_component_count": 1,
+        "runtime_validated": false,
+        "key": "aircraft_manufacturer_cost_factor"
+      },
+      {
+        "id": "legacy_advisor_idea:GER_August_von_Mackensen_carm_pau:army_attack_factor",
+        "source_id": "GER_August_von_Mackensen_carm_pau",
+        "source_type": "legacy_advisor_idea",
+        "source_category": "chief_of_army",
+        "name_loc_key": "GER_August_von_Mackensen_carm_pau",
+        "name_zh": "奥古斯特·冯·马肯森",
+        "display_name_zh": "奥古斯特·冯·马肯森",
+        "display_name_en": "奥古斯特·冯·马肯森",
+        "native_dynamic_name": false,
+        "value": 0.1,
+        "value_literal": "0.1",
+        "activation_script": "has_idea = GER_August_von_Mackensen_carm_pau",
+        "source": {
+          "file": "common/ideas/_Ministers_ideas.txt",
+          "line": 101685,
+          "idea_line": 101685,
+          "sha256": "b05d568fc2424e834054065d4ebe717e133c2fc8315d49baf8c5ce8ca11f13e3"
+        },
+        "contribution_evidence": [
+          {
+            "key": "army_attack_factor",
+            "value_literal": "0.1",
+            "kind": "trait",
+            "trait_id": "carm_decisive_battle_doctrine",
+            "file": "common/country_leader/minister_traits.txt",
+            "line": 2479,
+            "sha256": "d2cb28a7fc03a20b7b98896e101aab5760378e62abcadbb1977e128c6e0cee8b"
+          }
+        ],
+        "slot_evidence": {
+          "category": "military_staff",
+          "file": "common/idea_tags/00_idea.txt",
+          "line": 48,
+          "sha256": "f5a573b75e769ffd12a403dbca559f0cf5c85cbcb23ffa594e121c07b9e7a08a"
+        },
+        "merged_component_count": 1,
+        "runtime_validated": false,
+        "key": "army_attack_factor"
+      },
+      {
+        "id": "legacy_advisor_idea:GER_Friedrich_Paulus_carm:army_attack_factor",
+        "source_id": "GER_Friedrich_Paulus_carm",
+        "source_type": "legacy_advisor_idea",
+        "source_category": "chief_of_army",
+        "name_loc_key": "GER_Friedrich_Paulus_carm",
+        "name_zh": "弗里德里希·保卢斯",
+        "display_name_zh": "弗里德里希·保卢斯",
+        "display_name_en": "弗里德里希·保卢斯",
+        "native_dynamic_name": false,
+        "value": 0.1,
+        "value_literal": "0.1",
+        "activation_script": "has_idea = GER_Friedrich_Paulus_carm",
+        "source": {
+          "file": "common/ideas/_Ministers_ideas.txt",
+          "line": 101605,
+          "idea_line": 101605,
+          "sha256": "b05d568fc2424e834054065d4ebe717e133c2fc8315d49baf8c5ce8ca11f13e3"
+        },
+        "contribution_evidence": [
+          {
+            "key": "army_attack_factor",
+            "value_literal": "0.1",
+            "kind": "trait",
+            "trait_id": "carm_decisive_battle_doctrine",
+            "file": "common/country_leader/minister_traits.txt",
+            "line": 2479,
+            "sha256": "d2cb28a7fc03a20b7b98896e101aab5760378e62abcadbb1977e128c6e0cee8b"
+          }
+        ],
+        "slot_evidence": {
+          "category": "military_staff",
+          "file": "common/idea_tags/00_idea.txt",
+          "line": 48,
+          "sha256": "f5a573b75e769ffd12a403dbca559f0cf5c85cbcb23ffa594e121c07b9e7a08a"
+        },
+        "merged_component_count": 1,
+        "runtime_validated": false,
+        "key": "army_attack_factor"
+      },
+      {
+        "id": "legacy_advisor_idea:GER_Herbert_von_Dirksen_for_ade:army_attack_factor",
+        "source_id": "GER_Herbert_von_Dirksen_for_ade",
+        "source_type": "legacy_advisor_idea",
+        "source_category": "person_of_influence",
+        "name_loc_key": "GER_Herbert_von_Dirksen_for_ade",
+        "name_zh": "赫伯特·冯·迪克森",
+        "display_name_zh": "赫伯特·冯·迪克森",
+        "display_name_en": "赫伯特·冯·迪克森",
+        "native_dynamic_name": false,
+        "value": 0.05,
+        "value_literal": "0.05",
+        "activation_script": "has_idea = GER_Herbert_von_Dirksen_for_ade",
+        "source": {
+          "file": "common/ideas/KX_Ministers.txt",
+          "line": 8146,
+          "idea_line": 8146,
+          "sha256": "aa54159379a652c3a99b2e861533ee49d65d25501cec9cb81e15082aeb27f151"
+        },
+        "contribution_evidence": [
+          {
+            "key": "army_attack_factor",
+            "value_literal": "0.05",
+            "kind": "trait",
+            "trait_id": "for_iron_fisted_brute",
+            "file": "common/country_leader/minister_traits.txt",
+            "line": 1416,
+            "sha256": "d2cb28a7fc03a20b7b98896e101aab5760378e62abcadbb1977e128c6e0cee8b"
+          }
+        ],
+        "slot_evidence": {
+          "category": "minister",
+          "file": "common/idea_tags/00_idea.txt",
+          "line": 39,
+          "sha256": "f5a573b75e769ffd12a403dbca559f0cf5c85cbcb23ffa594e121c07b9e7a08a"
+        },
+        "merged_component_count": 1,
+        "runtime_validated": false,
+        "key": "army_attack_factor"
+      },
+      {
+        "id": "legacy_advisor_idea:GER_Joachim_Ribbentrop_for_ade:army_attack_factor",
+        "source_id": "GER_Joachim_Ribbentrop_for_ade",
+        "source_type": "legacy_advisor_idea",
+        "source_category": "person_of_influence",
+        "name_loc_key": "GER_Joachim_Ribbentrop_for_ade",
+        "name_zh": "约阿希姆·里宾特洛甫",
+        "display_name_zh": "约阿希姆·里宾特洛甫",
+        "display_name_en": "约阿希姆·里宾特洛甫",
+        "native_dynamic_name": false,
+        "value": 0.05,
+        "value_literal": "0.05",
+        "activation_script": "has_idea = GER_Joachim_Ribbentrop_for_ade",
+        "source": {
+          "file": "common/ideas/KX_Ministers.txt",
+          "line": 8164,
+          "idea_line": 8164,
+          "sha256": "aa54159379a652c3a99b2e861533ee49d65d25501cec9cb81e15082aeb27f151"
+        },
+        "contribution_evidence": [
+          {
+            "key": "army_attack_factor",
+            "value_literal": "0.05",
+            "kind": "trait",
+            "trait_id": "for_iron_fisted_brute",
+            "file": "common/country_leader/minister_traits.txt",
+            "line": 1416,
+            "sha256": "d2cb28a7fc03a20b7b98896e101aab5760378e62abcadbb1977e128c6e0cee8b"
+          }
+        ],
+        "slot_evidence": {
+          "category": "minister",
+          "file": "common/idea_tags/00_idea.txt",
+          "line": 39,
+          "sha256": "f5a573b75e769ffd12a403dbca559f0cf5c85cbcb23ffa594e121c07b9e7a08a"
+        },
+        "merged_component_count": 1,
+        "runtime_validated": false,
+        "key": "army_attack_factor"
+      },
+      {
+        "id": "legacy_advisor_idea:GER_Josef_Kammhuber_cair_mli:army_bonus_air_superiority_factor",
+        "source_id": "GER_Josef_Kammhuber_cair_mli",
+        "source_type": "legacy_advisor_idea",
+        "source_category": "chief_of_air_force",
+        "name_loc_key": "GER_Josef_Kammhuber_cair_mli",
+        "name_zh": "约瑟夫·卡姆胡柏",
+        "display_name_zh": "约瑟夫·卡姆胡柏",
+        "display_name_en": "约瑟夫·卡姆胡柏",
+        "native_dynamic_name": false,
+        "value": 0.13,
+        "value_literal": "0.13",
+        "activation_script": "has_idea = GER_Josef_Kammhuber_cair_mli",
+        "source": {
+          "file": "common/ideas/_Ministers_ideas.txt",
+          "line": 101836,
+          "idea_line": 101836,
+          "sha256": "b05d568fc2424e834054065d4ebe717e133c2fc8315d49baf8c5ce8ca11f13e3"
+        },
+        "contribution_evidence": [
+          {
+            "key": "army_bonus_air_superiority_factor",
+            "value_literal": "0.13",
+            "kind": "trait",
+            "trait_id": "cair_air_superiority_doctrine",
+            "file": "common/country_leader/minister_traits.txt",
+            "line": 2625,
+            "sha256": "d2cb28a7fc03a20b7b98896e101aab5760378e62abcadbb1977e128c6e0cee8b"
+          }
+        ],
+        "slot_evidence": {
+          "category": "military_staff",
+          "file": "common/idea_tags/00_idea.txt",
+          "line": 50,
+          "sha256": "f5a573b75e769ffd12a403dbca559f0cf5c85cbcb23ffa594e121c07b9e7a08a"
+        },
+        "merged_component_count": 1,
+        "runtime_validated": false,
+        "key": "army_bonus_air_superiority_factor"
+      },
+      {
+        "id": "legacy_advisor_idea:GER_Manfred_Freiherr_von_Richthofen_cair_ade:army_bonus_air_superiority_factor",
+        "source_id": "GER_Manfred_Freiherr_von_Richthofen_cair_ade",
+        "source_type": "legacy_advisor_idea",
+        "source_category": "chief_of_air_force",
+        "name_loc_key": "GER_Manfred_Freiherr_von_Richthofen_cair_ade",
+        "name_zh": "曼弗雷德·冯·里希特霍芬",
+        "display_name_zh": "曼弗雷德·冯·里希特霍芬",
+        "display_name_en": "曼弗雷德·冯·里希特霍芬",
+        "native_dynamic_name": false,
+        "value": 0.06,
+        "value_literal": "0.06",
+        "activation_script": "has_idea = GER_Manfred_Freiherr_von_Richthofen_cair_ade",
+        "source": {
+          "file": "common/ideas/_Ministers_ideas.txt",
+          "line": 101916,
+          "idea_line": 101916,
+          "sha256": "b05d568fc2424e834054065d4ebe717e133c2fc8315d49baf8c5ce8ca11f13e3"
+        },
+        "contribution_evidence": [
+          {
+            "key": "army_bonus_air_superiority_factor",
+            "value_literal": "0.06",
+            "kind": "trait",
+            "trait_id": "cair_the_red_baron",
+            "file": "common/country_leader/minister_traits.txt",
+            "line": 2681,
+            "sha256": "d2cb28a7fc03a20b7b98896e101aab5760378e62abcadbb1977e128c6e0cee8b"
+          }
+        ],
+        "slot_evidence": {
+          "category": "military_staff",
+          "file": "common/idea_tags/00_idea.txt",
+          "line": 50,
+          "sha256": "f5a573b75e769ffd12a403dbca559f0cf5c85cbcb23ffa594e121c07b9e7a08a"
+        },
+        "merged_component_count": 1,
+        "runtime_validated": false,
+        "key": "army_bonus_air_superiority_factor"
+      },
+      {
+        "id": "legacy_advisor_idea:GER_Erwin_von_Witzleben_carm_ade:army_defence_factor",
+        "source_id": "GER_Erwin_von_Witzleben_carm_ade",
+        "source_type": "legacy_advisor_idea",
+        "source_category": "chief_of_army",
+        "name_loc_key": "GER_Erwin_von_Witzleben_carm_ade",
+        "name_zh": "埃尔温·冯·维茨勒本",
+        "display_name_zh": "埃尔温·冯·维茨勒本",
+        "display_name_en": "埃尔温·冯·维茨勒本",
+        "native_dynamic_name": false,
+        "value": 0.1,
+        "value_literal": "0.1",
+        "activation_script": "has_idea = GER_Erwin_von_Witzleben_carm_ade",
+        "source": {
+          "file": "common/ideas/_Ministers_ideas.txt",
+          "line": 101653,
+          "idea_line": 101653,
+          "sha256": "b05d568fc2424e834054065d4ebe717e133c2fc8315d49baf8c5ce8ca11f13e3"
+        },
+        "contribution_evidence": [
+          {
+            "key": "army_defence_factor",
+            "value_literal": "0.1",
+            "kind": "trait",
+            "trait_id": "carm_static_defence_doctrine",
+            "file": "common/country_leader/minister_traits.txt",
+            "line": 2470,
+            "sha256": "d2cb28a7fc03a20b7b98896e101aab5760378e62abcadbb1977e128c6e0cee8b"
+          }
+        ],
+        "slot_evidence": {
+          "category": "military_staff",
+          "file": "common/idea_tags/00_idea.txt",
+          "line": 48,
+          "sha256": "f5a573b75e769ffd12a403dbca559f0cf5c85cbcb23ffa594e121c07b9e7a08a"
+        },
+        "merged_component_count": 1,
+        "runtime_validated": false,
+        "key": "army_defence_factor"
+      },
+      {
+        "id": "legacy_advisor_idea:GER_Georg_von_Bruchmueller_carm_ade:army_defence_factor",
+        "source_id": "GER_Georg_von_Bruchmueller_carm_ade",
+        "source_type": "legacy_advisor_idea",
+        "source_category": "chief_of_army",
+        "name_loc_key": "GER_Georg_von_Bruchmueller_carm_ade",
+        "name_zh": "格奥尔格·冯·布鲁赫米勒",
+        "display_name_zh": "格奥尔格·冯·布鲁赫米勒",
+        "display_name_en": "格奥尔格·冯·布鲁赫米勒",
+        "native_dynamic_name": false,
+        "value": 0.1,
+        "value_literal": "0.1",
+        "activation_script": "has_idea = GER_Georg_von_Bruchmueller_carm_ade",
+        "source": {
+          "file": "common/ideas/_Ministers_ideas.txt",
+          "line": 101669,
+          "idea_line": 101669,
+          "sha256": "b05d568fc2424e834054065d4ebe717e133c2fc8315d49baf8c5ce8ca11f13e3"
+        },
+        "contribution_evidence": [
+          {
+            "key": "army_defence_factor",
+            "value_literal": "0.1",
+            "kind": "trait",
+            "trait_id": "carm_elastic_defence_doctrine",
+            "file": "common/country_leader/minister_traits.txt",
+            "line": 2462,
+            "sha256": "d2cb28a7fc03a20b7b98896e101aab5760378e62abcadbb1977e128c6e0cee8b"
+          }
+        ],
+        "slot_evidence": {
+          "category": "military_staff",
+          "file": "common/idea_tags/00_idea.txt",
+          "line": 48,
+          "sha256": "f5a573b75e769ffd12a403dbca559f0cf5c85cbcb23ffa594e121c07b9e7a08a"
+        },
+        "merged_component_count": 1,
+        "runtime_validated": false,
+        "key": "army_defence_factor"
+      },
+      {
+        "id": "legacy_advisor_idea:GER_Hans_von_Seeckt_carm_pau:army_defence_factor",
+        "source_id": "GER_Hans_von_Seeckt_carm_pau",
+        "source_type": "legacy_advisor_idea",
+        "source_category": "chief_of_army",
+        "name_loc_key": "GER_Hans_von_Seeckt_carm_pau",
+        "name_zh": "汉斯·冯·泽克特",
+        "display_name_zh": "汉斯·冯·泽克特",
+        "display_name_en": "汉斯·冯·泽克特",
+        "native_dynamic_name": false,
+        "value": 0.1,
+        "value_literal": "0.1",
+        "activation_script": "has_idea = GER_Hans_von_Seeckt_carm_pau",
+        "source": {
+          "file": "common/ideas/_Ministers_ideas.txt",
+          "line": 101701,
+          "idea_line": 101701,
+          "sha256": "b05d568fc2424e834054065d4ebe717e133c2fc8315d49baf8c5ce8ca11f13e3"
+        },
+        "contribution_evidence": [
+          {
+            "key": "army_defence_factor",
+            "value_literal": "0.1",
+            "kind": "trait",
+            "trait_id": "carm_static_defence_doctrine",
+            "file": "common/country_leader/minister_traits.txt",
+            "line": 2470,
+            "sha256": "d2cb28a7fc03a20b7b98896e101aab5760378e62abcadbb1977e128c6e0cee8b"
+          }
+        ],
+        "slot_evidence": {
+          "category": "military_staff",
+          "file": "common/idea_tags/00_idea.txt",
+          "line": 48,
+          "sha256": "f5a573b75e769ffd12a403dbca559f0cf5c85cbcb23ffa594e121c07b9e7a08a"
+        },
+        "merged_component_count": 1,
+        "runtime_validated": false,
+        "key": "army_defence_factor"
+      },
+      {
+        "id": "legacy_advisor_idea:GER_Kurt_von_Schleicher_cos:army_infantry_attack_factor",
+        "source_id": "GER_Kurt_von_Schleicher_cos",
+        "source_type": "legacy_advisor_idea",
+        "source_category": "chief_of_staff",
+        "name_loc_key": "GER_Kurt_von_Schleicher_cos",
+        "name_zh": "库尔特·冯·施莱谢尔",
+        "display_name_zh": "库尔特·冯·施莱谢尔",
+        "display_name_en": "库尔特·冯·施莱谢尔",
+        "native_dynamic_name": false,
+        "value": 0.05,
+        "value_literal": "0.05",
+        "activation_script": "has_idea = GER_Kurt_von_Schleicher_cos",
+        "source": {
+          "file": "common/ideas/_Ministers_ideas.txt",
+          "line": 101505,
+          "idea_line": 101505,
+          "sha256": "b05d568fc2424e834054065d4ebe717e133c2fc8315d49baf8c5ce8ca11f13e3"
+        },
+        "contribution_evidence": [
+          {
+            "key": "army_infantry_attack_factor",
+            "value_literal": "0.05",
+            "kind": "trait",
+            "trait_id": "cos_school_of_mass_combat",
+            "file": "common/country_leader/minister_traits.txt",
+            "line": 2375,
+            "sha256": "d2cb28a7fc03a20b7b98896e101aab5760378e62abcadbb1977e128c6e0cee8b"
+          }
+        ],
+        "slot_evidence": {
+          "category": "military_staff",
+          "file": "common/idea_tags/00_idea.txt",
+          "line": 47,
+          "sha256": "f5a573b75e769ffd12a403dbca559f0cf5c85cbcb23ffa594e121c07b9e7a08a"
+        },
+        "merged_component_count": 1,
+        "runtime_validated": false,
+        "key": "army_infantry_attack_factor"
+      },
+      {
+        "id": "legacy_advisor_idea:GER_Kurt_von_Schleicher_cos:army_infantry_defence_factor",
+        "source_id": "GER_Kurt_von_Schleicher_cos",
+        "source_type": "legacy_advisor_idea",
+        "source_category": "chief_of_staff",
+        "name_loc_key": "GER_Kurt_von_Schleicher_cos",
+        "name_zh": "库尔特·冯·施莱谢尔",
+        "display_name_zh": "库尔特·冯·施莱谢尔",
+        "display_name_en": "库尔特·冯·施莱谢尔",
+        "native_dynamic_name": false,
+        "value": 0.05,
+        "value_literal": "0.05",
+        "activation_script": "has_idea = GER_Kurt_von_Schleicher_cos",
+        "source": {
+          "file": "common/ideas/_Ministers_ideas.txt",
+          "line": 101505,
+          "idea_line": 101505,
+          "sha256": "b05d568fc2424e834054065d4ebe717e133c2fc8315d49baf8c5ce8ca11f13e3"
+        },
+        "contribution_evidence": [
+          {
+            "key": "army_infantry_defence_factor",
+            "value_literal": "0.05",
+            "kind": "trait",
+            "trait_id": "cos_school_of_mass_combat",
+            "file": "common/country_leader/minister_traits.txt",
+            "line": 2376,
+            "sha256": "d2cb28a7fc03a20b7b98896e101aab5760378e62abcadbb1977e128c6e0cee8b"
+          }
+        ],
+        "slot_evidence": {
+          "category": "military_staff",
+          "file": "common/idea_tags/00_idea.txt",
+          "line": 47,
+          "sha256": "f5a573b75e769ffd12a403dbca559f0cf5c85cbcb23ffa594e121c07b9e7a08a"
+        },
+        "merged_component_count": 1,
+        "runtime_validated": false,
+        "key": "army_infantry_defence_factor"
+      },
+      {
+        "id": "legacy_advisor_idea:GER_Hans_von_Seeckt_cos_pau:army_morale_factor",
+        "source_id": "GER_Hans_von_Seeckt_cos_pau",
+        "source_type": "legacy_advisor_idea",
+        "source_category": "chief_of_staff",
+        "name_loc_key": "GER_Hans_von_Seeckt_cos_pau",
+        "name_zh": "汉斯·冯·泽克特",
+        "display_name_zh": "汉斯·冯·泽克特",
+        "display_name_en": "汉斯·冯·泽克特",
+        "native_dynamic_name": false,
+        "value": 0.1,
+        "value_literal": "0.1",
+        "activation_script": "has_idea = GER_Hans_von_Seeckt_cos_pau",
+        "source": {
+          "file": "common/ideas/_Ministers_ideas.txt",
+          "line": 101569,
+          "idea_line": 101569,
+          "sha256": "b05d568fc2424e834054065d4ebe717e133c2fc8315d49baf8c5ce8ca11f13e3"
+        },
+        "contribution_evidence": [
+          {
+            "key": "army_morale_factor",
+            "value_literal": "0.1",
+            "kind": "trait",
+            "trait_id": "cos_school_of_psychology",
+            "file": "common/country_leader/minister_traits.txt",
+            "line": 2395,
+            "sha256": "d2cb28a7fc03a20b7b98896e101aab5760378e62abcadbb1977e128c6e0cee8b"
+          }
+        ],
+        "slot_evidence": {
+          "category": "military_staff",
+          "file": "common/idea_tags/00_idea.txt",
+          "line": 47,
+          "sha256": "f5a573b75e769ffd12a403dbca559f0cf5c85cbcb23ffa594e121c07b9e7a08a"
+        },
+        "merged_component_count": 1,
+        "runtime_validated": false,
+        "key": "army_morale_factor"
+      }
+    ],
+    "multiple_component_samples": [
+      {
+        "id": "legacy_advisor_idea:CHI_Lin_Biao_2_carm:experience_gain_army",
+        "source_id": "CHI_Lin_Biao_2_carm",
+        "source_type": "legacy_advisor_idea",
+        "source_category": "chief_of_army",
+        "name_loc_key": "CHI_Lin_Biao_carm",
+        "name_zh": "林彪",
+        "display_name_zh": "林彪",
+        "display_name_en": "林彪",
+        "native_dynamic_name": false,
+        "value": 0.21,
+        "value_literal": "0.21",
+        "activation_script": "has_idea = CHI_Lin_Biao_2_carm",
+        "source": {
+          "file": "common/ideas/_Ministers_ideas.txt",
+          "line": 59193,
+          "idea_line": 59193,
+          "sha256": "b05d568fc2424e834054065d4ebe717e133c2fc8315d49baf8c5ce8ca11f13e3"
+        },
+        "contribution_evidence": [
+          {
+            "key": "experience_gain_army",
+            "value_literal": "0.09",
+            "kind": "trait",
+            "trait_id": "army_infantry_2",
+            "file": "common/country_leader/military_minister_traits.txt",
+            "line": 409,
+            "sha256": "b22cb44e165afdd67131762f99dcc84f99e90df97ca8c79fe3565558cddf4411"
+          },
+          {
+            "key": "experience_gain_army",
+            "value_literal": "0.12",
+            "kind": "trait",
+            "trait_id": "army_chief_organizational_3",
+            "file": "common/country_leader/military_minister_traits.txt",
+            "line": 163,
+            "sha256": "b22cb44e165afdd67131762f99dcc84f99e90df97ca8c79fe3565558cddf4411"
+          }
+        ],
+        "slot_evidence": {
+          "category": "military_staff",
+          "file": "common/idea_tags/00_idea.txt",
+          "line": 48,
+          "sha256": "f5a573b75e769ffd12a403dbca559f0cf5c85cbcb23ffa594e121c07b9e7a08a"
+        },
+        "merged_component_count": 2,
+        "runtime_validated": false,
+        "key": "experience_gain_army"
+      },
+      {
+        "id": "legacy_advisor_idea:LEC_cheng_fangwu_eco_tot:industrial_capacity_factory",
+        "source_id": "LEC_cheng_fangwu_eco_tot",
+        "source_type": "legacy_advisor_idea",
+        "source_category": "person_of_influence",
+        "name_loc_key": "LEC_cheng_fangwu_eco_tot",
+        "name_zh": "成仿吾",
+        "display_name_zh": "成仿吾",
+        "display_name_en": "成仿吾",
+        "native_dynamic_name": false,
+        "value": 0.05,
+        "value_literal": "0.05",
+        "activation_script": "has_idea = LEC_cheng_fangwu_eco_tot",
+        "source": {
+          "file": "common/ideas/RD_Lu_xun_Ministers.txt",
+          "line": 542,
+          "idea_line": 542,
+          "sha256": "eb44c9a4657e60572f65b5c5d7fd1a5cbb679549473295ad5a6031ecbfd536eb"
+        },
+        "contribution_evidence": [
+          {
+            "key": "industrial_capacity_factory",
+            "value_literal": "0.08",
+            "kind": "trait",
+            "trait_id": "eco_socialist_industrializer",
+            "file": "common/country_leader/minister_traits.txt",
+            "line": 960,
+            "sha256": "d2cb28a7fc03a20b7b98896e101aab5760378e62abcadbb1977e128c6e0cee8b"
+          },
+          {
+            "key": "industrial_capacity_factory",
+            "value_literal": "-0.03",
+            "kind": "trait",
+            "trait_id": "eco_planned_economy_proponent",
+            "file": "common/country_leader/minister_traits.txt",
+            "line": 1109,
+            "sha256": "d2cb28a7fc03a20b7b98896e101aab5760378e62abcadbb1977e128c6e0cee8b"
+          }
+        ],
+        "slot_evidence": {
+          "category": "minister",
+          "file": "common/idea_tags/00_idea.txt",
+          "line": 39,
+          "sha256": "f5a573b75e769ffd12a403dbca559f0cf5c85cbcb23ffa594e121c07b9e7a08a"
+        },
+        "merged_component_count": 2,
+        "runtime_validated": false,
+        "key": "industrial_capacity_factory"
+      },
+      {
+        "id": "legacy_advisor_idea:LEC_sun_bingwen_eco_tot:industrial_capacity_factory",
+        "source_id": "LEC_sun_bingwen_eco_tot",
+        "source_type": "legacy_advisor_idea",
+        "source_category": "person_of_influence",
+        "name_loc_key": "LEC_sun_bingwen_eco_tot",
+        "name_zh": "孙炳文",
+        "display_name_zh": "孙炳文",
+        "display_name_en": "孙炳文",
+        "native_dynamic_name": false,
+        "value": 0.05,
+        "value_literal": "0.05",
+        "activation_script": "has_idea = LEC_sun_bingwen_eco_tot",
+        "source": {
+          "file": "common/ideas/RD_Lu_xun_Ministers.txt",
+          "line": 521,
+          "idea_line": 521,
+          "sha256": "eb44c9a4657e60572f65b5c5d7fd1a5cbb679549473295ad5a6031ecbfd536eb"
+        },
+        "contribution_evidence": [
+          {
+            "key": "industrial_capacity_factory",
+            "value_literal": "0.08",
+            "kind": "trait",
+            "trait_id": "eco_socialist_industrializer",
+            "file": "common/country_leader/minister_traits.txt",
+            "line": 960,
+            "sha256": "d2cb28a7fc03a20b7b98896e101aab5760378e62abcadbb1977e128c6e0cee8b"
+          },
+          {
+            "key": "industrial_capacity_factory",
+            "value_literal": "-0.03",
+            "kind": "trait",
+            "trait_id": "eco_planned_economy_proponent",
+            "file": "common/country_leader/minister_traits.txt",
+            "line": 1109,
+            "sha256": "d2cb28a7fc03a20b7b98896e101aab5760378e62abcadbb1977e128c6e0cee8b"
+          }
+        ],
+        "slot_evidence": {
+          "category": "minister",
+          "file": "common/idea_tags/00_idea.txt",
+          "line": 39,
+          "sha256": "f5a573b75e769ffd12a403dbca559f0cf5c85cbcb23ffa594e121c07b9e7a08a"
+        },
+        "merged_component_count": 2,
+        "runtime_validated": false,
+        "key": "industrial_capacity_factory"
+      },
+      {
+        "id": "legacy_advisor_idea:USA_Henry_Ford_eco_pau_1:industrial_capacity_factory",
+        "source_id": "USA_Henry_Ford_eco_pau_1",
+        "source_type": "legacy_advisor_idea",
+        "source_category": "person_of_influence",
+        "name_loc_key": "USA_Henry_Ford_eco_pau_1",
+        "name_zh": "亨利·福特",
+        "display_name_zh": "亨利·福特",
+        "display_name_en": "亨利·福特",
+        "native_dynamic_name": false,
+        "value": 0.12,
+        "value_literal": "0.12",
+        "activation_script": "has_idea = USA_Henry_Ford_eco_pau_1",
+        "source": {
+          "file": "common/ideas/USA_Ministers.txt",
+          "line": 3096,
+          "idea_line": 3096,
+          "sha256": "7cb4be4b73cb76836e2ce0b198eb164d6bea8be1b933f54065a1b0e493ef8e61"
+        },
+        "contribution_evidence": [
+          {
+            "key": "industrial_capacity_factory",
+            "value_literal": "0.1",
+            "kind": "trait",
+            "trait_id": "eco_father_of_the_assembly_line",
+            "file": "common/country_leader/minister_traits.txt",
+            "line": 1814,
+            "sha256": "d2cb28a7fc03a20b7b98896e101aab5760378e62abcadbb1977e128c6e0cee8b"
+          },
+          {
+            "key": "industrial_capacity_factory",
+            "value_literal": "0.02",
+            "kind": "trait",
+            "trait_id": "eco_industrialiser",
+            "file": "common/country_leader/minister_traits.txt",
+            "line": 1055,
+            "sha256": "d2cb28a7fc03a20b7b98896e101aab5760378e62abcadbb1977e128c6e0cee8b"
+          }
+        ],
+        "slot_evidence": {
+          "category": "minister",
+          "file": "common/idea_tags/00_idea.txt",
+          "line": 39,
+          "sha256": "f5a573b75e769ffd12a403dbca559f0cf5c85cbcb23ffa594e121c07b9e7a08a"
+        },
+        "merged_component_count": 2,
+        "runtime_validated": false,
+        "key": "industrial_capacity_factory"
+      },
+      {
+        "id": "legacy_advisor_idea:AUS_kurt_schuschnigg_sec_pau:political_power_gain",
+        "source_id": "AUS_kurt_schuschnigg_sec_pau",
+        "source_type": "legacy_advisor_idea",
+        "source_category": "person_of_influence",
+        "name_loc_key": "AUS_kurt_schuschnigg_sec_pau",
+        "name_zh": "库尔特·舒施尼格",
+        "display_name_zh": "库尔特·舒施尼格",
+        "display_name_en": "库尔特·舒施尼格",
+        "native_dynamic_name": false,
+        "value": 0.06,
+        "value_literal": "0.06",
+        "activation_script": "has_idea = AUS_kurt_schuschnigg_sec_pau",
+        "source": {
+          "file": "common/ideas/KX_Ministers.txt",
+          "line": 6079,
+          "idea_line": 6079,
+          "sha256": "aa54159379a652c3a99b2e861533ee49d65d25501cec9cb81e15082aeb27f151"
+        },
+        "contribution_evidence": [
+          {
+            "key": "political_power_gain",
+            "value_literal": "-0.04",
+            "kind": "trait",
+            "trait_id": "sec_secret_police_chief",
+            "file": "common/country_leader/minister_traits.txt",
+            "line": 1615,
+            "sha256": "d2cb28a7fc03a20b7b98896e101aab5760378e62abcadbb1977e128c6e0cee8b"
+          },
+          {
+            "key": "political_power_gain",
+            "value_literal": "0.10",
+            "kind": "trait",
+            "trait_id": "int_political_specialist",
+            "file": "common/country_leader/minister_traits.txt",
+            "line": 1674,
+            "sha256": "d2cb28a7fc03a20b7b98896e101aab5760378e62abcadbb1977e128c6e0cee8b"
+          }
+        ],
+        "slot_evidence": {
+          "category": "minister",
+          "file": "common/idea_tags/00_idea.txt",
+          "line": 39,
+          "sha256": "f5a573b75e769ffd12a403dbca559f0cf5c85cbcb23ffa594e121c07b9e7a08a"
+        },
+        "merged_component_count": 2,
+        "runtime_validated": false,
+        "key": "political_power_gain"
+      },
+      {
+        "id": "legacy_advisor_idea:WAB_William_Saulis_sec_npo:political_power_gain",
+        "source_id": "WAB_William_Saulis_sec_npo",
+        "source_type": "legacy_advisor_idea",
+        "source_category": "person_of_influence",
+        "name_loc_key": "WAB_William_Saulis_sec_npo",
+        "name_zh": "威廉·索利斯",
+        "display_name_zh": "威廉·索利斯",
+        "display_name_en": "威廉·索利斯",
+        "native_dynamic_name": false,
+        "value": 0.06,
+        "value_literal": "0.06",
+        "activation_script": "has_idea = WAB_William_Saulis_sec_npo",
+        "source": {
+          "file": "common/ideas/KX_Ministers.txt",
+          "line": 6120,
+          "idea_line": 6120,
+          "sha256": "aa54159379a652c3a99b2e861533ee49d65d25501cec9cb81e15082aeb27f151"
+        },
+        "contribution_evidence": [
+          {
+            "key": "political_power_gain",
+            "value_literal": "-0.04",
+            "kind": "trait",
+            "trait_id": "sec_secret_police_chief",
+            "file": "common/country_leader/minister_traits.txt",
+            "line": 1615,
+            "sha256": "d2cb28a7fc03a20b7b98896e101aab5760378e62abcadbb1977e128c6e0cee8b"
+          },
+          {
+            "key": "political_power_gain",
+            "value_literal": "0.10",
+            "kind": "trait",
+            "trait_id": "int_political_specialist",
+            "file": "common/country_leader/minister_traits.txt",
+            "line": 1674,
+            "sha256": "d2cb28a7fc03a20b7b98896e101aab5760378e62abcadbb1977e128c6e0cee8b"
+          }
+        ],
+        "slot_evidence": {
+          "category": "minister",
+          "file": "common/idea_tags/00_idea.txt",
+          "line": 39,
+          "sha256": "f5a573b75e769ffd12a403dbca559f0cf5c85cbcb23ffa594e121c07b9e7a08a"
+        },
+        "merged_component_count": 2,
+        "runtime_validated": false,
+        "key": "political_power_gain"
+      },
+      {
+        "id": "legacy_advisor_idea:LEC_cheng_fangwu_eco_tot:production_speed_buildings_factor",
+        "source_id": "LEC_cheng_fangwu_eco_tot",
+        "source_type": "legacy_advisor_idea",
+        "source_category": "person_of_influence",
+        "name_loc_key": "LEC_cheng_fangwu_eco_tot",
+        "name_zh": "成仿吾",
+        "display_name_zh": "成仿吾",
+        "display_name_en": "成仿吾",
+        "native_dynamic_name": false,
+        "value": 0.13,
+        "value_literal": "0.13",
+        "activation_script": "has_idea = LEC_cheng_fangwu_eco_tot",
+        "source": {
+          "file": "common/ideas/RD_Lu_xun_Ministers.txt",
+          "line": 542,
+          "idea_line": 542,
+          "sha256": "eb44c9a4657e60572f65b5c5d7fd1a5cbb679549473295ad5a6031ecbfd536eb"
+        },
+        "contribution_evidence": [
+          {
+            "key": "production_speed_buildings_factor",
+            "value_literal": "0.08",
+            "kind": "trait",
+            "trait_id": "eco_socialist_industrializer",
+            "file": "common/country_leader/minister_traits.txt",
+            "line": 961,
+            "sha256": "d2cb28a7fc03a20b7b98896e101aab5760378e62abcadbb1977e128c6e0cee8b"
+          },
+          {
+            "key": "production_speed_buildings_factor",
+            "value_literal": "0.05",
+            "kind": "trait",
+            "trait_id": "eco_planned_economy_proponent",
+            "file": "common/country_leader/minister_traits.txt",
+            "line": 1110,
+            "sha256": "d2cb28a7fc03a20b7b98896e101aab5760378e62abcadbb1977e128c6e0cee8b"
+          }
+        ],
+        "slot_evidence": {
+          "category": "minister",
+          "file": "common/idea_tags/00_idea.txt",
+          "line": 39,
+          "sha256": "f5a573b75e769ffd12a403dbca559f0cf5c85cbcb23ffa594e121c07b9e7a08a"
+        },
+        "merged_component_count": 2,
+        "runtime_validated": false,
+        "key": "production_speed_buildings_factor"
+      },
+      {
+        "id": "legacy_advisor_idea:LEC_sun_bingwen_eco_tot:production_speed_buildings_factor",
+        "source_id": "LEC_sun_bingwen_eco_tot",
+        "source_type": "legacy_advisor_idea",
+        "source_category": "person_of_influence",
+        "name_loc_key": "LEC_sun_bingwen_eco_tot",
+        "name_zh": "孙炳文",
+        "display_name_zh": "孙炳文",
+        "display_name_en": "孙炳文",
+        "native_dynamic_name": false,
+        "value": 0.13,
+        "value_literal": "0.13",
+        "activation_script": "has_idea = LEC_sun_bingwen_eco_tot",
+        "source": {
+          "file": "common/ideas/RD_Lu_xun_Ministers.txt",
+          "line": 521,
+          "idea_line": 521,
+          "sha256": "eb44c9a4657e60572f65b5c5d7fd1a5cbb679549473295ad5a6031ecbfd536eb"
+        },
+        "contribution_evidence": [
+          {
+            "key": "production_speed_buildings_factor",
+            "value_literal": "0.08",
+            "kind": "trait",
+            "trait_id": "eco_socialist_industrializer",
+            "file": "common/country_leader/minister_traits.txt",
+            "line": 961,
+            "sha256": "d2cb28a7fc03a20b7b98896e101aab5760378e62abcadbb1977e128c6e0cee8b"
+          },
+          {
+            "key": "production_speed_buildings_factor",
+            "value_literal": "0.05",
+            "kind": "trait",
+            "trait_id": "eco_planned_economy_proponent",
+            "file": "common/country_leader/minister_traits.txt",
+            "line": 1110,
+            "sha256": "d2cb28a7fc03a20b7b98896e101aab5760378e62abcadbb1977e128c6e0cee8b"
+          }
+        ],
+        "slot_evidence": {
+          "category": "minister",
+          "file": "common/idea_tags/00_idea.txt",
+          "line": 39,
+          "sha256": "f5a573b75e769ffd12a403dbca559f0cf5c85cbcb23ffa594e121c07b9e7a08a"
+        },
+        "merged_component_count": 2,
+        "runtime_validated": false,
+        "key": "production_speed_buildings_factor"
+      }
+    ],
+    "excluded_samples": [
+      {
+        "source_id": "GAL_Tomasz_Dabal_hog_rso",
+        "source_file": "common/ideas/!_KX_gal_legacy_ministers.txt",
+        "source_line": 39,
+        "category": "head_of_government",
+        "reason": "duplicate_or_unverifiable_idea"
+      },
+      {
+        "source_id": "GAL_Ignacy_Daszynski_hog_sde",
+        "source_file": "common/ideas/!_KX_gal_legacy_ministers.txt",
+        "source_line": 58,
+        "category": "head_of_government",
+        "reason": "duplicate_or_unverifiable_idea"
+      },
+      {
+        "source_id": "GAL_Kazimierz_Puzak_hog_sde",
+        "source_file": "common/ideas/!_KX_gal_legacy_ministers.txt",
+        "source_line": 77,
+        "category": "head_of_government",
+        "reason": "duplicate_or_unverifiable_idea"
+      },
+      {
+        "source_id": "GAL_Jakub_Bojko_hog_sli",
+        "source_file": "common/ideas/!_KX_gal_legacy_ministers.txt",
+        "source_line": 96,
+        "category": "head_of_government",
+        "reason": "duplicate_or_unverifiable_idea"
+      },
+      {
+        "source_id": "GAL_Adam_Heydel_hog_mli",
+        "source_file": "common/ideas/!_KX_gal_legacy_ministers.txt",
+        "source_line": 115,
+        "category": "head_of_government",
+        "reason": "duplicate_or_unverifiable_idea"
+      },
+      {
+        "source_id": "GAL_Hieronim_Tarnowski_hog_sco",
+        "source_file": "common/ideas/!_KX_gal_legacy_ministers.txt",
+        "source_line": 134,
+        "category": "head_of_government",
+        "reason": "duplicate_or_unverifiable_idea"
+      },
+      {
+        "source_id": "GAL_Andrzej_Lubomirski_hog_pau",
+        "source_file": "common/ideas/!_KX_gal_legacy_ministers.txt",
+        "source_line": 153,
+        "category": "head_of_government",
+        "reason": "duplicate_or_unverifiable_idea"
+      },
+      {
+        "source_id": "GAL_Andrzej_Huszno_for_rso",
+        "source_file": "common/ideas/!_KX_gal_legacy_ministers.txt",
+        "source_line": 212,
+        "category": "person_of_influence",
+        "reason": "duplicate_or_unverifiable_idea"
+      },
+      {
+        "source_id": "GAL_Herman_Lieberman_for_sde",
+        "source_file": "common/ideas/!_KX_gal_legacy_ministers.txt",
+        "source_line": 231,
+        "category": "person_of_influence",
+        "reason": "duplicate_or_unverifiable_idea"
+      },
+      {
+        "source_id": "GAL_Adam_Krezel_for_sli",
+        "source_file": "common/ideas/!_KX_gal_legacy_ministers.txt",
+        "source_line": 250,
+        "category": "person_of_influence",
+        "reason": "duplicate_or_unverifiable_idea"
+      },
+      {
+        "source_id": "GAL_Maksymilian_Fingerchut_for_mli",
+        "source_file": "common/ideas/!_KX_gal_legacy_ministers.txt",
+        "source_line": 269,
+        "category": "person_of_influence",
+        "reason": "duplicate_or_unverifiable_idea"
+      },
+      {
+        "source_id": "GAL_Jan_Hupka_for_sco",
+        "source_file": "common/ideas/!_KX_gal_legacy_ministers.txt",
+        "source_line": 288,
+        "category": "person_of_influence",
+        "reason": "duplicate_or_unverifiable_idea"
+      },
+      {
+        "source_id": "GAL_Roman_Longchamps_Berier_for_pau",
+        "source_file": "common/ideas/!_KX_gal_legacy_ministers.txt",
+        "source_line": 307,
+        "category": "person_of_influence",
+        "reason": "duplicate_or_unverifiable_idea"
+      },
+      {
+        "source_id": "GAL_Franciszek_Niepokolczycki_eco_rso",
+        "source_file": "common/ideas/!_KX_gal_legacy_ministers.txt",
+        "source_line": 346,
+        "category": "person_of_influence",
+        "reason": "conditional_nested_or_unknown_trait"
+      },
+      {
+        "source_id": "GAL_Franciszek_Krempa_eco_rso",
+        "source_file": "common/ideas/!_KX_gal_legacy_ministers.txt",
+        "source_line": 364,
+        "category": "person_of_influence",
+        "reason": "duplicate_or_unverifiable_idea"
+      },
+      {
+        "source_id": "GAL_Jedrzej_Moraczewski_eco_sde",
+        "source_file": "common/ideas/!_KX_gal_legacy_ministers.txt",
+        "source_line": 383,
+        "category": "person_of_influence",
+        "reason": "duplicate_or_unverifiable_idea"
+      },
+      {
+        "source_id": "GAL_Andrzej_Kedzior_eco_sli",
+        "source_file": "common/ideas/!_KX_gal_legacy_ministers.txt",
+        "source_line": 402,
+        "category": "person_of_influence",
+        "reason": "duplicate_or_unverifiable_idea"
+      },
+      {
+        "source_id": "GAL_Ferdynand_Zweig_eco_mli",
+        "source_file": "common/ideas/!_KX_gal_legacy_ministers.txt",
+        "source_line": 421,
+        "category": "person_of_influence",
+        "reason": "duplicate_or_unverifiable_idea"
+      },
+      {
+        "source_id": "GAL_Wladyslaw_Leopold_Jaworski_eco_sco",
+        "source_file": "common/ideas/!_KX_gal_legacy_ministers.txt",
+        "source_line": 440,
+        "category": "person_of_influence",
+        "reason": "duplicate_or_unverifiable_idea"
+      },
+      {
+        "source_id": "GAL_Jan_Nepomucen_Potocki_eco_pau",
+        "source_file": "common/ideas/!_KX_gal_legacy_ministers.txt",
+        "source_line": 459,
+        "category": "person_of_influence",
+        "reason": "duplicate_or_unverifiable_idea"
+      },
+      {
+        "source_id": "GAL_Antoni_Kurowski_sec_rso",
+        "source_file": "common/ideas/!_KX_gal_legacy_ministers.txt",
+        "source_line": 516,
+        "category": "person_of_influence",
+        "reason": "duplicate_or_unverifiable_idea"
+      },
+      {
+        "source_id": "GAL_Tadeusz_Reger_sec_sde",
+        "source_file": "common/ideas/!_KX_gal_legacy_ministers.txt",
+        "source_line": 535,
+        "category": "person_of_influence",
+        "reason": "duplicate_or_unverifiable_idea"
+      },
+      {
+        "source_id": "GAL_Wladyslaw_Kiernik_sec_sli",
+        "source_file": "common/ideas/!_KX_gal_legacy_ministers.txt",
+        "source_line": 554,
+        "category": "person_of_influence",
+        "reason": "duplicate_or_unverifiable_idea"
+      },
+      {
+        "source_id": "GAL_Natan_Loewenstein_sec_mli",
+        "source_file": "common/ideas/!_KX_gal_legacy_ministers.txt",
+        "source_line": 573,
+        "category": "person_of_influence",
+        "reason": "duplicate_or_unverifiable_idea"
+      },
+      {
+        "source_id": "GAL_Aleksander_Skrzynski_sec_sco",
+        "source_file": "common/ideas/!_KX_gal_legacy_ministers.txt",
+        "source_line": 592,
+        "category": "person_of_influence",
+        "reason": "duplicate_or_unverifiable_idea"
+      }
+    ]
+  }
+}

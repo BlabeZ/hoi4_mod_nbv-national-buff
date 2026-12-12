@@ -1,0 +1,167 @@
+[
+  {
+    "character": "POL_walery_slawek",
+    "trait": "left_sanationist_minister",
+    "file": "common/scripted_effects/POL_scripted_effects.txt",
+    "old_line": 202,
+    "new_lines": [
+      202
+    ],
+    "effect": "add_country_leader_role",
+    "sha256": "55fc2b345a04076852bdfbdddd76b8ad857c1bebbfde554ce1ebe62a50d2edd3"
+  },
+  {
+    "character": "AUS_ernst_rudiger_starhemberg",
+    "trait": "AUS_prince_of_starhemberg",
+    "file": "common/national_focus/austria.txt",
+    "old_line": 5220,
+    "new_lines": [
+      5214
+    ],
+    "effect": "add_country_leader_trait",
+    "sha256": "24f34ffe7d04dcf7296be4573bddc3d89b6e5a752ff808571db09f5d61b6d218"
+  },
+  {
+    "character": "GER_walter_ulbricht",
+    "trait": "GER_inflexible_communist_organizer",
+    "file": "common/national_focus/germany.txt",
+    "old_line": 22642,
+    "new_lines": [
+      22749
+    ],
+    "effect": "add_country_leader_role",
+    "sha256": "9af1162d244966337030a490ac65333efa7dad8c963687309c5795349bd9a827"
+  },
+  {
+    "character": "POL_edward_rydzsmigly",
+    "trait": "sanation_militarist",
+    "file": "common/national_focus/poland.txt",
+    "old_line": 2735,
+    "new_lines": [
+      2735
+    ],
+    "effect": "add_country_leader_role",
+    "sha256": "57b2f16d5ca3821b47e859c3fac377ff759c34a52212bc8dc142d1a8f4af292a"
+  },
+  {
+    "character": "SWE_king_gustaf_v",
+    "trait": "SWE_ardent_conservative",
+    "file": "common/national_focus/sweden.txt",
+    "old_line": 8241,
+    "new_lines": [
+      8274
+    ],
+    "effect": "add_country_leader_role",
+    "sha256": "734cdcfcd54cf57e9421efc0ecace3ebb9ce98b4f025da753fe76c435f3fc5c5"
+  },
+  {
+    "character": "SWE_birger_furugard",
+    "trait": "national_socialist_veterinarian",
+    "file": "events/AAT_Sweden.txt",
+    "old_line": 7016,
+    "new_lines": [
+      7016
+    ],
+    "effect": "add_country_leader_role",
+    "sha256": "8fad5c10d147afab27eb42c78f3261c804cd6149f1c81927418ab0bbe3b8bf29"
+  },
+  {
+    "character": "SWE_karl_kilbom",
+    "trait": "anti_soviet_socialist",
+    "file": "events/AAT_Sweden.txt",
+    "old_line": 8234,
+    "new_lines": [
+      8234
+    ],
+    "effect": "add_country_leader_role",
+    "sha256": "8fad5c10d147afab27eb42c78f3261c804cd6149f1c81927418ab0bbe3b8bf29"
+  },
+  {
+    "character": "IRQ_abd_al_ilah",
+    "trait": "IRQ_hashemite_regent",
+    "file": "events/GOE_Iraq.txt",
+    "old_line": 1806,
+    "new_lines": [
+      1806
+    ],
+    "effect": "add_country_leader_role",
+    "sha256": "790c05b40eae48acc0acb19a593857a289ef3b1139385158552ff00135295764"
+  },
+  {
+    "character": "RAJ_GOE_muhammad_ali_jinnah",
+    "trait": "all_india_muslim_league_leader",
+    "file": "events/GOE_Raj.txt",
+    "old_line": 4030,
+    "new_lines": [
+      4242
+    ],
+    "effect": "add_country_leader_role",
+    "sha256": "817be44bcbcee218e4099cdfa0a3efd1b2497087eaf1d40617823d1120c87099"
+  },
+  {
+    "character": "JAP_yamakawa_kikue",
+    "trait": "ARG_feminist_revolutionary",
+    "file": "events/SEA_Japan.txt",
+    "old_line": 11610,
+    "new_lines": [
+      11709
+    ],
+    "effect": "add_country_leader_role",
+    "sha256": "453373afa51d39dfc8e6deeadf4c3d1a59af2c644da02929cebf35582eed67af"
+  },
+  {
+    "character": "BRA_anisio_teixeira",
+    "trait": "BRA_education_pioneer",
+    "file": "events/TOA_Brazil.txt",
+    "old_line": 3421,
+    "new_lines": [
+      3419
+    ],
+    "effect": "add_country_leader_role",
+    "sha256": "5aafcd9332f991145c27777b602743891d4f30c31080db69ef777eef8dea900b"
+  },
+  {
+    "character": "BRA_armando_de_sales_oliveira",
+    "trait": "BRA_democratic_engineer",
+    "file": "events/TOA_Brazil.txt",
+    "old_line": 3451,
+    "new_lines": [
+      3449
+    ],
+    "effect": "add_country_leader_role",
+    "sha256": "5aafcd9332f991145c27777b602743891d4f30c31080db69ef777eef8dea900b"
+  },
+  {
+    "character": "BRA_minervino_de_oliveira",
+    "trait": "ICE_trade_unionist",
+    "file": "events/TOA_Brazil.txt",
+    "old_line": 3486,
+    "new_lines": [
+      3484
+    ],
+    "effect": "add_country_leader_role",
+    "sha256": "5aafcd9332f991145c27777b602743891d4f30c31080db69ef777eef8dea900b"
+  },
+  {
+    "character": "BRA_lindolfo_collor",
+    "trait": "BRA_anti_authoritarian",
+    "file": "events/TOA_Brazil.txt",
+    "old_line": 3514,
+    "new_lines": [
+      3512
+    ],
+    "effect": "add_country_leader_role",
+    "sha256": "5aafcd9332f991145c27777b602743891d4f30c31080db69ef777eef8dea900b"
+  },
+  {
+    "character": "MAN_pujie",
+    "trait": "JAP_militarist",
+    "file": "events/TSR_Manchukuo.txt",
+    "old_line": 72,
+    "new_lines": [
+      72
+    ],
+    "effect": "add_country_leader_role",
+    "sha256": "0f0381a76b5514595f1d466d6d2e1c5735d217193010e671e989f81765b30e71"
+  }
+]

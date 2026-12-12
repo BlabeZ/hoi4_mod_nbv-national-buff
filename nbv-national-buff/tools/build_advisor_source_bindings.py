@@ -37,22 +37,26 @@ SAFE_SCOPE_WRAPPERS = {"if", "else_if", "else", "hidden_effect", "effect", "imme
 # Reviewed vanilla effects that can give an advisor's trait to another role of
 # the SAME character. has_trait does not select an advisor slot, so retaining the
 # trait in that leader role could otherwise mask its removal from the advisor.
+# Re-audited against installed 1.20.2.0. The Romanian and German effects
+# moved lines but retain their character scope and country-leader trait.
 # Every evidence entry is revalidated against the AST and content fingerprint.
 VERIFIED_NON_ADVISOR_TRAITS = (
+    ("SIA_rambai_barni", "SIA_queen_consort", "events/TAOG_Siam.txt", 1348, "add_country_leader_role"),
+    ("ROM_lucretiu_patrascanu", "GER_pragmatic_socialist", "events/TTBE_Romania.txt", 4735, "add_country_leader_role"),
     ("POL_walery_slawek", "left_sanationist_minister", "common/scripted_effects/POL_scripted_effects.txt", 202, "add_country_leader_role"),
-    ("AUS_ernst_rudiger_starhemberg", "AUS_prince_of_starhemberg", "common/national_focus/austria.txt", 5220, "add_country_leader_trait"),
-    ("GER_walter_ulbricht", "GER_inflexible_communist_organizer", "common/national_focus/germany.txt", 22642, "add_country_leader_role"),
+    ("AUS_ernst_rudiger_starhemberg", "AUS_prince_of_starhemberg", "common/national_focus/austria.txt", 5216, "add_country_leader_trait"),
+    ("GER_walter_ulbricht", "GER_inflexible_communist_organizer", "common/national_focus/germany.txt", 22886, "add_country_leader_role"),
     ("POL_edward_rydzsmigly", "sanation_militarist", "common/national_focus/poland.txt", 2735, "add_country_leader_role"),
-    ("SWE_king_gustaf_v", "SWE_ardent_conservative", "common/national_focus/sweden.txt", 8241, "add_country_leader_role"),
+    ("SWE_king_gustaf_v", "SWE_ardent_conservative", "common/national_focus/sweden.txt", 8277, "add_country_leader_role"),
     ("SWE_birger_furugard", "national_socialist_veterinarian", "events/AAT_Sweden.txt", 7016, "add_country_leader_role"),
     ("SWE_karl_kilbom", "anti_soviet_socialist", "events/AAT_Sweden.txt", 8234, "add_country_leader_role"),
     ("IRQ_abd_al_ilah", "IRQ_hashemite_regent", "events/GOE_Iraq.txt", 1806, "add_country_leader_role"),
-    ("RAJ_GOE_muhammad_ali_jinnah", "all_india_muslim_league_leader", "events/GOE_Raj.txt", 4030, "add_country_leader_role"),
-    ("JAP_yamakawa_kikue", "ARG_feminist_revolutionary", "events/SEA_Japan.txt", 11610, "add_country_leader_role"),
-    ("BRA_anisio_teixeira", "BRA_education_pioneer", "events/TOA_Brazil.txt", 3421, "add_country_leader_role"),
-    ("BRA_armando_de_sales_oliveira", "BRA_democratic_engineer", "events/TOA_Brazil.txt", 3451, "add_country_leader_role"),
-    ("BRA_minervino_de_oliveira", "ICE_trade_unionist", "events/TOA_Brazil.txt", 3486, "add_country_leader_role"),
-    ("BRA_lindolfo_collor", "BRA_anti_authoritarian", "events/TOA_Brazil.txt", 3514, "add_country_leader_role"),
+    ("RAJ_GOE_muhammad_ali_jinnah", "all_india_muslim_league_leader", "events/GOE_Raj.txt", 4242, "add_country_leader_role"),
+    ("JAP_yamakawa_kikue", "ARG_feminist_revolutionary", "events/SEA_Japan.txt", 11711, "add_country_leader_role"),
+    ("BRA_anisio_teixeira", "BRA_education_pioneer", "events/TOA_Brazil.txt", 3419, "add_country_leader_role"),
+    ("BRA_armando_de_sales_oliveira", "BRA_democratic_engineer", "events/TOA_Brazil.txt", 3449, "add_country_leader_role"),
+    ("BRA_minervino_de_oliveira", "ICE_trade_unionist", "events/TOA_Brazil.txt", 3484, "add_country_leader_role"),
+    ("BRA_lindolfo_collor", "BRA_anti_authoritarian", "events/TOA_Brazil.txt", 3512, "add_country_leader_role"),
     ("MAN_pujie", "JAP_militarist", "events/TSR_Manchukuo.txt", 72, "add_country_leader_role"),
 )
 
@@ -75,7 +79,7 @@ def bare_traits(entries):
             for item in field.value if item.key is None and isinstance(item.value, str)}
 
 
-def build(game, index_path):
+def build(game, index_path, *, vanilla_evidence=True):
     index = json.loads(index_path.read_text(encoding="utf-8"))
     selected = {row["key"] for row in index["records"]}
     registry_path = ROOT.parent / "hoi4-modding-guide/vanilla-modifier-catalog/data/catalog.json"
@@ -150,7 +154,7 @@ def build(game, index_path):
 
     verified_cross_role = {}
     evidence_trees = {}
-    for char_id, trait_id, file, line, effect in VERIFIED_NON_ADVISOR_TRAITS:
+    for char_id, trait_id, file, line, effect in (VERIFIED_NON_ADVISOR_TRAITS if vanilla_evidence else ()):
         if file not in evidence_trees:
             _, evidence_trees[file] = read(game / file)
         matches = []
@@ -184,13 +188,32 @@ def build(game, index_path):
     # role/trait combinations; runtime checks determine whether they are present.
     # Dynamic character targets and uncertain implicit scopes are not guessed.
     trait_additions = []
+    possible_cross_role_traits = set()
+    uncertain_cross_role_script = False
     for folder in ("common/scripted_effects", "common/national_focus", "common/decisions",
                    "common/on_actions", "events", "history/countries"):
         for path in sorted((game / folder).rglob("*.txt")):
             text = path.read_text(encoding="utf-8-sig")
-            if "add_advisor_role" not in text and "add_trait" not in text:
+            # has_country_leader is only a predicate. A malformed decisions
+            # file containing it cannot make every advisor trait ambiguous.
+            leader_effects = bool(re.search(r'(?<![A-Za-z0-9_])(?:add_country_leader_trait|country_leader)\s*=', text))
+            if ("add_advisor_role" not in text and "add_trait" not in text
+                    and (vanilla_evidence or not leader_effects)):
                 continue
             rel, tree = read(path)
+            if not vanilla_evidence and leader_effects:
+                from validate_mod import walk
+                if not tree:
+                    uncertain_cross_role_script = True
+                for node in walk(tree):
+                    if node.key == "add_country_leader_trait":
+                        trait = node.value if isinstance(node.value, str) else scalar(node.value, "trait")
+                        if trait and TOKEN.fullmatch(trait):
+                            possible_cross_role_traits.add(trait)
+                        else:
+                            uncertain_cross_role_script = True
+                    elif node.key == "country_leader" and isinstance(node.value, list):
+                        possible_cross_role_traits.update(bare_traits(node.value))
 
             def visit(entries, char_scope=None):
                 for node in entries:
@@ -307,6 +330,9 @@ def build(game, index_path):
                 other.update(candidates)
         for trait_id in sorted(by_char_slot[(char_id, slot)]):
             source_id = f"{role_id}:{trait_id}"
+            if not vanilla_evidence and (uncertain_cross_role_script or trait_id in possible_cross_role_traits):
+                reject(source_id, role["file"], role["entry"].line, "mod_script_cross_role_trait_not_unambiguous")
+                continue
             if trait_id in other:
                 evidence = verified_cross_role.get((char_id, trait_id))
                 reject(source_id, role["file"], role["entry"].line, "trait_ambiguous_between_character_roles",
@@ -410,7 +436,7 @@ def build(game, index_path):
             "Conditional triggers first prove character, role and current trait; only then is the role idea token queried.",
             "has_idea proves the role token is active; hired-slot and current has_trait checks must also pass.",
             "A character's traits shared between distinct roles are excluded to prevent cross-role attribution.",
-            "Fifteen reviewed dynamic leader-role overlaps are also excluded, with AST-checked evidence; unknown dynamic scopes are not claimed to be exhaustively covered.",
+            "Reviewed dynamic leader-role overlaps are also excluded, with AST-checked evidence; unknown dynamic scopes are not claimed to be exhaustively covered.",
             "Declared roles, explicit scripted role/trait additions, and existing numbered promotion variants are candidates only.",
             "do_effect and unknown role fields are excluded; equipment, targeted and hidden trait blocks are not attributed.",
             "Military advisor levels use their current numbered trait; no experience or skill scaling is invented.",

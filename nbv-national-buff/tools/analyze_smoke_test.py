@@ -184,6 +184,7 @@ def main():
         print(json.dumps(dict(completed=False, status='Game test is still loading or incomplete; previous completed report is preserved.')))
         return 1
     source_manifest = json.loads((ROOT / 'tools/data/source-display-manifest.json').read_text(encoding='utf-8'))
+    source_manifest['records'] = [r for r in source_manifest['records'] if r.get('profile', 'vanilla') == 'vanilla']
     icon_path = ROOT / 'tools/data/modifier-icon-bindings.json'
     icon_manifest = json.loads(icon_path.read_text(encoding='utf-8'))
     icon_map = {row['id']: row for row in icon_manifest['records']}

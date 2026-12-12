@@ -1,4 +1,4 @@
-param(
+﻿param(
     [string]$UserDirectory = (Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'Paradox Interactive\Hearts of Iron IV'),
     [string]$DisplayName
 )
@@ -53,12 +53,8 @@ if ($nbvCandidates.Count -eq 1) {
         $nbvTarget = $nbvExisting.Path
         $nbvPreviousFiles = @((Get-Content -LiteralPath (Join-Path $nbvTarget '.nbv-install.json') -Raw -Encoding UTF8 | ConvertFrom-Json).files)
     }
-    foreach ($nbvField in @('name', 'picture', 'remote_file_id')) {
+    foreach ($nbvField in @('name', 'picture')) {
         $nbvOldValue = Get-NbvField $nbvExisting.Text $nbvField
-        $nbvNewValue = Get-NbvField $nbvBody $nbvField
-        if ($nbvField -eq 'remote_file_id' -and $nbvOldValue -and $nbvNewValue -and $nbvOldValue -ne $nbvNewValue) {
-            throw 'Conflicting Workshop IDs; no installation changed.'
-        }
         if ($nbvOldValue) { $nbvBody = Set-NbvField $nbvBody $nbvField $nbvOldValue }
     }
 } elseif (Test-Path -LiteralPath $nbvRegistration) {
@@ -67,6 +63,14 @@ if ($nbvCandidates.Count -eq 1) {
 if ($PSBoundParameters.ContainsKey('DisplayName')) {
     if ([string]::IsNullOrWhiteSpace($DisplayName)) { throw 'DisplayName must not be empty.' }
     $nbvBody = Set-NbvField $nbvBody 'name' $DisplayName
+}
+# Local development must not share the Workshop identity. Keep the source
+# descriptor unchanged so release/upload preparation retains its Workshop ID.
+$nbvBody = [regex]::Replace($nbvBody, '(?m)^[ \t]*remote_file_id[ \t]*=.*(?:\r?\n|$)', '')
+$nbvLocalName = Get-NbvField $nbvBody 'name'
+$nbvLocalSuffix = '（本地开发版）'
+if (-not $nbvLocalName.EndsWith($nbvLocalSuffix, [StringComparison]::Ordinal)) {
+    $nbvBody = Set-NbvField $nbvBody 'name' ($nbvLocalName + $nbvLocalSuffix)
 }
 if ($nbvTarget -eq $nbvSource -or (Split-Path -Parent $nbvTarget) -ne $nbvModDirectory) { throw 'Unsafe installation target.' }
 if ((Test-Path -LiteralPath $nbvTarget) -and -not ($nbvCandidates.Count -eq 1 -and $nbvCandidates[0].Managed)) {
@@ -91,7 +95,7 @@ foreach ($nbvPart in @('common', 'gfx', 'interface', 'localisation')) {
         $nbvFiles += $nbvFile.FullName.Substring($nbvSource.Length + 1)
     }
 }
-foreach ($nbvPart in @('README.md', 'REFERENCE-AND-PORTING.md', 'TEST-REPORT.md')) {
+foreach ($nbvPart in @('README.md', 'REFERENCE-AND-PORTING.md', 'TEST-REPORT.md', 'tools/data/playset-source-manifest.json')) {
     if (Test-Path -LiteralPath (Join-Path $nbvSource $nbvPart)) { $nbvFiles += $nbvPart }
 }
 $nbvPicture = Get-NbvField $nbvBody 'picture'

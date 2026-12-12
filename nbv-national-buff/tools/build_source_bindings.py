@@ -45,15 +45,18 @@ NUMERIC = re.compile(r"[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?\Z")
 TOKEN_ID = re.compile(r"[A-Za-z0-9_.-]+\Z")
 LOC = re.compile(r'^\s*([A-Za-z0-9_.-]+):(?:\d+)?\s+"((?:[^"\\]|\\.)*)"')
 
-# These shipped 1.19.3 files omit only the closing brace of their outer ideas
+# These audited files from 1.19.4 and 1.20.0 omit only the closing brace of their outer ideas
 # wrapper. HOI4 accepts them at EOF. The strict parser correctly rejects them,
 # but rejecting their entire contents also loses hundreds of valid spirits.
 # Recover only the exact inspected bytes; never guess how to repair changed
 # definitions or malformed third-party files. Original game files stay intact.
 VERIFIED_OUTER_IDEAS_EOF = {
-    "common/ideas/SOV.txt": "3c6c883aa521e8a34a5c6852716df86dde9b82db40dc41b1b5aa515af9608911",
-    "common/ideas/persia.txt": "2e1b23ea425e93f90f79533e0c4666689dedf24ee293174d2d3ee034d6fc6ac9",
-    "common/ideas/switzerland.txt": "8f67fd650041e6a6aa21bf73b607900d91dce76752b58f5d32d342d0326945be",
+    "common/ideas/SOV.txt": {
+        "900067e9ff5cec60ef747e9b6a560af6e1e4398e42bd2a65bdc2a8cd87f5e309",
+        "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236",
+    },
+    "common/ideas/persia.txt": {"2e1b23ea425e93f90f79533e0c4666689dedf24ee293174d2d3ee034d6fc6ac9"},
+    "common/ideas/switzerland.txt": {"c7def6003291eaf8b40d2be5ac2287f8c391d9ead57e8e533683787b20fe64c0"},
 }
 
 
@@ -67,7 +70,7 @@ def parse_idea_file(text, filename, sha256):
     try:
         return parse_script(text, filename), None
     except ParseError as original:
-        if (VERIFIED_OUTER_IDEAS_EOF.get(filename) != sha256
+        if (sha256 not in VERIFIED_OUTER_IDEAS_EOF.get(filename, ())
                 or not str(original).endswith(": unclosed block")):
             raise
         tokens = [match for match in TOKEN.finditer(text)
@@ -103,6 +106,8 @@ def digest(path):
 
 def localizations(game):
     """Only verify a name exists; final display still resolves the native loc key."""
+    if hasattr(game, "localizations"):
+        return game.localizations()
     result = {}
     for language in ("english", "simp_chinese"):
         values = defaultdict(list)

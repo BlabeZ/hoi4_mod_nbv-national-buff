@@ -1,0 +1,52 @@
+{
+  "source_file_count": 1109,
+  "changed_source_files": [],
+  "profiles": {
+    "kr": {
+      "binding_count": 56341,
+      "covered_modifiers": 455,
+      "displayed_covered_modifiers": 439,
+      "binding_count_by_type": {
+        "idea": 35887,
+        "country_leader_trait": 2985,
+        "subdoctrine_reward": 247,
+        "active_decision": 1274,
+        "dynamic_modifier_variable": 792,
+        "advisor_trait": 14570,
+        "doctrine_milestone": 53,
+        "subdoctrine": 61,
+        "grand_doctrine": 18,
+        "ideology": 40,
+        "technology": 166,
+        "faction_manifest": 90,
+        "dynamic_modifier": 96,
+        "country_status_curve": 14,
+        "faction_manifest_section": 47,
+        "country_peace_status": 1
+      }
+    },
+    "kr_lkmt": {
+      "binding_count": 58360,
+      "covered_modifiers": 458,
+      "displayed_covered_modifiers": 442,
+      "binding_count_by_type": {
+        "idea": 37506,
+        "country_leader_trait": 3511,
+        "subdoctrine_reward": 247,
+        "active_decision": 1345,
+        "dynamic_modifier_variable": 792,
+        "advisor_trait": 14373,
+        "doctrine_milestone": 53,
+        "subdoctrine": 61,
+        "grand_doctrine": 18,
+        "ideology": 40,
+        "technology": 166,
+        "faction_manifest": 90,
+        "dynamic_modifier": 96,
+        "country_status_curve": 14,
+        "faction_manifest_section": 47,
+        "country_peace_status": 1
+      }
+    }
+  }
+}

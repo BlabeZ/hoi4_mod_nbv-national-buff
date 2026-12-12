@@ -29,4 +29,22 @@ Desktop.ini
 .launcher-cache/
 shadercache/
 
+# Local deployment copies, launcher settings and playset registrations
+/dist/workshop-draft-*/
+/nbv-test-workspace/before-*/
+/nbv-test-workspace/kr-compat/workshop-backup-*/
+/nbv-test-workspace/kr-compat/workshop-deployment.json
+/nbv-test-workspace/workshop-link-*/
+/nbv-test-workspace/workshop-link-current.json
+/nbv-test-workspace/launcher-settings*.json
+/nbv-test-workspace/launch-v*.json
+/nbv-test-workspace/cleanup-v*.json
+/nbv-test-workspace/delivery-audit-before-*.json
+/nbv-test-workspace/performance/delivery-audit-before-*.json
+
+# Rebuildable audit intermediates. Retain scripts, comparisons and summaries.
+/nbv-test-workspace/kx-sources/audit/*-legacy.json
+/nbv-test-workspace/vanilla-refresh-1194-20261028/*source-bindings.json
+/nbv-test-workspace/vanilla-refresh-1194-20261028/refresh-report.json
+
 # Source, research, outputs, test evidence and dist archives are intentionally tracked.

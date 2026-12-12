@@ -13,12 +13,14 @@ from dataclasses import dataclass
 from datetime import datetime, timezone, timedelta
 from decimal import Decimal, ROUND_HALF_UP
 import hashlib
+import gc
 import json
 from pathlib import Path
 import re
 import struct
 import sys
 from display_names import metric_display_name
+from major_mod_profiles import SOURCE_GATES
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -28,11 +30,12 @@ EXPECTED_COUNTS = [94, 109, 166, 92, 51, 47]
 SOURCE_INPUT_TABLES = ("source-bindings.json", "leader-source-bindings.json", "advisor-source-bindings.json",
                        "doctrine-technology-source-bindings.json", "dynamic-source-bindings.json",
                        "ideology-source-bindings.json", "faction-source-bindings.json", "dynamic-spirit-source-bindings.json",
-                       "special-source-bindings.json")
+                       "special-source-bindings.json", "mod-source-bindings.json")
 
 
 @dataclass
 class Token:
+    __slots__ = ('value', 'line', 'kind')
     value: str
     line: int
     kind: str
@@ -40,6 +43,7 @@ class Token:
 
 @dataclass
 class Entry:
+    __slots__ = ('key', 'op', 'value', 'line')
     key: str | None
     op: str | None
     value: object
@@ -56,7 +60,7 @@ TOKEN = re.compile(
 )
 
 
-def parse_script(text, filename="<text>"):
+def parse_script(text, filename="<text>", line_offset=0):
     """Parse assignments, comparisons, ordered blocks and bare list values.
 
     Repeated keys remain ordered entries; they are not silently overwritten.
@@ -65,7 +69,7 @@ def parse_script(text, filename="<text>"):
     This is a syntax parser for the subset used by the mod, not an engine validator.
     """
     tokens = []
-    offset, line = 0, 1
+    offset, line = 0, 1 + line_offset
     while offset < len(text):
         match = TOKEN.match(text, offset)
         if not match:
@@ -121,6 +125,64 @@ def parse_script(text, filename="<text>"):
     return block()
 
 
+class StreamingScript:
+    """Re-iterable parsed file with at most one top-level block tokenized.
+
+    Chunk boundaries recognize comments and quoted braces, including multiline
+    strings. Each chunk uses the SAME parser and absolute line numbers. Syntax
+    errors after a completed block are never discarded or repaired.
+    """
+    boundaries = re.compile(r'"(?:[^"\\]|\\.)*"|\#[^\n]*|[{}]|"')
+    continued_string = re.compile(r'(?:[^"\\]|\\.)*"')
+
+    def __init__(self, path, filename=None):
+        self.path = path
+        self.filename = filename or str(path)
+
+    def __iter__(self):
+        pending, depth, quoted = [], 0, False
+        line_number, chunk_line = 1, 1
+        with self.path.open(encoding='utf-8-sig') as stream:
+            for line in stream:
+                segment_start, scan_start = 0, 0
+                if quoted:
+                    closing = self.continued_string.match(line)
+                    if closing is None:
+                        pending.append(line)
+                        line_number += line.count('\n')
+                        continue
+                    quoted = False
+                    scan_start = closing.end()
+                for match in self.boundaries.finditer(line, scan_start):
+                    token = match.group()
+                    if token == '"':
+                        quoted = True
+                        break
+                    if token not in ('{', '}'):
+                        continue
+                    depth += 1 if token == '{' else -1
+                    if depth <= 0:
+                        pending.append(line[segment_start:match.end()])
+                        yield from parse_script(''.join(pending), self.filename, chunk_line - 1)
+                        pending = []
+                        segment_start = match.end()
+                        chunk_line = line_number
+                pending.append(line[segment_start:])
+                line_number += line.count('\n')
+        if pending:
+            yield from parse_script(''.join(pending), self.filename, chunk_line - 1)
+
+
+class ScriptCollection:
+    """Repeatable concatenation without retaining streamed definitions."""
+    def __init__(self, trees):
+        self.trees = list(trees)
+
+    def __iter__(self):
+        for tree in self.trees:
+            yield from tree
+
+
 def walk(entries):
     for entry in entries:
         yield entry
@@ -154,6 +216,25 @@ def script_signature(entry):
     """Compare Clausewitz semantics without source-file line numbers."""
     return (entry.key, entry.op, tuple(script_signature(child) for child in entry.value)
             if isinstance(entry.value, list) else entry.value)
+
+
+def unwrap_source_trigger(entries, profile=None):
+    """Validate the fail-closed runtime/parse-time guard before auditing its body."""
+    if [entry.key for entry in entries] != ['if', 'else']:
+        raise ValueError('Source trigger must contain only guarded if/else')
+    branch, fallback = entries
+    if [entry.key for entry in branch.value] != ['limit', 'meta_trigger']:
+        raise ValueError('Source predicate must be deferred inside meta_trigger')
+    limit, meta = branch.value
+    allowed = {SOURCE_GATES[profile]} if profile else set(SOURCE_GATES.values())
+    if len(limit.value) != 1 or limit.value[0].key not in allowed or limit.value[0].value != 'yes':
+        raise ValueError('Source guard does not match its source database')
+    if ([entry.key for entry in meta.value] != ['text']
+            or not isinstance(meta.value[0].value, list)):
+        raise ValueError('Source meta_trigger must contain only its deferred text')
+    if [script_signature(e) for e in fallback.value] != [('always', '=', 'no')]:
+        raise ValueError('Source guard must be false when the database is incompatible')
+    return meta.value[0].value
 
 
 def variable_check_parts(entries):
@@ -200,7 +281,11 @@ def named_blocks(entries):
 
 
 def sha256(path):
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    digest = hashlib.sha256()
+    with path.open('rb') as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b''):
+            digest.update(chunk)
+    return digest.hexdigest()
 
 
 def read_loc(path):
@@ -299,12 +384,16 @@ class ScriptModel:
     This deliberately does not claim to model GUI lifetime, engine ROOT rebinding,
     modifier validity, caching, rendering, network state or actual refresh timing.
     """
-    def __init__(self, effects, triggers, modifiers=None):
+    def __init__(self, effects, triggers, modifiers=None, effect_hooks=None):
         self.effects = {e.key: e.value for e in effects}
         self.triggers = {e.key: e.value for e in triggers}
         self.vars, self.flags, self.arrays = {}, set(), {}
         self.temp, self.temp_arrays = {}, {}
         self.modifiers = modifiers or {}
+        # Tests may replace the large source-capture effect with a small fixture.
+        # This model never claims to emulate the engine's source database.
+        self.effect_hooks = effect_hooks or {}
+        self.effect_calls = []
 
     def value(self, name):
         try:
@@ -391,7 +480,11 @@ class ScriptModel:
         return result
 
     def run(self, name):
-        self.execute(self.effects[name])
+        self.effect_calls.append(name)
+        if name in self.effect_hooks:
+            self.effect_hooks[name](self)
+        else:
+            self.execute(self.effects[name])
 
     def execute(self, entries):
         last_if = None
@@ -404,7 +497,7 @@ class ScriptModel:
             elif key == "else":
                 if last_if is False:
                     self.execute(val)
-            elif key in self.effects:
+            elif key in self.effects or key in self.effect_hooks:
                 self.run(key)
             elif key == "set_country_flag":
                 self.flags.add(val)
@@ -430,6 +523,9 @@ def main():
     args = cli.parse_args()
     checks, warnings, resources = [], [], []
     parsed, source_text, file_fingerprints = {}, {}, {}
+    streamed_tokens, source_function_names = set(), set()
+    streamed_paths = {'common/scripted_localisation/nbv_source_localisation.txt',
+                      'common/scripted_localisation/nbv_source_snapshot_localisation.txt'}
 
     def check(name, passed, detail=None):
         checks.append({"检查": name, "通过": bool(passed), "详情": detail})
@@ -452,14 +548,28 @@ def main():
     script_paths += [ROOT / "descriptor.mod"]
     for path in script_paths:
         try:
-            check("非本地化脚本不含 UTF-8 BOM：" + rel(path), not path.read_bytes().startswith(b"\xef\xbb\xbf"))
-            text = path.read_text(encoding="utf-8-sig")
-            parsed[rel(path)] = parse_script(text, rel(path))
-            source_text[rel(path)] = text
+            with path.open('rb') as stream:
+                check("非本地化脚本不含 UTF-8 BOM：" + rel(path), stream.read(3) != b"\xef\xbb\xbf")
+            if rel(path) in streamed_paths:
+                tree = StreamingScript(path, rel(path))
+                no_orphans = True
+                # Exhaust all chunks even when an earlier orphan was found.
+                for entry in tree:
+                    no_orphans &= all(e.key is not None for e in walk([entry]))
+                parsed[rel(path)] = tree
+                if rel(path).endswith('/nbv_source_localisation.txt'):
+                    with path.open(encoding='utf-8-sig') as stream:
+                        for line in stream:
+                            streamed_tokens.update(re.findall(r'\btoken:([A-Za-z0-9_]+)', line))
+            else:
+                text = path.read_text(encoding="utf-8-sig")
+                parsed[rel(path)] = parse_script(text, rel(path))
+                source_text[rel(path)] = text
+                no_orphans = all(e.key is not None for e in walk(parsed[rel(path)]))
             file_fingerprints[rel(path)] = sha256(path)
             check("脚本结构解析：" + rel(path), True)
             if rel(path).startswith("common/scripted_"):
-                check("common 脚本无孤立标量：" + rel(path), all(e.key is not None for e in walk(parsed[rel(path)])))
+                check("common 脚本无孤立标量：" + rel(path), no_orphans)
         except Exception as exc:
             check("脚本结构解析：" + rel(path), False, str(exc))
     check_variable_errors, check_variable_count = [], 0
@@ -553,7 +663,9 @@ def main():
 
     guarded("展示 Markdown 的独立分类、首次去重及顺序审查正常执行", inspect_display_selection)
     check("清单与当前格式绑定相同键集", set(binding_map) == {row["key"] for row in records})
-    source_tokens = set(re.findall(r'\btoken:([A-Za-z0-9_]+)', source_text.get('common/scripted_localisation/nbv_source_localisation.txt', '')))
+    source_tokens = set(streamed_tokens)
+    source_tokens.update(re.findall(r'\btoken:([A-Za-z0-9_]+)', source_text.get('common/scripted_triggers/nbv_source_compatibility.txt', '')))
+    source_tokens.update(re.findall(r'\btoken:([A-Za-z0-9_]+)', source_text.get('common/scripted_effects/nbv_source_snapshot_effects.txt', '')))
     required_modifier_tokens = set(json.loads((ROOT / 'tools/data/synchronized-tokens.json').read_text(encoding='utf-8'))['tokens'])
     for path, tree in parsed.items():
         if path.startswith("common/synchronized_dynamic_tokens/"):
@@ -569,8 +681,10 @@ def main():
         built = manifest_map.get(row["id"], {})
         bound = binding_map.get(row["key"], {})
         expected = f"[?ROOT.modifier@{row['key']}|{bound.get('format_code', '')}]"
+        snapshot_expected = f"[?nbv_snapshot_total_{row['id']}|{bound.get('format_code', '')}]"
         if any((built.get("key") != row["key"], built.get("category") != row["category"],
                 built.get("priority") != row["priority"], built.get("expression") != expected,
+                built.get("snapshot_expression") != snapshot_expected,
                 built.get("columns") != (3 if row["display_priority_band"] == "high" else 4))):
             manifest_errors.append(row["id"])
     check("559 构建记录对应最新指标、格式及列数", not manifest_errors, manifest_errors[:30])
@@ -589,11 +703,11 @@ def main():
             for kind in ("name", "value", "tooltip"):
                 if not values.get(f"nbv_row_{kind}_{ident}"):
                     missing.append(f"{kind}:{ident}")
-            expected = manifest_map.get(ident, {}).get("expression")
+            expected = manifest_map.get(ident, {}).get("snapshot_expression")
             value = values.get(f"nbv_row_value_{ident}", "")
             tooltip = values.get(f"nbv_row_tooltip_{ident}", "")
-            extracted = re.findall(r"\[\?ROOT\.modifier@([a-z0-9_]+)(?:\|[^\]]*)?\]", value)
-            if extracted != [row["key"]] or value != expected or not expected or expected not in tooltip:
+            extracted = re.findall(r"\[\?nbv_snapshot_total_(\d+)(?:\|[^\]]*)?\]", value)
+            if extracted != [str(ident)] or value != expected or not expected or expected not in tooltip:
                 wrong.append(ident)
         actual_ids = {int(m.group(1)) for key in values if (m := re.fullmatch(r"nbv_row_name_(\d+)", key))}
         check(f"{language} 559 行名称、数值、提示齐全", not missing and actual_ids == expected_ids, missing[:30])
@@ -715,6 +829,7 @@ def main():
         This traverses EVERY leaf, including inactive branches.  Decimal
         projection checks display precision only, not engine modifier math.
         """
+        nonlocal source_function_names
         path = ROOT / "tools/data/source-display-manifest.json"
         source_manifest = json.loads(path.read_text(encoding="utf-8"))
         file_fingerprints[rel(path)] = sha256(path)
@@ -750,7 +865,8 @@ def main():
                       {source: sorted(keys) for source, keys in actual.items()})
             if filename == "special-source-bindings.json":
                 candidates = table.get("unavailable_landmark_candidates", [])
-                check("未能可靠查询健康的奇观候选不进入生产来源", len(candidates) == 26
+                check("未能可靠查询健康的奇观候选不进入生产来源", bool(candidates)
+                      and len(candidates) == table['statistics']['unavailable_landmark_binding_count']
                       and all(not binding.get("production_eligible", True) for binding in candidates)
                       and not any(binding.get("source_type") == "landmark"
                                   for entries in table["by_modifier"].values() for binding in entries),
@@ -772,10 +888,10 @@ def main():
                 for entry in entries:
                     if entry.get("value_kind", "literal") == "literal" and Decimal(entry["value_literal"]) == 0:
                         continue
-                    identity = (key, entry["source_category"], entry["source_id"])
+                    identity = (key, entry["source_category"], entry["source_id"], entry.get('profile', 'vanilla'))
                     expected_bindings.append(identity)
                     original_by_id[identity] = entry
-        generated_bindings = [(row["key"], row["source_category"], row["source_id"]) for row in source_rows]
+        generated_bindings = [(row["key"], row["source_category"], row["source_id"], row.get('profile', 'vanilla')) for row in source_rows]
         check("来源清单覆盖全部可信输入且没有额外或重复来源", input_hash_ok
               and Counter(generated_bindings) == Counter(expected_bindings)
               and all(count == 1 for count in Counter(generated_bindings).values()),
@@ -788,13 +904,33 @@ def main():
                 if name in definitions:
                     raise ValueError("Duplicate source function: " + name)
                 definitions[name] = entry.value
+        source_function_names = set(definitions)
         leaf_names = {name for name in definitions if re.fullmatch(r"NBVSource\d+", name)}
         check("来源叶函数与清单一一对应", leaf_names == {f"NBVSource{i}" for i in source_indices})
+        compatibility_tree = parsed['common/scripted_triggers/nbv_source_compatibility.txt']
+        actual_gate = one(compatibility_tree, 'nbv_vanilla_sources_available').value
+        expected_gate = parse_script(' '.join(
+            'is_in_array = { array = global.ideology_groups value = token:' + token + ' }'
+            for token in ('democratic', 'fascism', 'communism', 'neutrality')))
+        check("原版来源保留四种意识形态检测并排除已知转换模组",
+              [script_signature(e) for e in actual_gate[:4]] == [script_signature(e) for e in expected_gate]
+              and len(actual_gate) == 5 and actual_gate[-1].key == 'NOT')
+        allowed_gate_nodes = {'OR', 'NOT', 'is_in_array', 'array', 'value'} | {n.key for n in compatibility_tree}
+        check("模组识别仅使用安全数据库数组和已声明门控",
+              all(n.key in allowed_gate_nodes for gate in compatibility_tree for n in walk(gate.value))
+              and all(scalar(n.value, 'array') in ('global.technology', 'global.ideology_groups')
+                      for gate in compatibility_tree for n in walk(gate.value) if n.key == 'is_in_array'))
+        for definition in definitions.values():
+            for text in children(definition, 'text'):
+                for trigger in children(text.value, 'trigger'):
+                    unwrap_source_trigger(trigger.value)
+        check("所有来源叶与分组均在条件门控后延迟解析且不兼容时返回假", True,
+              {'函数数': len(definitions)})
         activation_errors, format_errors, alias_errors = [], [], []
         runtime_errors, runtime_count = [], 0
         for row in source_rows:
             ident = row["index"]
-            identity = (row["key"], row["source_category"], row["source_id"])
+            identity = (row["key"], row["source_category"], row["source_id"], row.get('profile', 'vanilla'))
             original = original_by_id[identity]
             texts = children(definitions[f"NBVSource{ident}"], "text")
             expected_activation = parse_script(original["activation_script"])
@@ -840,7 +976,7 @@ def main():
                     threshold = Decimal(1).scaleb(-precision) / scale
                     gate = parse_script(f"OR = {{ check_variable = {{ {variable} = {threshold:f} compare = greater_than_or_equals }} "
                                         f"check_variable = {{ {variable} = {-threshold:f} compare = less_than_or_equals }} }}")
-                    actual_steps = one(texts[position].value, "trigger").value
+                    actual_steps = unwrap_source_trigger(one(texts[position].value, "trigger").value, row.get('profile', 'vanilla'))
                     if [script_signature(item) for item in actual_steps] != [
                             script_signature(item) for item in expected_steps + gate]:
                         runtime_errors.append({"编号": ident, "分支": precision,
@@ -851,7 +987,7 @@ def main():
                 rendered = value.quantize(Decimal(1).scaleb(-decimal_places), rounding=ROUND_HALF_UP)
                 expected_steps = expected_activation + parse_script(
                     f"set_temp_variable = {{ {variable} = {original['value_literal']} }}")
-                actual_steps = one(texts[0].value, "trigger").value
+                actual_steps = unwrap_source_trigger(one(texts[0].value, "trigger").value, row.get('profile', 'vanilla'))
                 if (len(texts) != 2 or [script_signature(item) for item in actual_steps] != [
                         script_signature(item) for item in expected_steps]):
                     activation_errors.append(ident)
@@ -890,6 +1026,7 @@ def main():
                             'display_name_zh' if language == 'simp_chinese' else 'display_name_en') or original['display_name_zh'])
                     else:
                         expected_alias = original["name_single_line_zh" if language == "simp_chinese" else "name_single_line_en"]
+                    expected_alias = expected_alias.replace('\\', '\\\\').replace('"', '\\"')
                     if (not key.startswith("nbv_source_name_") or alias != expected_alias
                             or not alias.strip() or any(c in alias for c in (r"\n", "\n", "\r"))):
                         alias_errors.append({"编号": ident, "语言": language, "名称键": key})
@@ -899,6 +1036,7 @@ def main():
         check("来源值保留原符号单位颜色且静态精度投影非零", not format_errors, format_errors[:30])
         check("原版换行名称具有完整的单行中英文来源别名", not alias_errors, alias_errors[:30])
         expected_activations = {row["index"]: row["activation_script"] for row in source_rows}
+        expected_profiles = {row['index']: row.get('profile', 'vanilla') for row in source_rows}
         language_details, tree_errors = [], []
         for language, values in locs.items():
             maximum_calls, maximum_depth, visited = 0, 0, set()
@@ -926,7 +1064,10 @@ def main():
                     if function not in cache:
                         texts = children(definitions[function], "text")
                         descendants = expand_localisation(scalar(texts[0].value, "localization_key"), ancestry + (key,))
-                        trigger = one(texts[0].value, "trigger").value
+                        profiles = {expected_profiles[index] for index in descendants}
+                        if len(profiles) != 1:
+                            raise ValueError('Source group mixes incompatible databases: ' + function)
+                        trigger = unwrap_source_trigger(one(texts[0].value, "trigger").value, next(iter(profiles)))
                         gate = one(trigger, "OR").value
                         actual = list(dict.fromkeys(script_signature(entry) for entry in gate))
                         expected = list(dict.fromkeys(script_signature(parse_script(expected_activations[index])[0]) for index in descendants))
@@ -944,7 +1085,7 @@ def main():
                     tree_errors.append({"语言": language, "指标": ident, "实际数": len(found),
                                         "期望数": len(expected_by_metric[ident])})
                 expected_title = ("§Y" + values[f"nbv_row_name_{ident}"] + "§!  "
-                                  + values[f"nbv_row_value_{ident}"] + f"$nbv_sources_{ident}$")
+                                  + values[f"nbv_row_value_{ident}"] + f"$nbv_snapshot_sources_{ident}$")
                 if values[f"nbv_row_tooltip_{ident}"] != expected_title:
                     tree_errors.append({"语言": language, "指标": ident, "原因": "标题、总值或来源根引用不一致"})
             if visited != set(definitions):
@@ -957,22 +1098,164 @@ def main():
               {"指标数": len(records), "来源数": len(source_rows)})
 
     guarded("完整来源树与来源呈现审查正常执行", inspect_source_tree)
+    # Recursive localisation walkers have closure cycles. Release their large
+    # live AST before allocating the independent snapshot AST.
+    gc.collect()
+
+    def inspect_source_snapshot():
+        """Audit capture guards and data flow separately from the live diagnostic tree."""
+        manifest = json.loads((ROOT / 'tools/data/source-display-manifest.json').read_text(encoding='utf-8'))
+        rows = manifest['records']
+        indices_by_metric = {}
+        for row in rows:
+            indices_by_metric.setdefault(row['metric_id'], []).append(row['index'])
+        array = 'nbv_snapshot_source_values'
+        effect_tree = parsed['common/scripted_effects/nbv_source_snapshot_effects.txt']
+        capture = one(effect_tree, 'nbv_capture_source_snapshot').value
+        expected_prefix = parse_script(f'clear_array = {array} resize_array = {{ array = {array} size = {len(rows) + 1} value = 0 }}')
+        check("来源快照每次先清空并分配全部槽位以清除过期来源",
+              [script_signature(e) for e in capture[:2]] == [script_signature(e) for e in expected_prefix])
+        expected_plans = {}
+        expected_writes = []
+        for row in rows:
+            variable = f'{array}^{row["index"]}'
+            key = (row.get('profile', 'vanilla'), tuple(script_signature(e) for e in parse_script(row['activation_script'])))
+            if row.get('value_kind') == 'runtime':
+                expression = row['value_expression']
+                commands = f'set_variable = {{ {variable} = {expression["variable"]} }}'
+                if Decimal(expression['coefficient']) != 1:
+                    commands += f' multiply_variable = {{ {variable} = {expression["coefficient"]} }}'
+                if Decimal(expression['offset']) != 0:
+                    commands += f' add_to_variable = {{ {variable} = {expression["offset"]} }}'
+            else:
+                commands = f'set_variable = {{ {variable} = {row["value_literal"]} }}'
+            steps = [script_signature(e) for e in parse_script(commands)]
+            expected_plans.setdefault(key, []).extend(steps)
+            expected_writes.extend(steps)
+        actual_plans = {}
+        protected_writes = []
+        reverse_gates = {gate: profile for profile, gate in SOURCE_GATES.items()}
+        for outer in capture:
+            if outer.key != 'if':
+                continue
+            for branch in children(outer.value, 'if'):
+                commands = [e for e in branch.value if e.key != 'limit']
+                if not any(isinstance(e.value, list) and any((v.key or '').startswith(array + '^') for v in e.value) for e in commands):
+                    continue
+                gate = one(outer.value, 'limit').value
+                if len(gate) != 1 or gate[0].key not in reverse_gates or gate[0].value != 'yes':
+                    raise ValueError('Snapshot source capture has no matching outer profile gate')
+                limit = one(branch.value, 'limit').value
+                if len(limit) != 1 or limit[0].key != 'meta_trigger':
+                    raise ValueError('Snapshot source capture binds source IDs without meta_trigger')
+                deferred = one(limit[0].value, 'text').value
+                key = (reverse_gates[gate[0].key], tuple(script_signature(e) for e in deferred))
+                if key in actual_plans:
+                    raise ValueError('Snapshot capture evaluates the same profile/activation twice')
+                actual_plans[key] = [script_signature(e) for e in commands]
+                protected_writes.extend(actual_plans[key])
+        all_writes = [script_signature(e) for e in walk(capture)
+                      if e.key in ('set_variable', 'add_to_variable', 'multiply_variable') and isinstance(e.value, list)
+                      and any((v.key or '').startswith(array + '^') for v in e.value)]
+        check("来源快照按门控与激活去重且全部写入保持原始值和计算顺序",
+              actual_plans == expected_plans and Counter(all_writes) == Counter(expected_writes)
+              and Counter(protected_writes) == Counter(all_writes),
+              {'激活组数': len(actual_plans), '来源数': len(rows)})
+        tree = parsed['common/scripted_localisation/nbv_source_snapshot_localisation.txt']
+        definitions = {scalar(e.value, 'name'): e.value for e in tree if e.key == 'defined_text'}
+        errors = []
+        if set(definitions) != {name.replace('NBVSource', 'NBVSnapshotSource', 1) for name in source_function_names}:
+            errors.append('快照函数集合与已审计来源树不同')
+        for row in rows:
+            index = row['index']
+            variable, temporary = f'{array}^{index}', f'nbv_source_value_{index}'
+            function = f'NBVSnapshotSource{index}'
+            if row.get('snapshot_variable') != variable or row.get('snapshot_function') != function:
+                errors.append(f'快照清单映射错误:{index}')
+            texts = children(definitions[function], 'text')
+            formats = row['display_formats']
+            if len(texts) != len(formats) + 1:
+                errors.append(f'快照精度分支错误:{index}')
+                continue
+            for ordinal, code in enumerate(formats):
+                commands = f'NOT = {{ check_variable = {{ {variable} = 0 }} }} set_temp_variable = {{ {temporary} = {variable} }}'
+                digits = int(re.search(r'\d+$', code).group())
+                if row.get('value_kind') == 'runtime':
+                    scale = 100 if '%' in code and '%%' not in code else 1
+                    threshold = format(Decimal(10) ** -digits / scale, 'f')
+                    commands += (f' OR = {{ check_variable = {{ {temporary} = {threshold} compare = greater_than_or_equals }} '
+                                 f'check_variable = {{ {temporary} = -{threshold} compare = less_than_or_equals }} }}')
+                expected = parse_script('meta_trigger = { text = { ' + commands + ' } }')
+                actual = one(texts[ordinal].value, 'trigger').value
+                loc_key = f'nbv_snapshot_source_line_{index}' + (f'_p{digits}' if ordinal else '')
+                if ([script_signature(e) for e in actual] != [script_signature(e) for e in expected]
+                        or scalar(texts[ordinal].value, 'localization_key') != loc_key):
+                    errors.append(f'快照叶读取了非快照状态:{index}:{ordinal}')
+                for language, values in locs.items():
+                    text = values.get(loc_key, '')
+                    if f'[?{temporary}|{code}]' not in text or '[ROOT.GetLeader]' in text:
+                        errors.append(f'快照来源值或领袖引用错误:{language}:{index}')
+            if [script_signature(e) for e in texts[-1].value] != [('localization_key', '=', 'nbv_empty_text')]:
+                errors.append(f'快照叶缺少空结果:{index}')
+        for language, values in locs.items():
+            descendants = {}
+            def expand(name):
+                if name in descendants:
+                    return descendants[name]
+                if re.fullmatch(r'NBVSnapshotSource\d+', name):
+                    return [int(name.removeprefix('NBVSnapshotSource'))]
+                texts = children(definitions[name], 'text')
+                loc_key = scalar(texts[0].value, 'localization_key')
+                refs = re.findall(r'\[(NBVSnapshotSource\w+)\]', values[loc_key])
+                if len(refs) > 8 or values[loc_key] != ''.join('[' + ref + ']' for ref in refs):
+                    raise ValueError('Invalid snapshot group expansion: ' + name)
+                indices = [index for ref in refs for index in expand(ref)]
+                expected = parse_script('OR = { ' + ' '.join(f'NOT = {{ check_variable = {{ {array}^{index} = 0 }} }}' for index in indices) + ' }')
+                if ([script_signature(e) for e in one(texts[0].value, 'trigger').value] != [script_signature(e) for e in expected]
+                        or len(texts) != 2 or scalar(texts[-1].value, 'localization_key') != 'nbv_empty_text'):
+                    errors.append(f'快照分组读取非快照状态:{language}:{name}')
+                descendants[name] = indices
+                return indices
+            for row in records:
+                index = row['id']
+                expected = values[f'nbv_sources_{index}'].replace('NBVSource', 'NBVSnapshotSource')
+                actual = values[f'nbv_snapshot_sources_{index}']
+                if actual != expected:
+                    errors.append(f'快照来源根错误:{language}:{index}')
+                found = [leaf for ref in re.findall(r'\[(NBVSnapshotSource\w+)\]', actual) for leaf in expand(ref)]
+                required = indices_by_metric.get(index, [])
+                if found != required:
+                    errors.append(f'快照来源缺漏重复或顺序错误:{language}:{index}')
+        check("快照来源叶与分组只读保存值且完整保留来源顺序和精度", not errors, errors[:30])
+
+    guarded("来源快照独立数据流与兼容门控审查正常执行", inspect_source_snapshot)
+    gc.collect()
 
     def inspect_structure():
         gui_ast = parsed["interface/nbv.gui"]
         gfx_ast = parsed["interface/nbv.gfx"]
         sgui = parsed["common/scripted_guis/nbv_scripted_gui.txt"]
-        effects = parsed["common/scripted_effects/nbv_effects.txt"]
+        effects = [entry for path, tree in parsed.items() if path.startswith("common/scripted_effects/")
+                   for entry in tree]
         triggers = parsed["common/scripted_triggers/nbv_triggers.txt"]
-        sloc = [entry for path, tree in parsed.items() if path.startswith("common/scripted_localisation/")
-                for entry in tree]
+        sloc = ScriptCollection(tree for path, tree in parsed.items() if path.startswith("common/scripted_localisation/"))
         gui_names = named_blocks(gui_ast)
         gui_definitions = one(sgui, "scripted_gui").value
         main_gui = one(gui_definitions, "nbv_main").value
         entry_gui = one(gui_definitions, "nbv_entry").value
         effect_map = {e.key: e for e in effects}
         trigger_map = {e.key: e for e in triggers}
-        dynamic_texts = named_blocks(sloc)
+        dynamic_texts = {}
+        for path, tree in parsed.items():
+            if not path.startswith('common/scripted_localisation/'):
+                continue
+            for entry in tree:
+                for name, definitions in named_blocks([entry]).items():
+                    # Only ordinary GUI dispatchers need AST lookup below. All
+                    # source names/counts still participate in duplicate and
+                    # missing-reference validation, without retaining their AST.
+                    dynamic_texts.setdefault(name, []).extend(
+                        [None] * len(definitions) if path in streamed_paths else definitions)
         check("所有脚本本地化函数名称唯一", all(len(definitions) == 1 for definitions in dynamic_texts.values()))
         sprites = named_blocks(gfx_ast)
         from build_interface import build as build_interface
@@ -1001,7 +1284,9 @@ def main():
               and all("nbv_entry_label" not in values for values in locs.values())
               and scalar(gui_names["nbv_open_button"][0].value, "pdx_tooltip") == "nbv_entry_tooltip"
               and scalar(gui_names["nbv_open_button"][0].value, "buttonText") is None)
-        check("不绑定 dirty 或 AI 点击", not any(e.key in ("dirty", "ai_enabled") for e in walk(sgui)))
+        check("主窗仅由用户操作版本号触发 dirty 且不启用 AI 点击",
+              scalar(main_gui, "dirty") == "nbv_view_revision"
+              and not any(e.key == "ai_enabled" for e in walk(sgui)))
         from sidebar_placement import placement, Rect, too_close
         sidebar = placement()
         check("已知侧栏占位与生成记录一致", json.loads((ROOT / 'tools/data/sidebar-placement.json').read_text(encoding='utf-8')) == sidebar)
@@ -1029,7 +1314,10 @@ def main():
         check("Esc 与 X 使用同一关闭按钮", scalar(close_button, "shortcut") == "ESCAPE"
               and any(e.key == "nbv_close" for e in one(one(main_gui, "effects").value, "nbv_close_button_click").value))
         close = effect_map["nbv_close"].value
-        check("关闭不清除或重置页面", len(close) == 1 and close[0].key == "clr_country_flag" and close[0].value == "nbv_window_open")
+        check("关闭保留页面和数据快照并更新界面版本",
+              [script_signature(entry) for entry in close] == [
+                  ('clr_country_flag', '=', 'nbv_window_open'),
+                  ('add_to_variable', '=', (('nbv_view_revision', '=', '1'),))])
         grid = gui_names["nbv_rows_grid"][0].value
         grid_nodes = [e for e in walk(gui_ast) if e.key == "gridBoxType"]
         check("全部内容只使用一个纵向网格", len(grid_nodes) == 1
@@ -1112,25 +1400,28 @@ def main():
         calculator = one(one(main_gui, "triggers").value, "nbv_calculator_visible").value
         check("计算器负责临时列表准备", len(calculator) == 1 and calculator[0].key == "nbv_prepare_view"
               and not any(e.key == "nbv_prepare_view" for e in one(main_gui, "visible").value))
+        resolver_errors = []
         for band, slots in (("high", 3), ("low", 4)):
             for slot in range(1, slots + 1):
+                resolver = trigger_map[f"nbv_resolve_{band}_{slot}"].value
+                reads = [e.value for e in walk(resolver) if isinstance(e.value, str)]
+                if (f"nbv_{band}_entries_cache^num" not in reads
+                        or f"nbv_{band}_entries_cache^nbv_lookup_index" not in reads
+                        or f"nbv_{band}_count" in reads
+                        or f"nbv_{band}_entries^nbv_lookup_index" in reads):
+                    resolver_errors.append(f"{band}_{slot}")
                 for suffix in ("name", "value", "tooltip"):
                     name = f"NBV{band.title()}{suffix.title()}{slot}"
                     node = dynamic_texts[name][0].value
                     key = f"nbv_row_{suffix}_[?nbv_entry_id]"
                     check(f"动态本地化分发 {name}", any(e.key == "localization_key" and e.value == key for e in walk(node))
                           and any(e.key == f"nbv_resolve_{band}_{slot}" and e.value == "yes" for e in walk(node)))
+        check("七格解析器使用持久快照数组以支持临时变量到期后悬停", not resolver_errors, resolver_errors)
 
         bad_names, written = [], set()
         variable_commands = {"set_variable", "add_to_variable", "subtract_from_variable", "multiply_variable", "divide_variable", "modulo_variable",
                              "set_temp_variable", "add_to_temp_variable", "subtract_from_temp_variable", "multiply_temp_variable", "divide_temp_variable", "modulo_temp_variable"}
-        array_commands = {"clear_array", "clear_temp_array", "add_to_array", "add_to_temp_array"}
-        all_script_nodes = [e for path, tree in parsed.items() if path.startswith("common/") for e in walk(tree)]
-        # Native researched_techs is read-only here. Do not allow it as a write
-        # target merely because the same identifier is valid in is_in_array.
-        native_array_reads = {id(field) for node in all_script_nodes
-                              if node.key == "is_in_array" and isinstance(node.value, list)
-                              for field in node.value if field.key == "array" and field.value == "researched_techs"}
+        array_commands = {"clear_array", "clear_temp_array", "add_to_array", "add_to_temp_array", "resize_array"}
         # Derive native reads from the audited INPUT tables, never from generated
         # production code. A permitted read never permits the same identifier as
         # a write target. The source-tree audit separately checks exact placement,
@@ -1158,45 +1449,57 @@ def main():
                 return True
             except ValueError:
                 return (value.startswith("nbv_") or value.startswith("ROOT.nbv_")
-                        or value.startswith("ROOT.modifier@") or value in native_value_reads)
-        for node in all_script_nodes:
-            if node.key in variable_commands or node.key in array_commands:
-                targets = [e.key for e in node.value] if isinstance(node.value, list) else [node.value]
-                for target in targets:
-                    written.add(target)
-                    if not target.startswith("nbv_"):
-                        bad_names.append(target)
-                if isinstance(node.value, list):
-                    for assignment in node.value:
-                        if not is_ui_value(assignment.value):
-                            bad_names.append(assignment.value)
-            if node.key == "check_variable":
-                left_name, _, right_name = variable_check_parts(node.value)
-                if not is_ui_value(left_name):
-                    bad_names.append(left_name)
-                if not is_ui_value(right_name):
-                    bad_names.append(right_name)
-            if node.key in ("array", "index") and isinstance(node.value, str) and not is_ui_value(node.value) and id(node) not in native_array_reads:
-                bad_names.append(node.value)
-            if (node.key in ("set_country_flag", "clr_country_flag") and not node.value.startswith("nbv_")
-                    or node.key == "has_country_flag" and not node.value.startswith("nbv_") and node.value not in native_flag_reads):
-                bad_names.append(node.value)
-            if node.key in ("set_global_flag", "clr_global_flag"):
-                bad_names.append(node.key)
+                        or value.startswith("ROOT.modifier@") or value == "country_leader" or value in native_value_reads
+                        or value.startswith("token:") and value.removeprefix("token:") in source_tokens)
+        script_entries = ScriptCollection(tree for path, tree in parsed.items() if path.startswith('common/'))
+        for entry in script_entries:
+            # Keep object identities only for this live chunk. Reusing a global
+            # id set with streamed ASTs could accidentally exempt a later write
+            # after Python recycled an earlier read node's object identity.
+            native_array_reads = {id(field) for node in walk([entry])
+                                  if node.key == "is_in_array" and isinstance(node.value, list)
+                                  for field in node.value if field.key == "array"
+                                  and field.value in ("researched_techs", "global.ideology_groups", "global.technology")}
+            for node in walk([entry]):
+                if node.key in variable_commands or node.key in array_commands:
+                    targets = ([scalar(node.value, "array")] if node.key == "resize_array" and isinstance(node.value, list)
+                               else [e.key for e in node.value] if isinstance(node.value, list) else [node.value])
+                    for target in targets:
+                        written.add(target)
+                        if not target.startswith("nbv_"):
+                            bad_names.append(target)
+                    if isinstance(node.value, list):
+                        for assignment in node.value:
+                            if not is_ui_value(assignment.value):
+                                bad_names.append(assignment.value)
+                if node.key == "check_variable":
+                    left_name, _, right_name = variable_check_parts(node.value)
+                    if not is_ui_value(left_name):
+                        bad_names.append(left_name)
+                    if not is_ui_value(right_name):
+                        bad_names.append(right_name)
+                if node.key in ("array", "index") and isinstance(node.value, str) and not is_ui_value(node.value) and id(node) not in native_array_reads:
+                    bad_names.append(node.value)
+                if (node.key in ("set_country_flag", "clr_country_flag") and not node.value.startswith("nbv_")
+                        or node.key == "has_country_flag" and not node.value.startswith("nbv_") and node.value not in native_flag_reads):
+                    bad_names.append(node.value)
+                if node.key in ("set_global_flag", "clr_global_flag"):
+                    bad_names.append(node.key)
         check("所有写入变量、数组与 flag 使用 nbv 前缀且无全局开关", not bad_names, {"命名错误": bad_names, "写入对象": sorted(written)})
-        native_effects = {"if", "else", "set_variable", "clr_country_flag", "set_country_flag", "clear_array", "add_to_array"}
+        native_effects = {"if", "else", "else_if", "set_variable", "add_to_variable", "multiply_variable", "clr_country_flag", "set_country_flag", "resize_array",
+                          "clear_array", "add_to_array", "set_temp_variable", "multiply_temp_variable", "add_to_temp_variable"}
         direct_native = set()
         def effect_commands(nodes):
             for node in nodes:
                 direct_native.add(node.key)
-                if node.key in ("if", "else"):
+                if node.key in ("if", "else", "else_if"):
                     effect_commands([e for e in node.value if e.key != "limit"])
         for effect in effects:
             effect_commands(effect.value)
         check("效果仅修改本模组 UI 状态", direct_native <= native_effects | set(effect_map), sorted(direct_native))
 
         filter_mismatches = []
-        for label, tree, command in (("实时", triggers, "add_to_temp_array"), ("后备", effects, "add_to_array")):
+        for label, tree, command in (("快照", effects, "add_to_array"),):
             ids = []
             for branch in walk(tree):
                 if branch.key != "if" or not isinstance(branch.value, list):
@@ -1211,19 +1514,32 @@ def main():
                     continue
                 ident = int(assignment.value)
                 ids.append(ident)
-                keys = [e.key.split("@", 1)[1] for e in walk(one(branch.value, "limit").value)
-                        if e.key and e.key.startswith("ROOT.modifier@")]
+                keys = [e.key for e in walk(one(branch.value, "limit").value)
+                        if e.key and e.key.startswith("nbv_snapshot_total_")]
                 selected = next((row for row in display_records if row["id"] == ident), None)
-                expected_array = (f"nbv_{selected['display_priority_band']}_entries"
-                                  + ("_cache" if label == "后备" else "")) if selected else None
-                if not selected or keys != [selected["key"]] or assignment.key != expected_array:
+                expected_array = f"nbv_{selected['display_priority_band']}_entries_cache" if selected else None
+                if not selected or keys != [f"nbv_snapshot_total_{ident}"] or assignment.key != expected_array:
                     filter_mismatches.append(f"{label}:{ident}")
             if ids != [row["id"] for row in display_records]:
                 filter_mismatches.append(f"{label}:展示ID或完整遍历顺序错误")
-        check("展示词条实时/后备筛选按 Markdown 顺序读取正确修正键和分组",
+        check("展示词条按 Markdown 顺序筛选同一快照总值和分组",
               not filter_mismatches, filter_mismatches[:30])
 
-        model = ScriptModel(effects, triggers)
+        snapshot_calls = {name: [effect.key for effect in effects if any(node.key == name for node in walk(effect.value))]
+                          for name in ("nbv_capture_totals", "nbv_capture_source_snapshot")}
+        check("只有刷新效果采集总值与来源快照", all(callers == ["nbv_refresh"] for callers in snapshot_calls.values()), snapshot_calls)
+        capture = effect_map["nbv_capture_totals"].value
+        expected_capture = [script_signature(parse_script("set_variable = { nbv_snapshot_leader = country_leader }")[0])]
+        expected_capture += [script_signature(parse_script(
+            f"set_variable = {{ nbv_snapshot_total_{row['id']} = ROOT.modifier@{row['key']} }}")[0]) for row in records]
+        check("一次采集所有 559 项原生总值且不从来源相加",
+              [script_signature(node) for node in capture] == expected_capture)
+        check("界面准备和筛选不直接查询当前原生总值",
+              "ROOT.modifier@" not in source_text["common/scripted_triggers/nbv_triggers.txt"]
+              and not any(isinstance(node.value, str) and node.value.startswith("ROOT.modifier@")
+                          for effect in effects if effect.key != "nbv_capture_totals" for node in walk(effect.value)))
+        hooks = {"nbv_capture_source_snapshot": lambda model: None}
+        model = ScriptModel(effects, triggers, effect_hooks=hooks)
         model.run("nbv_open")
         check("模型：首次政治页并显示全部", model.vars.get("nbv_page") == 1 and {"nbv_window_open", "nbv_show_zero"} <= model.flags)
         page_results = []
@@ -1275,7 +1591,7 @@ def main():
             row_results.append({"页": category, "行数": len(actual_rows), "通过":
                                 actual_rows == expected_row_ids(high_count, low_count) and hidden_ok
                                 and all(seen[band] == model.temp_arrays[f"nbv_{band}_entries"] for band in ("high", "low"))})
-        check("模型：六页实时/后备数组与名单顺序完全一致", all(r["通过"] for r in page_results), page_results)
+        check("模型：六页快照缓存与显示数组按名单顺序一致", all(r["通过"] for r in page_results), page_results)
         check("模型：六页编码行与七格解析器展开后无缺漏、重复或空格显示", all(r["通过"] for r in row_results), row_results)
         model.run("nbv_select_page_4")
         model.run("nbv_close")
@@ -1285,9 +1601,10 @@ def main():
         model.vars["nbv_page"] = 99
         model.run("nbv_open")
         check("模型：无效记录回退政治页", model.vars["nbv_page"] == 1)
-        second_country = ScriptModel(effects, triggers)
+        second_country = ScriptModel(effects, triggers, effect_hooks=hooks)
         check("模型：不同国家状态不共享", "nbv_window_open" not in second_country.flags and second_country.vars.get("nbv_page", 0) == 0)
         model.flags.discard("nbv_show_zero")
+        model.run("nbv_rebuild_view")
         model.check(trigger_map["nbv_prepare_view"].value)
         pending_ids = {r["id"] for r in display_records if r["category"] == "政治" and not r.get("runtime_read_validated", False)}
         displayed = set(model.temp_arrays["nbv_high_entries"] + model.temp_arrays["nbv_low_entries"])
@@ -1295,6 +1612,7 @@ def main():
         model.flags.add("nbv_debug_filter_unverified")
         filter_examples = [row for row in display_records if row["category"] == "政治"][:2]
         model.modifiers = {row["key"]: value for row, value in zip(filter_examples, (0.001, -0.001))}
+        model.run("nbv_refresh")
         model.check(trigger_map["nbv_prepare_view"].value)
         displayed = set(model.temp_arrays["nbv_high_entries"] + model.temp_arrays["nbv_low_entries"])
         check("模型：开发筛选保留正负微小非零值", len(filter_examples) == 2
@@ -1309,6 +1627,8 @@ def main():
         for high, low in sorted(count_pairs):
             model.temp_arrays["nbv_high_entries"] = list(range(1, high + 1))
             model.temp_arrays["nbv_low_entries"] = list(range(301, 301 + low))
+            model.arrays["nbv_high_entries_cache"] = list(model.temp_arrays["nbv_high_entries"])
+            model.arrays["nbv_low_entries_cache"] = list(model.temp_arrays["nbv_low_entries"])
             model.temp.update(nbv_high_count=high, nbv_low_count=low)
             model.check(trigger_map["nbv_prepare_layout"].value)
             geometry_ok &= model.temp_arrays["nbv_display_rows"] == expected_row_ids(high, low)

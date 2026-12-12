@@ -1,0 +1,216 @@
+{
+  "mod_version": "0.1.12",
+  "game_version": "1.19.3.0",
+  "kaiserreich_version": "1.7",
+  "all_checks_passed": true,
+  "original_crash": "C:\\Users\\1\\Documents\\Paradox Interactive\\Hearts of Iron IV\\crashes\\hoi4_20261025_200722",
+  "reproduced_same_top_10_frames": true,
+  "baseline": {
+    "path": "runs\\20261025-201807-tooltips-5d683c4f",
+    "result": {
+      "run_id": "5d683c4f10e64bfc834da49dc0bad517",
+      "mode": "tooltips",
+      "mod_root": "E:\\Steam\\steamapps\\workshop\\content\\394360\\3826858105",
+      "kr_root": "E:\\Steam\\steamapps\\workshop\\content\\394360\\1521695605",
+      "started": "2026-10-25T20:18:07.8372448+08:00",
+      "pid": 27292,
+      "end_marker": false,
+      "completed": false,
+      "process_exited_early": true,
+      "exit_code": 1,
+      "observed_after_end_seconds": 0,
+      "launcher_original_hash": "57F4CB119C9A90486394621CD6FB92F6D89A7DD9BB8887481935A9B2893A37CB",
+      "user_playset_original_hash": "6ED58F605FFB9076AE91A683E0EA55B33515DD01732F4E87F8F3C08C6F0AE3A6",
+      "launcher_restored": true,
+      "user_playset_unchanged": true,
+      "failure": "Isolated game process exited early with exit code 1",
+      "finished": "2026-10-25T20:19:18.5014210+08:00",
+      "cell_count": 1,
+      "tooltip_count": 0,
+      "assert_failures": []
+    },
+    "checks": {
+      "completed_and_survived": false,
+      "all_528_cells_and_tooltips": false,
+      "no_assertion_failures": true,
+      "source_queries_not_expanded": false,
+      "no_nbv_error_lines": false,
+      "kaiserreich_actually_loaded": true,
+      "actual_mod_list_matches": true,
+      "launcher_restored": true,
+      "user_playset_unchanged": true
+    },
+    "nbv_error_lines": 152553,
+    "all_error_lines": 180569,
+    "last_probe": [
+      "KR_NBV_BEFORE_TOOLTIP page=1 metric=3"
+    ],
+    "original_enabled_count": null,
+    "isolated_enabled_count": 3,
+    "active_mod_names": [
+      "KR NBV isolated regression",
+      "Kaiserreich",
+      "国家BUFF统计 UI"
+    ],
+    "hashes": {
+      "result.json": "8f35bcb69443f98ae05d79f6a09c281ab6041e109fb373a22e85e600790065c9",
+      "prepared.json": "cb04809511dc7d08429957623e788caff7faea7b74c94058042e1ac05ed89a24",
+      "logs/game.log": "cdadfce4303c74561af7314e25d433cfc22bc47b37348ced79ccbde3c2902d58",
+      "logs/error.log": "af3a5ebdb04a7f36d48d14f420cec323ea50ed4e60d0c9a7e083e463a68fb46d",
+      "logs/system.log": "f27c14c9abeaa9e5c6dc0e44d5a97a8cce63d64aab1334d45fbcdd7ffa27a87b"
+    }
+  },
+  "kr_fixed": {
+    "path": "runs\\20261025-202007-tooltips-e77383f8",
+    "result": {
+      "run_id": "e77383f80159493dba9a518802fb25b5",
+      "mode": "tooltips",
+      "mod_root": "D:\\projects\\hoi4_mod\\1\\nbv-national-buff",
+      "kr_root": "E:\\Steam\\steamapps\\workshop\\content\\394360\\1521695605",
+      "started": "2026-10-25T20:20:07.9332708+08:00",
+      "pid": 32432,
+      "end_marker": true,
+      "completed": true,
+      "process_exited_early": false,
+      "exit_code": null,
+      "observed_after_end_seconds": 30.3,
+      "launcher_original_hash": "57F4CB119C9A90486394621CD6FB92F6D89A7DD9BB8887481935A9B2893A37CB",
+      "user_playset_original_hash": "6ED58F605FFB9076AE91A683E0EA55B33515DD01732F4E87F8F3C08C6F0AE3A6",
+      "launcher_restored": true,
+      "user_playset_unchanged": true,
+      "failure": null,
+      "finished": "2026-10-25T20:21:24.5428186+08:00",
+      "cell_count": 528,
+      "tooltip_count": 528,
+      "assert_failures": []
+    },
+    "checks": {
+      "completed_and_survived": true,
+      "all_528_cells_and_tooltips": true,
+      "no_assertion_failures": true,
+      "source_queries_not_expanded": true,
+      "no_nbv_error_lines": true,
+      "kaiserreich_actually_loaded": true,
+      "actual_mod_list_matches": true,
+      "launcher_restored": true,
+      "user_playset_unchanged": true
+    },
+    "nbv_error_lines": 0,
+    "all_error_lines": 122,
+    "last_probe": [
+      "KR_NBV_BEFORE_TOOLTIP page=6 metric=542"
+    ],
+    "original_enabled_count": null,
+    "isolated_enabled_count": 3,
+    "active_mod_names": [
+      "KR NBV isolated regression",
+      "Kaiserreich",
+      "国家BUFF统计 UI"
+    ],
+    "hashes": {
+      "result.json": "794282788713500e4f3c48da3910bef2a21ac9c82a7cec802fe81dd7655d1db0",
+      "prepared.json": "fb2f95a75d0baae9afc369e174fa45a614a7f1c6e1aa30f73ec04cba2b77ef18",
+      "logs/game.log": "24a2ffdd17eba0364890e4308e93e03fb8e04d5dbc72d750d27079373153829d",
+      "logs/error.log": "e53f98e5c9263e28cce756a91dcfefdaa207053bd12b219039e60b7e03b966fd",
+      "logs/system.log": "29d02b82fc17ede3279a22eef8b2faaa798ae7a918bcfa6a53e3983f87706ad2"
+    }
+  },
+  "full_playset_fixed": {
+    "path": "full-playset\\runs\\20261025-202924-tooltips-e7faaabb",
+    "result": {
+      "run_id": "e7faaabbb2bd4cdba84a535d6c8498ce",
+      "mode": "tooltips",
+      "mod_root": "D:\\projects\\hoi4_mod\\1\\nbv-national-buff",
+      "kr_root": "E:\\Steam\\steamapps\\workshop\\content\\394360\\1521695605",
+      "started": "2026-10-25T20:29:24.7962066+08:00",
+      "pid": 35024,
+      "end_marker": true,
+      "completed": true,
+      "process_exited_early": false,
+      "exit_code": null,
+      "observed_after_end_seconds": 30.3,
+      "launcher_original_hash": "57F4CB119C9A90486394621CD6FB92F6D89A7DD9BB8887481935A9B2893A37CB",
+      "user_playset_original_hash": "6ED58F605FFB9076AE91A683E0EA55B33515DD01732F4E87F8F3C08C6F0AE3A6",
+      "launcher_restored": true,
+      "user_playset_unchanged": true,
+      "failure": null,
+      "finished": "2026-10-25T20:35:06.6005844+08:00",
+      "cell_count": 528,
+      "tooltip_count": 528,
+      "assert_failures": []
+    },
+    "checks": {
+      "completed_and_survived": true,
+      "all_528_cells_and_tooltips": true,
+      "no_assertion_failures": true,
+      "source_queries_not_expanded": true,
+      "no_nbv_error_lines": true,
+      "kaiserreich_actually_loaded": true,
+      "actual_mod_list_matches": true,
+      "launcher_restored": true,
+      "user_playset_unchanged": true
+    },
+    "nbv_error_lines": 0,
+    "all_error_lines": 2067,
+    "last_probe": [
+      "KR_NBV_BEFORE_TOOLTIP page=6 metric=542"
+    ],
+    "original_enabled_count": 23,
+    "isolated_enabled_count": 24,
+    "active_mod_names": [
+      "Auto medal",
+      "Colored Train Map Icons",
+      "Coloured Buttons",
+      "Division Icon Colors",
+      "Get Rid of Annoying Puppet‘s Troops",
+      "Globe Mod",
+      "KR NBV isolated regression",
+      "KR超事件",
+      "Kaiserreich",
+      "Kaiserreich Anime Mod: Moereich!",
+      "Kaiserreich(CN.Ver)",
+      "Linear XP Gain",
+      "Map Modes+",
+      "Map Modes+(CN.Ver)",
+      "Military Topographic Map",
+      "Modifier Icons CN ver.",
+      "Toolpack - Kaiserreich Compatch",
+      "Toolpack without the Errors",
+      "kr更多内阁",
+      "傀儡宗主同色KR版 Colored Puppet KR",
+      "取消最低生活消费品工厂限制",
+      "国家BUFF统计 UI",
+      "国家实力排名",
+      "汉仪粗宋简中字体"
+    ],
+    "hashes": {
+      "result.json": "3f9768573ff74e3b5c924469f84dff80bbc97a4359f4c942e10a8b524dc87be6",
+      "prepared.json": "7e627ddef2405a662f4e24c95592a1afceabdba5831fc0366d95fda60250215c",
+      "logs/game.log": "0d3e6fce36b7b17017d64f0aca9d1b5fff2ea445218b779ab52ee9feb67c4cfd",
+      "logs/error.log": "66111f9f35adb42a6f0b811783094d2748eb8760d9e0363b615caf6a25b15ec0",
+      "logs/system.log": "bab8c87ed28aa03e9f5f0edae6b591cb511af234bac6e308fd121c8f3cd06102"
+    }
+  },
+  "vanilla_regression_passed": true,
+  "vanilla_report_sha256": "e9aade36f812d363a889e9686a0ec24a804b4db111e3f6ae7ea296076ac3d81c",
+  "vanilla_verified_reads": 559,
+  "limitations": [
+    "KR-specific source breakdown is not implemented; totals remain native engine reads.",
+    "Mods retaining vanilla ideologies but overriding source definitions require separate auditing.",
+    "Automated scripts and post-open survival are verified; mouse interaction and performance are not benchmarked."
+  ],
+  "runtime_hashes": {
+    "common\\scripted_effects\\nbv_effects.txt": "0a0ec62da2d92ffa0bfcf1d0e37e417cec79f1a2f06006756956322aa118ca8c",
+    "common\\scripted_guis\\nbv_scripted_gui.txt": "75a742eaf23d81d7f7b6f64a68188af01808636201696b91c56647f823b0e779",
+    "common\\scripted_localisation\\nbv_scripted_localisation.txt": "daaccccb6bfcc1310f6e61d656b338eb79e78fef32f93579584f731af94d8791",
+    "common\\scripted_localisation\\nbv_source_localisation.txt": "208b8d4064a0f1475042999387e32215bf85161e99284266a1d5fd47055ebcfe",
+    "common\\scripted_triggers\\nbv_source_compatibility.txt": "84256e4b856b2cf78bde18d8a4f3918f9c6459b7143c3d24575be5dab4c7dcfa",
+    "common\\scripted_triggers\\nbv_triggers.txt": "c2f07350c3dd8371afd887ea53c4296d3410b9caa1bf955a810bad90195a8ef2",
+    "common\\synchronized_dynamic_tokens\\nbv_tokens.txt": "abf5ab574ed68c08c2909d48c9816d7a91f3ea1b88fe9bf54ce13fe38691af11",
+    "interface\\nbv.gfx": "83d87e3f75b9c25e4845e639a510ac4d5ba089b7a5d5a54577698c88625213a1",
+    "interface\\nbv.gui": "2d894bbd0e48637d4a3e1806e4aaf3e18c5a9bb0ac3b861f42c2cc128d618142",
+    "interface\\nbv_modifier_icons.gfx": "b1edfedc7d94ac0fa381877b7362f0486297d43114c42bafeb0afd306d209420",
+    "localisation\\english\\nbv_l_english.yml": "7c157e259533aeb705085c858c920e2a6872752d488266aafba04abb8295ecb8",
+    "localisation\\simp_chinese\\nbv_l_simp_chinese.yml": "3660eaa12f4aba568e3f708ffe310b752a618567613bc91e18e976bcb5610aaa"
+  }
+}

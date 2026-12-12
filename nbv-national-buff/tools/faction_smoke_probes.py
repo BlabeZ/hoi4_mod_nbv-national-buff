@@ -28,6 +28,7 @@ PHASES = ("inactive", "active", "removed")
 
 def build_steps():
     manifest = json.loads((ROOT / "tools/data/source-display-manifest.json").read_text(encoding="utf-8"))
+    manifest['records'] = [r for r in manifest['records'] if r.get('profile', 'vanilla') == 'vanilla']
     helper = ["add_namespace = nbv_faction_probe"]
     event_number = 0
 

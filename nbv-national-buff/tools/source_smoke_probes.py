@@ -9,6 +9,7 @@ def build_steps():
     path = ROOT / 'tools/data/source-probe-specs.json'
     specs = json.loads(path.read_text(encoding='utf-8'))['probes']
     manifest = json.loads((ROOT / 'tools/data/source-display-manifest.json').read_text(encoding='utf-8'))
+    manifest['records'] = [r for r in manifest['records'] if r.get('profile', 'vanilla') == 'vanilla']
     steps = []
     for probe in specs:
         matches = [r for r in manifest['records'] if r['source_id'] == probe['source_id'] and r['key'] == probe['key']]

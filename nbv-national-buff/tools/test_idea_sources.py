@@ -34,7 +34,7 @@ class IdeaSourceRecoveryTests(unittest.TestCase):
 
     def recover(self, text, approved=None, filename=None):
         sha = self.digest(text)
-        allowlist = {self.filename: self.digest(approved if approved is not None else text)}
+        allowlist = {self.filename: {self.digest(approved if approved is not None else text)}}
         with patch.dict(source.VERIFIED_OUTER_IDEAS_EOF, allowlist, clear=True):
             return source.parse_idea_file(text, filename or self.filename, sha)
 
@@ -85,7 +85,7 @@ class IdeaSourceRecoveryTests(unittest.TestCase):
                              encoding="utf-8")
             before = idea.read_bytes()
             with patch.dict(source.VERIFIED_OUTER_IDEAS_EOF,
-                            {self.filename: source.digest(idea)}, clear=True):
+                            {self.filename: {source.digest(idea)}}, clear=True):
                 result = source.build(game, index)
             self.assertEqual(result["statistics"]["parse_failure_count"], 0)
             self.assertEqual(result["statistics"]["verified_eof_recovery_count"], 1)

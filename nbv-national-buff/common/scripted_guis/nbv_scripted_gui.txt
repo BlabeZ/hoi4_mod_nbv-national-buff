@@ -6,7 +6,7 @@
 # interface/TNO_SG_Politics_Misc.gui:73 (calculator icon before the list).
 # This UI and its timing still require validation in the target engine version.
 # State is per country. No gameplay modifiers are set, summed or cached.
-# Default GUI updates: intentionally no dirty binding, AI effects or on_actions.
+# Manual snapshots: the GUI updates only on explicit UI actions, never time ticks.
 scripted_gui = {
     nbv_entry = {
         context_type = player_context
@@ -19,6 +19,7 @@ scripted_gui = {
     }
     nbv_main = {
         context_type = player_context
+        dirty = nbv_view_revision
         window_name = "nbv_window"
         visible = {
             has_country_flag = nbv_window_open

@@ -248,6 +248,14 @@ def apply_reviewed_overrides(by_key, originals, loc):
 
     # Numeric additions: each listed key denotes a count/level/point delta, backed by
     # its own description and assignments. Do not absorb similarly named *_factor keys.
+    assign('compliance_gain', '+=%%3',
+           '占领界面直接在三位小数后加百分号。罗马尼亚的同键赋值 0.15 在原版国策提示中显示为 +0.15%。',
+           extra=[source(GAME/'common/modifiers/00_static_modifiers.txt', 796, 'target_assignment', value='0.15'),
+                  source(GAME/'localisation/english/ttbe_focus_l_english.yml', 56, 'native_display',
+                         localisation_key='ROM_saviour_of_the_orthodox_tt', value='+0.15%'),
+                  source(GAME/'localisation/english/resistance_and_occupation_l_english.yml', 29,
+                         'native_display', localisation_key='COMPLIANCE_GROWTH_VALUE', raw_format='$VALUE|3$%')],
+           replace=True)
     assign('send_volunteer_size industrial_factory_donations military_factory_donations dockyard_donations',
            '+=0', '名称及原版赋值表示师数/工厂数的增量，不乘100；船坞捐赠未检出赋值，按同一捐赠机制列为推断。')
     assign('communism_acceptance democratic_acceptance fascism_acceptance neutrality_acceptance',

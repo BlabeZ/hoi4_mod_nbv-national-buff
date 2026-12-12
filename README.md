@@ -2,6 +2,14 @@
 
 [GitHub 仓库](https://github.com/BlabeZ/hoi4_mod_nbv-national-buff) · [Steam 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3826858105)
 
+当前本地适配版为 **0.1.18**，对应游戏正式版 **1.20.2.0（1ca0）**。罗马尼亚顾问、民族精神以及暹罗的空军事故加成已按更新后的游戏文件重建。[模组说明](nbv-national-buff/README.md) · [本轮验证](nbv-national-buff/TEST-REPORT.md)
+
+### 在本机更新已有工坊条目
+
+Steam 登录原作者账号后，关闭日常 Paradox 启动器，双击项目根目录的 [open-workshop-upload.cmd](open-workshop-upload.cmd)。这个入口从当前源码准备游戏文件，在临时资料目录中登记“国家BUFF统计 UI”。本机游戏安装位置为 `E:\Steam\steamapps\common\Hearts of Iron IV`。
+
+在独立窗口打开“Mod 库 → 上传 MOD”，选择“国家BUFF统计 UI”和“Steam 创意工坊”。确认 Mod ID 为 `3826858105`，核对工坊说明后提交。等上传结束，再关闭启动器，让命令窗口自行退出并清理副本。平时照常从 Steam 启动游戏，日常播放集继续使用订阅版。
+
 Git 管理范围是整个工作区根目录，本机位置为 `D:\projects\hoi4_mod\1`。仓库包括 `nbv-national-buff/` 模组源码、`hoi4-modding-guide/` 研究资料、`outputs/` 排序文档、`nbv-test-workspace/` 测试脚本和证据、`dist/` 发布包及根目录图片。依赖缓存、隔离游戏运行目录和本机启动器数据库由 `.gitignore` 排除，保留在本机。
 
 大型研究 JSON 与 `dist/` 中的 ZIP 使用 Git LFS。完整获取工作区时，在安装 Git LFS 后执行：

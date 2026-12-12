@@ -60,11 +60,14 @@ class SpecialSourceTests(unittest.TestCase):
                 self.assertEqual(Decimal(value) * Decimal(expr['coefficient']) + Decimal(expr['offset']),
                                  Decimal(want))
 
-    def test_all_26_landmark_candidates_are_absent_from_production(self):
+    def test_all_landmark_candidates_are_absent_from_production(self):
         result = build(DEFAULT_GAME, ROOT / 'tools/data/metric-index.json')
         production = [row for rows in result['by_modifier'].values() for row in rows]
         candidates = result['unavailable_landmark_candidates']
-        self.assertEqual(len(candidates), 26)
+        self.assertEqual(len(candidates), 28)
+        self.assertEqual({r['id'].rsplit(':', 1)[-1] for r in candidates
+                          if r['source_id'] == 'landmark_arcul_de_triumf'},
+                         {'war_support_factor', 'surrender_limit'})
         self.assertEqual(len(production), 15)
         self.assertTrue(all(row['source_type'] != 'landmark' for row in production))
         self.assertTrue(all(not row['source_id'].startswith('landmark_') for row in production))
@@ -72,7 +75,7 @@ class SpecialSourceTests(unittest.TestCase):
         self.assertTrue(all(row['source']['file'] and row['value_literal'] for row in candidates))
         self.assertEqual({row['id'] for row in production} & {row['id'] for row in candidates}, set())
         self.assertEqual(result['statistics']['landmark_binding_count'], 0)
-        self.assertEqual(result['statistics']['unavailable_landmark_binding_count'], 26)
+        self.assertEqual(result['statistics']['unavailable_landmark_binding_count'], len(candidates))
 
 
 if __name__ == '__main__':

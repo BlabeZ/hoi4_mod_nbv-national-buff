@@ -197,7 +197,7 @@ def find_targeted_dynamic_additions(game):
     return targeted, manifest, failures, unresolved, usages
 
 
-def build(game, index_path):
+def build(game, index_path, *, vanilla_name_functions=True):
     selected = {row["key"] for row in json.loads(index_path.read_text(encoding="utf-8"))["records"]}
     names = localizations(game)
     by_modifier = {key: [] for key in sorted(selected)}
@@ -225,7 +225,7 @@ def build(game, index_path):
     source_files.update(addition_files)
     # The accepted dynamic labels use these exact native defined_text functions.
     # Record and verify their defining files rather than guessing a translation.
-    for function_name, relative in NATIVE_DYNAMIC_NAME_FUNCTIONS.items():
+    for function_name, relative in (NATIVE_DYNAMIC_NAME_FUNCTIONS.items() if vanilla_name_functions else ()):
         path = game / relative
         text = path.read_text(encoding="utf-8-sig")
         assert re.search(r"\bname\s*=\s*" + re.escape(function_name) + r"\b", text), function_name
@@ -318,6 +318,9 @@ def build(game, index_path):
             continue
         try:
             display = source_display_names(names, name_key, allow_dynamic=kind == "dynamic_modifier")
+            if not vanilla_name_functions and any(
+                    name in NATIVE_DYNAMIC_NAME_FUNCTIONS for name in display.get("native_name_expressions", [])):
+                raise ValueError("vanilla_name_function_not_audited_for_mod")
         except ValueError as error:
             reject(kind, definition, path, "source_name_not_static_single_line",
                    name_loc_key=name_key, detail=str(error))

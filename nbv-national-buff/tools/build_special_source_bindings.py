@@ -187,12 +187,13 @@ def build(game, index_path):
                 reject(node, path, "duplicate_modifier_key", entry.key, entry.line)
             else:
                 add(node, path, entry, plan, "landmark")
-    static_path = game / "common/modifiers/00_static_modifiers.txt"
-    relative = static_path.relative_to(game).as_posix()
-    files[relative] = {"sha256": digest(static_path)}
-    static = parse_script(static_path.read_text(encoding="utf-8-sig"), relative)
-    static_counts = Counter(n.key for n in static)
-    for node in static:
+    static = []
+    for static_path in sorted((game / 'common/modifiers').glob('*.txt')):
+        relative = static_path.relative_to(game).as_posix()
+        files[relative] = {"sha256": digest(static_path)}
+        static.extend((node, relative) for node in parse_script(static_path.read_text(encoding='utf-8-sig'), relative))
+    static_counts = Counter(node.key for node, _ in static)
+    for node, relative in static:
         if node.key not in STATUS_CURVES and node.key != "country_is_at_peace":
             continue
         if static_counts[node.key] != 1:
@@ -209,7 +210,7 @@ def build(game, index_path):
         "scope": "country_status_sources_and_audited_unavailable_landmarks",
         "assumptions": [
             "Scanned vanilla definitions must match the currently loaded game.",
-            "NO LANDMARK CANDIDATE IS A PRODUCTION SOURCE: all 26 native country-modifier bindings are retained only as unavailable audit candidates.",
+            "NO LANDMARK CANDIDATE IS A PRODUCTION SOURCE: all native country-modifier bindings are retained only as unavailable audit candidates.",
             "Native national totals still include the engine's true landmark effects; this adapter does not add, subtract, or replace totals.",
             "Only landmark country_modifiers were audited; no state or unit modifier is counted.",
             "Three engine probes found provincial landmark dynamic level queries return zero, STATE non_damaged_building_level rejects landmarks, native counts retain damaged copies, and COUNTRY has_damaged_buildings misses damaged provincial landmarks.",
@@ -291,7 +292,7 @@ def build(game, index_path):
             "building": "landmark_berlin_reichstag", "modifier": "stability_factor",
             "observation": "has_damaged_buildings = no remained true for partly and fully damaged landmarks while their native national contribution was zero; it became false only when an unrelated factory was damaged.",
             "rejected_predicate": "COUNTRY has_damaged_buildings = no cannot prove a provincial landmark is intact.",
-            "production_action": "All 26 landmark bindings are removed from by_modifier and retained only in unavailable_landmark_candidates; no residual or guessed substitute is displayed."}],
+            "production_action": "All landmark bindings are removed from by_modifier and retained only in unavailable_landmark_candidates; no residual or guessed substitute is displayed."}],
         "unavailable_landmark_candidates": unavailable_landmark_candidates,
         "source_files": files, "by_modifier": by_modifier, "parse_failures": failures, "excluded": excluded,
         "uncovered_modifier_keys": [key for key, rows in by_modifier.items() if not rows]}

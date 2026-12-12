@@ -14,13 +14,13 @@
   "statistics": {
     "total": 559,
     "confidence": {
-      "confirmed": 373,
-      "source_inferred": 179,
+      "confirmed": 372,
+      "source_inferred": 180,
       "unresolved": 7
     },
     "methods": {
-      "exact_vanilla_tooltip": 371,
-      "reviewed_key_override": 140,
+      "exact_vanilla_tooltip": 370,
+      "reviewed_key_override": 141,
       "vanilla_named_literal": 22,
       "legacy_mod_reuse": 18,
       "same_label_vanilla_tooltip": 5,
@@ -28,9 +28,9 @@
       "custom_modifier_definition": 2
     },
     "value_types": {
-      "percentage": 483,
+      "percentage": 482,
       "number": 71,
-      "percentage_points": 5
+      "percentage_points": 6
     },
     "benefit_directions": {
       "fixed_yellow": 21,
@@ -2299,33 +2299,80 @@
     {
       "key": "compliance_gain",
       "name": "每日顺从度增长",
-      "format_code": "+=%0",
-      "confidence": "confirmed",
-      "method": "exact_vanilla_tooltip",
+      "format_code": "+=%%3",
+      "confidence": "source_inferred",
+      "method": "reviewed_key_override",
       "sources": [
+        {
+          "file": "E:/Steam/steamapps/common/Hearts of Iron IV/localisation/simp_chinese/modifiers_l_simp_chinese.yml",
+          "line": 1414,
+          "kind": "target_localisation",
+          "localisation_key": "modifier_compliance_gain_tt"
+        },
+        {
+          "file": "E:/Steam/steamapps/common/Hearts of Iron IV/localisation/simp_chinese/modifiers_l_simp_chinese.yml",
+          "line": 1413,
+          "kind": "target_localisation",
+          "localisation_key": "MODIFIER_COMPLIANCE_GAIN_ADD"
+        },
+        {
+          "file": "E:/Steam/steamapps/common/Hearts of Iron IV/common/country_leader/00_traits.txt",
+          "line": 3161,
+          "kind": "target_assignment",
+          "value": "0.01",
+          "context": [
+            "leader_traits",
+            "sultana"
+          ]
+        },
+        {
+          "file": "E:/Steam/steamapps/common/Hearts of Iron IV/common/modifiers/00_static_modifiers.txt",
+          "line": 796,
+          "kind": "target_assignment",
+          "value": "0.15"
+        },
+        {
+          "file": "E:/Steam/steamapps/common/Hearts of Iron IV/localisation/english/ttbe_focus_l_english.yml",
+          "line": 56,
+          "kind": "native_display",
+          "localisation_key": "ROM_saviour_of_the_orthodox_tt",
+          "value": "+0.15%"
+        },
+        {
+          "file": "E:/Steam/steamapps/common/Hearts of Iron IV/localisation/english/resistance_and_occupation_l_english.yml",
+          "line": 29,
+          "kind": "native_display",
+          "localisation_key": "COMPLIANCE_GROWTH_VALUE",
+          "raw_format": "$VALUE|3$%"
+        },
         {
           "file": "E:/Steam/steamapps/common/Hearts of Iron IV/localisation/english/modifiers_l_english.yml",
           "line": 1422,
           "kind": "vanilla_localisation",
           "localisation_key": "modifier_compliance_gain_tt",
-          "raw_format": "+=%.0"
+          "raw_format": "+=%.0",
+          "superseded": true
         },
         {
           "file": "E:/Steam/steamapps/common/Hearts of Iron IV/localisation/simp_chinese/modifiers_l_simp_chinese.yml",
           "line": 1414,
           "kind": "vanilla_localisation",
           "localisation_key": "modifier_compliance_gain_tt",
-          "raw_format": "+=%.0"
+          "raw_format": "+=%.0",
+          "superseded": true
         }
       ],
-      "notes": [],
+      "notes": [
+        "占领界面直接在三位小数后加百分号。罗马尼亚的同键赋值 0.15 在原版国策提示中显示为 +0.15%。",
+        "逐键审查推断，保留目标名称/说明、实际赋值及所用类比证据；并非引擎内置格式导出。"
+      ],
       "runtime_validated": false,
       "legacy_formats": [],
-      "value_type": "percentage",
-      "precision": 0,
+      "value_type": "percentage_points",
+      "precision": 3,
       "benefit_direction": "positive_good",
       "precision_from_source": true,
-      "display_multiplier": 100,
+      "display_multiplier": 1,
       "registry_source": {
         "file": "E:/Steam/steamapps/common/Hearts of Iron IV/documentation/modifiers_documentation.md",
         "line": 2257,
@@ -27900,5 +27947,17 @@
       "precision_from_source": true,
       "display_multiplier": 100
     }
-  ]
+  ],
+  "partial_format_review": {
+    "game_version": "1.20.2.0",
+    "keys": [
+      "compliance_gain"
+    ],
+    "input_sha256": {
+      "D:/projects/hoi4_mod/1/nbv-national-buff/tools/build_format_bindings.py": "5cad5add7b862a7b1df6900acdca8980ffbe82ab8e8753a10d1340d97311e0e3",
+      "E:/Steam/steamapps/common/Hearts of Iron IV/common/modifiers/00_static_modifiers.txt": "c828b86fbc467666701f4dc3cfb525e16d043d454655a46416ac0a8c39826cba",
+      "E:/Steam/steamapps/common/Hearts of Iron IV/localisation/english/ttbe_focus_l_english.yml": "56b7b7d4cba826fba0dfee56b6dbd208b5f7c7d972e5d9d99790b71745f80174",
+      "E:/Steam/steamapps/common/Hearts of Iron IV/localisation/english/resistance_and_occupation_l_english.yml": "8fe56899cbca26d4a46c2dc4662a60c276086ebda0884b328f3e52aa2b937c86"
+    }
+  }
 }

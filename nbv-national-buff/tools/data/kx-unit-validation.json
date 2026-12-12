@@ -1,0 +1,21 @@
+{
+  "mod_version": "0.1.15",
+  "client_date": "2026-10-28",
+  "test_count": 62,
+  "all_checks_passed": true,
+  "command": "python -X utf8 -m unittest test_script_parser test_idea_sources test_doctrine_eof test_merge_mod_sources test_mod_source_overlay test_source_snapshot test_snapshot_backend test_mod_metadata test_legacy_idea_source_bindings test_streaming_validation test_source_compatibility",
+  "recorded_execution_session": 31934,
+  "test_sha256": {
+    "test_script_parser": "7dd8f71bc2399560ccd88b11b8257ac9c5a7a1e7d5e105f494ebe988345318c0",
+    "test_idea_sources": "a647184fcae00aed36fec660a269629cf28bad90de7e248a860259710f7cc3be",
+    "test_doctrine_eof": "2338eb1a880695fce432e7c2fc5d7df8ab26b9d1c52b269e63592b1cc321e7ce",
+    "test_merge_mod_sources": "f6263351cff28d697d9bf0ba4b2178e31ea0c7da050b33c14b6054ef99fee69b",
+    "test_mod_source_overlay": "d97c92c387081b7dfeb4ffc7070cbefa6fa3d8cc734a64ccd2f589027612dd1f",
+    "test_source_snapshot": "53ab9af5a29ee07f065ac9bcf4953fc548861a7b3ac13a7e2a39cea466ae2c23",
+    "test_snapshot_backend": "7578bbd6960d3a39879eb0dd84400c7f6776fe6b628fca7dfdebe344c461096e",
+    "test_mod_metadata": "fdd30412d288a165d365f5990a11d892c970653dd1888c1a947b79bd36750579",
+    "test_legacy_idea_source_bindings": "911538745b3f25db077e6bc406d257898afb60fd6a6669b361287b89d59490cc",
+    "test_streaming_validation": "b3244f7cffa863a0133e843ebab5e5b68301e4c4a39b21b4e6daa8408182d995",
+    "test_source_compatibility": "12894a4e518e4efd790277273da33132945231728093b00b92ca9ed749314f0c"
+  }
+}

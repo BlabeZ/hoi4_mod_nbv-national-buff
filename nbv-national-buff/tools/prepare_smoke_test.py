@@ -8,6 +8,7 @@ import hashlib
 import json
 from build_mod import write
 from display_layout import load_display_records
+from mod_metadata import SUPPORTED_GAME_VERSION
 
 ROOT = Path(__file__).resolve().parents[1]
 WORK = ROOT.parent / 'nbv-test-workspace'
@@ -31,9 +32,10 @@ def display_signature(records):
 def main():
     WORK.mkdir(exist_ok=True)
     PROFILE.mkdir(exist_ok=True)
-    write(ADDON / 'descriptor.mod', 'name="NBV isolated smoke test"\nsupported_version="1.19.*"\n')
-    write(PROFILE / 'mod/nbv.mod', 'name="National Buff Viewer"\npath="' + ROOT.as_posix() + '"\nsupported_version="1.19.*"\n')
-    write(PROFILE / 'mod/nbv_smoke.mod', 'name="NBV isolated smoke test"\npath="' + ADDON.as_posix() + '"\nsupported_version="1.19.*"\n')
+    support = f'supported_version="{SUPPORTED_GAME_VERSION}"\n'
+    write(ADDON / 'descriptor.mod', 'name="NBV isolated smoke test"\n' + support)
+    write(PROFILE / 'mod/nbv.mod', f'name="National Buff Viewer"\npath="{ROOT.as_posix()}"\n' + support)
+    write(PROFILE / 'mod/nbv_smoke.mod', f'name="NBV isolated smoke test"\npath="{ADDON.as_posix()}"\n' + support)
     write(PROFILE / 'dlc_load.json', json.dumps(dict(disabled_dlcs=[], enabled_mods=['mod/nbv.mod', 'mod/nbv_smoke.mod'])))
     write(PROFILE / 'settings.txt', '''language="l_simp_chinese"
 graphics={
@@ -101,6 +103,7 @@ save_as_binary=no
               ' else = { log = "NBV_ASSERT remember_page FAIL" }',
               ' nbv_select_page_1 = yes']
     source_manifest = json.loads((ROOT / 'tools/data/source-display-manifest.json').read_text(encoding='utf-8'))
+    source_manifest['records'] = [r for r in source_manifest['records'] if r.get('profile', 'vanilla') == 'vanilla']
     for source_id, key, trait in (('sour_loser', 'drift_defence_factor', False),
                                   ('limited_conscription', 'conscription', False),
                                   ('limited_exports', 'industrial_capacity_factory', False),

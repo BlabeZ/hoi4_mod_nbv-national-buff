@@ -1,0 +1,55 @@
+{
+  "crash_directory": "C:\\Users\\1\\Documents\\Paradox Interactive\\Hearts of Iron IV\\crashes\\hoi4_20261025_200722",
+  "exception": "Application: HOI4 \nVersion: Operation Postern v1.19.3.0.c01a \nDate/Time: 2026-10-25 20:07:23\n\nUnhandled Exception C0000005 (EXCEPTION_ACCESS_VIOLATION) at address 0x00007FF67092C926\n\nStack Trace: \n  1    hoi4.exe                 PHYSFS_swapULE64 (+ 10174150)\n  2    hoi4.exe                 PHYSFS_swapULE64 (+ 3491617)\n  3    hoi4.exe                 PHYSFS_swapULE64 (+ 3482132)\n  4    hoi4.exe                 PHYSFS_swapULE64 (+ 3491617)\n  5    hoi4.exe                 PHYSFS_swapULE64 (+ 3481876)\n  6    hoi4.exe                 PHYSFS_swapULE64 (+ 3491617)\n  7    hoi4.exe                 PHYSFS_swapULE64 (+ 9122596)\n  8    hoi4.exe                 PHYSFS_swapULE64 (+ 15641358)\n  9    hoi4.exe                 PHYSFS_swapULE64 (+ 15639342)\n  10   hoi4.exe                 PHYSFS_swapULE64 (+ 17655376)\n  11   hoi4.exe                 PHYSFS_swapULE64 (+ 17655404)\n  12   hoi4.exe                 PHYSFS_swapULE64 (+ 10038399)\n  13   hoi4.exe                 PHYSFS_swapULE64 (+ 10044797)\n  14   hoi4.exe                 PHYSFS_swapULE64 (+ 10027767)\n  15   hoi4.exe                 PHYSFS_swapULE64 (+ 10028051)\n  16   hoi4.exe                 PHYSFS_swapULE64 (+ 9895553)\n  17   hoi4.exe                 PHYSFS_swapULE64 (+ 12434300)\n  18   hoi4.exe                 PHYSFS_swapULE64 (+ 33777333)\n  19   hoi4.exe                 PHYSFS_swapULE64 (+ 33775274)\n  20   hoi4.exe                 (function-name not available) (+ 0)\n  21   hoi4.exe                 PHYSFS_writeULE64 (+ 456114)\n  22   hoi4.exe                 PHYSFS_writeULE64 (+ 558)\n  23   KERNEL32.DLL             BaseThreadInitThunk (+ 23)\n  24   ntdll.dll                RtlUserThreadStart (+ 44)\n  25   ntdll.dll                RtlUserThreadStart (+ 44)\n",
+  "error_log_sha256": "e7d24347dc3225a18e1ee20edbc7429e1e1e1246c741d3380c4b20666ebf36b7",
+  "error_lines": 122456,
+  "nbv_error_lines": 92977,
+  "nbv_first_errors": [
+    "[20:05:48][no_game_date][trigger.cpp:700]: Invalid trigger 'BRA_gustavo_barroso' in common/scripted_localisation/nbv_source_localisation.txt line : 3138",
+    "[20:05:48][no_game_date][trigger.cpp:700]: Invalid trigger 'BRA_gustavo_barroso' in common/scripted_localisation/nbv_source_localisation.txt line : 3138",
+    "Unknown trigger-type: BRA_gustavo_barroso, near line: 3138\" in file: \"common/scripted_localisation/nbv_source_localisation.txt\" near line: 3138",
+    "[20:05:48][no_game_date][trigger.cpp:700]: Invalid trigger 'CHL_maria_de_la_cruz' in common/scripted_localisation/nbv_source_localisation.txt line : 3150",
+    "[20:05:48][no_game_date][trigger.cpp:700]: Invalid trigger 'CHL_maria_de_la_cruz' in common/scripted_localisation/nbv_source_localisation.txt line : 3150",
+    "Unknown trigger-type: CHL_maria_de_la_cruz, near line: 3150\" in file: \"common/scripted_localisation/nbv_source_localisation.txt\" near line: 3150"
+  ],
+  "last_errors": [
+    "[20:07:22][1936.01.01.01][triggerimplementation.cpp:3047]: common/scripted_localisation/nbv_source_localisation.txt:35889: has_idea: YUG_idea_croats_suppressed is not A valid Idea",
+    "[20:07:22][1936.01.01.01][triggerimplementation.cpp:3047]: common/scripted_localisation/nbv_source_localisation.txt:35890: has_idea: YUG_idea_orthodox_church_support is not A valid Idea",
+    "[20:07:22][1936.01.01.01][triggerimplementation.cpp:3047]: common/scripted_localisation/nbv_source_localisation.txt:35891: has_idea: YUN_the_democratic_fortress_idea is not A valid Idea",
+    "[20:07:22][1936.01.01.01][triggerimplementation.cpp:3047]: common/scripted_localisation/nbv_source_localisation.txt:35892: has_idea: YUN_the_democratic_fortress_idea_2 is not A valid Idea",
+    "[20:07:22][1936.01.01.01][triggerimplementation.cpp:3047]: common/scripted_localisation/nbv_source_localisation.txt:35893: has_idea: YUN_the_democratic_fortress_idea_3 is not A valid Idea",
+    "[20:07:22][1936.01.01.01][triggerimplementation.cpp:3047]: common/scripted_localisation/nbv_source_localisation.txt:35894: has_idea: YUN_the_democratic_fortress_idea_4 is not A valid Idea"
+  ],
+  "enabled_mods": [
+    "mod/ugc_3049990439.mod",
+    "mod/ugc_3049156464.mod",
+    "mod/ugc_3077465677.mod",
+    "mod/ugc_1521695605.mod",
+    "mod/ugc_1821967568.mod",
+    "mod/ugc_2946487287.mod",
+    "mod/ugc_2829179259.mod",
+    "mod/ugc_2671396187.mod",
+    "mod/ugc_2913150560.mod",
+    "mod/ugc_3418637899.mod",
+    "mod/ugc_3007055573.mod",
+    "mod/ugc_3614262539.mod",
+    "mod/ugc_3366556460.mod",
+    "mod/ugc_3633376923.mod",
+    "mod/ugc_2665267027.mod",
+    "mod/ugc_3616675070.mod",
+    "mod/ugc_3222461687.mod",
+    "mod/ugc_2665929625.mod",
+    "mod/ugc_3578314747.mod",
+    "mod/ugc_3732623453.mod",
+    "mod/ugc_2633786941.mod",
+    "mod/ugc_3816496697.mod",
+    "mod/ugc_3826858105.mod"
+  ],
+  "source_failure_boundary": {
+    "last_reported_line": 35894,
+    "next_query": "has_country_leader_with_trait = adventurous_daredevil",
+    "vanilla_trait_exists": true,
+    "kaiserreich_trait_uses_different_id": "KR_adventurous_daredevil"
+  },
+  "isolated_reproduction": "runs/20261025-201807-tooltips-5d683c4f/result.json"
+}

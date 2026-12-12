@@ -16,6 +16,13 @@ def main():
     assert static['通过'], 'Static validation must pass before packaging.'
     assert engine.get('mod_version') == VERSION and engine.get('all_checks_passed'), \
         'A completed passing engine run for this version is required before packaging.'
+    mod_sources = json.loads((ROOT / 'tools/data/kr-lkmt-source-validation.json').read_text(encoding='utf-8'))
+    assert mod_sources.get('mod_version') == VERSION and mod_sources.get('all_checks_passed'), \
+        'Passing KR and KR+LKMT engine source regressions are required before packaging.'
+    for result in mod_sources['results']:
+        assert result.get('production_hashes') and all(
+            hashlib.sha256((ROOT / path).read_bytes()).hexdigest() == digest
+            for path, digest in result['production_hashes'].items()), 'Production changed after mod source regression.'
     OUT.mkdir(exist_ok=True)
     target = OUT / (MOD_DIRECTORY_NAME + '-' + VERSION + '.zip')
     excluded_directories = {'.git', '__pycache__', '.pytest_cache', '.mypy_cache', '.ruff_cache', '.venv', 'venv'}

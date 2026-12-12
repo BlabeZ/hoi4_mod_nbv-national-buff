@@ -9,17 +9,53 @@ from pathlib import Path
 import hashlib
 import json
 import re
+import tempfile
+import time
 from display_names import metric_display_name
 from mod_metadata import descriptor_text
+from source_snapshot import SourceSnapshotBuilder
+from major_mod_profiles import SOURCE_GATES, SOURCE_ORDER
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'tools/data'
-VERSION = '0.1.11'
+VERSION = '0.1.18'
+VANILLA_IDEOLOGY_TOKENS = ('democratic', 'fascism', 'communism', 'neutrality')
 SOURCE_TABLES = ('source-bindings.json', 'leader-source-bindings.json',
                  'advisor-source-bindings.json', 'doctrine-technology-source-bindings.json',
                  'dynamic-source-bindings.json', 'ideology-source-bindings.json',
                  'faction-source-bindings.json', 'dynamic-spirit-source-bindings.json',
-                 'special-source-bindings.json')
+                 'special-source-bindings.json', 'mod-source-bindings.json')
+
+
+def source_trigger(body, profile='vanilla'):
+    """Do not parse or evaluate vanilla IDs in a replaced database (e.g. KR).
+
+    A plain AND/OR guard is insufficient: database scopes are parsed at load
+    time, and an undefined leader trait can crash when its trigger is evaluated.
+    The conditional controls evaluation; meta_trigger defers database binding.
+    Keep both protections on every leaf AND group, including direct calls.
+    """
+    return ('if = {\n'
+            '                limit = { ' + SOURCE_GATES[profile] + ' = yes }\n'
+            '                meta_trigger = { text = {\n'
+            + body + '\n'
+            '                } }\n'
+            '            }\n'
+            '            else = { always = no }')
+
+
+def source_compatibility_script():
+    """Use database membership, never a possibly missing ideology trigger."""
+    from major_mod_profiles import markers_script, vanilla_exclusion_script
+    return ('# Vanilla source definitions require the vanilla ideology database.\n'
+            '# Global ideology_groups and token membership do not dereference absent IDs.\n'
+            '# This excludes KR without depending on its version, tags or startup flags.\n'
+            '# A mod retaining these groups can still override vanilla definitions;\n'
+            '# this is not a universal proof that its source values match vanilla.\n'
+            'nbv_vanilla_sources_available = {\n'
+            + ''.join('    is_in_array = { array = global.ideology_groups value = token:'
+                      + token + ' }\n' for token in VANILLA_IDEOLOGY_TOKENS)
+            + '    ' + vanilla_exclusion_script() + '\n}\n' + markers_script())
 
 
 def source_label(entry):
@@ -28,7 +64,7 @@ def source_label(entry):
     category = entry['source_category']
     if kind == 'country_leader_trait':
         return ('领袖', 'Leader')
-    if kind == 'advisor_trait':
+    if kind in ('advisor_trait', 'legacy_advisor_idea'):
         return ('顾问', 'Advisor')
     if kind in ('grand_doctrine', 'subdoctrine', 'subdoctrine_reward', 'doctrine_milestone'):
         return ('学说', 'Doctrine')
@@ -47,8 +83,29 @@ def source_label(entry):
 
 def write(path, content, bom=False):
     path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open('w', encoding='utf-8-sig' if bom else 'utf-8', newline='\n') as stream:
-        stream.write(content)
+    # Readers (launcher/indexers/validator) must never see a truncated generated
+    # database; Windows can also reject opening a watched destination in 'w'.
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile(mode='w', encoding='utf-8-sig' if bom else 'utf-8',
+                                         newline='\n', dir=path.parent, prefix=path.name + '.',
+                                         suffix='.tmp', delete=False) as stream:
+            temporary = Path(stream.name)
+            stream.write(content)
+        # A Windows reader can briefly deny replacement even after the new
+        # file has closed. Retain that complete file for the retry.
+        deadline = time.monotonic() + 30
+        while True:
+            try:
+                temporary.replace(path)
+                break
+            except PermissionError as error:
+                if getattr(error, 'winerror', None) not in {5, 32, 33} or time.monotonic() >= deadline:
+                    raise
+                time.sleep(0.5)
+    finally:
+        if temporary is not None and temporary.exists():
+            temporary.unlink()
 
 
 def escape(text):
@@ -135,6 +192,7 @@ def build():
         'nbv_row_tooltip': '[NBVRowTooltip]', 'nbv_empty_text': '',
     }
     manifest, source_script, source_manifest = [], [], []
+    snapshots = SourceSnapshotBuilder(SOURCE_GATES, (zh, en), source_tables)
     for band, count in (('high', 3), ('low', 4)):
         for slot in range(1, count + 1):
             for locale in (zh, en):
@@ -146,10 +204,11 @@ def build():
         fmt = formats[key]
         assert re.fullmatch(r'[+\-=%0-9YGRWH.?]+', fmt['format_code']), (key, fmt['format_code'])
         expression = '[?ROOT.modifier@' + key + '|' + fmt['format_code'] + ']'
+        snapshot_expression = '[?nbv_snapshot_total_' + str(ident) + '|' + fmt['format_code'] + ']'
         source_en = english.get(key, {})
         name_en = metric_display_name(row, 'english', source_en.get('name_en'))
-        fragments = []
-        for entry in by_modifier.get(key, []):
+        fragments_by_profile = {}
+        for entry in sorted(by_modifier.get(key, []), key=lambda e: SOURCE_ORDER.index(e.get('profile', 'vanilla'))):
             if float(entry['value']) == 0:
                 continue
             source_index = len(source_manifest) + 1
@@ -177,6 +236,8 @@ def build():
             display_formats, calculations = source_value_plan(entry, varname, fmt['format_code'])
             source_fmt = display_formats[0]
             function = f'NBVSource{source_index}'
+            profile = entry.get('profile', 'vanilla')
+            fragments = fragments_by_profile.setdefault(profile, [])
             fragments.append((f'[{function}]', [activation]))
             labels = source_label(entry)
             branches = []
@@ -198,37 +259,48 @@ def build():
                     threshold = format(Decimal(10) ** -digits / scale, 'f')
                     commands += ['OR = { check_variable = { ' + varname + ' = ' + threshold + ' compare = greater_than_or_equals } '
                                  'check_variable = { ' + varname + ' = -' + threshold + ' compare = less_than_or_equals } }']
-                branches.append('    text = {\n        trigger = {\n            ' + '\n            '.join(commands)
+                branches.append('    text = {\n        trigger = {\n            ' + source_trigger('\n                    '.join(commands), profile)
                                 + '\n        }\n        localization_key = ' + locname + '\n    }\n')
             source_script.append('defined_text = {\n    name = ' + function + '\n' + ''.join(branches)
                                  + '    text = { localization_key = nbv_empty_text }\n}\n')
             source_manifest.append(dict(index=source_index, metric_id=ident, key=key, source_id=entry['source_id'],
+                                        profile=profile,
                                         source_category=entry['source_category'], activation_script=activation,
                                         source_type=entry.get('source_type', ''), source_labels=labels,
                                         name_loc_key=source_name, value_literal=value_literal,
                                         value_kind=entry.get('value_kind', 'literal'), value_expression=entry.get('value_expression'),
                                         display_formats=display_formats,
                                         source_format_code=source_fmt, source=entry['source']))
+            source_manifest[-1].update(snapshots.add_source(entry, source_index, ident, source_name, display_formats))
         # Keep every expansion short. Large flat strings can silently omit later
         # scripted-localisation calls in the engine. Inactive branches return
         # empty before expanding their descendants, so only active leaves run.
-        layer = 0
-        while len(fragments) > 8:
-            grouped = []
-            for offset in range(0, len(fragments), 8):
-                members = fragments[offset:offset + 8]
-                group_id = f'{ident}_{layer}_{offset // 8}'
-                function = 'NBVSourceGroup' + group_id
-                locname = 'nbv_source_group_' + group_id
-                activations = list(dict.fromkeys(a for _, keys in members for a in keys))
-                for locale in (zh, en):
-                    locale[locname] = ''.join(ref for ref, _ in members)
-                source_script.append('defined_text = {\n    name = ' + function + '\n    text = {\n        trigger = { OR = {\n' +
-                                     ''.join('            ' + activation + '\n' for activation in activations) +
-                                     '        } }\n        localization_key = ' + locname + '\n    }\n    text = { localization_key = nbv_empty_text }\n}\n')
-                grouped.append((f'[{function}]', activations))
-            fragments = grouped
-            layer += 1
+        roots = []
+        for profile, fragments in fragments_by_profile.items():
+            layer = 0
+            # Every group is homogeneous: inactive datasets never bind its IDs.
+            while len(fragments) > 1:
+                grouped = []
+                for offset in range(0, len(fragments), 8):
+                    members = fragments[offset:offset + 8]
+                    group_id = f'{ident}_{profile}_{layer}_{offset // 8}'
+                    function = 'NBVSourceGroup' + group_id
+                    locname = 'nbv_source_group_' + group_id
+                    activations = list(dict.fromkeys(a for _, keys in members for a in keys))
+                    for locale in (zh, en):
+                        locale[locname] = ''.join(ref for ref, _ in members)
+                    group_body = ('OR = {\n'
+                                  + ''.join('            ' + activation + '\n' for activation in activations)
+                                  + '        }')
+                    source_script.append('defined_text = {\n    name = ' + function + '\n    text = {\n        trigger = {\n            '
+                                         + source_trigger(group_body, profile)
+                                         + '\n        }\n        localization_key = ' + locname + '\n    }\n    text = { localization_key = nbv_empty_text }\n}\n')
+                    grouped.append((f'[{function}]', activations))
+                fragments = grouped
+                layer += 1
+            roots.extend(fragments)
+        fragments = roots
+        snapshot_roots = snapshots.metric_roots(ident)
         for loc, name in ((zh, metric_display_name(row)), (en, name_en)):
             # Native text icons share the name's existing single-line region.
             # Only private NBV strings use these aliases; source names stay intact.
@@ -236,11 +308,12 @@ def build():
             assert re.fullmatch(r'nbv_mi_[A-Za-z0-9_]+(?:\|\d+)?', icon_token), icon_token
             display_name = '£' + icon_token + ' ' + name
             loc['nbv_row_name_' + str(ident)] = display_name
-            loc['nbv_row_value_' + str(ident)] = expression
+            loc['nbv_row_value_' + str(ident)] = snapshot_expression
             loc['nbv_sources_' + str(ident)] = ''.join(ref for ref, _ in fragments)
-            loc['nbv_row_tooltip_' + str(ident)] = '§Y' + display_name + '§!  ' + expression + '$nbv_sources_' + str(ident) + '$'
+            loc['nbv_snapshot_sources_' + str(ident)] = snapshot_roots
+            loc['nbv_row_tooltip_' + str(ident)] = '§Y' + display_name + '§!  ' + snapshot_expression + '$nbv_snapshot_sources_' + str(ident) + '$'
         manifest.append(dict(id=ident, key=key, category=row['category'], priority=row['priority'],
-                             columns=row['grid_columns'], expression=expression,
+                             columns=row['grid_columns'], expression=expression, snapshot_expression=snapshot_expression,
                              format_confidence=fmt['confidence'], runtime_read_validated=row['runtime_read_validated']))
     for language, entries in (('simp_chinese', zh), ('english', en)):
         # Values already contain deliberate Clausewitz \\n escapes; retain those.
@@ -274,12 +347,22 @@ def build():
     for i in range(1, 7):
         scripted.append('defined_text = {\n    name = nbv_tab_' + str(i) + '_sprite\n    text = {\n        trigger = { check_variable = { nbv_page = ' + str(i) + ' } }\n        localization_key = GFX_nbv_tab_selected\n    }\n    text = { localization_key = GFX_nbv_tab_normal }\n}\n')
     write(ROOT / 'common/scripted_localisation/nbv_scripted_localisation.txt', '\n'.join(scripted))
-    write(ROOT / 'common/scripted_localisation/nbv_source_localisation.txt', '# Only verified nonzero vanilla source definitions. Unattributed amounts are not displayed.\n' + '\n'.join(source_script))
+    write(ROOT / 'common/scripted_localisation/nbv_source_localisation.txt', '# Audited nonzero sources, isolated by effective dataset. Unattributed amounts are not displayed.\n' + '\n'.join(source_script))
+    write(ROOT / 'common/scripted_localisation/nbv_source_snapshot_localisation.txt',
+          '# Source values and activation are snapshots; display performs no live source queries.\n' + '\n'.join(snapshots.script))
+    write(ROOT / 'common/scripted_effects/nbv_source_snapshot_effects.txt', snapshots.capture_effect())
+    write(ROOT / 'common/scripted_triggers/nbv_source_compatibility.txt', source_compatibility_script())
     source_tokens = sorted({token for row in source_manifest
-                            for token in re.findall(r'\btoken:([A-Za-z0-9_]+)', row['activation_script'])})
+                            for token in re.findall(r'\btoken:([A-Za-z0-9_]+)', row['activation_script'])}
+                           | snapshots.names.tokens)
     write(DATA / 'source-display-manifest.json', json.dumps(dict(version=VERSION, record_count=len(source_manifest),
           covered_modifiers=len({r['key'] for r in source_manifest}), records=source_manifest,
           synchronized_source_tokens=source_tokens,
+          snapshot=snapshots.manifest(),
+          compatibility=dict(gates=SOURCE_GATES,
+                             required_ideology_tokens=list(VANILLA_IDEOLOGY_TOKENS),
+                             deferred_database_binding=True, unsupported_sources='omitted',
+                             modifier_totals='ROOT.modifier remains unconditionally available'),
           input_hashes={name:hashlib.sha256((DATA/name).read_bytes()).hexdigest() for name in source_tables}), ensure_ascii=False, indent=2)+'\n')
     write(ROOT / 'descriptor.mod', descriptor_text(ROOT / 'descriptor.mod', VERSION))
     token_path = DATA / 'synchronized-tokens.json'
@@ -288,7 +371,7 @@ def build():
         assert set(tokens).issubset(formats)
         write(ROOT / 'common/synchronized_dynamic_tokens/nbv_tokens.txt',
               '# Modifier and source-membership tokens used by the national viewer.\n'
-              + '\n'.join(sorted(set(tokens) | set(source_tokens))) + '\n')
+              + '\n'.join(sorted(set(tokens) | set(source_tokens) | set(re.findall(r'\btoken:([A-Za-z0-9_]+)', source_compatibility_script())))) + '\n')
     meta = dict(record_count=len(rows), categories=dict(Counter(r['category'] for r in rows)),
                 format_confidence=dict(Counter(r['format_confidence'] for r in manifest)), records=manifest,
                 index_sha256=hashlib.sha256((DATA / 'metric-index.json').read_bytes()).hexdigest(),

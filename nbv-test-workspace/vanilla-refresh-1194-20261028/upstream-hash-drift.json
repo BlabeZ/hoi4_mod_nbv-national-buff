@@ -1,0 +1,2053 @@
+{
+  "changed_file_count": 208,
+  "tables": {
+    "source-bindings.json": {
+      "old_file_count": 213,
+      "new_file_count": 213,
+      "changed_old_inputs": [
+        {
+          "path": "common/ideas/_economic.txt",
+          "old_sha256": "c593fa1900a0a36a92eceb8732801206113ad8a2a90e127c78df0b52c8ea1a62",
+          "actual_sha256": "c00fd911c53f10e01afdda674e121fb50f2f63da7de647b6d39543bfb04eb03c"
+        },
+        {
+          "path": "common/ideas/australia.txt",
+          "old_sha256": "20862d1ba2db7eca591f37fe10dccfdfa4fef19c54b76badce50d4e183f46c8a",
+          "actual_sha256": "57f5057f205de6e108d6c579240713e4f42214bdbb7d99faa7a70cdc5cf97efc"
+        },
+        {
+          "path": "common/ideas/austria.txt",
+          "old_sha256": "39c5d3d8d41ed21064e294e631a6c1d46968c0e08795dc14417d0de17affcf0f",
+          "actual_sha256": "720f1fd1f1b604b38ca9a8e65e2ac3329fbd575950ca087abb53b553f18037c0"
+        },
+        {
+          "path": "common/ideas/belgium.txt",
+          "old_sha256": "f01cd9bf4081d75254258edee968e18b4e9ee31f2abdd05d165a69ffafa1fbf2",
+          "actual_sha256": "2193cc5dd4d157294730ef1602b71777a789ab1759cc7245dc3b04a80714d060"
+        },
+        {
+          "path": "common/ideas/china.txt",
+          "old_sha256": "9414b7b5683f476deaffd174afcb2c131576797126c82782730524a524dd17dc",
+          "actual_sha256": "29ce35190153145adb6315a5020f3922a1f058812012691ec6fc488ce575b2a1"
+        },
+        {
+          "path": "common/ideas/china_shared.txt",
+          "old_sha256": "dd10098da1f1692fef8045abd6e5444fb08cef9001ff82651546feb4b9e643c5",
+          "actual_sha256": "4adf32fb08fd730ee70489c2ca29e48c03e8da854e954293108c463bb609e858"
+        },
+        {
+          "path": "common/ideas/comchina.txt",
+          "old_sha256": "9023b265b3e167da96ca3ee9dee8eeeb3fa35feee003fde4a4a008dc4fe7e39a",
+          "actual_sha256": "51ed8c87d8351b8b5ae70ca6766b081884eb97feabacecc557915bd044ce3de7"
+        },
+        {
+          "path": "common/ideas/congo.txt",
+          "old_sha256": "34defbb810455d4594896e1bada5f362473b3fa0c50f7e0b0a0f72f79d55b0be",
+          "actual_sha256": "05213e8483e310e85f5dc2ca977cf3b559181507dc6b1afc1baa9aa8446a62cc"
+        },
+        {
+          "path": "common/ideas/denmark.txt",
+          "old_sha256": "bc559d38f74729581f46c395effbee3de55056b03b16816ac25130936996cad3",
+          "actual_sha256": "2705da1d3cdc6d9a1593d51ef54dc30eb7881014af16399c1d78c6b0f0890e38"
+        },
+        {
+          "path": "common/ideas/GER.txt",
+          "old_sha256": "5ae646c9ca2b5b5c4ef37720bfe60cc175aab3ad60aa566338805ac1ed600598",
+          "actual_sha256": "0e8c80be2f65757ae2c53564cc9b780a309fe8601135eecd1571959c51a8d726"
+        },
+        {
+          "path": "common/ideas/iceland.txt",
+          "old_sha256": "8a952b2d6c314fd2721f99fd836aec09aec1615980ab64b7ff102b26d0f4809d",
+          "actual_sha256": "a6caabadc06130ce108ed80137bd64006dfbe34f66489f3a8b253945734513fa"
+        },
+        {
+          "path": "common/ideas/indonesia.txt",
+          "old_sha256": "2540003403e1be72c1ffae32cd76320c695b3f5eba8d9efdca4c4d0162e6e06b",
+          "actual_sha256": "40cfa731206c1ee3df631c40f45c82482964c8b2b268ad22dbfd2f271197d174"
+        },
+        {
+          "path": "common/ideas/italy.txt",
+          "old_sha256": "fcd957f7ef9d0f7e6619b4ca2b0c2aa349d9ef02f41275b2e76033adbfe26eba",
+          "actual_sha256": "d4562b13651fdeb30d50484677eb7aac03767af31b79c4b7f6f7899c5848b720"
+        },
+        {
+          "path": "common/ideas/japan.txt",
+          "old_sha256": "f9f0cefbcd54f5c68fe92df8d700e4e9c9c4aef488056ee917c64c99ffa882e8",
+          "actual_sha256": "9c5edbc6fc5f860ae7c921fb109f889353d422e38aaaaf667d5474867494dd18"
+        },
+        {
+          "path": "common/ideas/new_zealand.txt",
+          "old_sha256": "f61792435ee5d4f61e803b04160723fa7b917ab9ad6c93938b5f15b0c7b7fcce",
+          "actual_sha256": "4d0a0482ae7258f43cacd6d468fcf97a3c68c39f5aa1a4343f2614dcd08a52df"
+        },
+        {
+          "path": "common/ideas/norway.txt",
+          "old_sha256": "45d5ccd1e2a1b2957ae1be043c3c81247aa3cb2c2828b39215bcfd0f27d9bad9",
+          "actual_sha256": "ed98c333284a22fca5ff4bd62a1060b6df2081ae2cc4f41b3816506dcf93cec9"
+        },
+        {
+          "path": "common/ideas/philippines.txt",
+          "old_sha256": "8376c8fc566713bf39fc815102008708ed3e7df8c41372e2f6ce9caba09d9aba",
+          "actual_sha256": "1a258b80a3ea4623241c28a1b79228d74ced0e78d90dd8ca2e8c56910bdaf0ef"
+        },
+        {
+          "path": "common/ideas/portugal.txt",
+          "old_sha256": "a84a1199eac819c264deb7a5c2d4722c76978998a1d10ed87899697f1144eefc",
+          "actual_sha256": "3701f33a49146dc3f682c16d5a04d10b5de199d23a39f890afb73f360c635ad3"
+        },
+        {
+          "path": "common/ideas/south_africa.txt",
+          "old_sha256": "49cf512f0af09375456f7dd251814f074c0ad5d378f530ee973af18f14ec8317",
+          "actual_sha256": "10414ef3976c6081846849024b0c880bcac13ff8b7818ba2dbe215ced6069d15"
+        },
+        {
+          "path": "common/ideas/SOV.txt",
+          "old_sha256": "3c6c883aa521e8a34a5c6852716df86dde9b82db40dc41b1b5aa515af9608911",
+          "actual_sha256": "900067e9ff5cec60ef747e9b6a560af6e1e4398e42bd2a65bdc2a8cd87f5e309"
+        },
+        {
+          "path": "common/ideas/spain_republic.txt",
+          "old_sha256": "a598a05d8e8bface7f9a1e566083a588fd642ce036c38c7b2974c9999e9e3cab",
+          "actual_sha256": "5e629b39c3153f29abfbfcee3c8bcce44c9b6c08e75b1bd4b4bd1eeebc9e777a"
+        },
+        {
+          "path": "common/ideas/switzerland.txt",
+          "old_sha256": "8f67fd650041e6a6aa21bf73b607900d91dce76752b58f5d32d342d0326945be",
+          "actual_sha256": "c7def6003291eaf8b40d2be5ac2287f8c391d9ead57e8e533683787b20fe64c0"
+        },
+        {
+          "path": "common/ideas/usa.txt",
+          "old_sha256": "4adb4bad1ca8cd2586db6ddb2a609fc30514dd961c519c661e08d8d3bf503ee5",
+          "actual_sha256": "e7686a9ed58f8a7ca492467bfaba4b36768934629049c0aa289c243e53d680af"
+        },
+        {
+          "path": "common/ideas/USB.txt",
+          "old_sha256": "444b2af77a1ec0f12169c91322dbad717a18f3127e48acc2200cbc4b35af573c",
+          "actual_sha256": "3c4ae59cd24ba023ea09f7df8feacb67ffa145a645834e39010be40c97952ea5"
+        },
+        {
+          "path": "common/ideas/zzz_generic.txt",
+          "old_sha256": "076e121d8ee597f4b03036c7e1584f3cbf7920090747b924896d496659ac0d21",
+          "actual_sha256": "7f9359206f725cc37e2dcf47b9c5c7783200d19ee93b05553b482b52d618a5d4"
+        }
+      ],
+      "new_input_paths": [],
+      "removed_input_paths": []
+    },
+    "leader-source-bindings.json": {
+      "old_file_count": 4,
+      "new_file_count": 4,
+      "changed_old_inputs": [
+        {
+          "path": "common/country_leader/00_traits.txt",
+          "old_sha256": "b629d44fde5fa93d176a1db04bdac83c53e51f55dd789359dca7a96ab4d25dc5",
+          "actual_sha256": "04381ba8c16bdb0fad18adaedf7d5dad6a8e67bc54c51d1900fcce75fd4e2923"
+        },
+        {
+          "path": "common/country_leader/goe_traits.txt",
+          "old_sha256": "842f16bdc1153ebd5278afa039643490149d2bc763f865e67b60034059b9d4b3",
+          "actual_sha256": "382c7c71a3854c3c245dfd76db6d4f21e2bc0b37a4bc051d678edea210acfda1"
+        },
+        {
+          "path": "common/country_leader/taog_traits.txt",
+          "old_sha256": "6624e7060bf9843921e9d52b251b0b9e02e2651dd302d95e1cc3abfef7a1e3a3",
+          "actual_sha256": "8739452a5d1596d1a1439cf3c51d1057aab1aba04f89b4deba5dce105824b399"
+        },
+        {
+          "path": "common/country_leader/toa_traits.txt",
+          "old_sha256": "ea10998f1f342121750f86a4f2b8dbf6219e443558db01d16817b799a12a230d",
+          "actual_sha256": "e2b3a75d12412b0179757fcc56f1c13a5de9a349929a5f96ae074063a673433f"
+        }
+      ],
+      "new_input_paths": [],
+      "removed_input_paths": []
+    },
+    "advisor-source-bindings.json": {
+      "old_file_count": 301,
+      "new_file_count": 303,
+      "changed_old_inputs": [
+        {
+          "path": "common/characters/ARG.txt",
+          "old_sha256": "ac13286d69b7aded0809ebb1dd9c036a72a5ffc65ca1a67f8f536177c82ad003",
+          "actual_sha256": "21a8a61768c8578f97bcf51448ae87619f708960e0de0b6baf0794f0be42574f"
+        },
+        {
+          "path": "common/characters/BEL.txt",
+          "old_sha256": "acfdd6925696f6478bfa397f49f62a2d96f8e1b2134f368af34e03b58597328b",
+          "actual_sha256": "ecbda6cd204d0a9227c2cfc83b64b078760247ef7585aec394a98eb825ba5867"
+        },
+        {
+          "path": "common/characters/BUL.txt",
+          "old_sha256": "bff7569e2a42da7a9e1963322ce4118db7e36e9192d3d18989c3d130d577e166",
+          "actual_sha256": "d35126665e1d080783751e8fd98f98c4ccfdbd7b53c404922f9b7cd0fc82cc6f"
+        },
+        {
+          "path": "common/characters/CAN.txt",
+          "old_sha256": "8f6c5951f384f32306fe587aa6bf17661b25e48a3441a97a4baf6930462f41c3",
+          "actual_sha256": "eb0608da9f6cf2ca604f0707031ca0466686a75ce098d3a0b80a274fcd256593"
+        },
+        {
+          "path": "common/characters/CUB.txt",
+          "old_sha256": "45a287af51a78abd1a44e6aaffd4789ea59efe49693967d61e809241a747a615",
+          "actual_sha256": "5ff9a482805ed1f84aec2738e336776edc0eb5fdbbbc22b26f6620429c592409"
+        },
+        {
+          "path": "common/characters/ETH.txt",
+          "old_sha256": "212ae604a234efdcbd34bbac8cd3843004ad5f27a4bdb033814b26af3847b1de",
+          "actual_sha256": "56c498a3bba419f9e4f0e0bb70703e3df014e3779d40347a257cb3b671178156"
+        },
+        {
+          "path": "common/characters/GER.txt",
+          "old_sha256": "ba84b0b32d6c7ca9477e26dec5af7489733ebdf187075767ff008d5e1541e79d",
+          "actual_sha256": "c0c860d5fcd6deefa47ad3b5e6188b49ece86357f4729d75a2635e2bd93c399f"
+        },
+        {
+          "path": "common/characters/GRE.txt",
+          "old_sha256": "6a08c414c546e18d5aba8475069277237faecbe4f2704ce6838b1f08768d2754",
+          "actual_sha256": "d3b50b9cccb9144deceb4b963f0aa67c870e9b26d78f401a35f8b1286a54b376"
+        },
+        {
+          "path": "common/characters/HUN.txt",
+          "old_sha256": "d1b2c6bfdd1119ba6861f53c0a519d8ef9ab1f7e57f817123f400029e1133358",
+          "actual_sha256": "9f842621cb1276bf5f8e2fc41e24cb51f84ec5032414e8c6dd83e75d41789c99"
+        },
+        {
+          "path": "common/characters/IRQ.txt",
+          "old_sha256": "152857e53f7527ae56733062f67e311432db5db27fa9f4afb49ec409619d6d12",
+          "actual_sha256": "3931908c6f38e7c4090d2f4117698e38883c3f1059da68fc95a14f9d65825448"
+        },
+        {
+          "path": "common/characters/JAP.txt",
+          "old_sha256": "957df38bd0f7d985b5770346a8f1d0c56c9f026ab54be7a7187d4d44cd9e6ba4",
+          "actual_sha256": "b71b053f6b755d4e49ba2ae8b557cac409b81260f56797cb0bb2f42ee3f94b4a"
+        },
+        {
+          "path": "common/characters/KAL.txt",
+          "old_sha256": "5dcd786cb423dbb84530082e08f14dbc83f13d4eb9208f8af958eb45b2260cbf",
+          "actual_sha256": "a3bdcbf2561ccf2549b65f8103b32765ce7695d10c2d24825a097743e907db0e"
+        },
+        {
+          "path": "common/characters/LIT.txt",
+          "old_sha256": "87deef4afdd8996adaa47a4b978f1730969007d66fd80587a9f14bf0c0a17aed",
+          "actual_sha256": "cd2fc8b34b637a19b5aa49b630dad84eaf5a081361fe805ad08ce1703d20f078"
+        },
+        {
+          "path": "common/characters/POL.txt",
+          "old_sha256": "e900496a367e1dc6214057b0082d73d33fc85b1654a79e6116bc5d85775fa3d3",
+          "actual_sha256": "c3638879f55ae726f7a89f17032c64555141412f61abc492661cde37ab634cf0"
+        },
+        {
+          "path": "common/characters/RAJ.txt",
+          "old_sha256": "0c218de47f929fe1121637106e0e5427138d5f5a158c0f5c8b2da71ac3f9ba7d",
+          "actual_sha256": "45a752e2d0e353a35fc14fa10aedf5c65beea5fa21346054706a014c9f223edc"
+        },
+        {
+          "path": "common/characters/SAF.txt",
+          "old_sha256": "fc4585a271dcbd9a065bab79268e741832e91220ae31f89be0086a44212ce5a9",
+          "actual_sha256": "715b7f97c8c07cbeffabad5dbf88c5e8e4b234debdad7797d8b95d89f773b944"
+        },
+        {
+          "path": "common/characters/SOV.txt",
+          "old_sha256": "65c8fd05b6632b8a5b5e3b2993f9b1d50b4362c6d418777fffc3b52ef2edea88",
+          "actual_sha256": "28c16c68170784d6ff22223cc577a637bdcf8c851cbaba9ebfa10f012ad30098"
+        },
+        {
+          "path": "common/characters/SPR.txt",
+          "old_sha256": "8128015f46943186535d63082a080f5a6a2f3b6b51c78c7654b75ab53c7c2c3c",
+          "actual_sha256": "8734cbed277ca8369d646720618530eedc2e4c06c5c866725e6744944606c6e5"
+        },
+        {
+          "path": "common/characters/SWI.txt",
+          "old_sha256": "8eb86f73667afa035918d6b1b5c8c8361c4ce06b4fdef5e85f52212fede2fa96",
+          "actual_sha256": "0e4ef0ce9653a8fca21bec31e78aab29f33959a31f3c303020dd05d191921042"
+        },
+        {
+          "path": "common/characters/URG.txt",
+          "old_sha256": "96c99ecf1d9553c8740518217da33b13727019c288c2555b1bed32f8ec75436f",
+          "actual_sha256": "ad809efa1bc1afe2a67c0deb0e6427a17350a1b4ca10cc5bbc51fcbe4bd24944"
+        },
+        {
+          "path": "common/national_focus/austria.txt",
+          "old_sha256": "0f197e321cb9e0c267a11c78bccb570ef42d1fc251e7af05fb4f385de27a1059",
+          "actual_sha256": "24f34ffe7d04dcf7296be4573bddc3d89b6e5a752ff808571db09f5d61b6d218"
+        },
+        {
+          "path": "common/national_focus/germany.txt",
+          "old_sha256": "fb1696057654e8733e1a5f4146af75529a3372bf7917a902311c7accea71e4bc",
+          "actual_sha256": "9af1162d244966337030a490ac65333efa7dad8c963687309c5795349bd9a827"
+        },
+        {
+          "path": "common/national_focus/poland.txt",
+          "old_sha256": "8c9abbb5430b0d70aa7daae315f1d570fc51e79a8046b33fabf2921b0b161ac6",
+          "actual_sha256": "57b2f16d5ca3821b47e859c3fac377ff759c34a52212bc8dc142d1a8f4af292a"
+        },
+        {
+          "path": "common/national_focus/sweden.txt",
+          "old_sha256": "df8732e149fffaf56a09fd0b8c849612002f1bb113cad186f01db8cd679e2c38",
+          "actual_sha256": "734cdcfcd54cf57e9421efc0ecace3ebb9ce98b4f025da753fe76c435f3fc5c5"
+        },
+        {
+          "path": "events/GOE_Iraq.txt",
+          "old_sha256": "51b13bb87d07225af21be7488139ae1d67964295590fe2f6a200f7d6c3709c54",
+          "actual_sha256": "790c05b40eae48acc0acb19a593857a289ef3b1139385158552ff00135295764"
+        },
+        {
+          "path": "events/GOE_Raj.txt",
+          "old_sha256": "1a197cc4054f21ffa1a75a3bb4b5bf7178f2f381b06a00c89228bd65f8f9fac2",
+          "actual_sha256": "817be44bcbcee218e4099cdfa0a3efd1b2497087eaf1d40617823d1120c87099"
+        },
+        {
+          "path": "events/SEA_Japan.txt",
+          "old_sha256": "4bee9810eb747f5c7f801f3942dda6c24fbe6d5e0369d5b2a0686c17be274cf4",
+          "actual_sha256": "453373afa51d39dfc8e6deeadf4c3d1a59af2c644da02929cebf35582eed67af"
+        },
+        {
+          "path": "events/TOA_Brazil.txt",
+          "old_sha256": "b62a2835a09dcbc058ecdb011ad91397a98016c92f250f919d64b0ddbc0fea97",
+          "actual_sha256": "5aafcd9332f991145c27777b602743891d4f30c31080db69ef777eef8dea900b"
+        },
+        {
+          "path": "events/TSR_Manchukuo.txt",
+          "old_sha256": "d99bd0022d466cb23db00f18e77569a09df346239309104e450f1c6ce74e1505",
+          "actual_sha256": "0f0381a76b5514595f1d466d6d2e1c5735d217193010e671e989f81765b30e71"
+        },
+        {
+          "path": "common/scripted_effects/SOV_scripted_effects.txt",
+          "old_sha256": "cc9e16837afa1428d11e053dc982446b35587980daa011a1df12114c3ace2bf4",
+          "actual_sha256": "7fac0bf8bbd77bdd68b2c215c15756529138b21fc78c1e1f49fdb11831f4617a"
+        },
+        {
+          "path": "common/scripted_effects/SWI_scripted_effects.txt",
+          "old_sha256": "1db766b3da05ca60c44b8708d20225eef780137c4fbf21572215f22a9395f939",
+          "actual_sha256": "216d0c50bb0bae4e294b2f583770b32b323abeb92a9e0562a4e97f395c19188e"
+        },
+        {
+          "path": "common/national_focus/afghanistan.txt",
+          "old_sha256": "3b8d5b4218c1c3b2701fc22416f2279d9e439d2c8d1d767d14d95c38aa504ae4",
+          "actual_sha256": "5a1400a52855c0bcd435faf39753b1173646c3a5604726bde3f3f8b71eb0c736"
+        },
+        {
+          "path": "common/national_focus/argentina.txt",
+          "old_sha256": "e7b06a02bfe938ae96c455fb13923c23a160178e74a1733cf92a7c1a38ed2a7e",
+          "actual_sha256": "f1d6a9c2b859f40d48637991f03d6b5521dcf5902765eb762d0aa28f16e7d8f0"
+        },
+        {
+          "path": "common/national_focus/belgium.txt",
+          "old_sha256": "af11c03e97bb4ca11ffffc8b4c4913c4ae5c32d7a246221d2aea001f743523c6",
+          "actual_sha256": "d570e89f9e4404a0fc4cc0ad5e6596db418196e03adcb2b751c102bd9e0b2615"
+        },
+        {
+          "path": "common/national_focus/brazil.txt",
+          "old_sha256": "69bbe15c03aa46959c8fcea8935a3010f70b7c0706acba6563f42b94e4e58129",
+          "actual_sha256": "9f797e843fe2e90d59d4364e877437821bca442fd5c495304387bf28b8c3be3f"
+        },
+        {
+          "path": "common/national_focus/canada.txt",
+          "old_sha256": "e40f395d0331e8dc29af68ae5e36af2df7686edca2500a6642eb1081423b8cca",
+          "actual_sha256": "c1888b7f6007c2bbbcf11e5c7f5e70a78e02e34ee435d6bed81f5a122b1b0b1e"
+        },
+        {
+          "path": "common/national_focus/chile.txt",
+          "old_sha256": "21254a36bf95dd781f4cc4ea4abc0be202d0dcd6674dbc41375166f1164fc901",
+          "actual_sha256": "4b27bb3b3eae58ae248aa05b3931e305d96b86d8cb741ce4f7fee4de752eab62"
+        },
+        {
+          "path": "common/national_focus/china_communist_sea.txt",
+          "old_sha256": "d8af0a3af38b9ab4f946478da5fe2b9a21ecfbf740b0ba945192092f4acf468e",
+          "actual_sha256": "52f16d92576d3e93b0d56e3ce9ee070aafa6016d75e004e62aa6c47e83fbc721"
+        },
+        {
+          "path": "common/national_focus/china_nationalist_sea.txt",
+          "old_sha256": "fbe3c2d160e5da06d27ac43d7fe6df05f0179f45e081584bc8735d948e0bda45",
+          "actual_sha256": "ee0296e6a349b2e9d5fbba6e0c92ee19a97d33dd36a098a6f377927dbb0746ad"
+        },
+        {
+          "path": "common/national_focus/china_warlord_sea.txt",
+          "old_sha256": "ff7405a4e488d46b80eda25c100b6ed2e0ef3e1474bec0d4e10e5046f6b951f4",
+          "actual_sha256": "d5759e47232964cb2dd2dac4e21e7c327a280a7c6eb82adf999526d247dace10"
+        },
+        {
+          "path": "common/national_focus/congo.txt",
+          "old_sha256": "cbf5bead75a182be14bc46e359176046f4443d3d239f57d6631f504c384b5125",
+          "actual_sha256": "f63c53bb61bde0e792eef78e1dcd8bb746299813db5c278d8670e327daf2d5df"
+        },
+        {
+          "path": "common/national_focus/congo_shared.txt",
+          "old_sha256": "79e26e864f20529446be56e651d2ba3119d17a99c0f4d8b0f8bc3e13c7552dbf",
+          "actual_sha256": "7226c85ef7406afd73c9a4d98e888dd598a9ff120367af86962b76dd2e31bb83"
+        },
+        {
+          "path": "common/national_focus/czechoslovakia_mu.txt",
+          "old_sha256": "979e554468daee5fe87ae9ca171c46516948b3998819bddb45467ec5a81407d7",
+          "actual_sha256": "dfc5ec2fc4f0e9e65c7c1d1ed13b965ec731aa47df14984dd3c24710da3772d6"
+        },
+        {
+          "path": "common/national_focus/ethiopia.txt",
+          "old_sha256": "3e157bff1956dafa476728f56b26ee167273fb63d62aeaa6dea383e794f54912",
+          "actual_sha256": "3506f161f142e5c4d5aad1a4e0e8cee572a84e2975db7e2b162a64d89e334e1b"
+        },
+        {
+          "path": "common/national_focus/finland.txt",
+          "old_sha256": "13e67b2521beaf8696bc61cfd169abb0c5a743d6bda83877d071f1129d57b221",
+          "actual_sha256": "09fc5c71e42478d49eb3218797cdd9917751f1a572498a1852ce90dc9e4dbd39"
+        },
+        {
+          "path": "common/national_focus/france.txt",
+          "old_sha256": "e0f51b0d3d98362276d55d62a63d75cd6839fb9b3035965ce4172e75ce226b15",
+          "actual_sha256": "5cbd8162bde1066b314e329a03b16dcb557d02f93c59db5b61cdfd00bd14f1dd"
+        },
+        {
+          "path": "common/national_focus/hungary_wuw.txt",
+          "old_sha256": "e622fa1dcac2b276735133fcfcdd7f1c6f1fdf3afb7ed78103fd891702f4239f",
+          "actual_sha256": "9af9e69227a88e3b41c26cd660243111c47ab7c079b61f1e63e7cf23d4395ae4"
+        },
+        {
+          "path": "common/national_focus/india_goe.txt",
+          "old_sha256": "b41b990dae9086ed513e2ded367cecf26bb2f0f4cf1ff54726910b0f37c69481",
+          "actual_sha256": "ab0a8bacac2d1f5603f087b29e05c5a43d2b63bd9b86ea07b9a7934202858dd5"
+        },
+        {
+          "path": "common/national_focus/indonesia.txt",
+          "old_sha256": "c8f60e4b4d4a6236555278547b4a824265a95a6fb4856c3e3fa3e6e55911812d",
+          "actual_sha256": "1a19cf2ddaf200137b35a3789dc5326432df6aa70f20bd7741496623c60c7a4a"
+        },
+        {
+          "path": "common/national_focus/indonesia_joint.txt",
+          "old_sha256": "e04a419593765713b269322386a60427a8e63a45abae11581f3fb66bcbd372dd",
+          "actual_sha256": "ae649a1e36fc74b5186f64347ff4f0dcffa22ecc2d1386f82e5287d45a8c2a09"
+        },
+        {
+          "path": "common/national_focus/iraq.txt",
+          "old_sha256": "a1869262f48b19f059223a96c473265b55ac3bedf816e5994fda3303adbf6c3c",
+          "actual_sha256": "b56fb15989d6e4096e408348ca475a65cd199bdd67cb471453f7ad918d055748"
+        },
+        {
+          "path": "common/national_focus/japan.txt",
+          "old_sha256": "bf5ef4b6a17e70e4ad83030a0aac4de72105cb8803ca6f93a9bf3fcef8662623",
+          "actual_sha256": "144ac9dfaba02e85714e4a6de17dbe06797682630b728a2d750b142bc486ad6a"
+        },
+        {
+          "path": "common/national_focus/latvia.txt",
+          "old_sha256": "3a456d1588f882fc892fb60d140efd2d0a13d8e86ef21d55af249dc8acfb3577",
+          "actual_sha256": "ec175e25b67a68e392ed8f1ad8715eff494ec493923c48ad609000d3b4d79fd4"
+        },
+        {
+          "path": "common/national_focus/manchukuo_TSR.txt",
+          "old_sha256": "5fc408d5d0040fdec426c0d5ae72317396bb528b68a3ebc63f26af6fe169630e",
+          "actual_sha256": "db69559b7b8d05025a68b38aafb5545d1290ab01365f9151981e6e0a7ee64a22"
+        },
+        {
+          "path": "common/national_focus/persia.txt",
+          "old_sha256": "c5d2209aafba583fed5eceafeaca6d721471d6c50ec2dff40bd02113025c2411",
+          "actual_sha256": "a62308870a87fda26356db2c96f571d03d314d69c4848d8c30adc761d5eacb52"
+        },
+        {
+          "path": "common/national_focus/philippines.txt",
+          "old_sha256": "d3304a5d57cbc1867a25f40127b36aad463723d8171139fe5638720c33683242",
+          "actual_sha256": "2d0a244d397df6612b04fde3824fa4c8263761f941ceea077da8aa2842aeb6b1"
+        },
+        {
+          "path": "common/national_focus/siam.txt",
+          "old_sha256": "eda13a48d44ab0f5857734f18b2cb8bc010a93580aa082ad4a94e7f758ad3fc9",
+          "actual_sha256": "f8491f751a49ce7ecc18755d23b3ec906003f9a52a9c765b1df0784a8582301f"
+        },
+        {
+          "path": "common/national_focus/soviet.txt",
+          "old_sha256": "31f9d74394ffa1dbfbd91a6daec1fb50b2aa42d46fb7ae1698ca62caa80e40fd",
+          "actual_sha256": "2867587c7c77ee7e5601bfc854ae599e6806b13dc504159914e2b469ca72bdbf"
+        },
+        {
+          "path": "common/national_focus/spain.txt",
+          "old_sha256": "c9ee0e314cb663d84765219f13c9e4c358daf343f32469a4e1c091394b9798d6",
+          "actual_sha256": "8d555609d872737281df4f2e9eabbda21a7ba13b31580c5d34a6cf45c00087e5"
+        },
+        {
+          "path": "common/national_focus/toa_shared_military_branch.txt",
+          "old_sha256": "0563fcf6b5af106743d73bc1ab9fec226ddced3674b6cd434f31a572f47b170a",
+          "actual_sha256": "8e447daee47d955f9265c06eb3b5dd855880c62b40c4cf4adffe5f49ca23f9e4"
+        },
+        {
+          "path": "common/decisions/JAP.txt",
+          "old_sha256": "2f936d32a11a4a6d196db972e566eb3d0e921d34fb52da0c14c56b8e5783dc80",
+          "actual_sha256": "1b5dfa7e8f14484c7ba81c6395d54aef860bc06e6d7f46e0bc103ece18efb2bf"
+        },
+        {
+          "path": "common/decisions/PRC.txt",
+          "old_sha256": "ab1fde7e6d36c73846da9cebf2b2c14211e2f001d1886ed603a1f93e86d0ae0e",
+          "actual_sha256": "a6e09016615257cef58758a6c4b317bfbddf86bc1fc9726f51f6fd2ad7ebcb3c"
+        },
+        {
+          "path": "common/decisions/RAJ_GOE.txt",
+          "old_sha256": "3b99609b24365b753257f1b83ada542e612225318a8d16be06bc58ebda5806ff",
+          "actual_sha256": "739e4be1877ae44b133dc56bb40fbd9f33982982b78851a6eb20194cbe391ca4"
+        },
+        {
+          "path": "common/on_actions/13_goe_on_actions.txt",
+          "old_sha256": "2b6094fa350f8c650f7d3c93c2277ea442e58dc1708217e9a093cac9edc5d38b",
+          "actual_sha256": "ba0070af7a13143e1e1e380631249b422d366723892b5bd11064d2603a463f74"
+        },
+        {
+          "path": "events/BBA_Italy.txt",
+          "old_sha256": "a7f3c9d747d772cd59b143d2b8784e17731e72f6d6712b0a19d04990722f5431",
+          "actual_sha256": "8b4688579134ae3717400d7ae3a316b339bab2ea7416ec2a7b9fd9cddc2b9eee"
+        },
+        {
+          "path": "events/DOD_Yugoslavia.txt",
+          "old_sha256": "c148e52443b6a60cd16fa295b17422c16351d39492d425015771fd90ca7b5dd6",
+          "actual_sha256": "5312e1d9036348f85b8ff9f1054bdec60e92de1f51d164f469ba9b819acc3612"
+        },
+        {
+          "path": "events/GOE_Persia.txt",
+          "old_sha256": "46717cbe6b79a9cd70f1c7502b9cd9bfd295bd697db26cc93565d9e223cca914",
+          "actual_sha256": "8eedd0fd680dacfc627e6f580f8fc6b3386637ecc044fdb9ec60153a3ac1717b"
+        },
+        {
+          "path": "events/TAOG_Siam.txt",
+          "old_sha256": "8532af754f9737fe57f52d2a44220f44c3b51976aae2a8cb3820b4d2560bdaf2",
+          "actual_sha256": "f7f1a2720bde14c1c08050a42471611cd6afdabd21a8ad9c9b7b0cf475f88609"
+        },
+        {
+          "path": "events/TOA_Chile.txt",
+          "old_sha256": "3d756bce1c5420e57fdcf786954fa39d683a8511478b93435d95795d2221b337",
+          "actual_sha256": "f77f1c243e85407d1422b8e281926d8f75881daf10916b423dd2dd985cb5d018"
+        },
+        {
+          "path": "events/TOA_Generic_Events.txt",
+          "old_sha256": "7174dca6b699c300864e4376906722f9ab8455e153eb045f7d8ed9edfa9aba9e",
+          "actual_sha256": "8fc4a48f85a9dc905c4a734d8feca0717f221028f7636eb8b62523947f1af817"
+        },
+        {
+          "path": "events/WUW_Belgium.txt",
+          "old_sha256": "504c78e6d6b58dd01d5ebf6a498d733a8c7468522153251cb321cbd6bd53365b",
+          "actual_sha256": "a5248f8ae8b8405bebbc019a3b08e50c11deeaa7d683e780c7c7b092d7abe509"
+        },
+        {
+          "path": "events/WUW_Germany.txt",
+          "old_sha256": "7cdf913e9e5eb6ab25404c7c7aaef025372b593a1d8f176f4f6faea11d9378cf",
+          "actual_sha256": "a9148e954769438f710cececb466cdc66370aabc198c70cad11639492aada823"
+        },
+        {
+          "path": "events/WUW_Hungary.txt",
+          "old_sha256": "3573467917fda2364809d4af04d997e7c188d962edc8bd3a694e17879bb888b1",
+          "actual_sha256": "22a0bfa73c6bffcd20ef094959af212a050cd3a7c189bacbc967c44828951e5e"
+        },
+        {
+          "path": "common/country_leader/00_traits.txt",
+          "old_sha256": "b629d44fde5fa93d176a1db04bdac83c53e51f55dd789359dca7a96ab4d25dc5",
+          "actual_sha256": "04381ba8c16bdb0fad18adaedf7d5dad6a8e67bc54c51d1900fcce75fd4e2923"
+        },
+        {
+          "path": "common/country_leader/goe_traits.txt",
+          "old_sha256": "842f16bdc1153ebd5278afa039643490149d2bc763f865e67b60034059b9d4b3",
+          "actual_sha256": "382c7c71a3854c3c245dfd76db6d4f21e2bc0b37a4bc051d678edea210acfda1"
+        },
+        {
+          "path": "common/country_leader/taog_traits.txt",
+          "old_sha256": "6624e7060bf9843921e9d52b251b0b9e02e2651dd302d95e1cc3abfef7a1e3a3",
+          "actual_sha256": "8739452a5d1596d1a1439cf3c51d1057aab1aba04f89b4deba5dce105824b399"
+        },
+        {
+          "path": "common/country_leader/toa_traits.txt",
+          "old_sha256": "ea10998f1f342121750f86a4f2b8dbf6219e443558db01d16817b799a12a230d",
+          "actual_sha256": "e2b3a75d12412b0179757fcc56f1c13a5de9a349929a5f96ae074063a673433f"
+        }
+      ],
+      "new_input_paths": [
+        "common/national_focus/turkey.txt",
+        "common/scripted_effects/CHI_scripted_effects.txt"
+      ],
+      "removed_input_paths": []
+    },
+    "doctrine-technology-source-bindings.json": {
+      "old_file_count": 34,
+      "new_file_count": 34,
+      "changed_old_inputs": [
+        {
+          "path": "common/doctrines/tracks/land_doctrine_tracks.txt",
+          "old_sha256": "41f1b4ea5d717e87241e88e2913b8180e977fab382aaff1d4a27cce176a0c372",
+          "actual_sha256": "078debc21815dccd7db2ed4a298c65fcb467ef5dd5fa306ee6dd4e2be971ae04"
+        },
+        {
+          "path": "common/doctrines/grand_doctrines/land_grand_doctrines.txt",
+          "old_sha256": "cd81a877366c582f096422320cd7fcf9fb259afcc8d45d3dbb887b37792b329d",
+          "actual_sha256": "b420f8f7f67ccc34c46262bf71e13dd5dff52014b7d5f018410daea8374cb2d6"
+        },
+        {
+          "path": "common/doctrines/subdoctrines/land/combat_support_subdoctrines.txt",
+          "old_sha256": "f37582e3d3c2a959c44b59b7ebebb031242c064dce896156f3a1de1d0e921cda",
+          "actual_sha256": "344a77bc0005c49f9aa31d44fba82a490dfafe240c5cba8dc92d870df434fe92"
+        },
+        {
+          "path": "common/doctrines/subdoctrines/land/infantry_subdoctrines.txt",
+          "old_sha256": "9b1839d0c3070ee1002012d08f744c9be797be584b5f099d2cde2bf9cc5a0507",
+          "actual_sha256": "3bd676cd553a7cfd5da8ccb48fd0f13372b60f264977a95292f91d60c0e06475"
+        },
+        {
+          "path": "common/doctrines/subdoctrines/land/operations_subdoctrines.txt",
+          "old_sha256": "d8064be373777921b5fb623e606eff52fb776b9ff5458c8d7c3f7e3534140df4",
+          "actual_sha256": "1b95279b941286d70dbd05e971216c575ce2d602139458caac47694bf40b17d9"
+        },
+        {
+          "path": "common/technologies/artillery.txt",
+          "old_sha256": "d99a6ee54035509f1751273bee025584cd5c4a4eb7776a8352239ab489634214",
+          "actual_sha256": "0c52edeb24427cb17bd1411db644c59971406ca947db60183b0cc49da0a96e86"
+        },
+        {
+          "path": "common/technologies/electronic_mechanical_engineering.txt",
+          "old_sha256": "e242c26302f966ddbc8f2d5bc35c9490d12cd0d4b648cdfdffb3cb0e5252994e",
+          "actual_sha256": "6f5a50ccc3f9181ef70e7d55bb5278bb3dd2e26ff676417934cc159d82604265"
+        },
+        {
+          "path": "common/technologies/infantry.txt",
+          "old_sha256": "caf9c4e98caa721cacbb5afee513841f7826f40f2e254f5bfd953d20fcdf90de",
+          "actual_sha256": "a131213cf401c9fe2b0f67c446adbac8d94d04e147f7491f94dfa29c47930e72"
+        },
+        {
+          "path": "common/technologies/MTG_naval.txt",
+          "old_sha256": "b218a6d2eb89481d844c5b394483d1e5d547494831f1b26b61fcc0cc5426ed70",
+          "actual_sha256": "4ec2b36084826316c5e35c76a3671b76400d2272d9b8b4d361c1fc79f9344db5"
+        },
+        {
+          "path": "common/technologies/support.txt",
+          "old_sha256": "258ef44f24d95e4fea33f1a056affa3280f92f2e3a021910b8f59d20de06ee18",
+          "actual_sha256": "05d02f41c92bea00b15b640b994c91913baf089179d1cf7dde859713d9c46a6a"
+        }
+      ],
+      "new_input_paths": [],
+      "removed_input_paths": []
+    },
+    "dynamic-source-bindings.json": {
+      "old_file_count": 265,
+      "new_file_count": 269,
+      "changed_old_inputs": [
+        {
+          "path": "common/dynamic_modifiers/0_dynamic_modifiers.txt",
+          "old_sha256": "34832a23502c23cc02988a0da899123a4d9891102913901b733c39c789b8469e",
+          "actual_sha256": "4802e0e6c0978e66174cd8d4c6c486f32b6d58f5150165e88c66305a527a131a"
+        },
+        {
+          "path": "common/dynamic_modifiers/bba_dynamic_modifiers.txt",
+          "old_sha256": "f8147454267e43da91def4e1937ff56d67a2e09d98c78cc857e5d09d77763539",
+          "actual_sha256": "c94f239a57a62710e78a2bc9183481b479a7ff670fe95519d91242ae8ea364b9"
+        },
+        {
+          "path": "common/dynamic_modifiers/SEA_dynamic_modifiers.txt",
+          "old_sha256": "35271677371255c20b8596cb2cfb372afa448cd474f5f2d5135948c1a9416f1f",
+          "actual_sha256": "ca416318bb2731a3bda7f4c407318fd29d113b2613c64184f4f932acc91eb026"
+        },
+        {
+          "path": "common/dynamic_modifiers/TAOG_dynamic_modifiers.txt",
+          "old_sha256": "89c97d456de4d63418c59672ca0301307cb8ac6ca2c94782d051fecccaa60905",
+          "actual_sha256": "7653016334c5db23c956f6118b22631f0b4c0ac0e1c374ae38faebe8cacdf9e0"
+        },
+        {
+          "path": "common/dynamic_modifiers/wuw_dynamic_modifiers.txt",
+          "old_sha256": "2a03bfa939115db4c2b0720466f287927925e9e36b939c574bfb6ce3ad832db3",
+          "actual_sha256": "bd0d7bdfe7ca255f8d7c5c78124675fe3bbc1f78b9e0b120e396941364b4d7b0"
+        },
+        {
+          "path": "common/decisions/_debug_decisions.txt",
+          "old_sha256": "268b61da99d9ac5ba4f4cae94c99a34b84c4c935e707970a6211b17437f4a16b",
+          "actual_sha256": "eb151f5da3b37c23d3c80fa72c72ea6b2cb5ba85a8cf91d48ee4baca8b1418ee"
+        },
+        {
+          "path": "common/decisions/AFG.txt",
+          "old_sha256": "dabc91c3f7fb1810d64d91d07147e827068d42540326ce10554a0752ee48d7a7",
+          "actual_sha256": "6f34cd83343a35fc1585e286591a4601a7e8f6d6c8e51a3f78fac19570b63278"
+        },
+        {
+          "path": "common/decisions/AUS.txt",
+          "old_sha256": "619f5e7d922c7900c2cfe31b54dc37d32b7583dedae9f33336a430d753362ef0",
+          "actual_sha256": "d74c450d02af0023c7fd94372966272b4af022c4941fce7e8b96bf001ea79219"
+        },
+        {
+          "path": "common/decisions/BALTIC.txt",
+          "old_sha256": "b6eb2295b9637223fb8dbfe748b11bf13c4efceca6b4745858672613506ec81a",
+          "actual_sha256": "4bd6ed151bc0cbbc63db323a154b4d1574f1061243cbc83731209f506e55154b"
+        },
+        {
+          "path": "common/decisions/BEL.txt",
+          "old_sha256": "840deb91d637fd807747ab5c5027f2152e64f2481f227d1ead0754b98704567b",
+          "actual_sha256": "7888596c0407e8773e8c7c723b7d1d0199ccd99efd4c6af78097e6c708ff66e7"
+        },
+        {
+          "path": "common/decisions/BRA.txt",
+          "old_sha256": "f423ecfb63334886246d56ea27531eda48708194b246037f9ef9bdc29c1cba15",
+          "actual_sha256": "7fde6abbdd10b3a25a8cd70042b3f83eff34127bfc3c556217fe523f85b6c905"
+        },
+        {
+          "path": "common/decisions/BUL.txt",
+          "old_sha256": "6d9c565d637cbb340d46e024930493c25b90faf4b7e5493ab324e0e33e38ad7f",
+          "actual_sha256": "4e84e736b26b4589224ca0ef67e0a353a9f3e953e3320d412bb2140ace1b034e"
+        },
+        {
+          "path": "common/decisions/CHI_decisions.txt",
+          "old_sha256": "efcec834a71901a5da66eef97f8b817d1b7299c36f16e48893ff9f3918039068",
+          "actual_sha256": "dade4918b4391e9822a4c297d2ced130002bf24534171d40f8cf1b9f20323e0e"
+        },
+        {
+          "path": "common/decisions/CHL.txt",
+          "old_sha256": "a84ab8f3dcc8921208ecb401054088b3543eeb2b347f63b3be204308e699070d",
+          "actual_sha256": "5316eb29b817c56aaaf4baca0554515467dd9fd7185edb8a6d28d9edcbac50c7"
+        },
+        {
+          "path": "common/decisions/COG.txt",
+          "old_sha256": "7dece4d71fa9ba1233d1983d1d82ab9b1ebaf007c2ebc64b4eba36ef99082885",
+          "actual_sha256": "cbb463c79c7ec12d0649dce9fe87ff0e48d5852ec8ac9bc7b156917f1afbc7c2"
+        },
+        {
+          "path": "common/decisions/CZE.txt",
+          "old_sha256": "11417830f663fe2db178fca27606a20d5fe4533822941b6a31e2bc4f7855a81b",
+          "actual_sha256": "90009be5b40aca0f1751d7d3afdf0045bd9c279d8a230e3c634b7dff5bcbadcd"
+        },
+        {
+          "path": "common/decisions/DEN.txt",
+          "old_sha256": "97caa478f153c616fa4868477d64df35b8296869ee9a34e49daf00d7d9a47ee2",
+          "actual_sha256": "32db905e1c92f38c7b83f0ef47ff4527524b2150cb537b75671b41e4282bd17a"
+        },
+        {
+          "path": "common/decisions/ETH.txt",
+          "old_sha256": "a50f6aa755cf6dd619957e8ef73c196fe8a422b261a2805789426f43a373504f",
+          "actual_sha256": "dd402559944bc45fd948e22a5157a7cce370a684b1b6d0f39b7c6b9e2d59cea0"
+        },
+        {
+          "path": "common/decisions/FIN.txt",
+          "old_sha256": "2e2c580c5e54b75444199f3b3a0ffc4b27a2448b07e6557e35d6e2adfb5d2aa9",
+          "actual_sha256": "4315743138eb06a9c5a8fb94498fbd4b4442c92574696ae18ed55fb6d5146d6f"
+        },
+        {
+          "path": "common/decisions/formable_nation_decisions.txt",
+          "old_sha256": "e898145ba94dcbdbbb1b13b168c44a9e3de962748de3267dcecb324a04c91043",
+          "actual_sha256": "fa480fdfe3a50b1dfe2c3208d1e7c13593047f178c075c964620f75780ef01c9"
+        },
+        {
+          "path": "common/decisions/FRA.txt",
+          "old_sha256": "19422e278c26a662e4dbd2996d60e77ac04bf03af8d19db4b7d2b6b445a7376c",
+          "actual_sha256": "ba6eab1196e49343bd03e29f7d7d4b8394cc3850ec36b8a8ae9aa2dbbc72dc4d"
+        },
+        {
+          "path": "common/decisions/GER.txt",
+          "old_sha256": "420fbd8c25bb24fd205576b2a9ac056c6fffa75e0e13eaace20e8f88eb29ffb1",
+          "actual_sha256": "0f81a7a1dc84463b3a4d4435bc744111ca407245a63337384e6e6763561809f3"
+        },
+        {
+          "path": "common/decisions/GRE.txt",
+          "old_sha256": "75c0c4bae4d67d7e00f2158a82a88fa3f174d9a4372bfb7813add6c54d325bd5",
+          "actual_sha256": "bd38a5894b334e6f23cefb9dd60deac76ae07a46d3d0c2a45bca4b1f45d01c69"
+        },
+        {
+          "path": "common/decisions/HUN.txt",
+          "old_sha256": "7f0a6004a3fbb271d61214efb7ec34bc9d7d6557e31b0397d757dfec7ac58197",
+          "actual_sha256": "68ea28ddc45407cf7d56c42147607705d5d941da87606e44c6f37c886f001e1c"
+        },
+        {
+          "path": "common/decisions/INS.txt",
+          "old_sha256": "e56b57f992c3cf5e0cc1292aaf79694d0ad81ff45261a245820e012d33a3b92d",
+          "actual_sha256": "c6ce48450d5c59f6ceebba414a859cb7e5eeebc5ad7f8bd68074cd6c8fb9932d"
+        },
+        {
+          "path": "common/decisions/IRQ.txt",
+          "old_sha256": "65ff70ef72c952fea4327887c7bfb5ab2f5eee13e46e466d272d5f26e7a6906a",
+          "actual_sha256": "21ffec07afe501834c2126dc8d3265df278dbc70db9f175f44ebb24afbeca57a"
+        },
+        {
+          "path": "common/decisions/ITA.txt",
+          "old_sha256": "e3c582f0730af4b74196c00e825dff5fccc46db8eb2d8c9dbfb2fa8bcd21f76e",
+          "actual_sha256": "6359d210c03e681f37b5ae815cf313c101218979959afcc357ccd32a5c4ea02a"
+        },
+        {
+          "path": "common/decisions/JAP.txt",
+          "old_sha256": "2f936d32a11a4a6d196db972e566eb3d0e921d34fb52da0c14c56b8e5783dc80",
+          "actual_sha256": "1b5dfa7e8f14484c7ba81c6395d54aef860bc06e6d7f46e0bc103ece18efb2bf"
+        },
+        {
+          "path": "common/decisions/MAN_decisions.txt",
+          "old_sha256": "d921bd2372e91dda3ee50f74a012013b4a8593de62f771e74f661c9df9e37278",
+          "actual_sha256": "d8905a31674626921750da5959c84eaab9784a7315d48529d0d2a5f9f4bbd25e"
+        },
+        {
+          "path": "common/decisions/MEX.txt",
+          "old_sha256": "b1b2994901886eb68a3699c433878a6bac962674a0e8c45e6bab52a96034c32e",
+          "actual_sha256": "cb5bef0ada74c8b3409467ea41ea58c5f95fae34f132e21cf2ebf45305a245b8"
+        },
+        {
+          "path": "common/decisions/MTG_naval_treaty.txt",
+          "old_sha256": "4fd5ce58490fadfea0a111d56b06e3cc7df681e697f71434b0da03bd7f68a653",
+          "actual_sha256": "cf6fa9338664cad7f841c1906ecfa8911982e8c3128ef01382954b254f63c06a"
+        },
+        {
+          "path": "common/decisions/NOR.txt",
+          "old_sha256": "dcb40a1a2f2e1a484df677ef44451920ccf7f2d123db1dd035d2166cf1ebb531",
+          "actual_sha256": "517dafe938cafd7702d58b2a488617c5e0812d8f734a6eaf86a3e724a28558dd"
+        },
+        {
+          "path": "common/decisions/NORDIC.txt",
+          "old_sha256": "50d03b5fbfe46b7c7213dfc292063a2dfe663e8653980bc7e04fb10bf26870ff",
+          "actual_sha256": "3f28a46c0927616a4b5823095236aa81d7782f677c27cb21b3e56cf7eb8dca26"
+        },
+        {
+          "path": "common/decisions/PHI.txt",
+          "old_sha256": "468ae9a96eacd0e6339a810931a69c0228ad08eb652f8a0a0d58bcf48044a914",
+          "actual_sha256": "5085656d05334fa5224e637fee083349f304ed1428b0e38733453219251fd5bd"
+        },
+        {
+          "path": "common/decisions/PRC.txt",
+          "old_sha256": "ab1fde7e6d36c73846da9cebf2b2c14211e2f001d1886ed603a1f93e86d0ae0e",
+          "actual_sha256": "a6e09016615257cef58758a6c4b317bfbddf86bc1fc9726f51f6fd2ad7ebcb3c"
+        },
+        {
+          "path": "common/decisions/PRU.txt",
+          "old_sha256": "59ad335dcec752ecad206452f607353260decd799017c4fc9a7f54036d386456",
+          "actual_sha256": "b3261498486f55a8564012eb888598b208196ca03f65f34f2576b299d9f0341a"
+        },
+        {
+          "path": "common/decisions/RAJ_GOE.txt",
+          "old_sha256": "3b99609b24365b753257f1b83ada542e612225318a8d16be06bc58ebda5806ff",
+          "actual_sha256": "739e4be1877ae44b133dc56bb40fbd9f33982982b78851a6eb20194cbe391ca4"
+        },
+        {
+          "path": "common/decisions/resource_prospecting.txt",
+          "old_sha256": "d1c3d05467605cd66770434a2baaa41c9dbfcc2a7046dfee32baec2b1c731994",
+          "actual_sha256": "bd0c525bee7fed7e8319c7b9fe1593f7421d4537b9b75231311505c42948c23b"
+        },
+        {
+          "path": "common/decisions/ROM.txt",
+          "old_sha256": "f3d65bba70840fe8376f3a0e0e409b70bc2f7f7b7f35a240031323fff170a4d1",
+          "actual_sha256": "c6c7d3f8c86f840aafdf619d47b52340057ecd0513983ed23adb2195143d029b"
+        },
+        {
+          "path": "common/decisions/SOV.txt",
+          "old_sha256": "75e1cfde7bcca928aac655ba2f89f2a009e0f8f8812200625dfe310761d06474",
+          "actual_sha256": "b6e3c33ecabaa2c3e4e6b2736be5b554c697cb96ef620cf19f2ffa46223a082c"
+        },
+        {
+          "path": "common/decisions/SPR.txt",
+          "old_sha256": "9aabdcd2ecedcf0eee00ebe66dc16fc382d5725b75f1adc4aaae9fda3032a243",
+          "actual_sha256": "6b63820376b2db2ac7315c7a35063af2f43556febd29fa842871e910c1e0393a"
+        },
+        {
+          "path": "common/decisions/SWI.txt",
+          "old_sha256": "89c6ec1d1fd21c4c5cba9cec796736eac08e62e1043a07515757c388ba9522ae",
+          "actual_sha256": "d8b89c6e14316c0f4488ebc8e7cc79083ee7a6a68b087398d3d2c3914e7a5c6a"
+        },
+        {
+          "path": "common/decisions/TOA_shared_decisions.txt",
+          "old_sha256": "b2f9eb968f2a0db4008bb43663492606a486bf10fa9770a4cc5231316e6855aa",
+          "actual_sha256": "8e0ca01898ec8e3b287daa7322765a11127ddc03b98313dde07d27e5103e6b54"
+        },
+        {
+          "path": "common/decisions/TUR.txt",
+          "old_sha256": "0a72eba0a0e658ac81588cbe15f773f7d4ecf74aac5fae1d402f536e9e4afc45",
+          "actual_sha256": "f68811fda5eb6c08daf1cc1b06e18dd68d8d2eab6a9e4e1f8af4858044055170"
+        },
+        {
+          "path": "common/decisions/USA.txt",
+          "old_sha256": "13a134d35148a070645e8163070ebd662db8be187ef7594f7b077f8bacc6dd3c",
+          "actual_sha256": "fdd609a352c2560dfcc267cab24fb29c43299ae0f0e6d06d51b071a9e565816e"
+        },
+        {
+          "path": "common/decisions/YUG.txt",
+          "old_sha256": "856d7e22c378a11d6fec8b584f84543b45169f9bfc7e3c32a176cf622e7c7451",
+          "actual_sha256": "d708e73cb27fc6120d3ab7ad5a8537945210623395cb3a3eb2c3c535cd42ceb2"
+        },
+        {
+          "path": "common/ideas/indonesia.txt",
+          "old_sha256": "2540003403e1be72c1ffae32cd76320c695b3f5eba8d9efdca4c4d0162e6e06b",
+          "actual_sha256": "40cfa731206c1ee3df631c40f45c82482964c8b2b268ad22dbfd2f271197d174"
+        },
+        {
+          "path": "common/national_focus/afghanistan.txt",
+          "old_sha256": "3b8d5b4218c1c3b2701fc22416f2279d9e439d2c8d1d767d14d95c38aa504ae4",
+          "actual_sha256": "5a1400a52855c0bcd435faf39753b1173646c3a5604726bde3f3f8b71eb0c736"
+        },
+        {
+          "path": "common/national_focus/argentina.txt",
+          "old_sha256": "e7b06a02bfe938ae96c455fb13923c23a160178e74a1733cf92a7c1a38ed2a7e",
+          "actual_sha256": "f1d6a9c2b859f40d48637991f03d6b5521dcf5902765eb762d0aa28f16e7d8f0"
+        },
+        {
+          "path": "common/national_focus/austria.txt",
+          "old_sha256": "0f197e321cb9e0c267a11c78bccb570ef42d1fc251e7af05fb4f385de27a1059",
+          "actual_sha256": "24f34ffe7d04dcf7296be4573bddc3d89b6e5a752ff808571db09f5d61b6d218"
+        },
+        {
+          "path": "common/national_focus/belgium.txt",
+          "old_sha256": "af11c03e97bb4ca11ffffc8b4c4913c4ae5c32d7a246221d2aea001f743523c6",
+          "actual_sha256": "d570e89f9e4404a0fc4cc0ad5e6596db418196e03adcb2b751c102bd9e0b2615"
+        },
+        {
+          "path": "common/national_focus/brazil.txt",
+          "old_sha256": "69bbe15c03aa46959c8fcea8935a3010f70b7c0706acba6563f42b94e4e58129",
+          "actual_sha256": "9f797e843fe2e90d59d4364e877437821bca442fd5c495304387bf28b8c3be3f"
+        },
+        {
+          "path": "common/national_focus/bulgaria.txt",
+          "old_sha256": "98002b892f0d85af59cb16489068ef916bfd4d9934e16781f9d2b3d9ba9646cf",
+          "actual_sha256": "859796f7fb5f848654f0eab89febf711bc6917c2b9aed60d533dd3a5882d5974"
+        },
+        {
+          "path": "common/national_focus/chile.txt",
+          "old_sha256": "21254a36bf95dd781f4cc4ea4abc0be202d0dcd6674dbc41375166f1164fc901",
+          "actual_sha256": "4b27bb3b3eae58ae248aa05b3931e305d96b86d8cb741ce4f7fee4de752eab62"
+        },
+        {
+          "path": "common/national_focus/china_communist_sea.txt",
+          "old_sha256": "d8af0a3af38b9ab4f946478da5fe2b9a21ecfbf740b0ba945192092f4acf468e",
+          "actual_sha256": "52f16d92576d3e93b0d56e3ce9ee070aafa6016d75e004e62aa6c47e83fbc721"
+        },
+        {
+          "path": "common/national_focus/china_nationalist_sea.txt",
+          "old_sha256": "fbe3c2d160e5da06d27ac43d7fe6df05f0179f45e081584bc8735d948e0bda45",
+          "actual_sha256": "ee0296e6a349b2e9d5fbba6e0c92ee19a97d33dd36a098a6f377927dbb0746ad"
+        },
+        {
+          "path": "common/national_focus/china_warlord_sea.txt",
+          "old_sha256": "ff7405a4e488d46b80eda25c100b6ed2e0ef3e1474bec0d4e10e5046f6b951f4",
+          "actual_sha256": "d5759e47232964cb2dd2dac4e21e7c327a280a7c6eb82adf999526d247dace10"
+        },
+        {
+          "path": "common/national_focus/congo.txt",
+          "old_sha256": "cbf5bead75a182be14bc46e359176046f4443d3d239f57d6631f504c384b5125",
+          "actual_sha256": "f63c53bb61bde0e792eef78e1dcd8bb746299813db5c278d8670e327daf2d5df"
+        },
+        {
+          "path": "common/national_focus/congo_shared.txt",
+          "old_sha256": "79e26e864f20529446be56e651d2ba3119d17a99c0f4d8b0f8bc3e13c7552dbf",
+          "actual_sha256": "7226c85ef7406afd73c9a4d98e888dd598a9ff120367af86962b76dd2e31bb83"
+        },
+        {
+          "path": "common/national_focus/czechoslovakia_mu.txt",
+          "old_sha256": "979e554468daee5fe87ae9ca171c46516948b3998819bddb45467ec5a81407d7",
+          "actual_sha256": "dfc5ec2fc4f0e9e65c7c1d1ed13b965ec731aa47df14984dd3c24710da3772d6"
+        },
+        {
+          "path": "common/national_focus/denmark.txt",
+          "old_sha256": "af18f60714955ec85a7fe9e70d8dd9dcb4f14a40600008d27a50807ff2350482",
+          "actual_sha256": "93a5d26c739812fe442eeb765983b82ada3c75f3ea7e3281e4f47605d318f2b4"
+        },
+        {
+          "path": "common/national_focus/ethiopia.txt",
+          "old_sha256": "3e157bff1956dafa476728f56b26ee167273fb63d62aeaa6dea383e794f54912",
+          "actual_sha256": "3506f161f142e5c4d5aad1a4e0e8cee572a84e2975db7e2b162a64d89e334e1b"
+        },
+        {
+          "path": "common/national_focus/finland.txt",
+          "old_sha256": "13e67b2521beaf8696bc61cfd169abb0c5a743d6bda83877d071f1129d57b221",
+          "actual_sha256": "09fc5c71e42478d49eb3218797cdd9917751f1a572498a1852ce90dc9e4dbd39"
+        },
+        {
+          "path": "common/national_focus/germany.txt",
+          "old_sha256": "fb1696057654e8733e1a5f4146af75529a3372bf7917a902311c7accea71e4bc",
+          "actual_sha256": "9af1162d244966337030a490ac65333efa7dad8c963687309c5795349bd9a827"
+        },
+        {
+          "path": "common/national_focus/india_goe.txt",
+          "old_sha256": "b41b990dae9086ed513e2ded367cecf26bb2f0f4cf1ff54726910b0f37c69481",
+          "actual_sha256": "ab0a8bacac2d1f5603f087b29e05c5a43d2b63bd9b86ea07b9a7934202858dd5"
+        },
+        {
+          "path": "common/national_focus/indonesia.txt",
+          "old_sha256": "c8f60e4b4d4a6236555278547b4a824265a95a6fb4856c3e3fa3e6e55911812d",
+          "actual_sha256": "1a19cf2ddaf200137b35a3789dc5326432df6aa70f20bd7741496623c60c7a4a"
+        },
+        {
+          "path": "common/national_focus/indonesia_joint.txt",
+          "old_sha256": "e04a419593765713b269322386a60427a8e63a45abae11581f3fb66bcbd372dd",
+          "actual_sha256": "ae649a1e36fc74b5186f64347ff4f0dcffa22ecc2d1386f82e5287d45a8c2a09"
+        },
+        {
+          "path": "common/national_focus/iraq.txt",
+          "old_sha256": "a1869262f48b19f059223a96c473265b55ac3bedf816e5994fda3303adbf6c3c",
+          "actual_sha256": "b56fb15989d6e4096e408348ca475a65cd199bdd67cb471453f7ad918d055748"
+        },
+        {
+          "path": "common/national_focus/italy.txt",
+          "old_sha256": "8fb8b2b2b13c7413651349da8a54eb10142cdb99c727cb2b3327b64787cf343c",
+          "actual_sha256": "1fdcfc147a363688aff43444aa4adec25812bfff3a3aae38761833f9d307afb2"
+        },
+        {
+          "path": "common/national_focus/japan.txt",
+          "old_sha256": "bf5ef4b6a17e70e4ad83030a0aac4de72105cb8803ca6f93a9bf3fcef8662623",
+          "actual_sha256": "144ac9dfaba02e85714e4a6de17dbe06797682630b728a2d750b142bc486ad6a"
+        },
+        {
+          "path": "common/national_focus/manchukuo_TSR.txt",
+          "old_sha256": "5fc408d5d0040fdec426c0d5ae72317396bb528b68a3ebc63f26af6fe169630e",
+          "actual_sha256": "db69559b7b8d05025a68b38aafb5545d1290ab01365f9151981e6e0a7ee64a22"
+        },
+        {
+          "path": "common/national_focus/new_zealand.txt",
+          "old_sha256": "8c8921d89c9dbd906df6dc80e07ec9657a784fb0a526efde864e0fb0cab9532f",
+          "actual_sha256": "30607df40db8ae9166b19daad56aeda35d8a32073ddcd1a747b3728dfa0b7bb7"
+        },
+        {
+          "path": "common/national_focus/norway.txt",
+          "old_sha256": "8f79ad782160d6bee22057cad98bca497c4bebaf3404ea3f4f25b09eee79601b",
+          "actual_sha256": "8fc21bff0881b9e324a7266cca9e1965a1297147f701aed2ae0568a909190169"
+        },
+        {
+          "path": "common/national_focus/persia.txt",
+          "old_sha256": "c5d2209aafba583fed5eceafeaca6d721471d6c50ec2dff40bd02113025c2411",
+          "actual_sha256": "a62308870a87fda26356db2c96f571d03d314d69c4848d8c30adc761d5eacb52"
+        },
+        {
+          "path": "common/national_focus/philippines.txt",
+          "old_sha256": "d3304a5d57cbc1867a25f40127b36aad463723d8171139fe5638720c33683242",
+          "actual_sha256": "2d0a244d397df6612b04fde3824fa4c8263761f941ceea077da8aa2842aeb6b1"
+        },
+        {
+          "path": "common/national_focus/poland.txt",
+          "old_sha256": "8c9abbb5430b0d70aa7daae315f1d570fc51e79a8046b33fabf2921b0b161ac6",
+          "actual_sha256": "57b2f16d5ca3821b47e859c3fac377ff759c34a52212bc8dc142d1a8f4af292a"
+        },
+        {
+          "path": "common/national_focus/siam.txt",
+          "old_sha256": "eda13a48d44ab0f5857734f18b2cb8bc010a93580aa082ad4a94e7f758ad3fc9",
+          "actual_sha256": "f8491f751a49ce7ecc18755d23b3ec906003f9a52a9c765b1df0784a8582301f"
+        },
+        {
+          "path": "common/national_focus/soviet.txt",
+          "old_sha256": "31f9d74394ffa1dbfbd91a6daec1fb50b2aa42d46fb7ae1698ca62caa80e40fd",
+          "actual_sha256": "2867587c7c77ee7e5601bfc854ae599e6806b13dc504159914e2b469ca72bdbf"
+        },
+        {
+          "path": "common/national_focus/spain.txt",
+          "old_sha256": "c9ee0e314cb663d84765219f13c9e4c358daf343f32469a4e1c091394b9798d6",
+          "actual_sha256": "8d555609d872737281df4f2e9eabbda21a7ba13b31580c5d34a6cf45c00087e5"
+        },
+        {
+          "path": "common/national_focus/sweden.txt",
+          "old_sha256": "df8732e149fffaf56a09fd0b8c849612002f1bb113cad186f01db8cd679e2c38",
+          "actual_sha256": "734cdcfcd54cf57e9421efc0ecace3ebb9ce98b4f025da753fe76c435f3fc5c5"
+        },
+        {
+          "path": "common/national_focus/switzerland.txt",
+          "old_sha256": "ffc6a67a7b5a0cc4df67595120af53f320023565f07d2c6eb98b4c6c9b6c8ac1",
+          "actual_sha256": "8d07f7b2a9c175ee47c2cc0c1d1e542ff431774d9d504fa08b2f6f7ff23bc270"
+        },
+        {
+          "path": "common/national_focus/toa_shared_military_branch.txt",
+          "old_sha256": "0563fcf6b5af106743d73bc1ab9fec226ddced3674b6cd434f31a572f47b170a",
+          "actual_sha256": "8e447daee47d955f9265c06eb3b5dd855880c62b40c4cf4adffe5f49ca23f9e4"
+        },
+        {
+          "path": "common/national_focus/turkey.txt",
+          "old_sha256": "7220facca3c25cff654891786b86f7f36dce42fdddaa49d18391fc463aacee6a",
+          "actual_sha256": "3da619e74950b76d14838563f2568096e60b6495770efb0aabb3300cfc079601"
+        },
+        {
+          "path": "common/national_focus/uruguay.txt",
+          "old_sha256": "3d060bd184c8f0cb54b1b6862e8f28f392278063fe55f5d88d0128c957ec423d",
+          "actual_sha256": "b0db8f5d4ec77524eb6d440ef5041dd0dc04e1a93015377c58bd50da68b68f61"
+        },
+        {
+          "path": "common/on_actions/00_on_actions.txt",
+          "old_sha256": "9fa1840decdbe4b95a27126a1ee40f6772085f47f241d98b6b839b59b5136576",
+          "actual_sha256": "54a82594cb4221033d0bb3a4395de7524fd09f4be4bfd77fcff7c07e290162fe"
+        },
+        {
+          "path": "common/on_actions/05_lar_on_actions.txt",
+          "old_sha256": "468645aebe3ce5ef5755b5c4e21700602b5107f719f78b20306180eea1eb00b2",
+          "actual_sha256": "77dc977ecd340429906d6a5f4f2561ba3a6d23fae97dd61e031465c752acaf56"
+        },
+        {
+          "path": "common/on_actions/07_nsb_on_actions.txt",
+          "old_sha256": "939ea1c0cc25c2ce4390d7dda4a8ac84547978931fae36c09d0fab7d7ec79966",
+          "actual_sha256": "37b7be23883b126ed63710b7d25d081ed0c467dccab2ba48e2fdcdc7280609d4"
+        },
+        {
+          "path": "common/on_actions/08_bba_on_actions.txt",
+          "old_sha256": "f6aac052d8a59d349525a30c79b099ed6710567ad73b15e7f08fbe97ac098a90",
+          "actual_sha256": "954a3d91a4a3e6d52c35585bdd934ea4fdd7ade9d1bf16018215212654fd7f62"
+        },
+        {
+          "path": "common/on_actions/12_wuw_on_actions.txt",
+          "old_sha256": "df3ac91124cb5faa91e9806ebc2e632c05a95bdb6d8c8261abb7649d424a8e88",
+          "actual_sha256": "e21f5cafd0f342e00210ee0c65a2402e8c3b8eaaa62692d42861d7287683d3f8"
+        },
+        {
+          "path": "common/on_actions/13_goe_on_actions.txt",
+          "old_sha256": "2b6094fa350f8c650f7d3c93c2277ea442e58dc1708217e9a093cac9edc5d38b",
+          "actual_sha256": "ba0070af7a13143e1e1e380631249b422d366723892b5bd11064d2603a463f74"
+        },
+        {
+          "path": "common/on_actions/14_sea_on_actions.txt",
+          "old_sha256": "5185f9e299e4885be2697e635fe43a94ed0eac881bd8a576a5c43513de624d3d",
+          "actual_sha256": "691781ffe5f1ff438e381ea795af185dee159a2a0c6ea61fa5ae410865798624"
+        },
+        {
+          "path": "common/raids/land_infiltration_custom.txt",
+          "old_sha256": "f5cc0e081bba2d5e428214d9713ea18a042b6e26bd62130c1ce913b4caa5d660",
+          "actual_sha256": "905651d272029ad80dec6735c74223833e2d7541e0b096747a4b87e9a31a9f97"
+        },
+        {
+          "path": "common/raids/nuclear_raids.txt",
+          "old_sha256": "966408c81eba9f5928ed352d5f95f6648977b23a8e12ce9aa2cd2cdbca76256f",
+          "actual_sha256": "6bab940a3785c744ebdeb0217a253c743b41868d936de8e6648636f7a09e8b2b"
+        },
+        {
+          "path": "common/scripted_effects/CHI_scripted_effects.txt",
+          "old_sha256": "7b0cc310aac5be303efdd941921739ee2bc0da81e65ede8acf10d231549d6aa9",
+          "actual_sha256": "e28835d04e1bcede4d7f1a92674d81099ffb311708f585f405bf0956fc9ebbec"
+        },
+        {
+          "path": "common/scripted_effects/INS_scripted_effects.txt",
+          "old_sha256": "37dbd1a2d91baf6a3ae1a2a57798417b8b660d468148681f7d201bfb471a6fec",
+          "actual_sha256": "65e82419ff1ad085a3393bada9dd2344997d4c28737e3dd5ab7fa067fe9186f3"
+        },
+        {
+          "path": "common/scripted_effects/ITA_scripted_effects.txt",
+          "old_sha256": "ff43bbac27b77aa276f90cb7fa925aba52dcdd1a5fcce8abe739d33a64aa23ed",
+          "actual_sha256": "18b2fb010f48bed7e4b7f59354fcc8f3c1dc511325bb83311686ebf975d3f132"
+        },
+        {
+          "path": "common/scripted_effects/JAP_scripted_effects.txt",
+          "old_sha256": "9a4a3ca9a35fb38da5043326e27807ccff0adefb68a5a87ac7cde80134376bc1",
+          "actual_sha256": "29d244e5d375e73df7500509c61fbebb1f90d3e0c1e843d0a11fc666e627f17d"
+        },
+        {
+          "path": "common/scripted_effects/RAJ_GOE_scripted_effects.txt",
+          "old_sha256": "70173cfd8dd97a9f52852ff9db310487c14b14a503e6a79c3828431b34cfeaaa",
+          "actual_sha256": "4fa9feaa108aed39cab27d1bb47a711e9ccc2c2698f7c65cae15504ada141dfb"
+        },
+        {
+          "path": "common/scripted_effects/SOV_scripted_effects.txt",
+          "old_sha256": "cc9e16837afa1428d11e053dc982446b35587980daa011a1df12114c3ace2bf4",
+          "actual_sha256": "7fac0bf8bbd77bdd68b2c215c15756529138b21fc78c1e1f49fdb11831f4617a"
+        },
+        {
+          "path": "common/scripted_effects/SWI_scripted_effects.txt",
+          "old_sha256": "1db766b3da05ca60c44b8708d20225eef780137c4fbf21572215f22a9395f939",
+          "actual_sha256": "216d0c50bb0bae4e294b2f583770b32b323abeb92a9e0562a4e97f395c19188e"
+        },
+        {
+          "path": "events/AAT_Denmark.txt",
+          "old_sha256": "ee22127359a8d21e78683d6901aaa76f64d0b46027d97d4d57bb6a04208958aa",
+          "actual_sha256": "0cbd0c0be06366ad1e00b997a251ecbb58679fa0705bac35b2440ec29ad43da0"
+        },
+        {
+          "path": "events/AAT_Finland.txt",
+          "old_sha256": "363c53751ed2fbe113fbed5635940f4494b5c67f3bfa0a3787aa327f6cdfda13",
+          "actual_sha256": "64cc60698523e9a81c2537cd35af1b61dd139e450ffc51f4c23ea7e3388c93e4"
+        },
+        {
+          "path": "events/BBA_Ethiopia.txt",
+          "old_sha256": "cd7cfaa1208dfdaf4e96e7eab1d64feba5ebffb18e34017c6831a40706d50c08",
+          "actual_sha256": "04e288f4a0f67ca6278df8be5f1c19653331128fd362d50f9baf4ce316857bfa"
+        },
+        {
+          "path": "events/BBA_Italy.txt",
+          "old_sha256": "a7f3c9d747d772cd59b143d2b8784e17731e72f6d6712b0a19d04990722f5431",
+          "actual_sha256": "8b4688579134ae3717400d7ae3a316b339bab2ea7416ec2a7b9fd9cddc2b9eee"
+        },
+        {
+          "path": "events/BFTB_Bulgaria.txt",
+          "old_sha256": "d2740d3716de01b81aef29c95527d974dedebfac3a1571695955815115387d88",
+          "actual_sha256": "b95392d02b51fd6544d4cdffa3386d0cf2ad8fa2d676c02edacbff20631ccab1"
+        },
+        {
+          "path": "events/BFTB_Turkey.txt",
+          "old_sha256": "ff4a042568909f5f1d0b182420c8d279d10606a11862a58969f5b0f753f1e2c1",
+          "actual_sha256": "c9cbc641ab66ebdcce6f91108f96a141a9d60ee42f252da465feba1094251e0d"
+        },
+        {
+          "path": "events/Germany.txt",
+          "old_sha256": "33fe28fc94aa16db13ff51ae7b2aa897b13790fbf267d2db7ef567010a5799d0",
+          "actual_sha256": "306965486305f53a7c8a6f8bbe9ea036fabe510c26717e93db029e6fd9420479"
+        },
+        {
+          "path": "events/GOE_Persia.txt",
+          "old_sha256": "46717cbe6b79a9cd70f1c7502b9cd9bfd295bd697db26cc93565d9e223cca914",
+          "actual_sha256": "8eedd0fd680dacfc627e6f580f8fc6b3386637ecc044fdb9ec60153a3ac1717b"
+        },
+        {
+          "path": "events/GOE_Raj.txt",
+          "old_sha256": "1a197cc4054f21ffa1a75a3bb4b5bf7178f2f381b06a00c89228bd65f8f9fac2",
+          "actual_sha256": "817be44bcbcee218e4099cdfa0a3efd1b2497087eaf1d40617823d1120c87099"
+        },
+        {
+          "path": "events/LAR_Spain.txt",
+          "old_sha256": "9487e0acbb5fdd77d6f97a582fad24b04aca063f1ab50c30fc56b970411b654e",
+          "actual_sha256": "041c0c9b9bceabb9ea2615475bb59e0ac02f2e00d74ab0ad43f980d63f762bcb"
+        },
+        {
+          "path": "events/SEA_Japan.txt",
+          "old_sha256": "4bee9810eb747f5c7f801f3942dda6c24fbe6d5e0369d5b2a0686c17be274cf4",
+          "actual_sha256": "453373afa51d39dfc8e6deeadf4c3d1a59af2c644da02929cebf35582eed67af"
+        },
+        {
+          "path": "events/SEA_Nat_China.txt",
+          "old_sha256": "502348a7d36299459e18eeead56429900f2e75b9b8c700c59e473d178e115437",
+          "actual_sha256": "68f331f1248e9830a82e3dbd31dfe83989b0b025d34d03f96d8b1da8ba857fca"
+        },
+        {
+          "path": "events/SEA_Philippines.txt",
+          "old_sha256": "7c82b65d3a9db667acd65b890260f128db374c6d194061915895e77ff8082f66",
+          "actual_sha256": "3e0583a2ee6869ae10b40b924cf6940b69e069417cb7a98856ab9cc8c22a1535"
+        },
+        {
+          "path": "events/TAOG_Indonesia.txt",
+          "old_sha256": "5a66e2aff03ddfcf9b0b13b61c35f0ee68141cdf738656f7e77898cfbfd90c4e",
+          "actual_sha256": "de99105cf556bb17f8cfe2d45ed6c627e4aef3e60564ef855532b19c4941f7ec"
+        },
+        {
+          "path": "events/TAOG_Siam.txt",
+          "old_sha256": "8532af754f9737fe57f52d2a44220f44c3b51976aae2a8cb3820b4d2560bdaf2",
+          "actual_sha256": "f7f1a2720bde14c1c08050a42471611cd6afdabd21a8ad9c9b7b0cf475f88609"
+        },
+        {
+          "path": "events/TOA_Brazil.txt",
+          "old_sha256": "b62a2835a09dcbc058ecdb011ad91397a98016c92f250f919d64b0ddbc0fea97",
+          "actual_sha256": "5aafcd9332f991145c27777b602743891d4f30c31080db69ef777eef8dea900b"
+        },
+        {
+          "path": "events/WUW_Germany.txt",
+          "old_sha256": "7cdf913e9e5eb6ab25404c7c7aaef025372b593a1d8f176f4f6faea11d9378cf",
+          "actual_sha256": "a9148e954769438f710cececb466cdc66370aabc198c70cad11639492aada823"
+        },
+        {
+          "path": "history/countries/AST - Australia.txt",
+          "old_sha256": "f928f9b44cdabc42eff55c6176593d59868511d285145bc0f4318d6fcad9bdaa",
+          "actual_sha256": "19841b157ca4ec0878c1b0a69f763ba4cf6327775a52eb8fd0cb77a43f4b50fc"
+        },
+        {
+          "path": "history/countries/AUS - Austria.txt",
+          "old_sha256": "7c8bd87f0cce2bd261f9e68b0c2bda45b5c0f4541e95d352e80d07a47294f67f",
+          "actual_sha256": "fe2684ffbc238153ada9bf95d0da0a1c5aaf598d207469400e266729592fe3b4"
+        },
+        {
+          "path": "history/countries/BEL - Belgium.txt",
+          "old_sha256": "7d7b8dee6487b7d073dfd82b41ed34a2cdc7da5984a0ce67ba7a5e60b2523433",
+          "actual_sha256": "4d5b265718fe6e5a35606eea4775902b7e3a2fca7e1b282c5b07a1b1a4dd771c"
+        },
+        {
+          "path": "history/countries/CHI - China.txt",
+          "old_sha256": "2d51c3b3b00155f67aeb2b0238646df8d7777a616f4a0bba33b54a1f8de03146",
+          "actual_sha256": "5cb32e47e6e7572b1c5c63269761af2a7a07efd159aee2da8978a5127316eeb2"
+        },
+        {
+          "path": "history/countries/COG - Congo.txt",
+          "old_sha256": "4e32c814715a5cd388d5fbdbe98d3e131a891e4aa644b02cda838e54bed92b81",
+          "actual_sha256": "bcc98cb1b09cfd9845556df09cc4047cf9c30f7155b206f0ca20fff18a9141d6"
+        },
+        {
+          "path": "history/countries/CZE - Czechoslovakia.txt",
+          "old_sha256": "a5a42f7e68ce0feac9700245605026dee7a168e6a6ccfdf1ed879d979ce43cfc",
+          "actual_sha256": "197ad636ec8c9a5557b195913e419cdf909bcc4fb1276b7fe1b34115c70e6f0e"
+        },
+        {
+          "path": "history/countries/DEN - Denmark.txt",
+          "old_sha256": "7602161947747813fdd130af59ccbf4d50c8294fc34be19b1965dc9b390a812a",
+          "actual_sha256": "277d418fa4313fde69fc978652d7e5ad6b047e6a0954b2df03166c5b79889dc7"
+        },
+        {
+          "path": "history/countries/GER - Germany.txt",
+          "old_sha256": "5e903c2b485b48d8bba38adbe0b6fd5cadc868df4a575d526a1ef2dac4ab66d7",
+          "actual_sha256": "6907cf77ca09ed78736d4867c822cc066b578c0ab08bef16ecd6488cccf5fe20"
+        },
+        {
+          "path": "history/countries/ICE - Iceland.txt",
+          "old_sha256": "37fb583c884388baa1977acd4f50a2edc152079651b30680645a8f0591d5375b",
+          "actual_sha256": "f747660b63803363115e6072d4845a32a99f7212a35a8e3a9616164dc69ec7cd"
+        },
+        {
+          "path": "history/countries/INS - Indonesia.txt",
+          "old_sha256": "3f0f28d60e3563ba69bf1438f543f76683e0ea24a135f80170e0f9ae7e93c3da",
+          "actual_sha256": "3010af2b171a6700949ae82c103c9b2a729ba6a22211538135a927f4f8fd1d34"
+        },
+        {
+          "path": "history/countries/ITA - Italy.txt",
+          "old_sha256": "030174e0d54ef593528adbc38b46e7a3b554172e93749b3858aa3f873429b71b",
+          "actual_sha256": "069cca65065ae2eb6716d4d7a28741114f182bfd061959886e926ef81087da42"
+        },
+        {
+          "path": "history/countries/JAP - Japan.txt",
+          "old_sha256": "5724e83b4c83b807fe43b966683155332b23e2967e225d85dd3a3d4bba527633",
+          "actual_sha256": "9aaad541901598eb1c27b0276e094d398b2bc8d9d8355f75aa0a093763a3c8a6"
+        },
+        {
+          "path": "history/countries/MAN - Manchukou.txt",
+          "old_sha256": "cda3ba3081588edc7ae920ef95f9c30ab31eb65a4e37295d85ec746eecf942ae",
+          "actual_sha256": "58158bbd48a288d9abdeb07dd7b52af4ee75269744aacf5239e7edc3531b7144"
+        },
+        {
+          "path": "history/countries/PHI - Philippines.txt",
+          "old_sha256": "78b4097e81a9c0716442df8f6f6ad130e457389d2997a6c2a65232a3bc0ab30f",
+          "actual_sha256": "70cf78ec00a2fbf112971f661c012110c9a2380c2ae70ba4a4ad0afdacc70606"
+        },
+        {
+          "path": "history/countries/POL - Poland.txt",
+          "old_sha256": "fe1b9f6ac092364c06034b4ec4ff239f4c66e3f3261e9247a9e2c56987bb1a8d",
+          "actual_sha256": "f92618aaaad0fe814c74e6056c84ee9fe0db0e3c73d851774e90407c4c7ef717"
+        },
+        {
+          "path": "history/countries/PRC - ComChina.txt",
+          "old_sha256": "658b54d7fe97fbeb87ceb35c6a42fecfd828b79335e2926e9077a181f7a9fa23",
+          "actual_sha256": "ba01a1eabb53b7dfa0d92a759f82a326348641dc9f21a5de6e8e77f3f6da91af"
+        },
+        {
+          "path": "history/countries/RAJ - British Raj.txt",
+          "old_sha256": "ba8f1ad3f5c57ad119673610996a1bb629aa81c3cc31093e5a21f75775f52766",
+          "actual_sha256": "40c0d9d40b8ba42e9ccee1343b9289b764ec18af56d094f4e44e4b5ee8faf031"
+        },
+        {
+          "path": "history/countries/SOV - Soviet union.txt",
+          "old_sha256": "cad4c231380064eefd8fa4e1474d285018983b429e5c6c3d6d78df3d1e99a0bf",
+          "actual_sha256": "a43bc2225a83529483d8d9d175e7a11efa7d00d607622fc40cb5e015dafe367d"
+        },
+        {
+          "path": "history/countries/SPR - Spain.txt",
+          "old_sha256": "a4ddbb55f2335d4b26736a5781cac346b5ea4fd00bdb4787c1d89cb9f80dbb7f",
+          "actual_sha256": "1c2840c88ee299c838acee241ee9ea4209145679510f1c50e2377bd9e2fbf64e"
+        },
+        {
+          "path": "history/countries/TUR - Turkey.txt",
+          "old_sha256": "58205c68f7a05dc1e639e507a03ff8ca01fe3361ee0a59c62b931e018b27b058",
+          "actual_sha256": "37cbafb13eb0909261e1146f74c26ac7bcd6454f200da58c40b22503979fd0d2"
+        }
+      ],
+      "new_input_paths": [
+        "common/decisions/TIB.txt",
+        "history/states/598-Jiansu.txt",
+        "history/states/606-China 6.txt",
+        "history/states/607-China 7.txt"
+      ],
+      "removed_input_paths": []
+    },
+    "ideology-source-bindings.json": {
+      "old_file_count": 1,
+      "new_file_count": 1,
+      "changed_old_inputs": [],
+      "new_input_paths": [],
+      "removed_input_paths": []
+    },
+    "faction-source-bindings.json": {
+      "old_file_count": 34,
+      "new_file_count": 34,
+      "changed_old_inputs": [
+        {
+          "path": "common/factions/rules/call_to_war_rules.txt",
+          "old_sha256": "63d06c4a20afec065e40d422842dc107fda4b4bd607c3112765ff48a5a310d03",
+          "actual_sha256": "6f4cd4e25327fc8aa36c98e3e178609b76da70143f541754b915028913540912"
+        },
+        {
+          "path": "common/factions/rules/war_declaration_rules.txt",
+          "old_sha256": "0bd3a33f04271b1e0341849ff8a3cb11c475fb287fd9b107731248f5e06817c5",
+          "actual_sha256": "07c83b2367becbd99318b12d3e7c768118f112415c49eadaa6ddfe95f7b60385"
+        }
+      ],
+      "new_input_paths": [],
+      "removed_input_paths": []
+    },
+    "dynamic-spirit-source-bindings.json": {
+      "old_file_count": 265,
+      "new_file_count": 269,
+      "changed_old_inputs": [
+        {
+          "path": "common/dynamic_modifiers/0_dynamic_modifiers.txt",
+          "old_sha256": "34832a23502c23cc02988a0da899123a4d9891102913901b733c39c789b8469e",
+          "actual_sha256": "4802e0e6c0978e66174cd8d4c6c486f32b6d58f5150165e88c66305a527a131a"
+        },
+        {
+          "path": "common/dynamic_modifiers/bba_dynamic_modifiers.txt",
+          "old_sha256": "f8147454267e43da91def4e1937ff56d67a2e09d98c78cc857e5d09d77763539",
+          "actual_sha256": "c94f239a57a62710e78a2bc9183481b479a7ff670fe95519d91242ae8ea364b9"
+        },
+        {
+          "path": "common/dynamic_modifiers/SEA_dynamic_modifiers.txt",
+          "old_sha256": "35271677371255c20b8596cb2cfb372afa448cd474f5f2d5135948c1a9416f1f",
+          "actual_sha256": "ca416318bb2731a3bda7f4c407318fd29d113b2613c64184f4f932acc91eb026"
+        },
+        {
+          "path": "common/dynamic_modifiers/TAOG_dynamic_modifiers.txt",
+          "old_sha256": "89c97d456de4d63418c59672ca0301307cb8ac6ca2c94782d051fecccaa60905",
+          "actual_sha256": "7653016334c5db23c956f6118b22631f0b4c0ac0e1c374ae38faebe8cacdf9e0"
+        },
+        {
+          "path": "common/dynamic_modifiers/wuw_dynamic_modifiers.txt",
+          "old_sha256": "2a03bfa939115db4c2b0720466f287927925e9e36b939c574bfb6ce3ad832db3",
+          "actual_sha256": "bd0d7bdfe7ca255f8d7c5c78124675fe3bbc1f78b9e0b120e396941364b4d7b0"
+        },
+        {
+          "path": "common/decisions/_debug_decisions.txt",
+          "old_sha256": "268b61da99d9ac5ba4f4cae94c99a34b84c4c935e707970a6211b17437f4a16b",
+          "actual_sha256": "eb151f5da3b37c23d3c80fa72c72ea6b2cb5ba85a8cf91d48ee4baca8b1418ee"
+        },
+        {
+          "path": "common/decisions/AFG.txt",
+          "old_sha256": "dabc91c3f7fb1810d64d91d07147e827068d42540326ce10554a0752ee48d7a7",
+          "actual_sha256": "6f34cd83343a35fc1585e286591a4601a7e8f6d6c8e51a3f78fac19570b63278"
+        },
+        {
+          "path": "common/decisions/AUS.txt",
+          "old_sha256": "619f5e7d922c7900c2cfe31b54dc37d32b7583dedae9f33336a430d753362ef0",
+          "actual_sha256": "d74c450d02af0023c7fd94372966272b4af022c4941fce7e8b96bf001ea79219"
+        },
+        {
+          "path": "common/decisions/BALTIC.txt",
+          "old_sha256": "b6eb2295b9637223fb8dbfe748b11bf13c4efceca6b4745858672613506ec81a",
+          "actual_sha256": "4bd6ed151bc0cbbc63db323a154b4d1574f1061243cbc83731209f506e55154b"
+        },
+        {
+          "path": "common/decisions/BEL.txt",
+          "old_sha256": "840deb91d637fd807747ab5c5027f2152e64f2481f227d1ead0754b98704567b",
+          "actual_sha256": "7888596c0407e8773e8c7c723b7d1d0199ccd99efd4c6af78097e6c708ff66e7"
+        },
+        {
+          "path": "common/decisions/BRA.txt",
+          "old_sha256": "f423ecfb63334886246d56ea27531eda48708194b246037f9ef9bdc29c1cba15",
+          "actual_sha256": "7fde6abbdd10b3a25a8cd70042b3f83eff34127bfc3c556217fe523f85b6c905"
+        },
+        {
+          "path": "common/decisions/BUL.txt",
+          "old_sha256": "6d9c565d637cbb340d46e024930493c25b90faf4b7e5493ab324e0e33e38ad7f",
+          "actual_sha256": "4e84e736b26b4589224ca0ef67e0a353a9f3e953e3320d412bb2140ace1b034e"
+        },
+        {
+          "path": "common/decisions/CHI_decisions.txt",
+          "old_sha256": "efcec834a71901a5da66eef97f8b817d1b7299c36f16e48893ff9f3918039068",
+          "actual_sha256": "dade4918b4391e9822a4c297d2ced130002bf24534171d40f8cf1b9f20323e0e"
+        },
+        {
+          "path": "common/decisions/CHL.txt",
+          "old_sha256": "a84ab8f3dcc8921208ecb401054088b3543eeb2b347f63b3be204308e699070d",
+          "actual_sha256": "5316eb29b817c56aaaf4baca0554515467dd9fd7185edb8a6d28d9edcbac50c7"
+        },
+        {
+          "path": "common/decisions/COG.txt",
+          "old_sha256": "7dece4d71fa9ba1233d1983d1d82ab9b1ebaf007c2ebc64b4eba36ef99082885",
+          "actual_sha256": "cbb463c79c7ec12d0649dce9fe87ff0e48d5852ec8ac9bc7b156917f1afbc7c2"
+        },
+        {
+          "path": "common/decisions/CZE.txt",
+          "old_sha256": "11417830f663fe2db178fca27606a20d5fe4533822941b6a31e2bc4f7855a81b",
+          "actual_sha256": "90009be5b40aca0f1751d7d3afdf0045bd9c279d8a230e3c634b7dff5bcbadcd"
+        },
+        {
+          "path": "common/decisions/DEN.txt",
+          "old_sha256": "97caa478f153c616fa4868477d64df35b8296869ee9a34e49daf00d7d9a47ee2",
+          "actual_sha256": "32db905e1c92f38c7b83f0ef47ff4527524b2150cb537b75671b41e4282bd17a"
+        },
+        {
+          "path": "common/decisions/ETH.txt",
+          "old_sha256": "a50f6aa755cf6dd619957e8ef73c196fe8a422b261a2805789426f43a373504f",
+          "actual_sha256": "dd402559944bc45fd948e22a5157a7cce370a684b1b6d0f39b7c6b9e2d59cea0"
+        },
+        {
+          "path": "common/decisions/FIN.txt",
+          "old_sha256": "2e2c580c5e54b75444199f3b3a0ffc4b27a2448b07e6557e35d6e2adfb5d2aa9",
+          "actual_sha256": "4315743138eb06a9c5a8fb94498fbd4b4442c92574696ae18ed55fb6d5146d6f"
+        },
+        {
+          "path": "common/decisions/formable_nation_decisions.txt",
+          "old_sha256": "e898145ba94dcbdbbb1b13b168c44a9e3de962748de3267dcecb324a04c91043",
+          "actual_sha256": "fa480fdfe3a50b1dfe2c3208d1e7c13593047f178c075c964620f75780ef01c9"
+        },
+        {
+          "path": "common/decisions/FRA.txt",
+          "old_sha256": "19422e278c26a662e4dbd2996d60e77ac04bf03af8d19db4b7d2b6b445a7376c",
+          "actual_sha256": "ba6eab1196e49343bd03e29f7d7d4b8394cc3850ec36b8a8ae9aa2dbbc72dc4d"
+        },
+        {
+          "path": "common/decisions/GER.txt",
+          "old_sha256": "420fbd8c25bb24fd205576b2a9ac056c6fffa75e0e13eaace20e8f88eb29ffb1",
+          "actual_sha256": "0f81a7a1dc84463b3a4d4435bc744111ca407245a63337384e6e6763561809f3"
+        },
+        {
+          "path": "common/decisions/GRE.txt",
+          "old_sha256": "75c0c4bae4d67d7e00f2158a82a88fa3f174d9a4372bfb7813add6c54d325bd5",
+          "actual_sha256": "bd38a5894b334e6f23cefb9dd60deac76ae07a46d3d0c2a45bca4b1f45d01c69"
+        },
+        {
+          "path": "common/decisions/HUN.txt",
+          "old_sha256": "7f0a6004a3fbb271d61214efb7ec34bc9d7d6557e31b0397d757dfec7ac58197",
+          "actual_sha256": "68ea28ddc45407cf7d56c42147607705d5d941da87606e44c6f37c886f001e1c"
+        },
+        {
+          "path": "common/decisions/INS.txt",
+          "old_sha256": "e56b57f992c3cf5e0cc1292aaf79694d0ad81ff45261a245820e012d33a3b92d",
+          "actual_sha256": "c6ce48450d5c59f6ceebba414a859cb7e5eeebc5ad7f8bd68074cd6c8fb9932d"
+        },
+        {
+          "path": "common/decisions/IRQ.txt",
+          "old_sha256": "65ff70ef72c952fea4327887c7bfb5ab2f5eee13e46e466d272d5f26e7a6906a",
+          "actual_sha256": "21ffec07afe501834c2126dc8d3265df278dbc70db9f175f44ebb24afbeca57a"
+        },
+        {
+          "path": "common/decisions/ITA.txt",
+          "old_sha256": "e3c582f0730af4b74196c00e825dff5fccc46db8eb2d8c9dbfb2fa8bcd21f76e",
+          "actual_sha256": "6359d210c03e681f37b5ae815cf313c101218979959afcc357ccd32a5c4ea02a"
+        },
+        {
+          "path": "common/decisions/JAP.txt",
+          "old_sha256": "2f936d32a11a4a6d196db972e566eb3d0e921d34fb52da0c14c56b8e5783dc80",
+          "actual_sha256": "1b5dfa7e8f14484c7ba81c6395d54aef860bc06e6d7f46e0bc103ece18efb2bf"
+        },
+        {
+          "path": "common/decisions/MAN_decisions.txt",
+          "old_sha256": "d921bd2372e91dda3ee50f74a012013b4a8593de62f771e74f661c9df9e37278",
+          "actual_sha256": "d8905a31674626921750da5959c84eaab9784a7315d48529d0d2a5f9f4bbd25e"
+        },
+        {
+          "path": "common/decisions/MEX.txt",
+          "old_sha256": "b1b2994901886eb68a3699c433878a6bac962674a0e8c45e6bab52a96034c32e",
+          "actual_sha256": "cb5bef0ada74c8b3409467ea41ea58c5f95fae34f132e21cf2ebf45305a245b8"
+        },
+        {
+          "path": "common/decisions/MTG_naval_treaty.txt",
+          "old_sha256": "4fd5ce58490fadfea0a111d56b06e3cc7df681e697f71434b0da03bd7f68a653",
+          "actual_sha256": "cf6fa9338664cad7f841c1906ecfa8911982e8c3128ef01382954b254f63c06a"
+        },
+        {
+          "path": "common/decisions/NOR.txt",
+          "old_sha256": "dcb40a1a2f2e1a484df677ef44451920ccf7f2d123db1dd035d2166cf1ebb531",
+          "actual_sha256": "517dafe938cafd7702d58b2a488617c5e0812d8f734a6eaf86a3e724a28558dd"
+        },
+        {
+          "path": "common/decisions/NORDIC.txt",
+          "old_sha256": "50d03b5fbfe46b7c7213dfc292063a2dfe663e8653980bc7e04fb10bf26870ff",
+          "actual_sha256": "3f28a46c0927616a4b5823095236aa81d7782f677c27cb21b3e56cf7eb8dca26"
+        },
+        {
+          "path": "common/decisions/PHI.txt",
+          "old_sha256": "468ae9a96eacd0e6339a810931a69c0228ad08eb652f8a0a0d58bcf48044a914",
+          "actual_sha256": "5085656d05334fa5224e637fee083349f304ed1428b0e38733453219251fd5bd"
+        },
+        {
+          "path": "common/decisions/PRC.txt",
+          "old_sha256": "ab1fde7e6d36c73846da9cebf2b2c14211e2f001d1886ed603a1f93e86d0ae0e",
+          "actual_sha256": "a6e09016615257cef58758a6c4b317bfbddf86bc1fc9726f51f6fd2ad7ebcb3c"
+        },
+        {
+          "path": "common/decisions/PRU.txt",
+          "old_sha256": "59ad335dcec752ecad206452f607353260decd799017c4fc9a7f54036d386456",
+          "actual_sha256": "b3261498486f55a8564012eb888598b208196ca03f65f34f2576b299d9f0341a"
+        },
+        {
+          "path": "common/decisions/RAJ_GOE.txt",
+          "old_sha256": "3b99609b24365b753257f1b83ada542e612225318a8d16be06bc58ebda5806ff",
+          "actual_sha256": "739e4be1877ae44b133dc56bb40fbd9f33982982b78851a6eb20194cbe391ca4"
+        },
+        {
+          "path": "common/decisions/resource_prospecting.txt",
+          "old_sha256": "d1c3d05467605cd66770434a2baaa41c9dbfcc2a7046dfee32baec2b1c731994",
+          "actual_sha256": "bd0c525bee7fed7e8319c7b9fe1593f7421d4537b9b75231311505c42948c23b"
+        },
+        {
+          "path": "common/decisions/ROM.txt",
+          "old_sha256": "f3d65bba70840fe8376f3a0e0e409b70bc2f7f7b7f35a240031323fff170a4d1",
+          "actual_sha256": "c6c7d3f8c86f840aafdf619d47b52340057ecd0513983ed23adb2195143d029b"
+        },
+        {
+          "path": "common/decisions/SOV.txt",
+          "old_sha256": "75e1cfde7bcca928aac655ba2f89f2a009e0f8f8812200625dfe310761d06474",
+          "actual_sha256": "b6e3c33ecabaa2c3e4e6b2736be5b554c697cb96ef620cf19f2ffa46223a082c"
+        },
+        {
+          "path": "common/decisions/SPR.txt",
+          "old_sha256": "9aabdcd2ecedcf0eee00ebe66dc16fc382d5725b75f1adc4aaae9fda3032a243",
+          "actual_sha256": "6b63820376b2db2ac7315c7a35063af2f43556febd29fa842871e910c1e0393a"
+        },
+        {
+          "path": "common/decisions/SWI.txt",
+          "old_sha256": "89c6ec1d1fd21c4c5cba9cec796736eac08e62e1043a07515757c388ba9522ae",
+          "actual_sha256": "d8b89c6e14316c0f4488ebc8e7cc79083ee7a6a68b087398d3d2c3914e7a5c6a"
+        },
+        {
+          "path": "common/decisions/TOA_shared_decisions.txt",
+          "old_sha256": "b2f9eb968f2a0db4008bb43663492606a486bf10fa9770a4cc5231316e6855aa",
+          "actual_sha256": "8e0ca01898ec8e3b287daa7322765a11127ddc03b98313dde07d27e5103e6b54"
+        },
+        {
+          "path": "common/decisions/TUR.txt",
+          "old_sha256": "0a72eba0a0e658ac81588cbe15f773f7d4ecf74aac5fae1d402f536e9e4afc45",
+          "actual_sha256": "f68811fda5eb6c08daf1cc1b06e18dd68d8d2eab6a9e4e1f8af4858044055170"
+        },
+        {
+          "path": "common/decisions/USA.txt",
+          "old_sha256": "13a134d35148a070645e8163070ebd662db8be187ef7594f7b077f8bacc6dd3c",
+          "actual_sha256": "fdd609a352c2560dfcc267cab24fb29c43299ae0f0e6d06d51b071a9e565816e"
+        },
+        {
+          "path": "common/decisions/YUG.txt",
+          "old_sha256": "856d7e22c378a11d6fec8b584f84543b45169f9bfc7e3c32a176cf622e7c7451",
+          "actual_sha256": "d708e73cb27fc6120d3ab7ad5a8537945210623395cb3a3eb2c3c535cd42ceb2"
+        },
+        {
+          "path": "common/ideas/indonesia.txt",
+          "old_sha256": "2540003403e1be72c1ffae32cd76320c695b3f5eba8d9efdca4c4d0162e6e06b",
+          "actual_sha256": "40cfa731206c1ee3df631c40f45c82482964c8b2b268ad22dbfd2f271197d174"
+        },
+        {
+          "path": "common/national_focus/afghanistan.txt",
+          "old_sha256": "3b8d5b4218c1c3b2701fc22416f2279d9e439d2c8d1d767d14d95c38aa504ae4",
+          "actual_sha256": "5a1400a52855c0bcd435faf39753b1173646c3a5604726bde3f3f8b71eb0c736"
+        },
+        {
+          "path": "common/national_focus/argentina.txt",
+          "old_sha256": "e7b06a02bfe938ae96c455fb13923c23a160178e74a1733cf92a7c1a38ed2a7e",
+          "actual_sha256": "f1d6a9c2b859f40d48637991f03d6b5521dcf5902765eb762d0aa28f16e7d8f0"
+        },
+        {
+          "path": "common/national_focus/austria.txt",
+          "old_sha256": "0f197e321cb9e0c267a11c78bccb570ef42d1fc251e7af05fb4f385de27a1059",
+          "actual_sha256": "24f34ffe7d04dcf7296be4573bddc3d89b6e5a752ff808571db09f5d61b6d218"
+        },
+        {
+          "path": "common/national_focus/belgium.txt",
+          "old_sha256": "af11c03e97bb4ca11ffffc8b4c4913c4ae5c32d7a246221d2aea001f743523c6",
+          "actual_sha256": "d570e89f9e4404a0fc4cc0ad5e6596db418196e03adcb2b751c102bd9e0b2615"
+        },
+        {
+          "path": "common/national_focus/brazil.txt",
+          "old_sha256": "69bbe15c03aa46959c8fcea8935a3010f70b7c0706acba6563f42b94e4e58129",
+          "actual_sha256": "9f797e843fe2e90d59d4364e877437821bca442fd5c495304387bf28b8c3be3f"
+        },
+        {
+          "path": "common/national_focus/bulgaria.txt",
+          "old_sha256": "98002b892f0d85af59cb16489068ef916bfd4d9934e16781f9d2b3d9ba9646cf",
+          "actual_sha256": "859796f7fb5f848654f0eab89febf711bc6917c2b9aed60d533dd3a5882d5974"
+        },
+        {
+          "path": "common/national_focus/chile.txt",
+          "old_sha256": "21254a36bf95dd781f4cc4ea4abc0be202d0dcd6674dbc41375166f1164fc901",
+          "actual_sha256": "4b27bb3b3eae58ae248aa05b3931e305d96b86d8cb741ce4f7fee4de752eab62"
+        },
+        {
+          "path": "common/national_focus/china_communist_sea.txt",
+          "old_sha256": "d8af0a3af38b9ab4f946478da5fe2b9a21ecfbf740b0ba945192092f4acf468e",
+          "actual_sha256": "52f16d92576d3e93b0d56e3ce9ee070aafa6016d75e004e62aa6c47e83fbc721"
+        },
+        {
+          "path": "common/national_focus/china_nationalist_sea.txt",
+          "old_sha256": "fbe3c2d160e5da06d27ac43d7fe6df05f0179f45e081584bc8735d948e0bda45",
+          "actual_sha256": "ee0296e6a349b2e9d5fbba6e0c92ee19a97d33dd36a098a6f377927dbb0746ad"
+        },
+        {
+          "path": "common/national_focus/china_warlord_sea.txt",
+          "old_sha256": "ff7405a4e488d46b80eda25c100b6ed2e0ef3e1474bec0d4e10e5046f6b951f4",
+          "actual_sha256": "d5759e47232964cb2dd2dac4e21e7c327a280a7c6eb82adf999526d247dace10"
+        },
+        {
+          "path": "common/national_focus/congo.txt",
+          "old_sha256": "cbf5bead75a182be14bc46e359176046f4443d3d239f57d6631f504c384b5125",
+          "actual_sha256": "f63c53bb61bde0e792eef78e1dcd8bb746299813db5c278d8670e327daf2d5df"
+        },
+        {
+          "path": "common/national_focus/congo_shared.txt",
+          "old_sha256": "79e26e864f20529446be56e651d2ba3119d17a99c0f4d8b0f8bc3e13c7552dbf",
+          "actual_sha256": "7226c85ef7406afd73c9a4d98e888dd598a9ff120367af86962b76dd2e31bb83"
+        },
+        {
+          "path": "common/national_focus/czechoslovakia_mu.txt",
+          "old_sha256": "979e554468daee5fe87ae9ca171c46516948b3998819bddb45467ec5a81407d7",
+          "actual_sha256": "dfc5ec2fc4f0e9e65c7c1d1ed13b965ec731aa47df14984dd3c24710da3772d6"
+        },
+        {
+          "path": "common/national_focus/denmark.txt",
+          "old_sha256": "af18f60714955ec85a7fe9e70d8dd9dcb4f14a40600008d27a50807ff2350482",
+          "actual_sha256": "93a5d26c739812fe442eeb765983b82ada3c75f3ea7e3281e4f47605d318f2b4"
+        },
+        {
+          "path": "common/national_focus/ethiopia.txt",
+          "old_sha256": "3e157bff1956dafa476728f56b26ee167273fb63d62aeaa6dea383e794f54912",
+          "actual_sha256": "3506f161f142e5c4d5aad1a4e0e8cee572a84e2975db7e2b162a64d89e334e1b"
+        },
+        {
+          "path": "common/national_focus/finland.txt",
+          "old_sha256": "13e67b2521beaf8696bc61cfd169abb0c5a743d6bda83877d071f1129d57b221",
+          "actual_sha256": "09fc5c71e42478d49eb3218797cdd9917751f1a572498a1852ce90dc9e4dbd39"
+        },
+        {
+          "path": "common/national_focus/germany.txt",
+          "old_sha256": "fb1696057654e8733e1a5f4146af75529a3372bf7917a902311c7accea71e4bc",
+          "actual_sha256": "9af1162d244966337030a490ac65333efa7dad8c963687309c5795349bd9a827"
+        },
+        {
+          "path": "common/national_focus/india_goe.txt",
+          "old_sha256": "b41b990dae9086ed513e2ded367cecf26bb2f0f4cf1ff54726910b0f37c69481",
+          "actual_sha256": "ab0a8bacac2d1f5603f087b29e05c5a43d2b63bd9b86ea07b9a7934202858dd5"
+        },
+        {
+          "path": "common/national_focus/indonesia.txt",
+          "old_sha256": "c8f60e4b4d4a6236555278547b4a824265a95a6fb4856c3e3fa3e6e55911812d",
+          "actual_sha256": "1a19cf2ddaf200137b35a3789dc5326432df6aa70f20bd7741496623c60c7a4a"
+        },
+        {
+          "path": "common/national_focus/indonesia_joint.txt",
+          "old_sha256": "e04a419593765713b269322386a60427a8e63a45abae11581f3fb66bcbd372dd",
+          "actual_sha256": "ae649a1e36fc74b5186f64347ff4f0dcffa22ecc2d1386f82e5287d45a8c2a09"
+        },
+        {
+          "path": "common/national_focus/iraq.txt",
+          "old_sha256": "a1869262f48b19f059223a96c473265b55ac3bedf816e5994fda3303adbf6c3c",
+          "actual_sha256": "b56fb15989d6e4096e408348ca475a65cd199bdd67cb471453f7ad918d055748"
+        },
+        {
+          "path": "common/national_focus/italy.txt",
+          "old_sha256": "8fb8b2b2b13c7413651349da8a54eb10142cdb99c727cb2b3327b64787cf343c",
+          "actual_sha256": "1fdcfc147a363688aff43444aa4adec25812bfff3a3aae38761833f9d307afb2"
+        },
+        {
+          "path": "common/national_focus/japan.txt",
+          "old_sha256": "bf5ef4b6a17e70e4ad83030a0aac4de72105cb8803ca6f93a9bf3fcef8662623",
+          "actual_sha256": "144ac9dfaba02e85714e4a6de17dbe06797682630b728a2d750b142bc486ad6a"
+        },
+        {
+          "path": "common/national_focus/manchukuo_TSR.txt",
+          "old_sha256": "5fc408d5d0040fdec426c0d5ae72317396bb528b68a3ebc63f26af6fe169630e",
+          "actual_sha256": "db69559b7b8d05025a68b38aafb5545d1290ab01365f9151981e6e0a7ee64a22"
+        },
+        {
+          "path": "common/national_focus/new_zealand.txt",
+          "old_sha256": "8c8921d89c9dbd906df6dc80e07ec9657a784fb0a526efde864e0fb0cab9532f",
+          "actual_sha256": "30607df40db8ae9166b19daad56aeda35d8a32073ddcd1a747b3728dfa0b7bb7"
+        },
+        {
+          "path": "common/national_focus/norway.txt",
+          "old_sha256": "8f79ad782160d6bee22057cad98bca497c4bebaf3404ea3f4f25b09eee79601b",
+          "actual_sha256": "8fc21bff0881b9e324a7266cca9e1965a1297147f701aed2ae0568a909190169"
+        },
+        {
+          "path": "common/national_focus/persia.txt",
+          "old_sha256": "c5d2209aafba583fed5eceafeaca6d721471d6c50ec2dff40bd02113025c2411",
+          "actual_sha256": "a62308870a87fda26356db2c96f571d03d314d69c4848d8c30adc761d5eacb52"
+        },
+        {
+          "path": "common/national_focus/philippines.txt",
+          "old_sha256": "d3304a5d57cbc1867a25f40127b36aad463723d8171139fe5638720c33683242",
+          "actual_sha256": "2d0a244d397df6612b04fde3824fa4c8263761f941ceea077da8aa2842aeb6b1"
+        },
+        {
+          "path": "common/national_focus/poland.txt",
+          "old_sha256": "8c9abbb5430b0d70aa7daae315f1d570fc51e79a8046b33fabf2921b0b161ac6",
+          "actual_sha256": "57b2f16d5ca3821b47e859c3fac377ff759c34a52212bc8dc142d1a8f4af292a"
+        },
+        {
+          "path": "common/national_focus/siam.txt",
+          "old_sha256": "eda13a48d44ab0f5857734f18b2cb8bc010a93580aa082ad4a94e7f758ad3fc9",
+          "actual_sha256": "f8491f751a49ce7ecc18755d23b3ec906003f9a52a9c765b1df0784a8582301f"
+        },
+        {
+          "path": "common/national_focus/soviet.txt",
+          "old_sha256": "31f9d74394ffa1dbfbd91a6daec1fb50b2aa42d46fb7ae1698ca62caa80e40fd",
+          "actual_sha256": "2867587c7c77ee7e5601bfc854ae599e6806b13dc504159914e2b469ca72bdbf"
+        },
+        {
+          "path": "common/national_focus/spain.txt",
+          "old_sha256": "c9ee0e314cb663d84765219f13c9e4c358daf343f32469a4e1c091394b9798d6",
+          "actual_sha256": "8d555609d872737281df4f2e9eabbda21a7ba13b31580c5d34a6cf45c00087e5"
+        },
+        {
+          "path": "common/national_focus/sweden.txt",
+          "old_sha256": "df8732e149fffaf56a09fd0b8c849612002f1bb113cad186f01db8cd679e2c38",
+          "actual_sha256": "734cdcfcd54cf57e9421efc0ecace3ebb9ce98b4f025da753fe76c435f3fc5c5"
+        },
+        {
+          "path": "common/national_focus/switzerland.txt",
+          "old_sha256": "ffc6a67a7b5a0cc4df67595120af53f320023565f07d2c6eb98b4c6c9b6c8ac1",
+          "actual_sha256": "8d07f7b2a9c175ee47c2cc0c1d1e542ff431774d9d504fa08b2f6f7ff23bc270"
+        },
+        {
+          "path": "common/national_focus/toa_shared_military_branch.txt",
+          "old_sha256": "0563fcf6b5af106743d73bc1ab9fec226ddced3674b6cd434f31a572f47b170a",
+          "actual_sha256": "8e447daee47d955f9265c06eb3b5dd855880c62b40c4cf4adffe5f49ca23f9e4"
+        },
+        {
+          "path": "common/national_focus/turkey.txt",
+          "old_sha256": "7220facca3c25cff654891786b86f7f36dce42fdddaa49d18391fc463aacee6a",
+          "actual_sha256": "3da619e74950b76d14838563f2568096e60b6495770efb0aabb3300cfc079601"
+        },
+        {
+          "path": "common/national_focus/uruguay.txt",
+          "old_sha256": "3d060bd184c8f0cb54b1b6862e8f28f392278063fe55f5d88d0128c957ec423d",
+          "actual_sha256": "b0db8f5d4ec77524eb6d440ef5041dd0dc04e1a93015377c58bd50da68b68f61"
+        },
+        {
+          "path": "common/on_actions/00_on_actions.txt",
+          "old_sha256": "9fa1840decdbe4b95a27126a1ee40f6772085f47f241d98b6b839b59b5136576",
+          "actual_sha256": "54a82594cb4221033d0bb3a4395de7524fd09f4be4bfd77fcff7c07e290162fe"
+        },
+        {
+          "path": "common/on_actions/05_lar_on_actions.txt",
+          "old_sha256": "468645aebe3ce5ef5755b5c4e21700602b5107f719f78b20306180eea1eb00b2",
+          "actual_sha256": "77dc977ecd340429906d6a5f4f2561ba3a6d23fae97dd61e031465c752acaf56"
+        },
+        {
+          "path": "common/on_actions/07_nsb_on_actions.txt",
+          "old_sha256": "939ea1c0cc25c2ce4390d7dda4a8ac84547978931fae36c09d0fab7d7ec79966",
+          "actual_sha256": "37b7be23883b126ed63710b7d25d081ed0c467dccab2ba48e2fdcdc7280609d4"
+        },
+        {
+          "path": "common/on_actions/08_bba_on_actions.txt",
+          "old_sha256": "f6aac052d8a59d349525a30c79b099ed6710567ad73b15e7f08fbe97ac098a90",
+          "actual_sha256": "954a3d91a4a3e6d52c35585bdd934ea4fdd7ade9d1bf16018215212654fd7f62"
+        },
+        {
+          "path": "common/on_actions/12_wuw_on_actions.txt",
+          "old_sha256": "df3ac91124cb5faa91e9806ebc2e632c05a95bdb6d8c8261abb7649d424a8e88",
+          "actual_sha256": "e21f5cafd0f342e00210ee0c65a2402e8c3b8eaaa62692d42861d7287683d3f8"
+        },
+        {
+          "path": "common/on_actions/13_goe_on_actions.txt",
+          "old_sha256": "2b6094fa350f8c650f7d3c93c2277ea442e58dc1708217e9a093cac9edc5d38b",
+          "actual_sha256": "ba0070af7a13143e1e1e380631249b422d366723892b5bd11064d2603a463f74"
+        },
+        {
+          "path": "common/on_actions/14_sea_on_actions.txt",
+          "old_sha256": "5185f9e299e4885be2697e635fe43a94ed0eac881bd8a576a5c43513de624d3d",
+          "actual_sha256": "691781ffe5f1ff438e381ea795af185dee159a2a0c6ea61fa5ae410865798624"
+        },
+        {
+          "path": "common/raids/land_infiltration_custom.txt",
+          "old_sha256": "f5cc0e081bba2d5e428214d9713ea18a042b6e26bd62130c1ce913b4caa5d660",
+          "actual_sha256": "905651d272029ad80dec6735c74223833e2d7541e0b096747a4b87e9a31a9f97"
+        },
+        {
+          "path": "common/raids/nuclear_raids.txt",
+          "old_sha256": "966408c81eba9f5928ed352d5f95f6648977b23a8e12ce9aa2cd2cdbca76256f",
+          "actual_sha256": "6bab940a3785c744ebdeb0217a253c743b41868d936de8e6648636f7a09e8b2b"
+        },
+        {
+          "path": "common/scripted_effects/CHI_scripted_effects.txt",
+          "old_sha256": "7b0cc310aac5be303efdd941921739ee2bc0da81e65ede8acf10d231549d6aa9",
+          "actual_sha256": "e28835d04e1bcede4d7f1a92674d81099ffb311708f585f405bf0956fc9ebbec"
+        },
+        {
+          "path": "common/scripted_effects/INS_scripted_effects.txt",
+          "old_sha256": "37dbd1a2d91baf6a3ae1a2a57798417b8b660d468148681f7d201bfb471a6fec",
+          "actual_sha256": "65e82419ff1ad085a3393bada9dd2344997d4c28737e3dd5ab7fa067fe9186f3"
+        },
+        {
+          "path": "common/scripted_effects/ITA_scripted_effects.txt",
+          "old_sha256": "ff43bbac27b77aa276f90cb7fa925aba52dcdd1a5fcce8abe739d33a64aa23ed",
+          "actual_sha256": "18b2fb010f48bed7e4b7f59354fcc8f3c1dc511325bb83311686ebf975d3f132"
+        },
+        {
+          "path": "common/scripted_effects/JAP_scripted_effects.txt",
+          "old_sha256": "9a4a3ca9a35fb38da5043326e27807ccff0adefb68a5a87ac7cde80134376bc1",
+          "actual_sha256": "29d244e5d375e73df7500509c61fbebb1f90d3e0c1e843d0a11fc666e627f17d"
+        },
+        {
+          "path": "common/scripted_effects/RAJ_GOE_scripted_effects.txt",
+          "old_sha256": "70173cfd8dd97a9f52852ff9db310487c14b14a503e6a79c3828431b34cfeaaa",
+          "actual_sha256": "4fa9feaa108aed39cab27d1bb47a711e9ccc2c2698f7c65cae15504ada141dfb"
+        },
+        {
+          "path": "common/scripted_effects/SOV_scripted_effects.txt",
+          "old_sha256": "cc9e16837afa1428d11e053dc982446b35587980daa011a1df12114c3ace2bf4",
+          "actual_sha256": "7fac0bf8bbd77bdd68b2c215c15756529138b21fc78c1e1f49fdb11831f4617a"
+        },
+        {
+          "path": "common/scripted_effects/SWI_scripted_effects.txt",
+          "old_sha256": "1db766b3da05ca60c44b8708d20225eef780137c4fbf21572215f22a9395f939",
+          "actual_sha256": "216d0c50bb0bae4e294b2f583770b32b323abeb92a9e0562a4e97f395c19188e"
+        },
+        {
+          "path": "events/AAT_Denmark.txt",
+          "old_sha256": "ee22127359a8d21e78683d6901aaa76f64d0b46027d97d4d57bb6a04208958aa",
+          "actual_sha256": "0cbd0c0be06366ad1e00b997a251ecbb58679fa0705bac35b2440ec29ad43da0"
+        },
+        {
+          "path": "events/AAT_Finland.txt",
+          "old_sha256": "363c53751ed2fbe113fbed5635940f4494b5c67f3bfa0a3787aa327f6cdfda13",
+          "actual_sha256": "64cc60698523e9a81c2537cd35af1b61dd139e450ffc51f4c23ea7e3388c93e4"
+        },
+        {
+          "path": "events/BBA_Ethiopia.txt",
+          "old_sha256": "cd7cfaa1208dfdaf4e96e7eab1d64feba5ebffb18e34017c6831a40706d50c08",
+          "actual_sha256": "04e288f4a0f67ca6278df8be5f1c19653331128fd362d50f9baf4ce316857bfa"
+        },
+        {
+          "path": "events/BBA_Italy.txt",
+          "old_sha256": "a7f3c9d747d772cd59b143d2b8784e17731e72f6d6712b0a19d04990722f5431",
+          "actual_sha256": "8b4688579134ae3717400d7ae3a316b339bab2ea7416ec2a7b9fd9cddc2b9eee"
+        },
+        {
+          "path": "events/BFTB_Bulgaria.txt",
+          "old_sha256": "d2740d3716de01b81aef29c95527d974dedebfac3a1571695955815115387d88",
+          "actual_sha256": "b95392d02b51fd6544d4cdffa3386d0cf2ad8fa2d676c02edacbff20631ccab1"
+        },
+        {
+          "path": "events/BFTB_Turkey.txt",
+          "old_sha256": "ff4a042568909f5f1d0b182420c8d279d10606a11862a58969f5b0f753f1e2c1",
+          "actual_sha256": "c9cbc641ab66ebdcce6f91108f96a141a9d60ee42f252da465feba1094251e0d"
+        },
+        {
+          "path": "events/Germany.txt",
+          "old_sha256": "33fe28fc94aa16db13ff51ae7b2aa897b13790fbf267d2db7ef567010a5799d0",
+          "actual_sha256": "306965486305f53a7c8a6f8bbe9ea036fabe510c26717e93db029e6fd9420479"
+        },
+        {
+          "path": "events/GOE_Persia.txt",
+          "old_sha256": "46717cbe6b79a9cd70f1c7502b9cd9bfd295bd697db26cc93565d9e223cca914",
+          "actual_sha256": "8eedd0fd680dacfc627e6f580f8fc6b3386637ecc044fdb9ec60153a3ac1717b"
+        },
+        {
+          "path": "events/GOE_Raj.txt",
+          "old_sha256": "1a197cc4054f21ffa1a75a3bb4b5bf7178f2f381b06a00c89228bd65f8f9fac2",
+          "actual_sha256": "817be44bcbcee218e4099cdfa0a3efd1b2497087eaf1d40617823d1120c87099"
+        },
+        {
+          "path": "events/LAR_Spain.txt",
+          "old_sha256": "9487e0acbb5fdd77d6f97a582fad24b04aca063f1ab50c30fc56b970411b654e",
+          "actual_sha256": "041c0c9b9bceabb9ea2615475bb59e0ac02f2e00d74ab0ad43f980d63f762bcb"
+        },
+        {
+          "path": "events/SEA_Japan.txt",
+          "old_sha256": "4bee9810eb747f5c7f801f3942dda6c24fbe6d5e0369d5b2a0686c17be274cf4",
+          "actual_sha256": "453373afa51d39dfc8e6deeadf4c3d1a59af2c644da02929cebf35582eed67af"
+        },
+        {
+          "path": "events/SEA_Nat_China.txt",
+          "old_sha256": "502348a7d36299459e18eeead56429900f2e75b9b8c700c59e473d178e115437",
+          "actual_sha256": "68f331f1248e9830a82e3dbd31dfe83989b0b025d34d03f96d8b1da8ba857fca"
+        },
+        {
+          "path": "events/SEA_Philippines.txt",
+          "old_sha256": "7c82b65d3a9db667acd65b890260f128db374c6d194061915895e77ff8082f66",
+          "actual_sha256": "3e0583a2ee6869ae10b40b924cf6940b69e069417cb7a98856ab9cc8c22a1535"
+        },
+        {
+          "path": "events/TAOG_Indonesia.txt",
+          "old_sha256": "5a66e2aff03ddfcf9b0b13b61c35f0ee68141cdf738656f7e77898cfbfd90c4e",
+          "actual_sha256": "de99105cf556bb17f8cfe2d45ed6c627e4aef3e60564ef855532b19c4941f7ec"
+        },
+        {
+          "path": "events/TAOG_Siam.txt",
+          "old_sha256": "8532af754f9737fe57f52d2a44220f44c3b51976aae2a8cb3820b4d2560bdaf2",
+          "actual_sha256": "f7f1a2720bde14c1c08050a42471611cd6afdabd21a8ad9c9b7b0cf475f88609"
+        },
+        {
+          "path": "events/TOA_Brazil.txt",
+          "old_sha256": "b62a2835a09dcbc058ecdb011ad91397a98016c92f250f919d64b0ddbc0fea97",
+          "actual_sha256": "5aafcd9332f991145c27777b602743891d4f30c31080db69ef777eef8dea900b"
+        },
+        {
+          "path": "events/WUW_Germany.txt",
+          "old_sha256": "7cdf913e9e5eb6ab25404c7c7aaef025372b593a1d8f176f4f6faea11d9378cf",
+          "actual_sha256": "a9148e954769438f710cececb466cdc66370aabc198c70cad11639492aada823"
+        },
+        {
+          "path": "history/countries/AST - Australia.txt",
+          "old_sha256": "f928f9b44cdabc42eff55c6176593d59868511d285145bc0f4318d6fcad9bdaa",
+          "actual_sha256": "19841b157ca4ec0878c1b0a69f763ba4cf6327775a52eb8fd0cb77a43f4b50fc"
+        },
+        {
+          "path": "history/countries/AUS - Austria.txt",
+          "old_sha256": "7c8bd87f0cce2bd261f9e68b0c2bda45b5c0f4541e95d352e80d07a47294f67f",
+          "actual_sha256": "fe2684ffbc238153ada9bf95d0da0a1c5aaf598d207469400e266729592fe3b4"
+        },
+        {
+          "path": "history/countries/BEL - Belgium.txt",
+          "old_sha256": "7d7b8dee6487b7d073dfd82b41ed34a2cdc7da5984a0ce67ba7a5e60b2523433",
+          "actual_sha256": "4d5b265718fe6e5a35606eea4775902b7e3a2fca7e1b282c5b07a1b1a4dd771c"
+        },
+        {
+          "path": "history/countries/CHI - China.txt",
+          "old_sha256": "2d51c3b3b00155f67aeb2b0238646df8d7777a616f4a0bba33b54a1f8de03146",
+          "actual_sha256": "5cb32e47e6e7572b1c5c63269761af2a7a07efd159aee2da8978a5127316eeb2"
+        },
+        {
+          "path": "history/countries/COG - Congo.txt",
+          "old_sha256": "4e32c814715a5cd388d5fbdbe98d3e131a891e4aa644b02cda838e54bed92b81",
+          "actual_sha256": "bcc98cb1b09cfd9845556df09cc4047cf9c30f7155b206f0ca20fff18a9141d6"
+        },
+        {
+          "path": "history/countries/CZE - Czechoslovakia.txt",
+          "old_sha256": "a5a42f7e68ce0feac9700245605026dee7a168e6a6ccfdf1ed879d979ce43cfc",
+          "actual_sha256": "197ad636ec8c9a5557b195913e419cdf909bcc4fb1276b7fe1b34115c70e6f0e"
+        },
+        {
+          "path": "history/countries/DEN - Denmark.txt",
+          "old_sha256": "7602161947747813fdd130af59ccbf4d50c8294fc34be19b1965dc9b390a812a",
+          "actual_sha256": "277d418fa4313fde69fc978652d7e5ad6b047e6a0954b2df03166c5b79889dc7"
+        },
+        {
+          "path": "history/countries/GER - Germany.txt",
+          "old_sha256": "5e903c2b485b48d8bba38adbe0b6fd5cadc868df4a575d526a1ef2dac4ab66d7",
+          "actual_sha256": "6907cf77ca09ed78736d4867c822cc066b578c0ab08bef16ecd6488cccf5fe20"
+        },
+        {
+          "path": "history/countries/ICE - Iceland.txt",
+          "old_sha256": "37fb583c884388baa1977acd4f50a2edc152079651b30680645a8f0591d5375b",
+          "actual_sha256": "f747660b63803363115e6072d4845a32a99f7212a35a8e3a9616164dc69ec7cd"
+        },
+        {
+          "path": "history/countries/INS - Indonesia.txt",
+          "old_sha256": "3f0f28d60e3563ba69bf1438f543f76683e0ea24a135f80170e0f9ae7e93c3da",
+          "actual_sha256": "3010af2b171a6700949ae82c103c9b2a729ba6a22211538135a927f4f8fd1d34"
+        },
+        {
+          "path": "history/countries/ITA - Italy.txt",
+          "old_sha256": "030174e0d54ef593528adbc38b46e7a3b554172e93749b3858aa3f873429b71b",
+          "actual_sha256": "069cca65065ae2eb6716d4d7a28741114f182bfd061959886e926ef81087da42"
+        },
+        {
+          "path": "history/countries/JAP - Japan.txt",
+          "old_sha256": "5724e83b4c83b807fe43b966683155332b23e2967e225d85dd3a3d4bba527633",
+          "actual_sha256": "9aaad541901598eb1c27b0276e094d398b2bc8d9d8355f75aa0a093763a3c8a6"
+        },
+        {
+          "path": "history/countries/MAN - Manchukou.txt",
+          "old_sha256": "cda3ba3081588edc7ae920ef95f9c30ab31eb65a4e37295d85ec746eecf942ae",
+          "actual_sha256": "58158bbd48a288d9abdeb07dd7b52af4ee75269744aacf5239e7edc3531b7144"
+        },
+        {
+          "path": "history/countries/PHI - Philippines.txt",
+          "old_sha256": "78b4097e81a9c0716442df8f6f6ad130e457389d2997a6c2a65232a3bc0ab30f",
+          "actual_sha256": "70cf78ec00a2fbf112971f661c012110c9a2380c2ae70ba4a4ad0afdacc70606"
+        },
+        {
+          "path": "history/countries/POL - Poland.txt",
+          "old_sha256": "fe1b9f6ac092364c06034b4ec4ff239f4c66e3f3261e9247a9e2c56987bb1a8d",
+          "actual_sha256": "f92618aaaad0fe814c74e6056c84ee9fe0db0e3c73d851774e90407c4c7ef717"
+        },
+        {
+          "path": "history/countries/PRC - ComChina.txt",
+          "old_sha256": "658b54d7fe97fbeb87ceb35c6a42fecfd828b79335e2926e9077a181f7a9fa23",
+          "actual_sha256": "ba01a1eabb53b7dfa0d92a759f82a326348641dc9f21a5de6e8e77f3f6da91af"
+        },
+        {
+          "path": "history/countries/RAJ - British Raj.txt",
+          "old_sha256": "ba8f1ad3f5c57ad119673610996a1bb629aa81c3cc31093e5a21f75775f52766",
+          "actual_sha256": "40c0d9d40b8ba42e9ccee1343b9289b764ec18af56d094f4e44e4b5ee8faf031"
+        },
+        {
+          "path": "history/countries/SOV - Soviet union.txt",
+          "old_sha256": "cad4c231380064eefd8fa4e1474d285018983b429e5c6c3d6d78df3d1e99a0bf",
+          "actual_sha256": "a43bc2225a83529483d8d9d175e7a11efa7d00d607622fc40cb5e015dafe367d"
+        },
+        {
+          "path": "history/countries/SPR - Spain.txt",
+          "old_sha256": "a4ddbb55f2335d4b26736a5781cac346b5ea4fd00bdb4787c1d89cb9f80dbb7f",
+          "actual_sha256": "1c2840c88ee299c838acee241ee9ea4209145679510f1c50e2377bd9e2fbf64e"
+        },
+        {
+          "path": "history/countries/TUR - Turkey.txt",
+          "old_sha256": "58205c68f7a05dc1e639e507a03ff8ca01fe3361ee0a59c62b931e018b27b058",
+          "actual_sha256": "37cbafb13eb0909261e1146f74c26ac7bcd6454f200da58c40b22503979fd0d2"
+        }
+      ],
+      "new_input_paths": [
+        "common/decisions/TIB.txt",
+        "history/states/598-Jiansu.txt",
+        "history/states/606-China 6.txt",
+        "history/states/607-China 7.txt"
+      ],
+      "removed_input_paths": []
+    },
+    "special-source-bindings.json": {
+      "old_file_count": 3,
+      "new_file_count": 7,
+      "changed_old_inputs": [],
+      "new_input_paths": [
+        "common/modifiers/01_event_modifiers.txt",
+        "common/modifiers/AAT_power_balance_modifiers.txt",
+        "common/modifiers/BBA_power_balance_modifiers.txt",
+        "common/modifiers/MUN_power_balance_modifiers.txt"
+      ],
+      "removed_input_paths": []
+    }
+  }
+}

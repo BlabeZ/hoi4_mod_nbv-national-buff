@@ -1,0 +1,322 @@
+{
+  "old_game": "1.20.0.0 (0c4f)",
+  "new_game": "1.20.2.0 (1ca0)",
+  "old_mod": "0.1.17",
+  "new_mod": "0.1.18",
+  "workshop_id": "3826858105",
+  "counts": {
+    "old_total": 32836,
+    "new_total": 32848,
+    "added": 18,
+    "removed": 6,
+    "changed_value": 5,
+    "covered_metrics": 542,
+    "covered_display_metrics": 514,
+    "bindings_for_display_metrics": 29894
+  },
+  "method": "Counts compare nine vanilla source tables. Individual literal changes below were independently cross-checked against the old Workshop runtime using metric key and vanilla activation script. Display precision changes are separate.",
+  "old_inputs": {
+    "descriptor.mod": "550f8f9ff84bdbb83663582a3df684c62a5642a41c7c7bdc0504eb70ca1e9839",
+    "common/scripted_localisation/nbv_source_localisation.txt": "1d4c12f6e73d074180946dd392f848c300fb874bc94ee45192b3de0b487e3a38",
+    "localisation/english/nbv_l_english.yml": "3a6035734e63718bc9f0f16f1662d6386a925e43132ae99b4bac7bf7492ad9ca"
+  },
+  "new_inputs": {
+    "advisor-source-bindings.json": "2f182c8001f4372183332e995a092f16ab4fa8f42da8d64eb4817bda47d6be04",
+    "doctrine-technology-source-bindings.json": "c8abb4bb92d11d64836bae2b6b7810939c2a62bbd6237ef0ef9efb3c982a9707",
+    "dynamic-source-bindings.json": "4980cba3c0840291d6d8e4ae13a6e9e9c154f9dd45e243238898f7dcdb4d0668",
+    "dynamic-spirit-source-bindings.json": "0308bd2e6e0a034b33413aa7c772c48c14e2ad593abbefa791696a9fe7f837a9",
+    "faction-source-bindings.json": "7890312b80d6fbfb7b22a39cba749cd408658accd23e049c9447b031314752d5",
+    "ideology-source-bindings.json": "b85d2f4540277cd22cceac8c5381c07c2fe12a41aad2b9196fa059033f362d44",
+    "leader-source-bindings.json": "495db2ba36545de7677a6a152400f881810981f207adffd527e49598a29f3160",
+    "source-bindings.json": "d67239d7cefa0a24f462b40b57964276a2630d180c177074521a66653eef1079",
+    "special-source-bindings.json": "97f5320621328ded3183bf0f2914005d9a42ac1c01ee1fe411d5e0785868afbb"
+  },
+  "retained_mod_source_bindings_sha256": "5f7e65077914c3bcf2f0c8054d16417a1d4be7bff5f237896c48f8fcff018d5c",
+  "added": [
+    {
+      "source_id": "idea_SIA_weather_broadcasts",
+      "metric": "air_accidents_factor",
+      "new_value": "-0.1",
+      "current_source": {
+        "file": "common/ideas/siam.txt",
+        "line": 1428,
+        "sha256": "299ff14fd920eeb7a3c7ce8ef769b94a35a528ae74cf00472b15e891ed91eb52"
+      }
+    },
+    {
+      "source_id": "ROM_king_michael_chained_spirit",
+      "metric": "democratic_drift",
+      "new_value": "0.03",
+      "current_source": {
+        "file": "common/ideas/romania.txt",
+        "line": 439,
+        "sha256": "1a96a0b86d6a86484c29f09bc9138c18ab9f2c5aa0b008da565e8616132e5290"
+      }
+    },
+    {
+      "source_id": "ROM_king_nicholas_spirit",
+      "metric": "fascism_drift",
+      "new_value": "0.03",
+      "current_source": {
+        "file": "common/ideas/romania.txt",
+        "line": 451,
+        "sha256": "1a96a0b86d6a86484c29f09bc9138c18ab9f2c5aa0b008da565e8616132e5290"
+      }
+    },
+    {
+      "source_id": "ROM_regency_queen_helen_mentor",
+      "metric": "neutrality_drift",
+      "new_value": "0.1",
+      "current_source": {
+        "file": "common/country_leader/00_traits.txt",
+        "line": 18920,
+        "sha256": "096dddc649e2940b567ae8be83e17f976d0841e024c4b3e07090347319d07746"
+      }
+    },
+    {
+      "source_id": "ROM_king_michael_chained_spirit",
+      "metric": "offensive_war_stability_factor",
+      "new_value": "-0.05",
+      "current_source": {
+        "file": "common/ideas/romania.txt",
+        "line": 440,
+        "sha256": "1a96a0b86d6a86484c29f09bc9138c18ab9f2c5aa0b008da565e8616132e5290"
+      }
+    },
+    {
+      "source_id": "ROM_regency_high_court_mentor",
+      "metric": "political_power_factor",
+      "new_value": "0.15",
+      "current_source": {
+        "file": "common/country_leader/00_traits.txt",
+        "line": 18931,
+        "sha256": "096dddc649e2940b567ae8be83e17f976d0841e024c4b3e07090347319d07746"
+      }
+    },
+    {
+      "source_id": "ROM_king_nicholas_spirit",
+      "metric": "political_power_factor",
+      "new_value": "0.05",
+      "current_source": {
+        "file": "common/ideas/romania.txt",
+        "line": 452,
+        "sha256": "1a96a0b86d6a86484c29f09bc9138c18ab9f2c5aa0b008da565e8616132e5290"
+      }
+    },
+    {
+      "source_id": "ROM_regency_patriarch_mentor",
+      "metric": "political_power_gain",
+      "new_value": "0.1",
+      "current_source": {
+        "file": "common/country_leader/00_traits.txt",
+        "line": 18925,
+        "sha256": "096dddc649e2940b567ae8be83e17f976d0841e024c4b3e07090347319d07746"
+      }
+    },
+    {
+      "source_id": "ROM_regency_high_court_mentor",
+      "metric": "stability_factor",
+      "new_value": "-0.05",
+      "current_source": {
+        "file": "common/country_leader/00_traits.txt",
+        "line": 18932,
+        "sha256": "096dddc649e2940b567ae8be83e17f976d0841e024c4b3e07090347319d07746"
+      }
+    },
+    {
+      "source_id": "ROM_regency_queen_helen_mentor",
+      "metric": "stability_factor",
+      "new_value": "0.05",
+      "current_source": {
+        "file": "common/country_leader/00_traits.txt",
+        "line": 18919,
+        "sha256": "096dddc649e2940b567ae8be83e17f976d0841e024c4b3e07090347319d07746"
+      }
+    },
+    {
+      "source_id": "ROM_king_michael_chained_spirit",
+      "metric": "stability_factor",
+      "new_value": "0.15",
+      "current_source": {
+        "file": "common/ideas/romania.txt",
+        "line": 438,
+        "sha256": "1a96a0b86d6a86484c29f09bc9138c18ab9f2c5aa0b008da565e8616132e5290"
+      }
+    },
+    {
+      "source_id": "ROM_king_nicholas_spirit",
+      "metric": "stability_factor",
+      "new_value": "-0.05",
+      "current_source": {
+        "file": "common/ideas/romania.txt",
+        "line": 453,
+        "sha256": "1a96a0b86d6a86484c29f09bc9138c18ab9f2c5aa0b008da565e8616132e5290"
+      }
+    },
+    {
+      "source_id": "ROM_raid_iron_guard_hideouts",
+      "metric": "stability_weekly",
+      "new_value": "0.01",
+      "current_source": {
+        "file": "common/decisions/ROM.txt",
+        "line": 6482,
+        "sha256": "d3613926ecdd06bb39a6fe35243ae82822f3cb0b262c835e4e29f675a5fcb2de"
+      }
+    },
+    {
+      "source_id": "GER_barbarossa_ai",
+      "metric": "supply_consumption_factor",
+      "new_value": "-0.15",
+      "current_source": {
+        "file": "common/ideas/GER.txt",
+        "line": 6057,
+        "sha256": "1fe3e51d70c066e2f4e3e0ebdabbb2ce0d0eca09682518d23b8fd08b68072686"
+      }
+    },
+    {
+      "source_id": "ROM_regency_patriarch_mentor",
+      "metric": "war_support_factor",
+      "new_value": "0.1",
+      "current_source": {
+        "file": "common/country_leader/00_traits.txt",
+        "line": 18926,
+        "sha256": "096dddc649e2940b567ae8be83e17f976d0841e024c4b3e07090347319d07746"
+      }
+    },
+    {
+      "source_id": "ROM_regency_queen_helen_mentor",
+      "metric": "war_support_factor",
+      "new_value": "0.05",
+      "current_source": {
+        "file": "common/country_leader/00_traits.txt",
+        "line": 18918,
+        "sha256": "096dddc649e2940b567ae8be83e17f976d0841e024c4b3e07090347319d07746"
+      }
+    },
+    {
+      "source_id": "ROM_king_nicholas_spirit",
+      "metric": "war_support_factor",
+      "new_value": "0.05",
+      "current_source": {
+        "file": "common/ideas/romania.txt",
+        "line": 454,
+        "sha256": "1a96a0b86d6a86484c29f09bc9138c18ab9f2c5aa0b008da565e8616132e5290"
+      }
+    },
+    {
+      "source_id": "ROM_denounce_the_iron_guard",
+      "metric": "war_support_weekly",
+      "new_value": "0.01",
+      "current_source": {
+        "file": "common/decisions/ROM.txt",
+        "line": 6523,
+        "sha256": "d3613926ecdd06bb39a6fe35243ae82822f3cb0b262c835e4e29f675a5fcb2de"
+      }
+    }
+  ],
+  "removed": [
+    {
+      "metric": "air_accidents",
+      "old_activation": "has_idea = idea_SIA_weather_broadcasts",
+      "old_value": "-0.1",
+      "current_source": {
+        "file": "common/ideas/siam.txt",
+        "line": 1428,
+        "sha256": "299ff14fd920eeb7a3c7ce8ef769b94a35a528ae74cf00472b15e891ed91eb52"
+      },
+      "replacement_metric": "air_accidents_factor"
+    },
+    {
+      "metric": "exile_manpower_factor",
+      "old_activation": "AND = { has_character = SIA_rambai_barni if = { limit = { has_character = SIA_rambai_barni } SIA_rambai_barni = { has_advisor_role = political_advisor is_political_advisor = yes has_trait = SIA_queen_consort } if = { limit = { SIA_rambai_barni = { has_advisor_role = political_advisor is_political_advisor = yes has_trait = SIA_queen_consort } } has_idea = SIA_rambai_barni } } }",
+      "old_value": "0.15",
+      "reason": "advisor and promoted country leader share the same trait",
+      "current_evidence": "events/TAOG_Siam.txt:1348"
+    },
+    {
+      "metric": "legitimacy_gain_factor",
+      "old_activation": "AND = { has_character = SIA_rambai_barni if = { limit = { has_character = SIA_rambai_barni } SIA_rambai_barni = { has_advisor_role = political_advisor is_political_advisor = yes has_trait = SIA_queen_consort } if = { limit = { SIA_rambai_barni = { has_advisor_role = political_advisor is_political_advisor = yes has_trait = SIA_queen_consort } } has_idea = SIA_rambai_barni } } }",
+      "old_value": "0.2",
+      "reason": "advisor and promoted country leader share the same trait",
+      "current_evidence": "events/TAOG_Siam.txt:1348"
+    },
+    {
+      "metric": "resistance_target_on_our_occupied_states",
+      "old_activation": "AND = { has_character = SIA_rambai_barni if = { limit = { has_character = SIA_rambai_barni } SIA_rambai_barni = { has_advisor_role = political_advisor is_political_advisor = yes has_trait = SIA_queen_consort } if = { limit = { SIA_rambai_barni = { has_advisor_role = political_advisor is_political_advisor = yes has_trait = SIA_queen_consort } } has_idea = SIA_rambai_barni } } }",
+      "old_value": "0.15",
+      "reason": "advisor and promoted country leader share the same trait",
+      "current_evidence": "events/TAOG_Siam.txt:1348"
+    },
+    {
+      "metric": "stability_factor",
+      "old_activation": "AND = { has_character = SIA_rambai_barni if = { limit = { has_character = SIA_rambai_barni } SIA_rambai_barni = { has_advisor_role = political_advisor is_political_advisor = yes has_trait = SIA_queen_consort } if = { limit = { SIA_rambai_barni = { has_advisor_role = political_advisor is_political_advisor = yes has_trait = SIA_queen_consort } } has_idea = SIA_rambai_barni } } }",
+      "old_value": "0.05",
+      "reason": "advisor and promoted country leader share the same trait",
+      "current_evidence": "events/TAOG_Siam.txt:1348"
+    },
+    {
+      "metric": "weekly_manpower",
+      "old_activation": "AND = { has_character = SIA_rambai_barni if = { limit = { has_character = SIA_rambai_barni } SIA_rambai_barni = { has_advisor_role = political_advisor is_political_advisor = yes has_trait = SIA_queen_consort } if = { limit = { SIA_rambai_barni = { has_advisor_role = political_advisor is_political_advisor = yes has_trait = SIA_queen_consort } } has_idea = SIA_rambai_barni } } }",
+      "old_value": "200",
+      "reason": "advisor and promoted country leader share the same trait",
+      "current_evidence": "events/TAOG_Siam.txt:1348"
+    }
+  ],
+  "value_changes": [
+    {
+      "source_id": "ROM_royal_shield_idea",
+      "metric": "army_attack_factor",
+      "new_value": "0.05",
+      "current_source": {
+        "file": "common/ideas/romania.txt",
+        "line": 85,
+        "sha256": "1a96a0b86d6a86484c29f09bc9138c18ab9f2c5aa0b008da565e8616132e5290"
+      },
+      "old_value": "0.10"
+    },
+    {
+      "source_id": "ROM_royal_shield_idea",
+      "metric": "army_morale_factor",
+      "new_value": "0.05",
+      "current_source": {
+        "file": "common/ideas/romania.txt",
+        "line": 86,
+        "sha256": "1a96a0b86d6a86484c29f09bc9138c18ab9f2c5aa0b008da565e8616132e5290"
+      },
+      "old_value": "0.10"
+    },
+    {
+      "source_id": "ROM_dimitrie_gusti:political_advisor:ROM_dimitrie_gusti:ROM_cultural_sociologist",
+      "metric": "compliance_gain",
+      "new_value": "0.02",
+      "current_source": {
+        "file": "common/country_leader/00_traits.txt",
+        "line": 18882,
+        "sha256": "096dddc649e2940b567ae8be83e17f976d0841e024c4b3e07090347319d07746"
+      },
+      "old_value": "0.05"
+    },
+    {
+      "source_id": "ROM_cultural_sociologist",
+      "metric": "compliance_gain",
+      "new_value": "0.02",
+      "current_source": {
+        "file": "common/country_leader/00_traits.txt",
+        "line": 18882,
+        "sha256": "096dddc649e2940b567ae8be83e17f976d0841e024c4b3e07090347319d07746"
+      },
+      "old_value": "0.05"
+    },
+    {
+      "source_id": "ROM_defender_of_the_balkans",
+      "metric": "non_core_manpower",
+      "new_value": "0.075",
+      "current_source": {
+        "file": "common/ideas/romania.txt",
+        "line": 2637,
+        "sha256": "1a96a0b86d6a86484c29f09bc9138c18ab9f2c5aa0b008da565e8616132e5290"
+      },
+      "old_value": "0.25"
+    }
+  ]
+}

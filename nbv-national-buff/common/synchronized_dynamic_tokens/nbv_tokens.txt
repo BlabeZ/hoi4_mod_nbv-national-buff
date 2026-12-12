@@ -1,4 +1,16 @@
 # Modifier and source-membership tokens used by the national viewer.
+ABY_cavalry_tech
+BAR_knights
+FIN_northern_defense_front_faction
+IRQ_navy_modifier_IRQ
+IRQ_navy_modifier_KUR
+NORDIC_adjective_communist
+NORDIC_adjective_democratic
+NORDIC_adjective_monarchist
+NORDIC_alliance_communist
+NORDIC_alliance_democratic
+NORDIC_alliance_monarchist
+SWE_nordic_defense_council
 advanced_computing_machine
 advanced_decryption
 advanced_encryption
@@ -8,9 +20,11 @@ advanced_naval_mines
 advanced_oil_processing
 advanced_radio
 advanced_special_forces
+afghan_jezail
 air_chief_cost_factor
 air_spirit_category_type_cost_factor
 aircraft_manufacturer_cost_factor
+allweathercorn_tech
 antiair1
 antiair2
 antiair3
@@ -24,12 +38,14 @@ basic_decryption
 basic_encryption
 basic_fortification_tech
 basic_machine_tools
+bioweapons_anthrax
 bunker_max_level_terrain_limit
 cavity_magnatron
 centimetric_radar
 coastal_bunker_max_level_terrain_limit
 coastal_fort_tech_1
 coastal_fort_tech_2
+communism
 communism_acceptance
 communism_drift
 computing_machine
@@ -52,8 +68,10 @@ damage_control_1
 damage_control_2
 damage_control_3
 degaussing
+democratic
 democratic_acceptance
 democratic_drift
+desert_corn_tech
 dispersed_industry
 dispersed_industry2
 dispersed_industry3
@@ -71,8 +89,10 @@ experience_gain_artillery_combat_factor
 experience_gain_destroyer_combat_factor
 experience_gain_destroyer_training_factor
 extreme_environment_training
+fascism
 fascism_acceptance
 fascism_drift
+fertilizer_tech
 flexible_line
 fuel_refining
 fuel_refining2
@@ -83,6 +103,7 @@ high_command_cost_factor
 homing_torpedo
 improved_computing_machine
 improved_decryption
+improved_elite_recon_units_tech
 improved_encryption
 improved_equipment_conversion
 improved_machine_tools
@@ -99,6 +120,7 @@ lar_decryption_bonus_tech
 local_resources_coal_factor
 local_resources_oil_factor
 materiel_manufacturer_cost_factor
+mau_mau_rifle
 mechanical_computing
 mobilization_laws_cost_factor
 modern_oil_processing
@@ -148,6 +170,8 @@ naval_repair_support_factor
 naval_repair_support_value_factor
 navy_chief_cost_factor
 navy_spirit_category_type_cost_factor
+nbv_empty_text
+neutrality
 neutrality_acceptance
 neutrality_drift
 night_vision
@@ -162,6 +186,7 @@ operation_steal_tech_outcome
 operation_steal_tech_risk
 phased_array
 political_advisor_cost_factor
+popcorn_tech
 production_speed_air_base_factor
 production_speed_air_facility_factor
 production_speed_anti_air_building_factor
@@ -186,6 +211,7 @@ production_speed_rail_way_factor
 production_speed_rocket_site_factor
 production_speed_supply_node_factor
 production_speed_synthetic_refinery_factor
+prussian_corn_tech
 radio
 radio_detection
 repair_speed_arms_factory_factor
@@ -205,6 +231,17 @@ survival_training
 tank_landing_craft
 tank_manufacturer_cost_factor
 target_sabotage_cost
+tech_CHI_SJZZB
+tech_CHI_mortar
+tech_anti_fortification_artillery
+tech_arctic_commando
+tech_automat_great_war
+tech_dragoon_tactics
+tech_home_bred_horses
+tech_improved_decryption
+tech_improved_encryption
+tech_improved_field_hospitals
+tech_integrated_specialists
 theorist_cost_factor
 trade_laws_cost_factor
 transport
@@ -213,3 +250,5 @@ unit_infantry_design_cost_factor
 unit_mechanized_design_cost_factor
 unit_motorized_design_cost_factor
 unit_mountaineers_design_cost_factor
+vril_saucer
+winter_corn_tech

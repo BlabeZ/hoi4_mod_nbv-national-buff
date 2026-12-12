@@ -23,7 +23,7 @@ GUI_TEMPLATE = r"""# National Buff Viewer. Stable IDs: metric-index.json; GUI or
 # interface/TNO_SG_Politics_Misc.gui:73 (calculator icon before the list).
 # This UI and its timing still require validation in the target engine version.
 # State is per country. No gameplay modifiers are set, summed or cached.
-# Default GUI updates: intentionally no dirty binding, AI effects or on_actions.
+# Manual snapshots: the GUI updates only on explicit UI actions, never time ticks.
 scripted_gui = {
     nbv_entry = {
         context_type = player_context
@@ -36,6 +36,7 @@ scripted_gui = {
     }
     nbv_main = {
         context_type = player_context
+        dirty = nbv_view_revision
         window_name = "nbv_window"
         visible = {
             has_country_flag = nbv_window_open
@@ -98,7 +99,19 @@ nbv_refresh = {
         set_variable = { nbv_page = 1 }
         set_country_flag = nbv_show_zero
     }
+    nbv_capture_totals = yes
+    nbv_capture_source_snapshot = yes
+    nbv_rebuild_view = yes
+}
+
+# All pages share one capture. Navigation and filtering do not read live data.
+nbv_capture_totals = {
+    set_variable = { nbv_snapshot_leader = country_leader }
+@@CAPTURE_TOTALS@@}
+
+nbv_rebuild_view = {
     nbv_rebuild_cached_lists = yes
+    add_to_variable = { nbv_view_revision = 1 }
 }
 
 nbv_open = {
@@ -109,6 +122,7 @@ nbv_open = {
 nbv_close = {
     # The selected nbv_page already is the remembered page. Do not reset it.
     clr_country_flag = nbv_window_open
+    add_to_variable = { nbv_view_revision = 1 }
 }
 
 nbv_toggle = {
@@ -125,41 +139,40 @@ nbv_toggle_zero_filter = {
         clr_country_flag = nbv_show_zero
     }
     else = { set_country_flag = nbv_show_zero }
-    nbv_refresh = yes
+    nbv_rebuild_view = yes
 }
 
 nbv_select_page_1 = {
     set_variable = { nbv_page = 1 }
-    nbv_refresh = yes
+    nbv_rebuild_view = yes
 }
 
 nbv_select_page_2 = {
     set_variable = { nbv_page = 2 }
-    nbv_refresh = yes
+    nbv_rebuild_view = yes
 }
 
 nbv_select_page_3 = {
     set_variable = { nbv_page = 3 }
-    nbv_refresh = yes
+    nbv_rebuild_view = yes
 }
 
 nbv_select_page_4 = {
     set_variable = { nbv_page = 4 }
-    nbv_refresh = yes
+    nbv_rebuild_view = yes
 }
 
 nbv_select_page_5 = {
     set_variable = { nbv_page = 5 }
-    nbv_refresh = yes
+    nbv_rebuild_view = yes
 }
 
 nbv_select_page_6 = {
     set_variable = { nbv_page = 6 }
-    nbv_refresh = yes
+    nbv_rebuild_view = yes
 }
 
-# Fallback membership only; never cache modifier values. Intended for diagnosing
-# temp-array lifetime in the engine. Normal GUI uses the temporary arrays.
+# Persistent list membership is rebuilt from the captured totals on UI actions.
 nbv_rebuild_cached_lists = {
     clear_array = nbv_high_entries_cache
     clear_array = nbv_low_entries_cache
@@ -175,7 +188,7 @@ TRIGGERS_TEMPLATE = r"""# National Buff Viewer. Stable IDs: metric-index.json; G
 # This UI and its timing still require validation in the target engine version.
 # State is per country. No gameplay modifiers are set, summed or cached.
 # Prepare arrays in the first transparent calculator icon, before list controls.
-# This follows the installed TNO pattern; no dirty binding or timed polling.
+# Only copy the explicit UI-action cache; never read live gameplay values here.
 # Pending read validations stay visible at zero. nbv_debug_filter_unverified
 # is a developer-only country flag, never enabled by a normal button.
 
@@ -193,7 +206,7 @@ nbv_valid_page = {
 nbv_prepare_view = {
     clear_temp_array = nbv_high_entries
     clear_temp_array = nbv_low_entries
-@@GENERATED_ROWS@@    set_temp_variable = { nbv_high_count = nbv_high_entries^num }
+@@COPY_CACHED_ROWS@@    set_temp_variable = { nbv_high_count = nbv_high_entries^num }
     set_temp_variable = { nbv_low_count = nbv_low_entries^num }
     nbv_prepare_layout = yes
     always = yes
@@ -225,7 +238,7 @@ def build_rows(records, temporary):
             # Pending zero readings remain visible. Debug filtering must be explicitly
             # enabled by a developer; ordinary UI controls never set this flag.
             pending = "" if validated else "NOT = { has_country_flag = nbv_debug_filter_unverified } "
-            guard = f"OR = {{ has_country_flag = nbv_show_zero {pending}NOT = {{ check_variable = {{ ROOT.modifier@{key} = 0 }} }} }}"
+            guard = f"OR = {{ has_country_flag = nbv_show_zero {pending}NOT = {{ check_variable = {{ nbv_snapshot_total_{ident} = 0 }} }} }}"
             lines.append(f"        # {ident}: {key}; {row['priority']}; runtime_read_validated={str(validated).lower()}\n")
             lines.append(f"        if = {{\n            limit = {{ {guard} }}\n            {command} = {{ nbv_{band}_entries{suffix} = {ident} }}\n        }}\n")
         lines.append("    }\n")
@@ -244,9 +257,11 @@ def load_records():
 
 
 def outputs(records):
-    display_rows, resolvers, visibility = [], [], []
+    display_rows, resolvers, visibility, copy_rows = [], [], [], []
     for band, columns, marker in (("high", 3, 10000), ("low", 4, 20000)):
         maximum = max(sum(r['category'] == category and r['display_priority_band'] == band for r in records) for category in PAGES)
+        for index in range(maximum):
+            copy_rows.append(f"    if = {{ limit = {{ check_variable = {{ nbv_{band}_entries_cache^num > {index} }} }} add_to_temp_array = {{ nbv_{band}_entries = nbv_{band}_entries_cache^{index} }} }}\n")
         display_rows.append(f"    if = {{ limit = {{ check_variable = {{ nbv_{band}_count > 0 }} }} add_to_temp_array = {{ nbv_display_rows = {marker} }} }}")
         for start in range(0, maximum, columns):
             ident = start + 1 if band == 'high' else -(start + 1)
@@ -261,18 +276,20 @@ def outputs(records):
         set_temp_variable = {{ nbv_lookup_index = nbv_row_id }}{negate}
         add_to_temp_variable = {{ nbv_lookup_index = {slot - 2} }}
         if = {{
-            limit = {{ check_variable = {{ nbv_lookup_index < nbv_{band}_count }} }}
-            set_temp_variable = {{ nbv_entry_id = nbv_{band}_entries^nbv_lookup_index }}
+            limit = {{ check_variable = {{ nbv_lookup_index < nbv_{band}_entries_cache^num }} }}
+            set_temp_variable = {{ nbv_entry_id = nbv_{band}_entries_cache^nbv_lookup_index }}
         }}
     }}
     check_variable = {{ nbv_entry_id > 0 }}
 }}
 ''')
             visibility.append(f"            nbv_{band}_cell_{slot}_visible = {{ nbv_resolve_{band}_{slot} = yes }}")
+    registry = json.loads((ROOT / 'tools/data/metric-index.json').read_text(encoding='utf-8'))['records']
+    capture_totals = ''.join(f"    set_variable = {{ nbv_snapshot_total_{row['id']} = ROOT.modifier@{row['key']} }}\n" for row in registry)
     return {
         "common/scripted_guis/nbv_scripted_gui.txt": GUI_TEMPLATE.replace('@@CELL_VISIBILITY@@', '\n'.join(visibility)),
-        "common/scripted_effects/nbv_effects.txt": EFFECTS_TEMPLATE.replace("@@GENERATED_ROWS@@", build_rows(records, False)),
-        "common/scripted_triggers/nbv_triggers.txt": TRIGGERS_TEMPLATE.replace("@@GENERATED_ROWS@@", build_rows(records, True)).replace('@@DISPLAY_ROWS@@', '\n'.join(display_rows)).replace('@@CELL_RESOLVERS@@', '\n'.join(resolvers)),
+        "common/scripted_effects/nbv_effects.txt": EFFECTS_TEMPLATE.replace("@@GENERATED_ROWS@@", build_rows(records, False)).replace('@@CAPTURE_TOTALS@@', capture_totals),
+        "common/scripted_triggers/nbv_triggers.txt": TRIGGERS_TEMPLATE.replace("@@COPY_CACHED_ROWS@@", ''.join(copy_rows)).replace('@@DISPLAY_ROWS@@', '\n'.join(display_rows)).replace('@@CELL_RESOLVERS@@', '\n'.join(resolvers)),
     }
 
 
