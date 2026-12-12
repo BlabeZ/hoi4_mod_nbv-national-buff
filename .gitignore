@@ -31,6 +31,8 @@ shadercache/
 
 # Local deployment copies, launcher settings and playset registrations
 /dist/workshop-draft-*/
+/dist/NBV-Soviet-Preview-Local.zip
+/nbv-test-workspace/trace-probe/runs/
 /nbv-test-workspace/before-*/
 /nbv-test-workspace/kr-compat/workshop-backup-*/
 /nbv-test-workspace/kr-compat/workshop-deployment.json

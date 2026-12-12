@@ -142,8 +142,29 @@ def source_value_plan(entry, varname, base_format):
     return formats, commands
 
 
-def viewer_strings():
-    """Create the shared labels for the six tabs and seven cell slots."""
+def build():
+    catalog = json.loads((DATA / 'metric-index.json').read_text(encoding='utf-8'))
+    bindings = json.loads((DATA / 'modifier-format-bindings.json').read_text(encoding='utf-8'))
+    rows = catalog['records']
+    formats = {r['key']: r for r in bindings['records']}
+    icon_table = json.loads((DATA / 'modifier-icon-bindings.json').read_text(encoding='utf-8'))
+    icons = {r['key']: r for r in icon_table['records']}
+    assert len(rows) == len(formats) == 559
+    assert [r['id'] for r in rows] == list(range(1, 560))
+    assert set(formats) == {r['key'] for r in rows}
+    assert len(icons) == 559 and set(icons) == set(formats)
+    # English names are optional development input; the game has a Chinese fallback.
+    source = ROOT.parent / 'hoi4-modding-guide/vanilla-modifier-catalog/data/catalog.json'
+    english = {r['key']: r for r in json.loads(source.read_text(encoding='utf-8'))['records']} if source.exists() else {}
+    source_tables = {}
+    for filename in SOURCE_TABLES:
+        path = DATA / filename
+        if path.exists():
+            source_tables[filename] = json.loads(path.read_text(encoding='utf-8'))
+    by_modifier = {}
+    for table in source_tables.values():
+        for key, entries in table['by_modifier'].items():
+            by_modifier.setdefault(key, []).extend(entries)
     zh = {
         'nbv_entry_tooltip': '修正统计',
         'nbv_window_title': '[ROOT.GetName] · 国家修正统计',
@@ -170,41 +191,14 @@ def viewer_strings():
         'nbv_row_name_text': '[NBVRowName]', 'nbv_row_value_text': '[NBVRowValue]',
         'nbv_row_tooltip': '[NBVRowTooltip]', 'nbv_empty_text': '',
     }
+    manifest, source_script, source_manifest = [], [], []
+    snapshots = SourceSnapshotBuilder(SOURCE_GATES, (zh, en), source_tables)
     for band, count in (('high', 3), ('low', 4)):
         for slot in range(1, count + 1):
             for locale in (zh, en):
                 for part in ('name', 'value'):
                     locale[f'nbv_{band}_{part}_{slot}_text'] = f'[NBV{band.title()}{part.title()}{slot}]'
                 locale[f'nbv_{band}_tooltip_{slot}'] = f'[NBV{band.title()}Tooltip{slot}]'
-    return zh, en
-
-
-def build():
-    catalog = json.loads((DATA / 'metric-index.json').read_text(encoding='utf-8'))
-    bindings = json.loads((DATA / 'modifier-format-bindings.json').read_text(encoding='utf-8'))
-    rows = catalog['records']
-    formats = {r['key']: r for r in bindings['records']}
-    icon_table = json.loads((DATA / 'modifier-icon-bindings.json').read_text(encoding='utf-8'))
-    icons = {r['key']: r for r in icon_table['records']}
-    assert len(rows) == len(formats) == 559
-    assert [r['id'] for r in rows] == list(range(1, 560))
-    assert set(formats) == {r['key'] for r in rows}
-    assert len(icons) == 559 and set(icons) == set(formats)
-    # English names are optional development input; the game has a Chinese fallback.
-    source = ROOT.parent / 'hoi4-modding-guide/vanilla-modifier-catalog/data/catalog.json'
-    english = {r['key']: r for r in json.loads(source.read_text(encoding='utf-8'))['records']} if source.exists() else {}
-    source_tables = {}
-    for filename in SOURCE_TABLES:
-        path = DATA / filename
-        if path.exists():
-            source_tables[filename] = json.loads(path.read_text(encoding='utf-8'))
-    by_modifier = {}
-    for table in source_tables.values():
-        for key, entries in table['by_modifier'].items():
-            by_modifier.setdefault(key, []).extend(entries)
-    zh, en = viewer_strings()
-    manifest, source_script, source_manifest = [], [], []
-    snapshots = SourceSnapshotBuilder(SOURCE_GATES, (zh, en), source_tables)
     for row in rows:
         ident, key = row['id'], row['key']
         fmt = formats[key]

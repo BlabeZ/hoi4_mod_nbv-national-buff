@@ -1,14 +1,16 @@
-# HOI4 模组制作资料
+# 国家 BUFF 统计 UI · 工坊预设版
 
 [GitHub 仓库](https://github.com/BlabeZ/hoi4_mod_nbv-national-buff) · [Steam 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3826858105)
 
 当前本地适配版为 **0.1.18**，对应游戏正式版 **1.20.2.0（1ca0）**。罗马尼亚顾问、民族精神以及暹罗的空军事故加成已按更新后的游戏文件重建。[模组说明](nbv-national-buff/README.md) · [本轮验证](nbv-national-buff/TEST-REPORT.md)
 
-本地试玩可双击 [preview-playset-sources.cmd](preview-playset-sources.cmd) 扫描播放集。进入独立游戏后点右侧账本，在原来的六页统计面板里悬停查看来源。[试玩说明与覆盖范围](nbv-test-workspace/trace-probe/README.md)
+`main` 维护工坊条目 `3826858105`。合计由游戏提供，明细使用模组自带的来源表。订阅后在启动器中启用即可，无需扫描播放集。
+
+要根据当前启用的模组生成来源，请使用同一仓库的 [`codex/dynamic-playset` 动态适配版](https://github.com/BlabeZ/hoi4_mod_nbv-national-buff/tree/codex/dynamic-playset)。两条分支分别维护，通用修复可单独移植和验证。
 
 ### 在本机更新已有工坊条目
 
-Steam 登录原作者账号后，关闭日常 Paradox 启动器，双击项目根目录的 [open-workshop-upload.cmd](open-workshop-upload.cmd)。这个入口从当前源码准备游戏文件，在临时资料目录中登记“国家BUFF统计 UI”。本机游戏安装位置为 `E:\Steam\steamapps\common\Hearts of Iron IV`。
+先用 `git branch --show-current` 确认在 `main`。Steam 登录原作者账号后，关闭日常 Paradox 启动器，双击项目根目录的 [open-workshop-upload.cmd](open-workshop-upload.cmd)。这个入口从当前源码准备游戏文件，在临时资料目录中登记“国家BUFF统计 UI”。本机游戏安装位置为 `E:\Steam\steamapps\common\Hearts of Iron IV`。
 
 在独立窗口打开“Mod 库 → 上传 MOD”，选择“国家BUFF统计 UI”和“Steam 创意工坊”。确认 Mod ID 为 `3826858105`，核对工坊说明后提交。等上传结束，再关闭启动器，让命令窗口自行退出并清理副本。平时照常从 Steam 启动游戏，日常播放集继续使用订阅版。
 
