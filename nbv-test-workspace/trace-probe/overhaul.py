@@ -26,10 +26,12 @@ INCUMBENT = "GER_Kuno_von_Westarp_hog_ade"
 IDEA = "BLZ_The_Fading_Order"
 TRADE = "TNO_trade_laws_policy_dynamic_modifier"
 DRIVER = "tno_trade_laws_production_speed_buildings_factor"
+CONSTRUCTION = "production_speed_buildings_factor"
+GER_TECHS = ("building_construction_1", "administration_construction_1")
 DONE = "NBV_TRACE_OVERHAUL_DONE"
 SAMPLES = {
     "kx": {TRAIT: {"stability_factor": .05, "political_power_gain": -.08, "war_support_factor": .15}},
-    "tno": {TRADE: {"production_speed_buildings_factor": .11},
+    "tno": {TRADE: {CONSTRUCTION: .11},
             IDEA: {"annual_gdp_growth_factor": -.25, "stability_factor": -.15}},
 }
 
@@ -69,7 +71,28 @@ def select_rows(manifest, mod):
     return rows
 
 
-def event_text(mod, rows, run):
+def construction_techs(manifest, mod, auto):
+    """Old probes predate technology rows. When present, require both German starting techs."""
+    if not auto or mod != "tno":
+        return []
+    candidates = [r for r in manifest["rows"]
+                  if r.get("source_type") == "technology" and r["key"] == CONSTRUCTION]
+    if not candidates:
+        return []
+    rows = []
+    for source in GER_TECHS:
+        matches = [r for r in candidates if r["source_id"] == source]
+        if len(matches) != 1 or float(matches[0]["value"]) != .05:
+            raise ValueError(f"Expected exactly one +5% construction row for {source}")
+        if not re.fullmatch(r"\w+", matches[0]["function"], re.ASCII):
+            raise ValueError(f"Unexpected generated function for {source}")
+        rows.append(matches[0])
+    if rows[0]["function"] == rows[1]["function"]:
+        raise ValueError("Expected distinct German construction technology functions")
+    return rows
+
+
+def event_text(mod, rows, run, status=(), technologies=()):
     """The test mod is last in this isolated load order. Never override real events."""
     lines = ["add_namespace = nbv_trace_overhaul",
              "country_event = { id = nbv_trace_overhaul.1 hidden = yes is_triggered_only = yes",
@@ -77,6 +100,13 @@ def event_text(mod, rows, run):
 
     def sample(phase):
         lines.append("  force_update_dynamic_modifier = yes")
+        if status:
+            fields = " ".join(f'{band}=[?ROOT.modifier@{mirror}|6]' for band, mirror in status)
+            lines.append(f'  log = "NBV_TNO_STATUS {run} {phase} stability=[?ROOT.has_stability|6] {fields} END_STATE"')
+        for tech in technologies:
+            # Read the actual localisation without changing researched technologies.
+            lines.append(f'  log = "NBV_TNO_TECH {run} {phase} {tech["source_id"]} '
+                         f'source=[{tech["function"]}] NBV_TECH_END"')
         for i, row in enumerate(rows):
             lines.append(
                 f'  log = "NBV_TRACE_SAMPLE {run} {phase} {i} tag=[ROOT.GetTag] '
@@ -109,7 +139,12 @@ def event_text(mod, rows, run):
                       f"   add_dynamic_modifier = {{ modifier = {TRADE} }} }}",
                       f"  set_variable = {{ {DRIVER} = 0 }}"])
         sample("before")
-        lines.extend([f"  add_ideas = {IDEA}", f"  set_variable = {{ {DRIVER} = 0.11 }}"])
+        lines.append(f"  add_ideas = {IDEA}")
+        if status:
+            # The idea also changes effective stability, which affects TNO construction.
+            # Measure that path separately before modifying the independent trade policy.
+            sample("idea_only")
+        lines.append(f"  set_variable = {{ {DRIVER} = 0.11 }}")
         sample("active")
         lines.append(f"  set_variable = {{ {DRIVER} = 0.19 }}")
         sample("updated")
@@ -125,7 +160,7 @@ def event_text(mod, rows, run):
     return "\n".join(lines)
 
 
-def prepare(out, mod):
+def prepare(out, mod, auto=False):
     profile, patch, addon = out / "profile", out / "patch", out / "addon"
     registration = DAILY / f"mod/ugc_{IDS[mod]}.mod"
     original = registration.read_bytes()
@@ -153,13 +188,21 @@ def prepare(out, mod):
     write(playset, json.dumps(dict(enabled_mods=enabled, disabled_dlcs=[])))
     keys = [key for group in SAMPLES[mod].values() for key in group]
     focus = [TRAIT] if mod == "kx" else [IDEA, TRADE]
+    options = [] if auto else ["--keys", ",".join(keys), "--limit", "120", "--focus", ",".join(focus)]
     subprocess.run([sys.executable, "-B", "-X", "utf8", str(builder), "--game-root", str(GAME),
-                    "--user-dir", str(profile), "--output", str(patch), "--keys", ",".join(keys),
-                    "--limit", "120", "--focus", ",".join(focus)], check=True, stdout=sys.stderr)
+                    "--user-dir", str(profile), "--output", str(patch), *options], check=True, stdout=sys.stderr)
     manifest = patch / "nbv-trace-manifest.json"
-    rows = select_rows(load(manifest), mod)
+    report = load(manifest)
+    rows = select_rows(report, mod)
+    technologies = construction_techs(report, mod, auto)
+    status = []
+    if auto and mod == "tno":
+        for band in ("good", "bad"):
+            mirror, = [r["mirror"] for r in report["rows"] if r["source_id"] == f"stability_{band}_modifier"
+                       and r["source_type"] == "status" and r["key"] == "production_speed_buildings_factor"]
+            status.append((band, mirror))
     run = uuid.uuid4().hex
-    events = event_text(mod, rows, run)
+    events = event_text(mod, rows, run, status, technologies)
     parse_script(events, "events/nbv_trace_overhaul.txt")
     write(addon / "events/nbv_trace_overhaul.txt", events)
     write(addon / "common/on_actions/zzz_nbv_trace_overhaul.txt",
@@ -175,8 +218,10 @@ def prepare(out, mod):
     write(profile / "settings.txt", f'language="l_{language}"\n' +
           'graphics={ size={ x=1366 y=768 } fullScreen=no borderless=no shadows=no vsync=yes }\n'
           'master_volume=0.000000\nautosave="NEVER"\nautosave_tocloud=no\nsave_career_to_cloud=no\nhints=no\n')
-    receipt = dict(run=run, mod=mod, profile=str(profile), marker=DONE, tag="GER", enabled=enabled,
+    receipt = dict(run=run, mod=mod, auto=auto, status=bool(status), profile=str(profile), marker=DONE, tag="GER", enabled=enabled,
                    manifest_sha256=digest(manifest), registration_sha256=digest(registration), rows=rows)
+    if technologies:
+        receipt["technologies"] = [r["source_id"] for r in technologies]
     write(out / "prepared.json", json.dumps(receipt, ensure_ascii=False, indent=2))
     return {k: v for k, v in receipt.items() if k != "rows"}
 
@@ -194,6 +239,32 @@ def displayed(text, key):
     if bool(unit) != (key != "political_power_gain"):
         return None
     return float(number) / (100 if unit else 1)
+
+
+def check_construction(checks, observation, technologies, text, run):
+    """Check visible source lines independently of the raw, five-decimal change checks."""
+    phase, tip = observation["phase"], observation["tip"]
+    label = f"{CONSTRUCTION}/{phase}/"
+    sources = {}
+    for tech in technologies:
+        source = tech["source_id"]
+        found = re.findall(rf"NBV_TNO_TECH {run} {phase} {source} source=((?:(?!NBV_).)*?) NBV_TECH_END",
+                           text, re.S)
+        actual = clean(found[0]) if len(found) == 1 else ""
+        sources[source] = actual
+        value = re.search(r"\+(\d+(?:\.\d+)?)%$", actual)
+        checks[label + source] = bool(
+            value and float(value[1]) == 5 and tip.count(actual) == 1
+            and not re.search(r"\[\?|\[NBVT|nbv_trace_|\$[^$]+\$", actual, re.I))
+    checks[label + "distinct_techs"] = len(set(sources.values())) == len(GER_TECHS)
+    # The first percentage is the header total. Each following line can lose
+    # up to 0.01 percentage point, plus the raw total's last logged decimal.
+    parts = re.findall(r"([+-]?\d+(?:\.\d+)?)\s*%", tip)[1:]
+    shown_sum = sum(float(n) for n in parts) / 100
+    tolerance = len(parts) * .0001 + .00001
+    checks[label + "displayed_sum"] = len(parts) >= len(GER_TECHS) and abs(
+        shown_sum - observation["total"]) <= tolerance
+    observation.update(technologies=sources, displayed_sum=shown_sum, displayed_sum_tolerance=tolerance)
 
 
 def check(out, requested_mod=None):
@@ -214,8 +285,23 @@ def check(out, requested_mod=None):
         "registration": digest(profile / receipt["enabled"][0]) == receipt["registration_sha256"],
         "playset": load(profile / "dlc_load.json")["enabled_mods"] == receipt["enabled"],
     }
-    rows = select_rows(load(manifest), mod)
+    report = load(manifest)
+    rows = select_rows(report, mod)
+    technologies = construction_techs(report, mod, receipt.get("auto"))
     phases = ["before", "active"] + (["updated"] if mod == "tno" else []) + ["removed"]
+    stability_effect = {}
+    if receipt.get("status"):
+        phases.insert(1, "idea_only")
+        for phase in phases:
+            found = re.findall(rf"NBV_TNO_STATUS {run} {phase} stability=([-+.\d]+) good=([-+.\d]+) "
+                               r"bad=([-+.\d]+) END_STATE", text)
+            checks[phase + "/status_present"] = len(found) == 1
+            if len(found) == 1:
+                value, good, bad = map(float, found[0])
+                # Independently read TNO fixture values from 00_static_modifiers.txt.
+                up, down = .2 * max(0, 2 * value - 1), -.05 * max(0, 1 - 2 * value)
+                checks[phase + "/status_coefficients"] = max(abs(good-up), abs(bad-down)) <= .00002
+                stability_effect[phase] = up + down
     observations = []
     for i, row in enumerate(rows):
         base = None
@@ -231,11 +317,15 @@ def check(out, requested_mod=None):
             total, trace, source, tip = float(total), float(trace), clean(source), clean(tip)
             if phase == "before":
                 base = total
-            expected = row["expected"] if phase in ("active", "updated") else 0
+            active = phase in ("active", "updated") or (phase == "idea_only" and row["source_id"] == IDEA)
+            expected = row["expected"] if active else 0
             if row["source_id"] == TRADE and phase == "updated":
                 expected = .19
             checks[label + "/mirror"] = abs(trace - expected) < .00002
-            checks[label + "/total"] = base is not None and abs(total - base - expected) < .00002
+            indirect = 0
+            if row["source_id"] == TRADE and receipt.get("status"):
+                indirect = stability_effect.get(phase, 0) - stability_effect.get("before", 0)
+            checks[label + "/total"] = base is not None and abs(total - base - expected - indirect) < .00002
             shown = displayed(tip, row["key"])
             # HOI4 may truncate the last displayed digit (e.g. .06428 -> +6.42%).
             # Accept rounding or truncation at display precision only. The two
@@ -247,7 +337,9 @@ def check(out, requested_mod=None):
                 and ((displayed(source, row["key"]) == expected and tip.count(source) == 1)
                      if expected else not source))
             observations.append(dict(key=row["key"], source_id=row["source_id"], phase=phase,
-                                     expected=expected, total=total, trace=trace, source=source, tip=tip))
+                                     expected=expected, indirect=indirect, total=total, trace=trace, source=source, tip=tip))
+            if technologies and row["source_id"] == TRADE:
+                check_construction(checks, observations[-1], technologies, text, run)
     failures = [k for k, v in checks.items() if not v]
     error_log = profile / "logs/error.log"
     errors = error_log.read_text(encoding="utf-8-sig", errors="replace").splitlines() if error_log.exists() else []
@@ -262,12 +354,13 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--mod", choices=IDS)
+    parser.add_argument("--auto", action="store_true", help="Use normal discovery without key or source hints")
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
     if not args.out.is_absolute() or not (args.mod or args.check):
         parser.error("Use --out ABSOLUTE_PATH with --mod kx|tno or --check")
     output = args.out.resolve()
-    data = check(output, args.mod) if args.check else prepare(output, args.mod)
+    data = check(output, args.mod) if args.check else prepare(output, args.mod, args.auto)
     if args.check and not (output / "checks.json").exists():
         write(output / "checks.json", json.dumps(data, ensure_ascii=False, indent=2))
     print(json.dumps(data, ensure_ascii=sys.stdout.encoding.lower() != "utf-8", indent=2))

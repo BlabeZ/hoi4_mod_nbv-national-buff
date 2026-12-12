@@ -16,7 +16,7 @@ from mod_source_overlay import OverlayRoot
 from validate_mod import parse_script
 
 
-SOURCE_DIRS = ('ideas', 'idea_tags', 'characters', 'country_leader',
+SOURCE_DIRS = ('ideas', 'idea_tags', 'characters', 'country_leader', 'modifiers', 'technologies',
                'dynamic_modifiers', 'decisions', 'modifier_definitions')
 SOURCE_PREFIXES = tuple('common/' + folder + '/' for folder in SOURCE_DIRS)
 LANGUAGE = re.compile(rb'(?m)^\s*l_(english|simp_chinese)\s*:')
@@ -44,6 +44,29 @@ def _descriptor(path: Path) -> dict:
     return result
 
 
+def registration_info(registration: Path, root: Path, registered: dict):
+    """Use one identity check for discovery, playable profiles and test profiles.
+
+    A standalone trace build includes the viewer GUI. Neither an old patch
+    nor the regular viewer may also be registered in the isolated profile.
+    """
+    descriptor = root / 'descriptor.mod'
+    installed = _descriptor(descriptor) if descriptor.is_file() else {}
+    ids = {meta['remote_file_id'] for meta in (registered, installed) if 'remote_file_id' in meta}
+    if len(ids) > 1:
+        raise ValueError(f'登记和模组的 remote_file_id 不一致 {registration}')
+    workshop_id = next(iter(ids), None)
+    if workshop_id is not None and not re.fullmatch(r'[0-9]+', workshop_id):
+        raise ValueError(f'无效的 remote_file_id {registration}')
+    kind = None
+    if (registration.name.casefold() == 'nbv_trace_patch.mod'
+            or (root / 'nbv-trace-manifest.json').is_file()):
+        kind = 'trace_patch'
+    elif workshop_id == NBV_ID or (root / 'common/scripted_guis/nbv_scripted_gui.txt').is_file():
+        kind = 'nbv'
+    return installed, workshop_id, kind
+
+
 def _layers(game: Path, user_dir: Path, enabled: list):
     roots, mods, excluded = [game], [], []
     workshop_ids = set()
@@ -68,21 +91,10 @@ def _layers(game: Path, user_dir: Path, enabled: list):
             raise ValueError(f'模组目录不能包含游戏或用户目录 {entry}')
         if not root.is_dir():
             raise FileNotFoundError(f'登记 {entry} 指向的模组目录不存在 {root}')
-        descriptor = root / 'descriptor.mod'
-        installed = _descriptor(descriptor) if descriptor.is_file() else {}
-        ids = {meta['remote_file_id'] for meta in (registered, installed) if 'remote_file_id' in meta}
-        if len(ids) > 1:
-            raise ValueError(f'登记和模组的 remote_file_id 不一致 {entry}')
-        workshop_id = next(iter(ids), None)
-        if workshop_id is not None and not re.fullmatch(r'[0-9]+', workshop_id):
-            raise ValueError(f'无效的 remote_file_id {entry}')
+        installed, workshop_id, excluded_kind = registration_info(registration, root, registered)
         info = dict(registration=relative, name=registered['name'], workshop_id=workshop_id, path=str(root))
-        if (registration.name.casefold() == 'nbv_trace_patch.mod'
-                or (root / 'nbv-trace-manifest.json').is_file()):
-            excluded.append(dict(info, kind='trace_patch'))
-            continue
-        if workshop_id == NBV_ID or (root / 'common/scripted_guis/nbv_scripted_gui.txt').is_file():
-            excluded.append(dict(info, kind='nbv'))
+        if excluded_kind:
+            excluded.append(dict(info, kind=excluded_kind))
             continue
         if root in roots or (workshop_id and workshop_id in workshop_ids):
             raise ValueError(f'重复启用了同一模组 {entry}')
@@ -97,7 +109,7 @@ def _layers(game: Path, user_dir: Path, enabled: list):
         mods.append(dict(info, layer=len(roots), replace_path=sorted(external or internal),
                          replace_path_source=source,
                          registration_sha256=digest(registration),
-                         descriptor_sha256=digest(descriptor) if installed else None))
+                         descriptor_sha256=digest(root / 'descriptor.mod') if installed else None))
         roots.append(root)
     return roots, mods, excluded
 
@@ -148,7 +160,7 @@ def _layer_conflicts(providers, mods):
     return conflicts
 
 
-def scan_playset(game: Path, user_dir: Path, playset: Path) -> tuple[dict[str, Path], dict[str, dict], dict]:
+def scan_playset(game: Path, user_dir: Path, playset: Path | dict) -> tuple[dict[str, Path], dict[str, dict], dict]:
     """Return effective files, their owners, and a JSON-safe input receipt.
 
     Keys use case-insensitive forward-slash paths. The original spelling is
@@ -158,7 +170,9 @@ def scan_playset(game: Path, user_dir: Path, playset: Path) -> tuple[dict[str, P
     game, user_dir = game.resolve(), user_dir.resolve()
     if not (game / 'common').is_dir() or not user_dir.is_dir():
         raise ValueError(f'请检查游戏目录 {game} 和游戏用户目录 {user_dir}')
-    data = json.loads(playset.read_text(encoding='utf-8-sig'))
+    # The preview can supply a validated launcher snapshot without ever
+    # overwriting the player's exported dlc_load.json.
+    data = playset if isinstance(playset, dict) else json.loads(playset.read_text(encoding='utf-8-sig'))
     if not isinstance(data, dict) or not isinstance(data.get('enabled_mods'), list):
         raise ValueError(f'播放集缺少 enabled_mods 数组 {playset}')
     disabled = data.get('disabled_dlcs', [])
@@ -166,7 +180,7 @@ def scan_playset(game: Path, user_dir: Path, playset: Path) -> tuple[dict[str, P
         raise ValueError(f'播放集 disabled_dlcs 格式无效 {playset}')
     roots, mods, excluded = _layers(game, user_dir, data['enabled_mods'])
     settings = game / 'launcher-settings.json'
-    version = json.loads(settings.read_text(encoding='utf-8-sig')).get('rawVersion') if settings.is_file() else None
+    metadata = json.loads(settings.read_text(encoding='utf-8-sig')) if settings.is_file() else {}
     files, owners, effective = {}, {}, {}
     layers = [dict(name='原版', workshop_id=None)] + mods
     chosen, vanilla, providers = _effective_files(roots, layers)
@@ -185,8 +199,11 @@ def scan_playset(game: Path, user_dir: Path, playset: Path) -> tuple[dict[str, P
                               sha256=file_hash)
         owners[key] = dict(effective[key], name=owner['name'], workshop_id=owner['workshop_id'],
                            ambiguous_layer=key in conflicts)
-    receipt = dict(game_version=version, game_root=str(game), disabled_dlcs=disabled,
+    receipt = dict(game_version=metadata.get('rawVersion'), game_root=str(game), disabled_dlcs=disabled,
                    mods=mods, effective_files=effective)
+    # Hotfix builds can have the same numeric supported_version but a new checksum.
+    if 'version' in metadata:
+        receipt['game_build'] = metadata['version']
     # Keep old conflict-free receipts valid. A new shadowed provider must
     # invalidate a patch even when the predicted winning bytes did not change.
     if conflicts:

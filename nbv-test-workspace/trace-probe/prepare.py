@@ -16,7 +16,7 @@ import uuid
 TOOLS = Path(__file__).resolve().parents[2] / "nbv-national-buff/tools"
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(TOOLS))
-from trace_playset import _descriptor
+from trace_playset import _descriptor, registration_info
 from validate_mod import parse_script
 
 
@@ -123,7 +123,7 @@ def original_playset(user_dir, playset):
     if not isinstance(config.get("enabled_mods"), list) or not isinstance(disabled, list):
         raise ValueError("Expected enabled_mods and disabled_dlcs arrays")
     registrations = {}
-    seen = {SAMPLE.casefold(), PATCH.casefold()}
+    seen = {SAMPLE.casefold()}
     for name in config["enabled_mods"]:
         name = name.replace("\\", "/")
         if (not re.fullmatch(r"mod/[^/:]+\.mod", name, re.I) or name.casefold() in seen):
@@ -132,10 +132,20 @@ def original_playset(user_dir, playset):
         if user_dir not in source.parents:
             raise ValueError(f"Registration outside requested profile {name}")
         info = _descriptor(source)
-        root = Path(info.get("path", ""))
-        if not root.is_absolute() or not root.is_dir() or (root / "nbv-trace-manifest.json").exists():
-            raise ValueError(f"Expected an existing absolute path without an old trace patch in {name}")
+        if not info.get("path") or "archive" in info:
+            raise ValueError(f"Expected a directory-based registration in {name}")
+        registered = Path(info["path"].replace("\\", "/"))
+        root = (user_dir / registered).resolve(strict=True)
+        if not registered.is_absolute() and (".." in registered.parts or user_dir not in root.parents):
+            raise ValueError(f"Relative mod path outside requested profile {name}")
+        if not root.is_dir():
+            raise ValueError(f"Expected a directory in {name}")
         seen.add(name.casefold())
+        _, _, excluded_kind = registration_info(source, root, info)
+        if excluded_kind:
+            continue
+        if not registered.is_absolute():
+            raise ValueError(f"Expected an absolute path in {name}")
         registrations[name] = source.read_bytes()
     return disabled, registrations
 
@@ -156,7 +166,47 @@ def select_rows(patch):
     return rows, tips
 
 
-def write_events(addon, run_id, rows, tips):
+def status_lines(patch):
+    """Exercise native scaling after the normal experiment in a disposable game."""
+    manifest = json.loads((patch / "nbv-trace-manifest.json").read_text(encoding="utf-8"))
+    result = []
+    for driver, key in (("stability", "political_power_factor"), ("war_support", "mobilization_speed")):
+        tip, = [m["tip"] for m in manifest["metrics"] if m["key"] == key]
+        fields = [f"input=[?ROOT.has_{driver}|5]", f"total=[?ROOT.modifier@{key}|5]"]
+        for band in ("good", "bad"):
+            row, = [r for r in manifest["rows"] if r["source_type"] == "status"
+                    and r["source_id"] == f"{driver}_{band}_modifier" and r["key"] == key]
+            fields.append(f'{band}=[?ROOT.modifier@{row["mirror"]}|5]')
+        for phase, value in (("initial", None), ("low", "0.1"), ("high", "0.85")):
+            if value is not None:
+                result += [f"    set_{driver} = {value}", "    force_update_dynamic_modifier = yes"]
+            result.append(f'    log = "NBV_STATUS {driver} {phase} {" ".join(fields)} [{tip}] END_STATUS"')
+    return result
+
+
+def filter_lines(patch):
+    """Use the actual UI list and tooltip, including a deliberately untracked effect."""
+    report = json.loads((patch / "nbv-trace-manifest.json").read_text(encoding="utf-8"))
+    metric, = [m for m in report["metrics"] if m["key"] == "nbx_prosperity"]
+    result = ["    nbv_open = yes", "    nbv_select_page_1 = yes"]
+    for phase, commands in (
+        ("offset", ["add_ideas = nbx_green_law", "set_variable = { nbx_policy_input = -0.123 }",
+                    "add_dynamic_modifier = { modifier = nbx_policy_adjustment }"]),
+        ("inactive", ["remove_ideas = nbx_green_law",
+                      "remove_dynamic_modifier = { modifier = nbx_policy_adjustment }"]),
+        ("unknown", ["add_ideas = nbx_untracked"]),
+    ):
+        result.extend("    " + cmd for cmd in commands)
+        result += ["    force_update_dynamic_modifier = yes", "    nbv_refresh = yes",
+                   "    set_temp_variable = { nbx_visible = 0 }",
+                   f"    if = {{ limit = {{ is_in_array = {{ nbv_low_entries_cache = {metric['id']} }} }}",
+                   "        set_temp_variable = { nbx_visible = 1 } }",
+                   f'    log = "NBV_FILTER {phase} visible=[?nbx_visible|0] '
+                   f'total=[?ROOT.modifier@nbx_prosperity|5] [{metric["tip"]}] END_FILTER"']
+    return result + ["    remove_ideas = nbx_untracked", "    nbv_close = yes"]
+
+
+def write_events(addon, run_id, rows, tips, extra=()):
     lines = ["nbx_experiment = {"]
     for phase, effect in STEPS:
         lines.append("    " + effect)
@@ -167,6 +217,7 @@ def write_events(addon, run_id, rows, tips):
             lines.append(f'    log = "NBV_TRACE_LINE {phase} m{i} [{row["function"]}] END_LINE"')
         for key, fn in tips.items():
             lines.append(f'    log = "NBV_TRACE_TIP {phase} {key} [{fn}] END_TIP"')
+    lines.extend(extra)
     lines += [f'    log = "NBV_TRACE_PROBE_DONE run={run_id}"', "}", ""]
     files = {
         "common/scripted_effects/nbx_experiment.txt": "\n".join(lines),
@@ -180,7 +231,11 @@ def write_events(addon, run_id, rows, tips):
         put(addon / path, text)
 
 
-def prepare(out, game, user_dir=None, playset=None, baseline=False, showcase=False):
+def prepare(out, game, user_dir=None, playset=None, baseline=False, showcase=False, limit=None, status=False):
+    if status and (baseline or not showcase):
+        raise ValueError("--status needs --showcase without --baseline")
+    if limit is not None and (limit < 1 or baseline):
+        raise ValueError("--limit needs a positive number and a trace patch")
     if not out.is_absolute() or out.exists():
         raise ValueError("--out must be a new absolute directory")
     out, game = out.resolve(), game.resolve()
@@ -206,7 +261,8 @@ def prepare(out, game, user_dir=None, playset=None, baseline=False, showcase=Fal
     put(profile / "dlc_load.json", json_text(config))
     rows, tips = [], {}
     if not baseline:
-        selection = ["--limit", "256"] if showcase else ["--keys", ",".join(METRICS), "--limit", "160"]
+        selection = [] if showcase else ["--keys", ",".join(METRICS)]
+        selection += ["--limit", str(limit or (256 if showcase else 160))]
         subprocess.run([sys.executable, "-B", "-X", "utf8", str(TOOLS / "build_trace_patch.py"),
                         "--game-root", str(game), "--user-dir", str(profile), "--output", str(patch),
                         *selection, "--focus", "nbx_"], check=True)
@@ -218,13 +274,21 @@ def prepare(out, game, user_dir=None, playset=None, baseline=False, showcase=Fal
         config["enabled_mods"].append(PATCH)
         put(profile / "dlc_load.json", json_text(config))
     run_id = uuid.uuid4().hex
-    write_events(addon, run_id, rows, tips)
+    extra = []
+    if status:
+        # Supply an untracked effect only to the disposable probe after scanning.
+        # The viewer must still read its true total and report the missing source.
+        put(addon / "common/ideas/nbx_untracked.txt",
+            "ideas = { country = { nbx_untracked = { allowed = { always = no } "
+            "modifier = { nbx_prosperity = 0.04 } } } }\n")
+        extra = status_lines(patch) + filter_lines(patch)
+    write_events(addon, run_id, rows, tips, extra)
     language = "simp_chinese" if showcase else "english"
     put(profile / "settings.txt", f'language="l_{language}"\n' + 'graphics={ size={ x=1280 y=720 } '
         'min_gui={ x=1280 y=720 } gui_scale=1.000000 fullScreen=no borderless=no shadows=no '
         'multi_sampling=0 maxanisotropy=4 gamma=50.000000 vsync=yes }\nmaster_volume=0.000000\n'
         'autosave="NEVER"\nautosave_tocloud=no\nsave_career_to_cloud=no\nhints=no\n')
-    meta = dict(run_id=run_id, profile=str(profile), baseline=baseline, showcase=showcase,
+    meta = dict(run_id=run_id, profile=str(profile), baseline=baseline, showcase=showcase, status=status, filters=status,
                 sample_rows=rows, tips=tips, enabled_mods=config["enabled_mods"], disabled_dlcs=disabled)
     put(out / "prepared.json", json_text(meta))
     print(json_text(dict(profile=str(profile), baseline=baseline, mods=len(config["enabled_mods"]),
@@ -238,5 +302,7 @@ if __name__ == "__main__":
     parser.add_argument("--user-dir", type=Path)
     parser.add_argument("--playset", type=Path)
     parser.add_argument("--baseline", action="store_true")
+    parser.add_argument("--status", action="store_true", help="Add native scaling probes on the vanilla game")
+    parser.add_argument("--limit", type=int, help="Override the source budget to exercise larger patches")
     parser.add_argument("--showcase", action="store_true", help="Use the Chinese UI and default discovery, prioritising sample rows")
     prepare(**vars(parser.parse_args()))

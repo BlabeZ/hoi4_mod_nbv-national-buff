@@ -62,6 +62,19 @@ class TracePlaysetTests(unittest.TestCase):
         self.assertEqual(receipt['game_version'], '1.20.2.0')
         self.assertEqual(receipt, json.loads(json.dumps(receipt)))
 
+    def test_build_checksum_changes_even_when_raw_version_is_unchanged(self):
+        settings = self.game / 'launcher-settings.json'
+        metadata = dict(rawVersion='1.20.2.0', version='Operation Postern v1.20.2.0.25c1 (1ca0)')
+        write(settings, json.dumps(metadata))
+        first = self.scan()[2]
+        self.assertEqual(first['game_build'], metadata['version'])
+        write(settings, json.dumps(dict(metadata, gameDataPath='test-profile')))
+        self.assertEqual(first['sha256'], self.fingerprint())
+        write(settings, json.dumps(dict(metadata, version='Operation Postern v1.20.2.0.25c1 (abcd)')))
+        second = self.scan()[2]
+        self.assertEqual(first['game_version'], second['game_version'])
+        self.assertNotEqual(first['sha256'], second['sha256'])
+
     def test_last_layer_wins_with_original_case_and_workshop_id(self):
         first = self.mod('first', '12345')
         write(first / 'common/ideas/base.txt', 'first')
@@ -188,6 +201,27 @@ class TracePlaysetTests(unittest.TestCase):
         self.assertFalse(owners['common/ideas/me.txt']['ambiguous_layer'])
         self.assertEqual(receipt['sha256'], original)
         self.assertEqual([m['kind'] for m in receipt['excluded']], ['trace_patch', 'nbv', 'nbv', 'trace_patch'])
+
+    def test_internal_workshop_identity_and_patch_marker_take_precedence_over_name(self):
+        viewer = self.mod('renamed', internal='remote_file_id="3826858105"\n')
+        write(viewer / 'common/ideas/viewer.txt', 'excluded')
+        patch = self.mod('standalone')
+        write(patch / 'nbv-trace-manifest.json', '{}')
+        write(patch / 'common/scripted_guis/nbv_scripted_gui.txt', 'standalone GUI')
+        other = self.mod('nbv')
+        write(other / 'common/ideas/ordinary.txt', 'included')
+        self.enable('renamed', 'standalone', 'nbv')
+        files, _, receipt = self.scan()
+        self.assertNotIn('common/ideas/viewer.txt', files)
+        self.assertIn('common/ideas/ordinary.txt', files)
+        self.assertEqual([m['kind'] for m in receipt['excluded']], ['nbv', 'trace_patch'])
+        self.assertEqual(receipt['excluded'][0]['workshop_id'], '3826858105')
+
+    def test_disagreeing_workshop_identity_cannot_hide_a_mod(self):
+        self.mod('conflict', external='remote_file_id="3826858105"\n', internal='remote_file_id="42"\n')
+        self.enable('conflict')
+        with self.assertRaisesRegex(ValueError, 'remote_file_id'):
+            self.scan()
 
     def test_new_changed_deleted_source_and_dlc_selection_change_the_digest(self):
         before = self.fingerprint()

@@ -11,13 +11,26 @@ import hashlib
 import re
 
 from build_dynamic_source_bindings import DECISION_TARGET_FIELDS
-from build_source_bindings import NUMERIC, TOKEN_ID
+from build_source_bindings import NUMERIC, TOKEN_ID, VERIFIED_OUTER_IDEAS_EOF, parse_idea_file
 from validate_mod import ParseError, TOKEN, parse_script
 
 
-_KINDS = {"ideas": "idea", "country_leader": "trait",
+_KINDS = {"ideas": "idea", "country_leader": "trait", "modifiers": "status",
           "dynamic_modifiers": "dynamic", "decisions": "decision"}
+# The static database also contains weather, terrain and bilateral modifiers.
+# Restrict this path to native country contexts. Copy the effective playset's
+# actual coefficient so the engine applies its own scaling to both values.
+COUNTRY_STATUS = {
+    "stability_good_modifier", "stability_bad_modifier",
+    "war_support_good_modifier", "war_support_bad_modifier", "war_support_during_war",
+    "attache_sent", "country_is_at_war", "country_is_at_peace",
+    "pride_of_the_fleet_country", "pride_of_the_fleet_sunk_temporary",
+    "created_intelligence_agency",
+}
 _VARIABLE = re.compile(r"(?:(?:ROOT|global|[A-Z]{3})\.)?[A-Za-z_][A-Za-z_0-9]*")
+# An indexed dynamic modifier can use a literal slot of a local array. Copy
+# that exact operand next to the original, without interpreting its value.
+_ARRAY_SLOT = re.compile(r"[A-Za-z_][A-Za-z_0-9]*\^(?:0|[1-9][0-9]*)")
 _CONDITIONAL = {"if", "else_if", "else", "trigger", "conditional_modifier",
                 "do_effect", "scale", "limit"}
 
@@ -33,7 +46,7 @@ def _blocks(entries):
 def _sources(tree, kind):
     """Use the database structure, never names of known mods or law slots."""
     for outer in _blocks(tree):
-        if kind == "dynamic":
+        if kind == "dynamic" or (kind == "status" and _key(outer) in COUNTRY_STATUS):
             yield outer
         elif kind == "trait" and _key(outer) == "leader_traits":
             yield from _blocks(outer.value)
@@ -79,6 +92,9 @@ def _source_fields(source, kind):
         return None, None, "conditional_or_malformed_source"
     if kind == "decision" and fields.keys() & DECISION_TARGET_FIELDS:
         return None, None, "targeted_decision"
+    if kind == "status" and any(isinstance(n.value, list) and _key(n) != "hidden_modifier"
+                                for n in source.value):
+        return None, None, "conditional_status"
     if kind != "dynamic" and "enable" in fields:
         return None, None, "conditional_source"
     if kind == "dynamic":
@@ -134,14 +150,24 @@ def instrument_file(relative: str, text: str, keys: set[str], *,
         if not may_match and definitions is None:
             return text, [], []
     bom = int(text.startswith("\ufeff"))
+    recovery = None
     try:
-        tree = parse_script(text[bom:], relative)
+        if relative in VERIFIED_OUTER_IDEAS_EOF:
+            # Match the exact bytes, including any BOM/CRLF. The existing
+            # audited parser also requires exactly one unclosed outer wrapper.
+            digest = hashlib.sha256(text.encode("utf-8")).hexdigest()
+            tree, recovery = parse_idea_file(text[bom:], relative, digest)
+        else:
+            tree = parse_script(text[bom:], relative)
         sources = list(_sources(tree, kind))
         if definitions is not None:
             definitions.extend(dict(source_type=kind, source_id=obj.key) for obj in sources if obj.key)
         if not may_match:
             return text, [], []
-        tokens = (t for t in TOKEN.finditer(text, bom) if t.lastgroup not in {"space", "comment"})
+        # Token replay needs the same synthetic closing brace as the parsed
+        # tree. Return original bytes on every no-op, including budget pruning.
+        replay = text + "\n}\n" if recovery else text
+        tokens = (t for t in TOKEN.finditer(replay, bom) if t.lastgroup not in {"space", "comment"})
         hidden_offsets = {}
         targets = {id(n): (n, pos, raw) for n, pos, raw in _assignments(tree, tokens, selected, hidden_offsets)}
     except (ParseError, RecursionError) as exc:
@@ -176,9 +202,12 @@ def instrument_file(relative: str, text: str, keys: set[str], *,
         hidden = [n for n in direct if _key(n) == "hidden_modifier"] if kind != "dynamic" else []
         ambiguous = len(hidden) > 1 or any(
             not isinstance(h.value, list) or any(not n.key or n.op != "=" or isinstance(n.value, list)
-                                                 for n in h.value) for h in hidden)
+                                                 or _key(n) in _CONDITIONAL for n in h.value) for h in hidden)
         if hidden and not ambiguous:
+            # A single, flat hidden_modifier is still part of this source's
+            # country modifier. Keep its mirrors in the very same block.
             fields.update(map(_key, hidden[0].value))
+            direct = direct + hidden[0].value
         group = []
         for node in direct:
             if id(node) not in targets:
@@ -188,6 +217,8 @@ def instrument_file(relative: str, text: str, keys: set[str], *,
             mirror = _mirror(kind, source.key, key)
             row = dict(file=relative, line=node.line, source_type=kind, source_id=source.key,
                        key=key, mirror=mirror, name_loc_key=name, value=raw)
+            if recovery:
+                row["source_recovery"] = recovery["reason"]
             if id(source) in laws:
                 row["law"] = True
             reason = None
@@ -202,8 +233,8 @@ def instrument_file(relative: str, text: str, keys: set[str], *,
             elif node.op != "=" or not isinstance(node.value, str) or raw != node.value:
                 reason = "unsupported_assignment"
             elif not (NUMERIC.fullmatch(raw) or raw in literals or
-                      (kind == "dynamic" and _VARIABLE.fullmatch(raw)
-                       and raw.lower() not in {"yes", "no", "true", "false"})):
+                      (kind == "dynamic" and (_VARIABLE.fullmatch(raw) or _ARRAY_SLOT.fullmatch(raw))
+                       and raw.partition("^")[0].lower() not in {"yes", "no", "true", "false"})):
                 reason = "unsupported_value"
             if reason:
                 diagnostics.append(dict(row, reason=reason))
@@ -217,6 +248,9 @@ def instrument_file(relative: str, text: str, keys: set[str], *,
             pos = hidden_offsets[id(hidden[0])] if hidden else group[0][0]
             edits.append((pos, [row for _, row in group], "append" if hidden else "hidden"))
     for node, _, _ in targets.values():
+        if kind == "status":
+            # Other static contexts are deliberately outside this scanner.
+            continue
         diagnostics.append(dict(file=relative, line=node.line, key=node.key,
                                 reason="outside_supported_direct_modifier"))
     if not edits:
@@ -240,5 +274,5 @@ def instrument_file(relative: str, text: str, keys: set[str], *,
         pieces.extend((text[cursor:pos], values, separator))
         rows.extend(group)
         cursor = pos
-    pieces.append(text[cursor:])
+    pieces.append(replay[cursor:])
     return "".join(pieces), rows, diagnostics

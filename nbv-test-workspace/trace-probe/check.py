@@ -67,6 +67,54 @@ def read_texts(log, kind, failures):
     return result
 
 
+def check_status(log, failures):
+    observations = []
+    for driver, up, down in (("stability", .1, -.2), ("war_support", .3, -.5)):
+        baseline = None
+        for phase in ("initial", "low", "high"):
+            matches = re.findall(rf"NBV_STATUS {driver} {phase} input=([-+.\d]+) total=([-+.\d]+) "
+                                 r"good=([-+.\d]+) bad=([-+.\d]+) (.*?) END_STATUS", log, re.S)
+            if len(matches) != 1:
+                failures.append([driver, phase, "missing_or_duplicate_status"])
+                continue
+            value, total, good, bad = map(float, matches[0][:4])
+            tip = plain(matches[0][-1])
+            expected = (max(0, value * 2 - 1) * up, max(0, 1 - value * 2) * down)
+            if baseline is None:
+                baseline = total - sum(expected)
+            if (max(abs(good - expected[0]), abs(bad - expected[1]),
+                    abs(total - baseline - sum(expected))) > .00005 or
+                    (phase == "high" and value <= .5) or (phase == "low" and value >= .5)):
+                failures.append([driver, phase, "status_scaling", good, bad, total])
+            if ("国家状态" not in tip or UNRESOLVED.search(tip)
+                    or not any(abs(float(n) / 100 - sum(expected)) < .00011 for n in NUMBER.findall(tip))):
+                failures.append([driver, phase, "status_text", tip])
+            observations.append(dict(driver=driver, phase=phase, input=value, total=total,
+                                     good=good, bad=bad, tip=tip))
+    return observations
+
+
+def check_filters(log, failures):
+    observations = []
+    for phase, visible, expected in (("offset", 1, Decimal(0)), ("inactive", 0, Decimal(0)),
+                                     ("unknown", 1, Decimal("0.04"))):
+        found = re.findall(rf"NBV_FILTER {phase} visible=(\d+) total=([-+.\d]+) (.*?) END_FILTER", log, re.S)
+        if len(found) != 1:
+            failures.append([phase, "missing_or_duplicate_filter"])
+            continue
+        shown, total, raw = found[0]
+        tip = plain(raw)
+        if (int(shown) != visible or Decimal(total) != expected or percent(tip) != expected
+                or UNRESOLVED.search(tip) or ("合计为零" in tip) != (phase == "offset")
+                or ("暂未找到生效来源" in tip) != (phase == "unknown")):
+            failures.append([phase, "filter_or_tip", shown, total, tip])
+        for label, value in (("Trace law", "+12.30%"), ("Trace policy", "-12.30%")):
+            if tip.count(label) != int(phase == "offset") or (phase == "offset" and label + " " + value not in tip):
+                failures.append([phase, "filter_source", label, tip])
+        observations.append(dict(phase=phase, visible=int(shown), total=total, tip=tip))
+    return observations
+
+
 def check_log(log, meta):
     failures, observed = [], []
     baseline = meta["baseline"]
@@ -114,8 +162,10 @@ def check_log(log, meta):
                         failures.append([phase, "tooltip_source", key, label, tip])
         observed.append(dict(state=phase, values={k: str(v) for k, v in row.items()},
                              lines=expanded, tooltips=tooltips))
-    return dict(run_id=meta["run_id"], baseline=baseline, observed=observed,
-                numeric_checks=compared, source_lines=len(lines), tooltips=len(tips), failures=failures)
+    status = check_status(log, failures) if meta.get("status") else []
+    filters = check_filters(log, failures) if meta.get("filters") else []
+    return dict(run_id=meta["run_id"], baseline=baseline, observed=observed, status=status,
+                filters=filters, numeric_checks=compared, source_lines=len(lines), tooltips=len(tips), failures=failures)
 
 
 def check_run(out):

@@ -1,0 +1,7 @@
+{
+  "other_min_sources": 20,
+  "custom_min_sources": 3,
+  "min_percentage_points": 1.0,
+  "always_include": [],
+  "always_exclude": []
+}

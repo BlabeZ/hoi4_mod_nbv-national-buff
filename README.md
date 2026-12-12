@@ -4,6 +4,8 @@
 
 当前本地适配版为 **0.1.18**，对应游戏正式版 **1.20.2.0（1ca0）**。罗马尼亚顾问、民族精神以及暹罗的空军事故加成已按更新后的游戏文件重建。[模组说明](nbv-national-buff/README.md) · [本轮验证](nbv-national-buff/TEST-REPORT.md)
 
+本地试玩可双击 [preview-playset-sources.cmd](preview-playset-sources.cmd) 扫描播放集。进入独立游戏后点右侧账本，在原来的六页统计面板里悬停查看来源。[试玩说明与覆盖范围](nbv-test-workspace/trace-probe/README.md)
+
 ### 在本机更新已有工坊条目
 
 Steam 登录原作者账号后，关闭日常 Paradox 启动器，双击项目根目录的 [open-workshop-upload.cmd](open-workshop-upload.cmd)。这个入口从当前源码准备游戏文件，在临时资料目录中登记“国家BUFF统计 UI”。本机游戏安装位置为 `E:\Steam\steamapps\common\Hearts of Iron IV`。

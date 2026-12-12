@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import argparse
-from collections import Counter, defaultdict
+from collections import Counter
 import hashlib
 import json
 from pathlib import Path
@@ -13,16 +13,21 @@ from tempfile import TemporaryDirectory
 sys.dont_write_bytecode = True
 from trace_instrument import instrument_file
 from trace_playset import scan_playset
-from trace_view import render_view
+from trace_selection import allocate, choose_metrics, read_rules
+from trace_technology import collect_technologies
+from display_layout import load_display_records
+from trace_view import render_view, viewer_layout
 from validate_mod import parse_script, ParseError
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "tools/data"
 MANIFEST = "nbv-trace-manifest.json"
-SOURCE_DIRS = ("common/ideas/", "common/country_leader/", "common/decisions/", "common/dynamic_modifiers/")
+SCHEMA = 4  # Distinguish direct engine mirrors from technology ownership checks.
+DEFAULT_LIMIT = 21500
+SOURCE_DIRS = ("common/ideas/", "common/country_leader/", "common/decisions/",
+               "common/dynamic_modifiers/", "common/modifiers/")
 TOKEN_NAME = re.compile(r"[A-Za-z_][A-Za-z_0-9]*")
-LANG = re.compile(r"(?m)^\s*l_(english|simp_chinese)\s*:")
-LABEL = re.compile(r'(?m)^[ \t]*([a-zA-Z_0-9.-]+):\d*[ \t]*"([^"\r\n]*)"')
+ZERO_LITERAL = re.compile(r"[+-]?(?:0+(?:\.0*)?|\.0+)(?:[eE][+-]?\d+)?")
 LANGS = ("simp_chinese", "english")
 
 
@@ -37,7 +42,8 @@ def digest(data):
 def catalog(files, diagnostics, owners=None):
     """Read country metrics and discover extra numeric tokens from the actual playset."""
     formats = {r["key"]: r["format_code"] for r in read_json(DATA / "modifier-format-bindings.json")["records"]}
-    builtin = {r["key"]: dict(key=r["key"], name=r["name"], fmt=formats[r["key"]], custom=False)
+    builtin = {r["key"]: dict(key=r["key"], name=r["name"], fmt=formats[r["key"]], custom=False,
+                              id=r["id"], category=r["category"])
                for r in read_json(DATA / "metric-index.json")["records"]}
     extra = {}
     seen = set()
@@ -76,74 +82,121 @@ def catalog(files, diagnostics, owners=None):
                 diagnostics.append(dict(file=rel, key=key, reason="unsupported_definition"))
                 continue
             color = {"good": "+=", "bad": "-="}.get(fields.get("color_type", "bad"), "Y=")
-            extra[key.lower()] = dict(key=key, name=key, fmt=color+scale+fields.get("precision", "2"), custom=True)
+            extra[key.lower()] = dict(key=key, name=key, fmt=color+scale+fields.get("precision", "2"),
+                                      custom=True, categories=sorted(cats))
     for item in extra.values():
         builtin[item["key"]] = item
     return builtin
 
 
+_LABEL_DEPTH = 8
+_LABEL_START = re.compile(
+    rb'(?m)^(?:\xef\xbb\xbf)?[ \t]*(?:l_([a-z_]+):[ \t]*(?:#[^\n]*)?\r?$|([a-zA-Z_0-9.-]+):\d*[ \t]*")')
+_LABEL_END = re.compile(rb'([^"\r\n]*)"[ \t]*(?:#[^\n]*)?\r?\n?\Z')
+_LABEL_ALIAS = re.compile(rb'\$([a-zA-Z_0-9.-]+)\$\Z')
+
+
+def _label_index(files, owners):
+    """Index byte offsets in one pass. Do not retain the text of every description."""
+    sites = {lang: {} for lang in LANGS}
+    duplicates = {lang: {} for lang in LANGS}
+    # Store a single integer per key as if all files were concatenated. The
+    # separate file-start table is small even for very large playsets.
+    starts, documents = [], []
+    base, rank = 0, None
+    priorities = {rel: (owners[rel]["layer"], "/replace/" in rel)
+                  for rel in files if rel.startswith("localisation/")}
+    for rel in sorted(priorities, key=priorities.get, reverse=True):
+        if priorities[rel] != rank:
+            rank, rank_start = priorities[rel], base
+        starts.append(base)
+        documents.append((files[rel], owners[rel].get("ambiguous_layer", False)))
+        data = files[rel].read_bytes()
+        index = None
+        for match in _LABEL_START.finditer(data):
+            if match[1]:
+                lang = match[1].decode('ascii')
+                index, ties = sites.get(lang), duplicates.get(lang)
+                continue
+            if index is None:
+                continue
+            token = match[2]
+            old = index.get(token)
+            if old is None:
+                index[token] = base + match.end()
+            elif old >= rank_start:  # same layer and same replace priority
+                ties.setdefault(token, []).append(base + match.end())
+        base += len(data) + 1
+    return sites, duplicates, starts, documents
+
+
+def _label_values(index, ties, starts, documents, wanted):
+    """Batch sparse reads by file, following only whole-key references."""
+    from bisect import bisect_right
+
+    pending, values = set(wanted), {}
+    for _ in range(_LABEL_DEPTH + 1):
+        batches = {}
+        for key in pending:
+            if key in values or key not in index:
+                continue
+            for position in (index[key], *ties.get(key, ())):
+                file_id = bisect_right(starts, position) - 1
+                path, ambiguous = documents[file_id]
+                if ambiguous:
+                    values[key] = b''
+                else:
+                    batches.setdefault(path, []).append((position - starts[file_id], key))
+        if not batches:
+            break
+        pending = set()
+        for path, entries in batches.items():
+            with path.open("rb") as stream:
+                for offset, key in sorted(entries):
+                    stream.seek(offset)
+                    match = _LABEL_END.fullmatch(stream.readline())
+                    value = match[1].strip() if match else b''
+                    if key in values and values[key] != value:
+                        value = b''  # conflicting definitions at equal precedence
+                    values[key] = value
+                    alias = _LABEL_ALIAS.fullmatch(value)
+                    if alias:
+                        pending.add(alias[1])
+    return values
+
+
+def _static_label(values, key):
+    seen = set()
+    for _ in range(_LABEL_DEPTH + 1):
+        if key in seen:
+            return ""
+        seen.add(key)
+        value = values.get(key, b'')
+        alias = _LABEL_ALIAS.fullmatch(value)
+        if alias:
+            key = alias[1]
+            continue
+        # Reject interpolation before stripping colour, so formatting cannot
+        # transform mixed or dynamic text into an accepted alias.
+        text = value.decode("utf-8", errors="replace")
+        if re.search(r'[\[\]$\\£@\x00-\x1f\ufffd]', text):
+            return ""
+        return re.sub("§.", "", text).strip()
+    return ""
+
+
 def labels_for(files, owners, wanted):
-    # Text from another mod is data. Never inject dynamic commands into our view.
-    labels = {lang: {} for lang in LANGS}
-    by_layer = {}
-    for rel, path in files.items():
-        if not rel.startswith("localisation/"):
-            continue
-        data = path.read_text(encoding="utf-8-sig", errors="replace")
-        header = LANG.search(data)
-        if not header:
-            continue
-        lang = header[1]
-        rank = owners[rel]["layer"], "/replace/" in rel
-        for token, text in LABEL.findall(data):
-            if token not in wanted:
-                continue
-            old = by_layer.get((lang, token), (-1, False))
-            if rank < old:
-                continue
-            text = re.sub("§.", "", text).strip()
-            if any(mark in text for mark in ("[", "]", "$", "\\", "£", "\ufffd")):
-                text = ""
-            if old == rank and labels[lang].get(token) != text:
-                text = ""
-            labels[lang][token] = text
-            by_layer[lang, token] = rank
+    sites, duplicates, starts, documents = _label_index(files, owners)
+    keys = {name.encode("utf-8"): name for name in wanted}
+    labels = {}
+    for lang in LANGS:
+        values = _label_values(sites[lang], duplicates[lang], starts, documents, keys)
+        labels[lang] = {name: _static_label(values, token)
+                        for token, name in keys.items() if token in values}
     return labels
 
 
-def select_rows(candidates, limit, focus, discover):
-    """Prioritise explicit requests, then common laws, then rotate across source kinds."""
-    buckets = defaultdict(list)
-    for row in candidates:
-        focused = bool(focus and row["source_id"].lower().startswith(focus))
-        # Common laws usually apply to many countries. A localisation mod may
-        # replace hundreds of vanilla decision files without adding new buffs.
-        # Don't spend the entire default budget on those files.
-        if focused:
-            priority = 0
-        elif discover and row.get("law"):
-            priority = 1
-        else:
-            priority = 2
-        layer = 0 if row["layer"] and row["new_file"] else 1 if row["layer"] else 2
-        buckets[priority, row["source_type"], layer, row["key"]].append(row)
-    ranked = [(p, kind, layer, i, k, r) for (p, kind, layer, k), group in buckets.items()
-              for i, r in enumerate(sorted(group, key=lambda r: (-r["layer"], r["file"], r["line"], r["mirror"])))]
-    # Avoid spending the entire limit on a single large law or decision pack.
-    # Reserve up to a quarter for the other types when law slots are numerous.
-    positions = Counter()
-    ordered = []
-    for p, kind, layer, i, key, row in sorted(ranked, key=lambda t: t[:-1]):
-        pos = positions[p, kind]
-        positions[p, kind] += 1
-        if p == 1 and pos >= max(1, limit * 3 // 4):
-            p = 3
-        ordered.append((p, pos, layer, kind, row))
-    picked = [item[-1] for item in sorted(ordered, key=lambda t: t[:-1])[:limit]]
-    return sorted(picked, key=lambda r: (r["key"], -r["layer"], r["file"], r["line"]))
-
-
-def collect(files, owners, keys, limit, focus, diagnostics, discover):
+def collect(files, owners, keys, limit, focus, diagnostics, *, registry, base, rules, requested, all_metrics):
     candidates, copies, definitions = [], {}, []
     for rel, path in files.items():
         if not rel.startswith(SOURCE_DIRS):
@@ -162,7 +215,7 @@ def collect(files, owners, keys, limit, focus, diagnostics, discover):
         if rows:
             copies[rel] = (modified, {r["mirror"] for r in rows})
         for row in rows:
-            if re.fullmatch(r"[+-]?0+(?:\.0+)?", row["value"]):
+            if ZERO_LITERAL.fullmatch(row["value"]):
                 continue
             row.update(layer=info["layer"], owner=info["name"], workshop_id=info["workshop_id"],
                        new_file=not info["vanilla_relative"])
@@ -180,8 +233,20 @@ def collect(files, owners, keys, limit, focus, diagnostics, discover):
             diagnostics.append(dict(row, reason="duplicate_mirror"))
         else:
             safe.append(row)
-    selected = select_rows(safe, limit, focus, discover)
-    if not selected:
+    safe.extend(collect_technologies(files, owners, keys, diagnostics))
+    policy = choose_metrics(base, registry, safe, rules, requested, focus, all_metrics)
+    eligible = [r for r in safe if r["key"] in policy["included"]]
+    # A technology check uses the engine's existing research data. It does
+    # not allocate a modifier or require an override of the technology file.
+    techs = [r for r in eligible if r["source_type"] == "technology"]
+    selected = allocate([r for r in eligible if r["source_type"] != "technology"],
+                        limit, focus, policy["included"])
+    policy.update(passive_keys=len(selected), technology_checks=len(techs))
+    selected.extend(techs)
+    selected.sort(key=lambda r: (r["key"], -r["layer"], r["file"], r["line"]))
+    policy.update(raw_candidates=len(safe), eligible_candidates=len(eligible),
+                  over_budget=len(eligible) - len(selected))
+    if not selected and requested:
         raise ValueError("未找到可安全统计的直接来源。请检查播放集、修正键及定义。")
     selected_ids = {r["mirror"] for r in selected}
     patched = {}
@@ -200,11 +265,27 @@ def collect(files, owners, keys, limit, focus, diagnostics, discover):
                 raise ValueError(f"统计项生成不一致 {rel}")
         parse_script(modified.removeprefix("\ufeff"), rel)
         patched[owners[rel]["relative"]] = modified.encode("utf-8")
-    return selected, patched, Counter(r["key"] for r in safe)
+    return selected, patched, Counter(r["key"] for r in safe), policy
+
+
+def _system_documents():
+    """Match the launcher's MyDocuments folder, including Windows redirection."""
+    if sys.platform != "win32":
+        return Path.home() / "Documents"
+    import ctypes
+    folder = ctypes.create_unicode_buffer(260)
+    # CSIDL_PERSONAL | CSIDL_FLAG_DONT_VERIFY. Query only, never create the folder.
+    result = ctypes.windll.shell32.SHGetFolderPathW(None, 0x0005 | 0x4000, None, 0, folder)
+    if result != 0 or not Path(folder.value).is_absolute():
+        raise ValueError("无法确认 Windows 文档目录，已停止生成以保护日常资料。")
+    return Path(folder.value)
 
 
 def guard_destination(output, game, user, receipt):
-    roots = [ROOT, game, user, *(Path(r["path"]) for r in receipt["mods"] + receipt["excluded"] if r.get("path"))]
+    # A custom --user-dir selects an input playset, never a new safety boundary.
+    daily = Path("Paradox Interactive/Hearts of Iron IV")
+    roots = [ROOT, game, user, _system_documents() / daily, Path.home() / "Documents" / daily,
+             *(Path(r["path"]) for r in receipt["mods"] + receipt["excluded"] if r.get("path"))]
     if game.parent.name.lower() == "common":
         roots.append(game.parent.parent / "workshop")
     for root in roots:
@@ -222,6 +303,8 @@ def fingerprint(folder):
 
 def verify(game, user, playset, output):
     manifest = read_json(output / MANIFEST)
+    if manifest.get("schema") != SCHEMA:
+        raise ValueError("旧版试玩目录需要重建，重新生成后使用六页统计面板。")
     _, _, actual = scan_playset(game, user, playset)
     if manifest["inputs"]["sha256"] != actual["sha256"]:
         raise ValueError("播放集顺序、游戏版本、来源或翻译已变动，补丁需要重建。")
@@ -230,7 +313,7 @@ def verify(game, user, playset, output):
     return manifest
 
 
-def build(game, user, playset, output, keys=(), limit=256, focus=()):
+def build(game, user, playset, output, keys=(), limit=DEFAULT_LIMIT, focus=(), *, all_metrics=False):
     if limit <= 0:
         raise ValueError("来源数量上限必须大于零。")
     output = output.resolve()
@@ -238,24 +321,35 @@ def build(game, user, playset, output, keys=(), limit=256, focus=()):
     guard_destination(output, game, user, inputs)
     diagnostics = []
     registry = catalog(files, diagnostics, owners)
-    selected = set(keys or registry)
+    base_layout = load_display_records()
+    # The user's layout deliberately excludes some registry duplicates. Allow
+    # explicit requests for those keys without spending the default budget on them.
+    rules = read_rules()
+    selected = (set(keys) if keys else
+                {r["key"] for r in base_layout} | {k for k, v in registry.items() if v["custom"]}
+                | (registry.keys() & rules["always_include"]))
     unknown = selected.difference(registry)
     if unknown:
         raise ValueError("未登记或不支持的国家修正 " + ", ".join(sorted(unknown)))
-    rows, payload, available = collect(files, owners, selected, limit, tuple(v.lower() for v in focus), diagnostics,
-                                       discover=not keys)
+    rows, payload, available, selection = collect(
+        files, owners, selected, limit, tuple(v.lower() for v in focus), diagnostics,
+        registry=registry, base=base_layout, rules=rules, requested=keys, all_metrics=all_metrics)
+    kept = selection["included"]
+    base_layout = [r for r in base_layout if r["key"] in kept]
     by_key = Counter(r["key"] for r in rows)
+    selection["fully_traced"] = sum(by_key[k] == available[k] for k in by_key)
     metrics = [dict(registry[key], candidates=available[key]) for key in sorted(by_key, key=lambda k: (-by_key[k], k))]
-    wanted = {r["name_loc_key"] for r in rows} | {m["key"] for m in metrics}
+    wanted = {r["name_loc_key"] for r in rows} | set(kept)
     labels = labels_for(files, owners, wanted)
     overrides = len(payload)
-    payload.update(render_view(rows, metrics, labels))
+    layout = viewer_layout(base_layout, registry, [registry[k] for k in kept])
+    payload.update(render_view(rows, metrics, labels, layout, show_all=all_metrics))
     version = inputs.get("game_version") or "1.20.2.0"
     if not re.fullmatch(r"[0-9]+(?:\.[0-9]+){1,3}", version):
         raise ValueError("游戏版本格式无法识别。")
     # A dependency is essential when another mod defines the same relative path.
     # The launcher order alone does not express that an overlay must win.
-    layers = {r["layer"] for r in rows}
+    layers = {r["layer"] for r in rows if r["source_type"] != "technology"}
     names = [mod["name"] for mod in inputs["mods"] if mod["layer"] in layers or mod["replace_path"]]
     if len(set(names)) != len(names) or any(re.search(r'["\\\r\n]', n) for n in names):
         raise ValueError("来源模组的显示名重复或含不支持的字符，无法确定补丁依赖。")
@@ -267,7 +361,8 @@ def build(game, user, playset, output, keys=(), limit=256, focus=()):
     for rel in payload:
         if not (output / rel).resolve().is_relative_to(output):
             raise ValueError("补丁路径越界")
-    manifest = dict(schema=1, inputs=inputs, keys=sorted(keys), limit=limit, focus=list(focus),
+    manifest = dict(schema=SCHEMA, inputs=inputs, keys=sorted(keys), limit=limit, focus=list(focus),
+                    layout=layout, all_metrics=all_metrics, selection=selection,
                     rows=rows, metrics=metrics, candidate_counts=dict(available), overrides=overrides,
                     diagnostics=diagnostics, skipped=dict(Counter(d["reason"] for d in diagnostics)),
                     coverage="partial", files={rel: digest(data) for rel, data in payload.items()})
@@ -298,7 +393,8 @@ def main():
     parser.add_argument("--playset", type=Path, help="Defaults to <user-dir>/dlc_load.json")
     parser.add_argument("--keys", type=csv, default=(), help="Comma-separated modifier tokens, default: discover")
     parser.add_argument("--focus", type=csv, default=(), help="Prioritise these source ID prefixes")
-    parser.add_argument("--limit", type=int, default=256, help="Maximum number of passive keys")
+    parser.add_argument("--limit", type=int, default=DEFAULT_LIMIT, help="Maximum number of passive keys")
+    parser.add_argument("--all-metrics", action="store_true", help="Include rare entries and start unfiltered")
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--output", type=Path)
     mode.add_argument("--verify", type=Path)
@@ -308,9 +404,10 @@ def main():
         manifest = verify(*src, args.verify)
         print("来源和补丁文件校验通过。实际生效情况仍需进游戏核对。")
     else:
-        manifest = build(*src, args.output, args.keys, args.limit, args.focus)
+        manifest = build(*src, args.output, args.keys, args.limit, args.focus, all_metrics=args.all_metrics)
         print("本地补丁已生成，未安装。", args.output)
-    print(f"发现 {sum(manifest['candidate_counts'].values())} 项候选，已接入 {len(manifest['rows'])} 项，"
+    print(f"精选后保留 {len(manifest['layout'])} 个显示项，"
+          f"接入 {len(manifest['rows'])} / {manifest['selection']['eligible_candidates']} 条可追踪来源，"
           f"覆盖 {len(manifest['metrics'])} 个修正，涉及 {manifest['overrides']} 个来源文件。")
     print("跳过项", manifest["skipped"])
 

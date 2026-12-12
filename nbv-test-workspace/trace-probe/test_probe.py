@@ -6,10 +6,68 @@ import sys
 from tempfile import TemporaryDirectory
 import unittest
 
-from check import check_log
+from check import check_log, check_status, check_filters
+from prepare import original_playset
 
 
 class ProbeTests(unittest.TestCase):
+    def test_filter_needs_actual_membership_and_correct_sources(self):
+        log = ("NBV_FILTER offset visible=1 total=0 合计为零 0% Trace law +12.30% Trace policy -12.30% END_FILTER\n"
+               "NBV_FILTER inactive visible=0 total=0 0% END_FILTER\n"
+               "NBV_FILTER unknown visible=1 total=0.04 4% 暂未找到生效来源 END_FILTER")
+        failures = []
+        self.assertEqual(len(check_filters(log, failures)), 3)
+        self.assertEqual(failures, [])
+        for wrong in (log.replace("offset visible=1", "offset visible=0"), log.replace("暂未找到生效来源", ""),
+                      log.replace("Trace policy", ""), log.replace("-12.30%", "+12.30%")):
+            failures = []
+            check_filters(wrong, failures)
+            self.assertTrue(failures)
+
+    def test_status_checks_require_scaling_and_visible_source(self):
+        lines = []
+        for driver, up, down in (("stability", .1, -.2), ("war_support", .3, -.5)):
+            for phase, value, good, bad in (("initial", .75, up/2, 0), ("low", 0, 0, down),
+                                            ("high", 1, up, 0)):
+                lines.append(f"NBV_STATUS {driver} {phase} input={value} total={good+bad} "
+                             f"good={good} bad={bad} 国家状态 · 测试 {(good+bad)*100}% END_STATUS")
+        log = "\n".join(lines)
+        issues = []
+        self.assertEqual(len(check_status(log, issues)), 6)
+        self.assertEqual(issues, [])
+        for bad in (log.replace("bad=-0.5", "bad=0"), log.replace("国家状态", "未知")):
+            problems = []
+            check_status(bad, problems)
+            self.assertTrue(problems)
+
+    def test_probe_and_control_share_inputs_without_other_viewers(self):
+        with TemporaryDirectory() as tmp:
+            daily = Path(tmp).resolve()
+            folder = daily / "mod"
+            folder.mkdir()
+            enabled = []
+            for name in ("first", "viewer", "old", "local", "last"):
+                root = folder / name
+                root.mkdir()
+                path = "mod/local" if name == "local" else root.as_posix()
+                data = f'name="{name}"\npath="{path}"\n'
+                if name == "viewer":
+                    data += 'remote_file_id="3826858105"\n'
+                elif name == "local":
+                    marker = root / "common/scripted_guis/nbv_scripted_gui.txt"
+                    marker.parent.mkdir(parents=True)
+                    marker.write_text("viewer")
+                elif name == "old":
+                    (root / "nbv-trace-manifest.json").write_text("{}")
+                (folder / (name + ".mod")).write_text(data, encoding="utf8")
+                enabled.append("mod/" + name + ".mod")
+            config = json.dumps(dict(enabled_mods=enabled, disabled_dlcs=["disabled"]))
+            (daily / "dlc_load.json").write_text(config)
+            disabled, kept = original_playset(daily, None)
+            self.assertEqual(disabled, ["disabled"])
+            self.assertEqual(list(kept), ["mod/first.mod", "mod/last.mod"])
+            self.assertEqual((daily / "dlc_load.json").read_text(), config)
+
     def test_prepare_both_variants_on_empty_database(self):
         script = Path(__file__).with_name("prepare.py")
         with TemporaryDirectory() as tmp:
