@@ -115,6 +115,29 @@ def check_filters(log, failures):
     return observations
 
 
+def check_manual(log, failures):
+    observations = []
+    for phase, actual, cached, expected in (
+        ("open", ".123", ".123", "Trace law"),
+        ("hold", ".31", ".123", "Trace law"),
+        ("refresh", ".31", ".31", "Trace policy"),
+        ("removed", "0", ".31", "Trace policy"),
+        ("reopen", "0", "0", None),
+    ):
+        found = re.findall(rf"NBV_MANUAL {phase} actual=([-+.\d]+) (.*?) END_MANUAL", log, re.S)
+        if len(found) != 1:
+            failures.append([phase, "missing_or_duplicate_manual"])
+            continue
+        raw, text = found[0]
+        tip = plain(text)
+        if (Decimal(raw) != Decimal(actual) or percent(tip) != Decimal(cached) or UNRESOLVED.search(tip)
+                or any(tip.count(label) != int(label == expected) for label in set(LABELS))
+                or (expected and percent(tip.split(expected, 1)[1]) != Decimal(cached))):
+            failures.append([phase, "manual_snapshot", raw, tip])
+        observations.append(dict(phase=phase, actual=raw, tip=tip))
+    return observations
+
+
 def check_log(log, meta):
     failures, observed = [], []
     baseline = meta["baseline"]
@@ -164,8 +187,14 @@ def check_log(log, meta):
                              lines=expanded, tooltips=tooltips))
     status = check_status(log, failures) if meta.get("status") else []
     filters = check_filters(log, failures) if meta.get("filters") else []
+    manual = check_manual(log, failures) if meta.get("manual") else []
+    extra = []
+    if meta.get("extra"):
+        import extra_sources
+        extra = extra_sources.check(log, failures)
     return dict(run_id=meta["run_id"], baseline=baseline, observed=observed, status=status,
-                filters=filters, numeric_checks=compared, source_lines=len(lines), tooltips=len(tips), failures=failures)
+                filters=filters, manual=manual, extra=extra,
+                numeric_checks=compared, source_lines=len(lines), tooltips=len(tips), failures=failures)
 
 
 def check_run(out):

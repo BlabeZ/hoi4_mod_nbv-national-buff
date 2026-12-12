@@ -83,9 +83,6 @@ scripted_gui = {
 GUI_TEMPLATE = _GUI.replace(
     "@@UPDATE_POLICY@@", "# Manual snapshots: the GUI updates only on explicit UI actions, never time ticks."
 ).replace("@@DIRTY@@", "        dirty = nbv_view_revision\n")
-LIVE_GUI_TEMPLATE = _GUI.replace(
-    "@@UPDATE_POLICY@@", "# Live localisation reads the engine on each UI update. Only slot IDs are cached."
-).replace("@@DIRTY@@", "")
 
 _EFFECTS = r"""# National Buff Viewer. Stable IDs: metric-index.json; GUI order: display-layout.json.
 # KR 1521695605: Mitteleuropa entry attachment, separate window and country flags.
@@ -187,17 +184,18 @@ EFFECTS_TEMPLATE = (_EFFECTS
     .replace("@@CAPTURE_EFFECT@@", _CAPTURE_EFFECT)
     .replace("@@REVISION@@", "    add_to_variable = { nbv_view_revision = 1 }\n")
     .replace("@@READ_MODE@@", "the captured totals"))
-LIVE_EFFECTS_TEMPLATE = (_EFFECTS
+PLAYSET_EFFECTS_TEMPLATE = (_EFFECTS
     .replace("@@FIRST_PAGE_FILTER@@", "")
     .replace("@@REFRESH_SETUP@@", """    # A page or filter flag may already exist from the standalone viewer.
     if = {
-        limit = { NOT = { has_country_flag = nbv_live_filter_initialized } }
+        limit = { NOT = { has_country_flag = nbvt_filter_initialized } }
         @@FILTER_ACTION@@ = nbv_show_zero
-        set_country_flag = nbv_live_filter_initialized
+        set_country_flag = nbvt_filter_initialized
     }
+    nbvt_capture = yes
 """)
-    .replace("@@CAPTURE_EFFECT@@", "")
-    .replace("@@REVISION@@", "").replace("@@READ_MODE@@", "current engine values"))
+    .replace("@@REVISION@@", "    add_to_variable = { nbv_view_revision = 1 }\n")
+    .replace("@@READ_MODE@@", "the last manual capture"))
 
 _TRIGGERS = r"""# National Buff Viewer. Stable IDs: metric-index.json; GUI order: display-layout.json.
 # KR 1521695605: Mitteleuropa entry attachment, separate window and country flags.
@@ -249,14 +247,14 @@ TRIGGERS_TEMPLATE = _TRIGGERS.replace(
 """)
 # Hover checks outlive the temporary row list. Keep the slot arrays persistent,
 # but avoid copying the whole page into temporary arrays on every UI update.
-LIVE_TRIGGERS_TEMPLATE = _TRIGGERS.replace(
+PLAYSET_TRIGGERS_TEMPLATE = _TRIGGERS.replace(
     "@@LAYOUT_POLICY@@", "# Row counts and hover lookups refer to the same persistent slot arrays."
 ).replace("@@COUNTS@@", """    set_temp_variable = { nbv_high_count = nbv_high_entries_cache^num }
     set_temp_variable = { nbv_low_count = nbv_low_entries_cache^num }
 """)
 
 
-def build_rows(records, temporary, *, live=False, source_tests=None):
+def build_rows(records, temporary, *, playset=False, sources=None):
     command = "add_to_temp_array" if temporary else "add_to_array"
     suffix = "" if temporary else "_cache"
     lines = []
@@ -268,9 +266,9 @@ def build_rows(records, temporary, *, live=False, source_tests=None):
             ident, key, band = row["id"], row["key"], row["display_priority_band"]
             validated = bool(row.get("runtime_read_validated", False))
             # Only legacy snapshots exempt unverified rows from the zero filter.
-            pending = "" if live or validated else "NOT = { has_country_flag = nbv_debug_filter_unverified } "
-            value = f"ROOT.modifier@{key}" if live else f"nbv_snapshot_total_{ident}"
-            active = f"nbvt_active_{ident} = yes " if live and source_tests and source_tests.get(key) else ""
+            pending = "" if playset or validated else "NOT = { has_country_flag = nbv_debug_filter_unverified } "
+            value = f"nbv_snapshot_total_{ident}"
+            active = f"nbvt_active_{ident} = yes " if playset and sources.get(key) else ""
             guard = f"OR = {{ has_country_flag = nbv_show_zero {pending}NOT = {{ check_variable = {{ {value} = 0 }} }} {active}}}"
             lines.append(f"        # {ident}: {key}; {row['priority']}; runtime_read_validated={str(validated).lower()}\n")
             lines.append(f"        if = {{\n            limit = {{ {guard} }}\n            {command} = {{ nbv_{band}_entries{suffix} = {ident} }}\n        }}\n")
@@ -289,12 +287,40 @@ def load_records():
     return records
 
 
-def outputs(records, *, live=False, show_all=False, source_tests=None):
-    """Build the snapshot or live overlay. show_all seeds the live filter once per country."""
+def playset_capture(records, sources):
+    """Freeze all pages together. Reset absent entries and cache presence for filtering."""
+    count = sum(len(group) for group in sources.values())
+    commands = ["nbvt_capture = {", "    clear_array = nbvt_values",
+                f"    resize_array = {{ array = nbvt_values size = {count+1} value = 0 }}"]
+    triggers = []
+    for row in records:
+        ident, key = row["id"], row["key"]
+        commands.append(f"    set_variable = {{ nbv_snapshot_total_{ident} = ROOT.modifier@{key} }}")
+        group = sources.get(key, [])
+        if not group:
+            continue
+        checks = []
+        for source in group:
+            slot = source["snapshot"]
+            if source["source_type"] == "technology":
+                commands.append(f"    if = {{ limit = {{ {source['activation']} }} set_variable = {{ {slot} = 1 }} }}")
+            else:
+                commands.append(f"    set_variable = {{ {slot} = ROOT.modifier@{source['mirror']} }}")
+            checks.append(f"        NOT = {{ check_variable = {{ {slot} = 0 }} }}")
+        commands += ["    if = { limit = { OR = {", *checks, "    } }",
+                     f"        set_variable = {{ nbvt_has_{ident} = 1 }} }}",
+                     f"    else = {{ set_variable = {{ nbvt_has_{ident} = 0 }} }}"]
+        triggers.append(f"nbvt_active_{ident} = {{ check_variable = {{ nbvt_has_{ident} = 1 }} }}\n")
+    return "\n".join(commands + ["}", "", ""]), "".join(triggers)
+
+
+def outputs(records, *, playset=False, show_all=False, sources=None):
+    """Both backends use the same refresh button and per-country view revision."""
+    sources = sources or {}
     display_rows, resolvers, visibility, copy_rows = [], [], [], []
     for band, columns, marker in (("high", 3, 10000), ("low", 4, 20000)):
         maximum = max(sum(r['category'] == category and r['display_priority_band'] == band for r in records) for category in PAGES)
-        for index in range(0 if live else maximum):
+        for index in range(0 if playset else maximum):
             copy_rows.append(f"    if = {{ limit = {{ check_variable = {{ nbv_{band}_entries_cache^num > {index} }} }} add_to_temp_array = {{ nbv_{band}_entries = nbv_{band}_entries_cache^{index} }} }}\n")
         display_rows.append(f"    if = {{ limit = {{ check_variable = {{ nbv_{band}_count > 0 }} }} add_to_temp_array = {{ nbv_display_rows = {marker} }} }}")
         for start in range(0, maximum, columns):
@@ -318,22 +344,11 @@ def outputs(records, *, live=False, show_all=False, source_tests=None):
 }}
 ''')
             visibility.append(f"            nbv_{band}_cell_{slot}_visible = {{ nbv_resolve_{band}_{slot} = yes }}")
-    if live:
-        gui, triggers = LIVE_GUI_TEMPLATE, LIVE_TRIGGERS_TEMPLATE
-        # Share one check between the tooltip and the explicit rebuild action.
-        # A zero net total can still have active, offsetting sources. Keep the
-        # checks out of the layout pass, which runs even without user input.
-        if source_tests:
-            checks = []
-            for row in records:
-                tests = source_tests.get(row["key"])
-                if tests:
-                    checks.append(f"nbvt_active_{row['id']} = {{\n    OR = {{")
-                    checks.extend(f"        {test}" for test in tests)
-                    checks.append("    }\n}\n")
-            triggers += "\n".join(checks)
+    if playset:
+        capture, checks = playset_capture(records, sources)
+        gui, triggers = GUI_TEMPLATE, PLAYSET_TRIGGERS_TEMPLATE + checks
         action = "set_country_flag" if show_all else "clr_country_flag"
-        effects = LIVE_EFFECTS_TEMPLATE.replace("@@FILTER_ACTION@@", action)
+        effects = PLAYSET_EFFECTS_TEMPLATE.replace("@@FILTER_ACTION@@", action).replace("@@CAPTURE_EFFECT@@", capture)
     else:
         registry = json.loads((ROOT / 'tools/data/metric-index.json').read_text(encoding='utf-8'))['records']
         capture_totals = ''.join(f"    set_variable = {{ nbv_snapshot_total_{row['id']} = ROOT.modifier@{row['key']} }}\n" for row in registry)
@@ -341,7 +356,7 @@ def outputs(records, *, live=False, show_all=False, source_tests=None):
         effects = EFFECTS_TEMPLATE.replace('@@CAPTURE_TOTALS@@', capture_totals)
     return {
         "common/scripted_guis/nbv_scripted_gui.txt": gui.replace('@@CELL_VISIBILITY@@', '\n'.join(visibility)),
-        "common/scripted_effects/nbv_effects.txt": effects.replace("@@GENERATED_ROWS@@", build_rows(records, False, live=live, source_tests=source_tests)),
+        "common/scripted_effects/nbv_effects.txt": effects.replace("@@GENERATED_ROWS@@", build_rows(records, False, playset=playset, sources=sources)),
         "common/scripted_triggers/nbv_triggers.txt": triggers.replace("@@COPY_CACHED_ROWS@@", ''.join(copy_rows)).replace('@@DISPLAY_ROWS@@', '\n'.join(display_rows)).replace('@@CELL_RESOLVERS@@', '\n'.join(resolvers)),
     }
 

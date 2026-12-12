@@ -1,5 +1,5 @@
 """Pick useful metrics before budgeting their sources. Never prune a contribution by size."""
-from collections import Counter, defaultdict, deque
+from collections import Counter, defaultdict
 import json
 import math
 from pathlib import Path
@@ -87,52 +87,37 @@ def choose_metrics(base, registry, candidates, rules, keys=(), focus=(), all_met
                 rules=rules, unknown_preferences=sorted((pins | muted) - registry.keys()))
 
 
-def allocate(rows, limit, focus, reasons):
-    """Preserve focused rows, then allocate whole metric groups whenever possible.
-
-    Reserve a representative per kind, then prioritise reusable sources such
-    as laws, traits and dynamic policies. Fill remaining slots by metric.
-    """
+def allocate(rows, limit, focus, reasons, *, country="", starting=()):
+    """Pack all retained effects of a source together when slots run short."""
     if len(rows) <= limit:
         return rows
-    by_key = defaultdict(list)
+    groups = defaultdict(list)
     for row in rows:
-        by_key[row["key"]].append(row)
-
-    def rank(row):
-        return (not row.get("law"), not row["new_file"], -row["layer"],
-                row["file"], row["line"], row["mirror"])
-
-    chosen = {}
-    def take(row):
-        if len(chosen) < limit:
-            chosen[row["mirror"]] = row
-
-    if focus:
-        for row in sorted((r for r in rows if r["source_id"].lower().startswith(focus)), key=rank):
-            take(row)
+        groups[row["source_type"], row["source_id"].lower()].append(row)
     weights = {"requested": 0, "pinned": 0, "focus": 0, "common": 1, "law": 1, "custom_dynamic": 1}
-    order = sorted(by_key, key=lambda key: (weights.get(reasons[key], 2), len(by_key[key]), key))
-    shared = defaultdict(deque)
-    for key in order:
-        reps = set()
-        by_key[key].sort(key=rank)
-        for row in by_key[key]:
-            group = "law" if row.get("law") else row["source_type"]
-            if group not in reps:
-                take(row)
-                reps.add(group)
-            if group in ("law", "trait", "dynamic", "status"):
-                shared[key].append(row)
-    # Do not let the first modifier with thousands of traits exhaust the cap.
-    while shared and len(chosen) < limit:
-        for key in list(shared):
-            take(shared[key].popleft())
-            if not shared[key]:
-                del shared[key]
-    for key in order:
-        for row in by_key[key]:
-            take(row)
-        if len(chosen) == limit:
-            break
-    return list(chosen.values())
+    tag, starting = country.lower(), set(starting)
+
+    def rank(group):
+        row = group[0]
+        name = row["source_id"].lower()
+        preferred = tag and (name in starting or tag in name.split("_"))
+        priority = 0 if name.startswith(focus) else 1 if preferred else 2
+        return (priority, not row.get("law", False), row["source_type"] != "status",
+                min(weights.get(reasons.get(r["key"]), 2) for r in group),
+                not row["new_file"], -row["layer"], -len(group), row["file"], name, row["source_type"])
+
+    chosen, deferred, covered = [], [], set()
+    for priority, group in sorted((rank(g), g) for g in groups.values()):
+        if len(chosen) + len(group) > limit:
+            continue
+        group.sort(key=lambda r: r["mirror"])
+        kinds = {(r["key"], "law" if r.get("law") else r["source_type"]) for r in group}
+        if priority[0] == 2 and kinds <= covered:
+            deferred.append(group)
+        else:
+            chosen.extend(group)
+            covered.update(kinds)
+    for group in deferred:
+        if len(chosen) + len(group) <= limit:
+            chosen.extend(group)
+    return chosen

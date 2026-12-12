@@ -74,6 +74,8 @@ def source_label(entry):
         return ('动态修正', 'Dynamic modifier')
     if kind in ('active_decision', 'decision'):
         return ('决议', 'Decision')
+    if category == 'industrial_concern':
+        return ('工业企业', 'Industrial concern')
     if category in ('economy', 'mobilization_laws', 'trade_laws'):
         return ('法案', 'Law')
     if 'spirit' in category:

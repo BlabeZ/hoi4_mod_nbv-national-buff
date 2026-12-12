@@ -11,6 +11,23 @@ from validate_mod import parse_script
 
 
 class TraceBuildTest(unittest.TestCase):
+    def test_priority_is_rank_only_and_part_of_the_input_receipt(self):
+        self.put(self.source / 'common/ideas/more.txt',
+                 'ideas={country={ unprefixed={ modifier={ stability_factor=0.1 } } } }')
+        history = self.put(self.source / 'history/countries/EQS - Equestria.txt',
+                           'add_ideas = { unprefixed } # abc\n')
+        result = builder.build(*self.args, self.dest, limit=1, country='eqs')
+        self.assertEqual([r['source_id'] for r in result['rows']], ['unprefixed'])
+        self.assertEqual(result['country'], 'EQS')
+        self.assertEqual(result['selection']['over_budget'], 3)
+        self.assertFalse((self.dest / 'history').exists())
+        self.assertEqual(result, builder.verify(*self.args, self.dest))
+        self.put(history, 'add_ideas = { abc }')
+        with self.assertRaisesRegex(ValueError, '重建'):
+            builder.verify(*self.args, self.dest)
+        with self.assertRaisesRegex(ValueError, '国家代码'):
+            builder.build(*self.args, self.root / 'other-priority', limit=1, country='../')
+
     def put(self, file, text):
         file.parent.mkdir(parents=True, exist_ok=True)
         file.write_bytes(text.encode("utf8"))
@@ -57,15 +74,18 @@ class TraceBuildTest(unittest.TestCase):
         triggers = (self.dest / "common/scripted_triggers/nbv_triggers.txt").read_text()
         for metric in result["metrics"]:
             self.assertIn(f"nbvt_active_{metric['id']} = {{", triggers)
+        effects = (self.dest / "common/scripted_effects/nbv_effects.txt").read_text()
+        script = (self.dest / "common/scripted_localisation/nbvt_trace.txt").read_text()
+        self.assertNotIn("ROOT.modifier@", triggers + names + script)
         for row in result["rows"]:
-            self.assertEqual(triggers.count(f"ROOT.modifier@{row['mirror']} = 0"), 1)
+            self.assertEqual(effects.count(f"{row['snapshot']} = ROOT.modifier@{row['mirror']} }}"), 1)
         self.assertIn("Dynamic modifier · policy", names)
         self.assertIn("Tracking only, not added · New metric", names)
         self.assertIn("hidden_modifier = {", (self.dest / "common/ideas/overwritten.txt").read_text())
         self.assertNotIn("[UntrustedFunction]", names)
         self.assertNotIn("ignored", names)
         for row in result["rows"]:
-            self.assertIn("ROOT.modifier@" + row["mirror"], names)
+            self.assertIn(row["snapshot"] + " = 0", script)
             self.assertIn(row["mirror"], (self.dest / row["file"]).read_text())
         for path in self.dest.rglob("*"):
             if path.suffix.lower() in (".txt", ".gui", ".mod") and "synchronized_dynamic_tokens" not in path.parts:
@@ -103,8 +123,11 @@ class TraceBuildTest(unittest.TestCase):
         for path in ("common/scripted_triggers/nbv_triggers.txt", "common/scripted_localisation/nbvt_trace.txt"):
             text = (self.dest / path).read_text()
             parse_script(text)
-            self.assertIn("has_tech = instant_construction", text)
-            self.assertIn("researched_techs", text)
+            self.assertNotIn("has_tech", text)
+            self.assertNotIn("researched_techs", text)
+        capture = (self.dest / "common/scripted_effects/nbv_effects.txt").read_text()
+        self.assertIn("has_tech = instant_construction", capture)
+        self.assertIn("researched_techs", capture)
         names = (self.dest / "localisation/simp_chinese/nbvt_trace_l_simp_chinese.yml").read_text("utf-8-sig")
         self.assertIn("科技 · instant_construction §G+5.00%§!", names)
         self.put(source, "technologies = {}")
@@ -146,11 +169,11 @@ class TraceBuildTest(unittest.TestCase):
         for band, cols in (("high", 3), ("low", 4)):
             for col in range(1, cols + 1):
                 self.assertIn(f'nbv_{band}_tooltip_{col}:0 "[NBV{band.title()}Tooltip{col}]"', names)
-        self.assertNotIn("nbv_snapshot_total_", names)
+        self.assertNotIn("ROOT.modifier@", names)
         self.assertIn("此项尚未接入来源明细", names)
         self.assertIn("[NBVTSource", names)
         for row in layout:
-            self.assertIn(f'nbv_row_value_{row["id"]}:0 "[?ROOT.modifier@{row["key"]}|{row["fmt"]}]"', names)
+            self.assertIn(f'nbv_row_value_{row["id"]}:0 "[?nbv_snapshot_total_{row["id"]}|{row["fmt"]}]"', names)
 
     def test_old_standalone_view_requires_rebuilding(self):
         self.put(self.dest / builder.MANIFEST, '{"schema":1}')
@@ -174,7 +197,7 @@ class TraceBuildTest(unittest.TestCase):
         self.assertEqual(explicit["selection"]["included"][other], "requested")
         self.assertEqual(explicit["rows"][0]["source_id"], "rare_one")
 
-    def test_no_matching_secondary_entry_still_builds_a_live_view(self):
+    def test_no_matching_secondary_entry_still_builds_a_snapshot_view(self):
         self.put(self.file, "ideas={ rare={ n={ modifier={ new_metric=0.0001 } } } }")
         self.put(self.source / "common/dynamic_modifiers/d.txt", "")
         result = builder.build(*self.args, self.dest)

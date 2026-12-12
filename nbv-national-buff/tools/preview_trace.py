@@ -12,6 +12,7 @@ from tempfile import TemporaryDirectory
 
 import build_trace_patch as patcher
 from trace_launcher import current_playset
+from trace_repairs import isolated_registration
 from trace_playset import _descriptor, registration_info
 
 
@@ -52,9 +53,15 @@ def _quoted_path(path):
     return f'path="{value}"'
 
 
-def _registrations(user):
-    """Keep Workshop descriptors intact. Rebase a simple relative path only in the copy."""
+def _check_playset(kind, required):
+    if required and kind not in ('matched', 'launcher'):
+        raise ValueError('未能核实启动器当前播放集，已停止。请按 L 进入原启动器，确认播放集并退出启动器。')
+
+
+def _registrations(user, *, require_current=False):
+    """Rebase relative paths and filter invalid metadata only in the profile copy."""
     config, source_kind = current_playset(user, patcher.read_json(user / 'dlc_load.json'))
+    _check_playset(source_kind, require_current)
     if not isinstance(config, dict) or not isinstance(config.get('enabled_mods'), list):
         raise ValueError('dlc_load.json 缺少 enabled_mods 数组。')
     files, roots, seen = {}, [], set()
@@ -68,7 +75,8 @@ def _registrations(user):
         source = (user / name).resolve(strict=True)
         if user not in source.parents:
             raise ValueError(f'登记路径超出用户目录 {name}')
-        meta = _descriptor(source)
+        raw = source.read_bytes()
+        meta = _descriptor(source, raw)
         if not meta.get('path') or 'archive' in meta:
             raise ValueError(f'需要指向现有目录的模组登记 {name}')
         registered = Path(meta['path'].replace('\\', '/'))
@@ -84,7 +92,6 @@ def _registrations(user):
         _, _, excluded_kind = registration_info(source, root, meta)
         if excluded_kind:
             continue
-        raw = source.read_bytes()
         if not registered.is_absolute():
             text = raw.decode('utf-8-sig')
             text, count = re.subn(r'(?m)^[ \t]*path[ \t]*=[ \t]*(?:"[^"\r\n]+"|[^\s#"]+)(?=[ \t]*(?:#|[\r\n]|$))',
@@ -92,7 +99,7 @@ def _registrations(user):
             if count != 1:
                 raise ValueError(f'无法安全转换为绝对路径 {name}')
             raw = text.encode('utf-8')
-        files[name] = raw
+        files[name] = isolated_registration(raw)
     files['dlc_load.json'] = _json(dict(enabled_mods=[*files, PATCH], disabled_dlcs=config.get('disabled_dlcs', [])))
     files['settings.txt'] = SETTINGS
     return files, roots, config, source_kind
@@ -100,9 +107,10 @@ def _registrations(user):
 
 def _add_patch(files, patch, final_path):
     descriptor = patch / 'descriptor.mod'
-    if {'path', 'archive', 'remote_file_id'} & _descriptor(descriptor).keys():
+    raw = descriptor.read_bytes()
+    if {'path', 'archive', 'remote_file_id'} & _descriptor(descriptor, raw).keys():
         raise ValueError('补丁描述不应包含安装路径、压缩包或工坊编号。')
-    text = descriptor.read_text(encoding='utf-8-sig').rstrip()
+    text = raw.decode('utf-8-sig').rstrip()
     files[PATCH] = (text + '\n' + _quoted_path(final_path) + '\n').encode('utf-8')
 
 
@@ -157,7 +165,7 @@ def _reuse(game, user, parent, target, request, config):
         # Re-read the effective playset and every patch file. Never trust a
         # timestamp, the old game's logs or the index as proof of validity.
         report = patcher.verify(game, user, config, patch)
-        if any(report[k] != request[k] for k in ('keys', 'focus', 'limit', 'all_metrics')):
+        if any(report[k] != request[k] for k in ('keys', 'focus', 'limit', 'all_metrics', 'country')):
             return None
         # An independent copy survives deletion or modification of the old run.
         # Stage separately so a failed copy can fall back to a clean build.
@@ -173,16 +181,17 @@ def _reuse(game, user, parent, target, request, config):
         return None
 
 
-def prepare(game, user, output, keys=(), limit=None, focus=(), *, all_metrics=False, rebuild=False):
+def prepare(game, user, output, keys=(), limit=None, focus=(), *, all_metrics=False, rebuild=False,
+            require_current=False, country=''):
     game, user, output = game.resolve(), user.resolve(), output.resolve()
     if limit is None:
         limit = patcher.DEFAULT_LIMIT
-    files, roots, config, source_kind = _registrations(user)
+    files, roots, config, source_kind = _registrations(user, require_current=require_current)
     patcher.guard_destination(output, game, user, dict(mods=roots, excluded=[]))
     _quoted_path(output / 'patch')
     output.parent.mkdir(parents=True, exist_ok=True)
     generator = _generator_digest(patcher.ROOT)
-    request = dict(generator=generator, keys=sorted(keys), limit=limit,
+    request = dict(generator=generator, keys=sorted(keys), limit=limit, country=country.upper(),
                    focus=list(focus), all_metrics=all_metrics)
     with TemporaryDirectory(dir=output.parent, prefix='.nbv-preview-') as temp:
         stage = Path(temp) / 'run'
@@ -192,7 +201,7 @@ def prepare(game, user, output, keys=(), limit=None, focus=(), *, all_metrics=Fa
         reused = report is not None
         if not reused:
             report = patcher.build(game, user, config, patch, keys, limit, focus,
-                                   all_metrics=all_metrics)
+                                   all_metrics=all_metrics, country=country)
         if (files, roots, config, source_kind) != _registrations(user):
             raise ValueError('生成期间播放集登记发生变化，请重试。')
         if _generator_digest(patcher.ROOT) != generator:
@@ -214,10 +223,10 @@ def prepare(game, user, output, keys=(), limit=None, focus=(), *, all_metrics=Fa
     return dict(report, reused=reused, playset_source=source_kind)
 
 
-def verify(game, user, output, *, fresh=False):
+def verify(game, user, output, *, fresh=False, require_current=False):
     game, user, output = game.resolve(), user.resolve(), output.resolve()
     profile, patch = output / 'profile', output / 'patch'
-    snapshot = _registrations(user)
+    snapshot = _registrations(user, require_current=require_current)
     original, _, config, source_kind = snapshot
     files = original.copy()
     _add_patch(files, patch, patch)
@@ -250,22 +259,31 @@ def main():
     mode.add_argument('--output', type=Path, help='New preview directory')
     mode.add_argument('--verify', type=Path, help='Check a previously prepared preview directory')
     parser.add_argument('--fresh', action='store_true', help='Also verify a pristine profile before launch')
+    parser.add_argument('--require-current-playset', action='store_true',
+                        help='Stop if the active launcher playset cannot be confirmed')
+    parser.add_argument('--country', default='', help='Prioritise this country if the source limit is reached')
     parser.add_argument('--json', action='store_true', help='Machine-readable summary')
     args = parser.parse_args()
     output = (args.verify or args.output or new_run()).resolve()
-    if args.verify and (args.keys or args.focus or args.limit is not None or args.rebuild or args.all_metrics):
+    if args.verify and (args.keys or args.focus or args.country or args.limit is not None or args.rebuild or args.all_metrics):
         parser.error('复核旧目录时不能更改生成参数。')
     reused = False
     if not args.verify:
         report = prepare(args.game_root, args.user_dir, output, args.keys, args.limit, args.focus,
-                         all_metrics=args.all_metrics, rebuild=args.rebuild)
+                         all_metrics=args.all_metrics, rebuild=args.rebuild, country=args.country,
+                         require_current=args.require_current_playset)
         reused = report['reused']
     if args.verify or args.fresh:
-        report = verify(args.game_root, args.user_dir, output, fresh=args.fresh)
+        report = verify(args.game_root, args.user_dir, output, fresh=args.fresh,
+                        require_current=args.require_current_playset)
+    _check_playset(report.get('playset_source'), args.require_current_playset)
     summary = dict(output=str(output), profile=str(output / 'profile'), sources=len(report['rows']),
                    displayed=len(report['layout']), metrics=len(report['metrics']),
                    candidates=report['selection']['eligible_candidates'],
+                   country=report.get('country', ''),
+                   over_budget=report['selection'].get('over_budget', 0),
                    technology_checks=report['selection'].get('technology_checks', 0),
+                   repairs=report.get('repairs', []),
                    fully_traced=report['selection']['fully_traced'],
                    playset_source=report.get('playset_source', 'export'),
                    reused=reused, verified=bool(args.verify or args.fresh))

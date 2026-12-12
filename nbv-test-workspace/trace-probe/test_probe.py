@@ -6,11 +6,26 @@ import sys
 from tempfile import TemporaryDirectory
 import unittest
 
-from check import check_log, check_status, check_filters
+from check import check_log, check_status, check_filters, check_manual
 from prepare import original_playset
 
 
 class ProbeTests(unittest.TestCase):
+    def test_manual_requires_cached_values_and_origins_to_change_together(self):
+        log = """NBV_MANUAL open actual=.123 12.3% Trace law +12.3% END_MANUAL
+NBV_MANUAL hold actual=.31 12.3% Trace law +12.3% END_MANUAL
+NBV_MANUAL refresh actual=.31 31% Trace policy +31% END_MANUAL
+NBV_MANUAL removed actual=0 31% Trace policy +31% END_MANUAL
+NBV_MANUAL reopen actual=0 0% END_MANUAL"""
+        failures = []
+        self.assertEqual(len(check_manual(log, failures)), 5)
+        self.assertFalse(failures)
+        for broken in (log.replace('Trace law', 'Trace policy'), log.replace('12.3%', '31%'),
+                       log.replace('policy +31%', 'policy +12.3%'), log + log):
+            failures = []
+            check_manual(broken, failures)
+            self.assertTrue(failures)
+
     def test_filter_needs_actual_membership_and_correct_sources(self):
         log = ("NBV_FILTER offset visible=1 total=0 合计为零 0% Trace law +12.30% Trace policy -12.30% END_FILTER\n"
                "NBV_FILTER inactive visible=0 total=0 0% END_FILTER\n"

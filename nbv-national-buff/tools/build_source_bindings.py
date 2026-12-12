@@ -41,6 +41,7 @@ IDEA_FIELDS = {
     "level", "do_effect",
 }
 CONDITIONAL_FIELDS = {"do_effect", "enable", "trigger", "if", "conditional_modifier"}
+SOVIET_COMPANY_TRAITS = {"construction_company", "industrial_concern", "electronics_concern", "railway_company"}
 NUMERIC = re.compile(r"[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?\Z")
 TOKEN_ID = re.compile(r"[A-Za-z0-9_.-]+\Z")
 LOC = re.compile(r'^\s*([A-Za-z0-9_.-]+):(?:\d+)?\s+"((?:[^"\\]|\\.)*)"')
@@ -131,6 +132,52 @@ def number(value):
     return parsed if parsed.is_finite() else None
 
 
+def company_trait_keys(game):
+    """Check for collisions only. Do not attribute the traits to the company."""
+    found = defaultdict(list)
+    for path in sorted((game / "common/country_leader").glob("*.txt")):
+        try:
+            tree = parse_script(path.read_text(encoding="utf-8-sig"), path.relative_to(game).as_posix())
+        except (ParseError, UnicodeError, RecursionError):
+            return {}
+        for outer in tree:
+            if outer.key != "leader_traits" or not isinstance(outer.value, list):
+                continue
+            for node in outer.value:
+                name = (node.key or "").casefold()
+                if name in SOVIET_COMPANY_TRAITS:
+                    found[name].append(node.value)
+    result = {}
+    for name, definitions in found.items():
+        if len(definitions) != 1 or not isinstance(definitions[0], list):
+            continue
+        fields = definitions[0]
+        if any(not n.key or n.op != "=" or n.key.casefold() in CONDITIONAL_FIELDS or
+               (isinstance(n.value, list) and n.key not in {"ai_will_do", "equipment_bonus"}) for n in fields):
+            continue
+        result[name] = {n.key.casefold() for n in fields}
+    return result
+
+
+def plain_company(idea, traits):
+    """Allow one audited industrial concern slot, one unambiguous, flat modifier."""
+    blocks = [n.value for n in idea.value if n.key == "modifier"]
+    if len(blocks) != 1 or not isinstance(blocks[0], list):
+        return False
+    keys = [(n.key or "").casefold() for n in blocks[0]]
+    if (not all(keys) or len(set(keys)) != len(keys) or set(keys) & CONDITIONAL_FIELDS
+            or any(n.op != "=" or isinstance(n.value, list) for n in blocks[0])):
+        return False
+    refs = [n.value for n in idea.value if n.key == "traits"]
+    if not refs:
+        return True
+    if len(refs) != 1 or not isinstance(refs[0], list) or len(refs[0]) != 1:
+        return False
+    ref = refs[0][0]
+    return (ref.key is None and isinstance(ref.value, str) and ref.value in traits
+            and traits[ref.value].isdisjoint(keys))
+
+
 def build(game, index_path):
     index = json.loads(index_path.read_text(encoding="utf-8"))
     selected = {row["key"] for row in index["records"]}
@@ -162,6 +209,9 @@ def build(game, index_path):
                     definitions.append((category.key, idea, relative))
 
     counts = Counter(idea.key for _, idea, _ in definitions)
+    company_counts = Counter((idea.key or "").casefold() for _, idea, _ in definitions)
+    disputed = {key.casefold() for key in possible_failed_ids}
+    traits = None
     names = localizations(game)
     by_modifier = {key: [] for key in sorted(selected)}
     accepted_sources = set()
@@ -176,7 +226,12 @@ def build(game, index_path):
         excluded.append(record)
 
     for category, idea, path in definitions:
-        if category not in SAFE_CATEGORIES:
+        # Industrial concerns are distinct from military industrial organizations.
+        # The Soviet upgrade chain reuses the display name, but ownership always
+        # follows the exact idea ID. Do not enable unrelated company databases.
+        company = (category == "industrial_concern" and path == "common/ideas/SOV.txt"
+                   and isinstance(game, Path))  # Never enable this adapter on mod overlays.
+        if category not in SAFE_CATEGORIES and not company:
             reject(idea, path, "category_not_adapted", category=category)
             continue
         if counts[idea.key] != 1 or idea.key in possible_failed_ids:
@@ -190,7 +245,16 @@ def build(game, index_path):
         if uncertain:
             reject(idea, path, "conditional_or_unknown_idea_fields", fields=uncertain)
             continue
-        if field_counts["traits"]:
+        if company:
+            if company_counts[idea.key.casefold()] != 1 or idea.key.casefold() in disputed:
+                reject(idea, path, "duplicate_or_unverifiable_source_definition")
+                continue
+            if traits is None:
+                traits = company_trait_keys(game)
+            if not plain_company(idea, traits):
+                reject(idea, path, "ambiguous_industrial_concern")
+                continue
+        elif field_counts["traits"]:
             reject(idea, path, "trait_contribution_not_adapted")
             continue
         modifiers = [child for child in idea.value if child.key == "modifier"]
@@ -263,7 +327,8 @@ def build(game, index_path):
         "assumptions": [
             "The scanned vanilla idea definitions must match the definitions loaded by the game.",
             "has_idea is evaluated in the current player country at tooltip evaluation time.",
-            "do_effect, traits, duplicate definitions and nonliteral values are excluded.",
+            "do_effect, trait contributions, duplicate definitions and nonliteral values are excluded.",
+            "Only direct Soviet industrial concern modifiers are accepted after checking trait keys for conflicts.",
             "Availability, visibility and cancellation rules select ownership; they are not substituted for has_idea.",
             "Only the direct modifier block is read; targeted, equipment, research and event-effect blocks are never counted.",
             "This is an incomplete source list, never a replacement for the engine total.",

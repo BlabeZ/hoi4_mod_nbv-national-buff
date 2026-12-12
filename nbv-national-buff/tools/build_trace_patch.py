@@ -11,8 +11,9 @@ import sys
 from tempfile import TemporaryDirectory
 
 sys.dont_write_bytecode = True
-from trace_instrument import instrument_file
+from trace_instrument import plan_file, render_plan
 from trace_playset import scan_playset
+from trace_repairs import repair_overlay
 from trace_selection import allocate, choose_metrics, read_rules
 from trace_technology import collect_technologies
 from display_layout import load_display_records
@@ -22,10 +23,10 @@ from validate_mod import parse_script, ParseError
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "tools/data"
 MANIFEST = "nbv-trace-manifest.json"
-SCHEMA = 4  # Distinguish direct engine mirrors from technology ownership checks.
-DEFAULT_LIMIT = 21500
+SCHEMA = 8  # Include native faction manifest ratio_progress.scale contributions.
+DEFAULT_LIMIT = 80000  # Verified with capacity.py, not an engine hard limit.
 SOURCE_DIRS = ("common/ideas/", "common/country_leader/", "common/decisions/",
-               "common/dynamic_modifiers/", "common/modifiers/")
+               "common/dynamic_modifiers/", "common/modifiers/", "common/buildings/", "common/factions/goals/")
 TOKEN_NAME = re.compile(r"[A-Za-z_][A-Za-z_0-9]*")
 ZERO_LITERAL = re.compile(r"[+-]?(?:0+(?:\.0*)?|\.0+)(?:[eE][+-]?\d+)?")
 LANGS = ("simp_chinese", "english")
@@ -179,9 +180,15 @@ def _static_label(values, key):
         # Reject interpolation before stripping colour, so formatting cannot
         # transform mixed or dynamic text into an accepted alias.
         text = value.decode("utf-8", errors="replace")
-        if re.search(r'[\[\]$\\£@\x00-\x1f\ufffd]', text):
+        if re.search(r'[\[\]$\\@\x00-\x1f\ufffd]', text):
             return ""
-        return re.sub("§.", "", text).strip()
+        # A static icon can end in an explicit £ or at a word boundary.
+        # Do not consume unbounded text, icon-only labels or scripted frames.
+        if '£' in text:
+            text = re.sub(r'£[A-Za-z_][A-Za-z_0-9]*(?:\|[0-9]+)?(?:£|(?=\s|$))', ' ', text)
+            text = re.sub(r' +', ' ', text)
+        text = re.sub(r'§[A-Za-z0-9!]', '', text)
+        return "" if '£' in text or '§' in text else text.strip()
     return ""
 
 
@@ -196,24 +203,41 @@ def labels_for(files, owners, wanted):
     return labels
 
 
-def collect(files, owners, keys, limit, focus, diagnostics, *, registry, base, rules, requested, all_metrics):
-    candidates, copies, definitions = [], {}, []
+def _country_references(files, owners):
+    # Match identifiers (including unprefixed ideas) as priority hints only.
+    # History may include several bookmarks, conditional or foreign effects.
+    names = set()
     for rel, path in files.items():
+        if rel.startswith('history/countries/') and not owners[rel]['ambiguous_layer']:
+            raw = path.read_text('utf-8-sig', errors='replace')
+            names.update(re.findall(r'\b[a-z_][a-z_0-9]*\b', re.sub(r'#[^\n]*|"[^"\n]*"', '', raw.lower())))
+    return names
+
+
+def collect(files, owners, keys, limit, focus, diagnostics, *, registry, base, rules, requested, all_metrics, country=""):
+    def checked_source(rel):
+        raw = files[rel].read_bytes()
+        if digest(raw) != owners[rel]["sha256"]:
+            raise ValueError(f"源文件在扫描过程中变动 {rel}")
+        return raw.decode("utf-8")
+
+    candidates, copies, definitions = [], {}, []
+    for rel in files:
         if not rel.startswith(SOURCE_DIRS):
             continue
         info = owners[rel]
         try:
-            original = path.read_bytes().decode("utf-8")
+            original = checked_source(rel)
         except UnicodeError:
             diagnostics.append(dict(file=rel, reason="unsupported_encoding"))
             continue
-        modified, rows, issues = instrument_file(info["relative"], original, keys, definitions=definitions)
+        plan, rows, issues = plan_file(info["relative"], original, keys, definitions=definitions)
         diagnostics.extend(issues)
         if info.get("ambiguous_layer"):
             diagnostics.append(dict(file=rel, reason="ambiguous_source_file"))
             continue
         if rows:
-            copies[rel] = (modified, {r["mirror"] for r in rows})
+            copies[rel] = (plan, [r["mirror"] for r in rows])
         for row in rows:
             if ZERO_LITERAL.fullmatch(row["value"]):
                 continue
@@ -239,8 +263,9 @@ def collect(files, owners, keys, limit, focus, diagnostics, *, registry, base, r
     # A technology check uses the engine's existing research data. It does
     # not allocate a modifier or require an override of the technology file.
     techs = [r for r in eligible if r["source_type"] == "technology"]
-    selected = allocate([r for r in eligible if r["source_type"] != "technology"],
-                        limit, focus, policy["included"])
+    passive = [r for r in eligible if r["source_type"] != "technology"]
+    hints = _country_references(files, owners) if country and len(passive) > limit else ()
+    selected = allocate(passive, limit, focus, policy["included"], country=country, starting=hints)
     policy.update(passive_keys=len(selected), technology_checks=len(techs))
     selected.extend(techs)
     selected.sort(key=lambda r: (r["key"], -r["layer"], r["file"], r["line"]))
@@ -250,19 +275,13 @@ def collect(files, owners, keys, limit, focus, diagnostics, *, registry, base, r
         raise ValueError("未找到可安全统计的直接来源。请检查播放集、修正键及定义。")
     selected_ids = {r["mirror"] for r in selected}
     patched = {}
-    for rel, (modified, mirrors) in copies.items():
+    for rel, (plan, mirrors) in copies.items():
         keep = selected_ids.intersection(mirrors)
         if not keep:
             continue
-        raw = files[rel].read_bytes()
-        if digest(raw) != owners[rel]["sha256"]:
-            raise ValueError(f"源文件在扫描过程中变动 {rel}")
-        # Re-render from clean input after cross-file duplicate and budget filtering.
-        if keep != mirrors:
-            modified, rows, _ = instrument_file(owners[rel]["relative"], raw.decode("utf-8"), keys,
-                                                exclude_mirrors=mirrors-keep)
-            if {r["mirror"] for r in rows} != keep or len(rows) != len(keep):
-                raise ValueError(f"统计项生成不一致 {rel}")
+        if sum(m in keep for m in mirrors) != len(keep):
+            raise ValueError(f"统计项生成不一致 {rel}")
+        modified = render_plan(checked_source(rel), plan, keep)
         parse_script(modified.removeprefix("\ufeff"), rel)
         patched[owners[rel]["relative"]] = modified.encode("utf-8")
     return selected, patched, Counter(r["key"] for r in safe), policy
@@ -305,7 +324,7 @@ def verify(game, user, playset, output):
     manifest = read_json(output / MANIFEST)
     if manifest.get("schema") != SCHEMA:
         raise ValueError("旧版试玩目录需要重建，重新生成后使用六页统计面板。")
-    _, _, actual = scan_playset(game, user, playset)
+    _, _, actual = scan_playset(game, user, playset, country=manifest["country"])
     if manifest["inputs"]["sha256"] != actual["sha256"]:
         raise ValueError("播放集顺序、游戏版本、来源或翻译已变动，补丁需要重建。")
     if manifest["files"] != fingerprint(output):
@@ -313,11 +332,12 @@ def verify(game, user, playset, output):
     return manifest
 
 
-def build(game, user, playset, output, keys=(), limit=DEFAULT_LIMIT, focus=(), *, all_metrics=False):
+def build(game, user, playset, output, keys=(), limit=DEFAULT_LIMIT, focus=(), *, all_metrics=False, country=""):
     if limit <= 0:
         raise ValueError("来源数量上限必须大于零。")
     output = output.resolve()
-    files, owners, inputs = scan_playset(game, user, playset)
+    country = country.upper()
+    files, owners, inputs = scan_playset(game, user, playset, country=country)
     guard_destination(output, game, user, inputs)
     diagnostics = []
     registry = catalog(files, diagnostics, owners)
@@ -333,7 +353,7 @@ def build(game, user, playset, output, keys=(), limit=DEFAULT_LIMIT, focus=(), *
         raise ValueError("未登记或不支持的国家修正 " + ", ".join(sorted(unknown)))
     rows, payload, available, selection = collect(
         files, owners, selected, limit, tuple(v.lower() for v in focus), diagnostics,
-        registry=registry, base=base_layout, rules=rules, requested=keys, all_metrics=all_metrics)
+        registry=registry, base=base_layout, rules=rules, requested=keys, all_metrics=all_metrics, country=country)
     kept = selection["included"]
     base_layout = [r for r in base_layout if r["key"] in kept]
     by_key = Counter(r["key"] for r in rows)
@@ -342,6 +362,7 @@ def build(game, user, playset, output, keys=(), limit=DEFAULT_LIMIT, focus=(), *
     wanted = {r["name_loc_key"] for r in rows} | set(kept)
     labels = labels_for(files, owners, wanted)
     overrides = len(payload)
+    repairs = repair_overlay(game, files, owners, payload)
     layout = viewer_layout(base_layout, registry, [registry[k] for k in kept])
     payload.update(render_view(rows, metrics, labels, layout, show_all=all_metrics))
     version = inputs.get("game_version") or "1.20.2.0"
@@ -350,6 +371,7 @@ def build(game, user, playset, output, keys=(), limit=DEFAULT_LIMIT, focus=(), *
     # A dependency is essential when another mod defines the same relative path.
     # The launcher order alone does not express that an overlay must win.
     layers = {r["layer"] for r in rows if r["source_type"] != "technology"}
+    layers.update(item["layer"] for item in repairs)
     names = [mod["name"] for mod in inputs["mods"] if mod["layer"] in layers or mod["replace_path"]]
     if len(set(names)) != len(names) or any(re.search(r'["\\\r\n]', n) for n in names):
         raise ValueError("来源模组的显示名重复或含不支持的字符，无法确定补丁依赖。")
@@ -361,12 +383,13 @@ def build(game, user, playset, output, keys=(), limit=DEFAULT_LIMIT, focus=(), *
     for rel in payload:
         if not (output / rel).resolve().is_relative_to(output):
             raise ValueError("补丁路径越界")
-    manifest = dict(schema=SCHEMA, inputs=inputs, keys=sorted(keys), limit=limit, focus=list(focus),
+    manifest = dict(schema=SCHEMA, refresh="open_or_manual", repairs=repairs,
+                    inputs=inputs, keys=sorted(keys), limit=limit, focus=list(focus), country=country,
                     layout=layout, all_metrics=all_metrics, selection=selection,
                     rows=rows, metrics=metrics, candidate_counts=dict(available), overrides=overrides,
                     diagnostics=diagnostics, skipped=dict(Counter(d["reason"] for d in diagnostics)),
                     coverage="partial", files={rel: digest(data) for rel, data in payload.items()})
-    if scan_playset(game, user, playset)[2]["sha256"] != inputs["sha256"]:
+    if scan_playset(game, user, playset, country=country)[2]["sha256"] != inputs["sha256"]:
         raise ValueError("生成过程中输入变动，已停止。请用最新播放集重试。")
     output.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=output.parent, prefix=".nbv-stage-") as stage:
@@ -393,6 +416,7 @@ def main():
     parser.add_argument("--playset", type=Path, help="Defaults to <user-dir>/dlc_load.json")
     parser.add_argument("--keys", type=csv, default=(), help="Comma-separated modifier tokens, default: discover")
     parser.add_argument("--focus", type=csv, default=(), help="Prioritise these source ID prefixes")
+    parser.add_argument("--country", default="", help="Prioritise this country tag when slots run short")
     parser.add_argument("--limit", type=int, default=DEFAULT_LIMIT, help="Maximum number of passive keys")
     parser.add_argument("--all-metrics", action="store_true", help="Include rare entries and start unfiltered")
     mode = parser.add_mutually_exclusive_group(required=True)
@@ -401,10 +425,13 @@ def main():
     args = parser.parse_args()
     src = args.game_root, args.user_dir, args.playset or args.user_dir / "dlc_load.json"
     if args.verify:
+        if args.country:
+            parser.error("复核时沿用原国家优先设置。")
         manifest = verify(*src, args.verify)
         print("来源和补丁文件校验通过。实际生效情况仍需进游戏核对。")
     else:
-        manifest = build(*src, args.output, args.keys, args.limit, args.focus, all_metrics=args.all_metrics)
+        manifest = build(*src, args.output, args.keys, args.limit, args.focus,
+                         all_metrics=args.all_metrics, country=args.country)
         print("本地补丁已生成，未安装。", args.output)
     print(f"精选后保留 {len(manifest['layout'])} 个显示项，"
           f"接入 {len(manifest['rows'])} / {manifest['selection']['eligible_candidates']} 条可追踪来源，"

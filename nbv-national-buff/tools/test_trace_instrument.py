@@ -5,7 +5,7 @@ import unittest
 from unittest.mock import patch
 
 from build_source_bindings import VERIFIED_OUTER_IDEAS_EOF
-from trace_instrument import instrument_file
+from trace_instrument import instrument_file, plan_file, render_plan
 from validate_mod import parse_script
 
 
@@ -13,10 +13,166 @@ IDEAS = "common/ideas/my_laws.txt"
 TRAITS = "common/country_leader/my_cabinet.txt"
 DYNAMIC = "common/dynamic_modifiers/my_policy.txt"
 DECISIONS = "common/decisions/my_actions.txt"
+BUILDINGS = "common/buildings/example.txt"
+GOALS = "common/factions/goals/example.txt"
 KEY = "stability_factor"
 
 
 class InstrumentTests(unittest.TestCase):
+    def test_deferred_output_matches_fresh_parse_for_every_subset(self):
+        examples = [
+            (IDEAS, "\ufeffideas = { x = { bill = { modifier = { stability_factor = .10 # 保留\r\n"
+                    "   war_support_factor = -.20 } } } }\r\n"),
+            (TRAITS, "leader_traits={ t={ stability_factor=0.10 hidden_modifier={ war_support_factor=-0.20 } } }"),
+            (DYNAMIC, "policy = { stability_factor = variable_1 war_support_factor = variable_2 }"),
+        ]
+        keys = {KEY, "war_support_factor"}
+        for path, text in examples:
+            with self.subTest(path=path):
+                plan, rows, _ = plan_file(path, text, keys)
+                self.assertEqual(len(rows), 2)
+                all_ids = {r["mirror"] for r in rows}
+                for keep in (set(), all_ids, {rows[0]["mirror"]}, {rows[1]["mirror"]}):
+                    expected, _, _ = instrument_file(path, text, keys, exclude_mirrors=all_ids - keep)
+                    with patch("trace_instrument._parse_source", side_effect=AssertionError):
+                        self.assertEqual(render_plan(text, plan, keep), expected)
+
+    def test_manifest_only_mirrors_direct_scale_with_native_progress_and_name(self):
+        text = ("@rate=.1 global_goal={ name=goal_title is_manifest=yes ratio_progress={ "
+                "total_amount_collection=game:all_countries completed_amount_collection=collection:allies "
+                "range={max=.8} scale={stability_factor=.2 war_support_factor=@rate} "
+                "reversed={stability_factor=.4} progress_sections={done={min=.75 "
+                "modifier={war_support_factor=.3}}} } }")
+        patched, rows, issues = instrument_file(GOALS, text, {KEY, "war_support_factor"})
+        self.assertEqual([(r["key"], r["value"]) for r in rows], [(KEY, ".2"), ("war_support_factor", "@rate")])
+        self.assertEqual({(r["source_type"], r["source_id"], r["name_loc_key"]) for r in rows},
+                         {("faction_manifest", "global_goal", "goal_title")})
+        self.assertEqual([i["reason"] for i in issues], ["outside_supported_direct_modifier"] * 2)
+        self.assertEqual(patched.count("hidden_modifier = {"), 1)
+        self.assertIn("scale={hidden_modifier = {", patched)
+        self.assertNotIn("faction_manifest_fulfillment", patched)
+        self.assertEqual(re.sub(r"hidden_modifier = \{ [^}]*\} ", "", patched), text)
+        parse_script(patched)
+        clean, _, _ = instrument_file(GOALS, text, {KEY, "war_support_factor"},
+                                      exclude_mirrors={r["mirror"] for r in rows})
+        self.assertEqual(clean, text)
+
+    def test_manifest_rejects_non_goals_duplicates_conditional_scales_and_ambiguous_inputs(self):
+        scale = "scale={stability_factor=.2}"
+        progress = "ratio_progress={" + scale + "}"
+        ordinary = "x={is_manifest=yes " + progress + "}"
+        for body, reason in [
+                ("is_manifest=no " + progress, "non_manifest_goal"),
+                ("is_manifest=yes " + progress + " " + progress, "ambiguous_manifest"),
+                ("is_manifest=yes allow={always=yes} " + progress, "ambiguous_manifest"),
+                ("is_manifest=yes ratio_progress={" + scale + " " + scale + "}", "ambiguous_manifest_progress"),
+                ("is_manifest=yes ratio_progress={total_amount=5 total_amount_collection=foo " + scale + "}",
+                 "ambiguous_manifest_progress"),
+                ("is_manifest=yes ratio_progress={if={limit={always=yes}} " + scale + "}", "ambiguous_manifest_progress"),
+                ("is_manifest=yes ratio_progress={scale={stability_factor=.1 stability_factor=.2}}", "duplicate_modifier_key"),
+                ("is_manifest=yes ratio_progress={scale={stability_factor=progress_value}}", "unsupported_value"),
+                ("is_manifest=yes ratio_progress={scale={if={limit={always=yes} stability_factor=.2}}}",
+                 "conditional_or_malformed_modifier")]:
+            with self.subTest(body=body):
+                self.check_unchanged(GOALS, "x={" + body + "}", reason)
+        self.check_unchanged(GOALS, ordinary + " x={is_manifest=no}", "duplicate_source_id")
+        for folder in ("common/factions/goals/groups", "common/factions/rules", "common/factions/templates"):
+            self.check_unchanged(folder + "/x.txt", ordinary, "unsupported_path")
+
+    def test_building_preserves_controller_and_dlc_without_mirroring_state_or_metadata(self):
+        text = ('@cost=.08 buildings={ monument={ dlc_allowed={has_dlc="New Pack"} '
+                'level_cap={province_max=1} repair_speed_factor=@cost '
+                'state_modifiers={stability_factor=0.9} '
+                'country_modifiers={enable_for_controllers={ GER D01 } '
+                'modifiers={stability_factor=.05 repair_speed_factor=@cost}} } }')
+        patched, rows, issues = instrument_file(BUILDINGS, text, {KEY, "repair_speed_factor"})
+        self.assertEqual([(r["source_type"], r["source_id"], r["key"], r["value"]) for r in rows],
+                         [("building", "monument", KEY, ".05"),
+                          ("building", "monument", "repair_speed_factor", "@cost")])
+        self.assertEqual([i["key"] for i in issues], [KEY])
+        self.assertIn("enable_for_controllers={ GER D01 } modifiers={hidden_modifier = {", patched)
+        self.assertEqual(re.sub(r"hidden_modifier = \{ [^}]*\} ", "", patched), text)
+        self.assertEqual(patched.count("hidden_modifier = {"), 1)
+        parse_script(patched)
+        clean, _, _ = instrument_file(BUILDINGS, text, {KEY, "repair_speed_factor"},
+                                      exclude_mirrors={r["mirror"] for r in rows})
+        self.assertEqual(clean, text)
+
+    def test_building_rejects_unknown_gates_repeated_groups_and_indirect_effects(self):
+        direct = "modifiers={stability_factor=.05}"
+        for block, reason in [
+                ("enable_for_controllers={GER GER} " + direct, "ambiguous_building_controllers"),
+                ("enable_for_controllers={tag=GER} " + direct, "ambiguous_building_controllers"),
+                ("enable_for_controllers={GER} enable_for_controllers={} " + direct,
+                 "ambiguous_building_country_block"),
+                ("allow={tag=GER} " + direct, "ambiguous_building_country_block"),
+                (direct + " " + direct, "ambiguous_building_country_block"),
+                ("modifiers={if={limit={always=yes} stability_factor=.1}}", "conditional_or_malformed_modifier"),
+                ("modifiers={stability_factor=.1 stability_factor=.2}", "duplicate_modifier_key")]:
+            with self.subTest(block=block):
+                self.check_unchanged(BUILDINGS, "buildings={x={country_modifiers={" + block + "}}}", reason)
+        country = "country_modifiers={" + direct + "}"
+        for body, reason in [
+                ("state_modifiers={stability_factor=.1}", "non_country_building"),
+                ("dlc_allowed={OR={has_dlc=x}} " + country, "ambiguous_building_dlc"),
+                (country + " " + country, "ambiguous_building_country_block")]:
+            self.check_unchanged(BUILDINGS, "buildings={x={" + body + "}}", reason)
+        self.check_unchanged(BUILDINGS, "buildings={x={" + country + "} x={}}", "duplicate_source_id")
+
+    def test_exact_audited_containers_only_and_no_changes_when_pruned(self):
+        text = ("ideas = {\r\n country = {\r\n"
+                "  A = { modifier = { stability_factor = .1 } }\r\n"
+                "  B = { modifier = { stability_factor = .2 } } # end")
+        digest = hashlib.sha256(text.encode()).hexdigest()
+        audit = {IDEAS: (digest, (("ideas", 1), ("country", 2)))}
+        with patch.dict("trace_instrument._AUDITED_IDEA_EOF", audit):
+            result, rows, issues = instrument_file(IDEAS, text, {KEY})
+            self.assertFalse(issues)
+            self.assertEqual([row["source_id"] for row in rows], ["A", "B"])
+            self.assertEqual({row["source_recovery"] for row in rows}, {"verified_mod_ideas_eof_closure"})
+            self.assertEqual(re.sub(r"hidden_modifier = \{ [^}]*\} ", "", result), text + "\n}\n\n}\n")
+            parse_script(result)
+            unchanged, rows, _ = instrument_file(IDEAS, text, {KEY},
+                                                 exclude_mirrors={row["mirror"] for row in rows})
+            self.assertEqual((unchanged, rows), (text, []))
+            self.check_unchanged(IDEAS, text + " ", "parse_error")
+            self.check_unchanged("common/ideas/other.txt", text, "parse_error")
+        for bad in (text.replace("country =", "other ="), text[:-8].rstrip(" }"),
+                    text.replace("country =", "\n country =")):
+            audit[IDEAS] = (hashlib.sha256(bad.encode()).hexdigest(), audit[IDEAS][1])
+            with patch.dict("trace_instrument._AUDITED_IDEA_EOF", audit):
+                self.check_unchanged(IDEAS, bad, "parse_error")
+
+    def test_audited_definition_only_file_stays_byte_identical(self):
+        text = "ideas = { country = { A = {} } }\nideas = {\n hidden_ideas = { B = {} }"
+        audit = {IDEAS: (hashlib.sha256(text.encode()).hexdigest(), (("ideas", 2),))}
+        definitions = []
+        with patch.dict("trace_instrument._AUDITED_IDEA_EOF", audit):
+            result = instrument_file(IDEAS, text, {KEY}, definitions=definitions)
+        self.assertEqual(result, (text, [], []))
+        self.assertEqual([d["source_id"] for d in definitions], ["A", "B"])
+        self.check_unchanged(DECISIONS, "c={x={modifier={stability_factor=.2} ai_will_do={factor=}}}",
+                             "parse_error")
+
+    def test_dynamic_scope_uses_only_current_scope_state_triggers(self):
+        for gate in ("enable = { has_state_flag = a }", "remove_trigger={THIS={is_controlled_by=ROOT}}",
+                     "remove_trigger={NOT={is_controlled_by=AAA}}", "enable={AND={is_owned_by=ROOT}}"):
+            with self.subTest(gate=gate):
+                self.check_unchanged(DYNAMIC, "x={" + gate + " stability_factor=var_a}", "state_scope_dynamic")
+        self.check_unchanged(DYNAMIC, "x={attacker_modifier=yes stability_factor=.2}", "combat_attacker_modifier")
+        self.check_unchanged(DYNAMIC, "x={attacker_modifier=no attacker_modifier=yes stability_factor=.2}",
+                             "ambiguous_attacker_modifier")
+        for gate in ("attacker_modifier=no", "enable={capital_scope={has_state_flag=a}}",
+                     "remove_trigger={FROM={is_controlled_by=TAG}}",
+                     "enable={OR={has_country_flag=a has_resistance=yes}}",
+                     "enable={has_contested_owner=yes}", "enable={any_owned_state={is_coastal=yes}}"):
+            with self.subTest(gate=gate):
+                text = "custom_state_modifier={" + gate + " stability_factor=state_value}"
+                patched, rows, issues = instrument_file(DYNAMIC, text, {KEY})
+                self.assertEqual(len(rows), 1)
+                self.assertIn(gate, patched)
+                self.assertFalse(issues)
+
     def test_country_status_coefficients_use_engine_scaling(self):
         path = "common/modifiers/overhaul.txt"
         text = ("stability_good_modifier={ political_power_factor=0.145 } "
@@ -150,8 +306,11 @@ class InstrumentTests(unittest.TestCase):
         for row in rows:
             self.assertEqual(fields[row["mirror"]], fields[row["key"]])
 
-    def test_only_literal_local_array_indices_are_copied_in_dynamics(self):
-        for raw in ("MEX_effects_array^0", "MEX_effects_array^11"):
+    def test_dynamic_inputs_copied_verbatim_only_in_dynamic_modifiers(self):
+        for raw in ("MEX_effects_array^0", "MEX_effects_array^11", "arr^index",
+                    "BOR_SIGDynMod_Values^Party_Bureaucracy", "ROOT.party_popularity@ruling_party",
+                    "party_popularity@var:political_power_ideology", "party_popularity_100@my_party",
+                    "var:local_value", "var:CHI.my_value", "event_target:king_base.visit_stability"):
             text = f"trade={{ enable={{always=yes}} stability_factor={raw} }}"
             result, rows, issues = instrument_file(DYNAMIC, text, {KEY})
             row, = rows
@@ -160,10 +319,46 @@ class InstrumentTests(unittest.TestCase):
             self.assertEqual(result.replace(f'{row["mirror"]} = {raw} ', ""), text)
             parse_script(result)
             self.check_unchanged(TRAITS, f"leader_traits={{t={{stability_factor={raw}}}}}", "unsupported_value")
-        for raw in ("arr^index", "arr^-1", "arr^+2", "arr^", "arr^0^1", "arr^1?0",
-                    "FROM.arr^1", "arr^1.0", "arr^01", "yes^2", "event_target:who.arr^0"):
+            self.assertEqual(instrument_file(DYNAMIC, text, {KEY}, exclude_mirrors={row["mirror"]})[:2],
+                             (text, []))
+        for raw in ("arr^index.value", "arr^-1", "arr^+2", "arr^", "arr^0^1", "arr^1?0",
+                    "FROM.arr^1", "arr^1.0", "arr^01", "yes^2", "arr^random", "arr^num", "arr^true",
+                    "event_target:who.arr^0", "event_target:who.target.var", "event_target:who",
+                    "FROM.party_popularity@ruling_party", "party_popularity@var:GER.party",
+                    "ROOT.party_popularity@", "var:FROM.value", "var:true", "var:2.state_val",
+                    "2.state_val", "foo@bar", "-NFL.var", "-0.-7"):
             with self.subTest(raw=raw):
                 self.check_unchanged(DYNAMIC, f"trade={{stability_factor={raw}}}", "unsupported_value")
+
+    def test_idea_gate_is_preserved_without_instrumenting_its_contents(self):
+        gate = "do_effect={any_core_state={is_controlled_by=ROOT} stability_factor>0}"
+        target = "targeted_modifier={tag=ABC stability_factor=.5}"
+        raw = ("ideas={hidden_ideas={factory={" + gate + " " + target +
+               " modifier={stability_factor=.04}}}}")
+        result, rows, issues = instrument_file(IDEAS, raw, {KEY})
+        row, = rows
+        self.assertEqual((row["source_id"], row["value"]), ("factory", ".04"))
+        self.assertEqual([d["reason"] for d in issues], ["outside_supported_direct_modifier"] * 2)
+        self.assertEqual(result.replace(f'hidden_modifier = {{ {row["mirror"]} = .04 }} ', ""), raw)
+        self.assertIn(gate + " " + target + " modifier={hidden_modifier", result)
+        parse_script(result)
+        self.check_unchanged(IDEAS, result, "existing_mirror")
+        self.assertEqual(instrument_file(IDEAS, raw, {KEY}, exclude_mirrors={row["mirror"]})[:2], (raw, []))
+
+    def test_idea_gate_does_not_allow_other_conditionals_or_ambiguous_gates(self):
+        gate = "do_effect={always=yes}"
+        direct = "modifier={stability_factor=.1}"
+        for invalid in ("do_effect=no", "do_effect={}", "do_effect={broken}", gate + gate,
+                        gate + " if={always=no}", gate + " conditional_modifier={always=yes}"):
+            with self.subTest(invalid=invalid):
+                self.check_unchanged(IDEAS, "ideas={country={t={" + invalid + " " + direct + "}}}",
+                                     "conditional_or_malformed_source")
+        self.check_unchanged(IDEAS, "ideas={country={t={" + gate + direct * 2 + "}}}",
+                             "ambiguous_modifier_block")
+        self.check_unchanged(IDEAS, "ideas={country={t={" + gate + " modifier={if={} stability_factor=.1}}}}",
+                             "conditional_or_malformed_modifier")
+        self.check_unchanged(DECISIONS, "cat={t={" + gate + direct + "}}", "conditional_or_malformed_source")
+        self.check_unchanged(DYNAMIC, "t={" + gate + " stability_factor=.1}", "conditional_or_malformed_source")
 
     def test_supported_decision_and_targeted_decision(self):
         direct = "modifier={stability_factor=0.01}"
@@ -228,7 +423,7 @@ class InstrumentTests(unittest.TestCase):
             (IDEAS, "ideas={slot={bad:id={" + direct + "}}}", "invalid_source_id"),
             (IDEAS, "ideas={slot={a={" + direct * 2 + "}}}", "ambiguous_modifier_block"),
             (IDEAS, "ideas={slot={a={" + direct + "} A={}}}", "duplicate_source_id"),
-            (IDEAS, "ideas={slot={a={do_effect={always=yes}" + direct + "}}}",
+            (IDEAS, "ideas={slot={a={do_effect={always=yes} scale=5 " + direct + "}}}",
              "conditional_or_malformed_source"),
             (IDEAS, "ideas={slot={a={targeted_modifier={stability_factor=.1}}}}",
              "ambiguous_modifier_block"),

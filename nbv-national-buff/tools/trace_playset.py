@@ -8,25 +8,37 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
+from functools import lru_cache
 from pathlib import Path
 import re
+import stat
 
-from build_playset_sources import digest
-from mod_source_overlay import OverlayRoot
+from trace_repairs import EXTRA_FILES, GRAPHICS
 from validate_mod import parse_script
 
 
-SOURCE_DIRS = ('ideas', 'idea_tags', 'characters', 'country_leader', 'modifiers', 'technologies',
-               'dynamic_modifiers', 'decisions', 'modifier_definitions')
-SOURCE_PREFIXES = tuple('common/' + folder + '/' for folder in SOURCE_DIRS)
+SOURCE_DIRS = ('ideas', 'idea_tags', 'characters', 'country_leader', 'modifiers', 'technologies', 'buildings',
+               'dynamic_modifiers', 'decisions', 'modifier_definitions', 'factions')
 LANGUAGE = re.compile(rb'(?m)^\s*l_(english|simp_chinese)\s*:')
 NBV_ID = '3826858105'
 
 
-def _descriptor(path: Path) -> dict:
-    """Parse top-level values only, preserving repeated replace_path entries."""
-    result = {'replace_path': []}
-    for item in parse_script(path.read_text(encoding='utf-8-sig'), str(path)):
+def _digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def _descriptor(path: Path, raw=None) -> dict:
+    """Reread on every check. Only reuse parsing of byte-identical descriptors."""
+    fields = _parse_descriptor(path, path.read_bytes() if raw is None else raw)
+    return dict(fields, replace_path=list(fields['replace_path']))
+
+
+@lru_cache(maxsize=256)
+def _parse_descriptor(path: Path, raw: bytes) -> dict:
+    result = {'replace_path': [], 'sha256': hashlib.sha256(raw).hexdigest()}
+    text = raw.decode('utf-8-sig').replace('\r\n', '\n').replace('\r', '\n')
+    for item in parse_script(text, str(path)):
         key = item.key
         if key not in ('path', 'archive', 'name', 'remote_file_id', 'replace_path'):
             continue
@@ -108,30 +120,78 @@ def _layers(game: Path, user_dir: Path, enabled: list):
                   else 'descriptor' if internal else None)
         mods.append(dict(info, layer=len(roots), replace_path=sorted(external or internal),
                          replace_path_source=source,
-                         registration_sha256=digest(registration),
-                         descriptor_sha256=digest(root / 'descriptor.mod') if installed else None))
+                         registration_sha256=registered['sha256'],
+                         descriptor_sha256=installed.get('sha256')))
         roots.append(root)
     return roots, mods, excluded
 
 
-def _effective_files(roots, layers):
-    # Use the shared case-insensitive discovery per layer. Apply replacements
-    # before merging each layer, including legacy external-only declarations.
+def _source_files(root, country=""):
+    """Visit just the trace inputs. Keep actual spelling, including nested directories."""
+    entries = {}
+
+    def visit(folder, prefix='', suffix=None):
+        with os.scandir(folder) as iterator:
+            children = sorted(iterator, key=lambda item: item.name)
+        for entry in children:
+            name = entry.name.casefold()
+            if not prefix and name not in ('common', 'localisation'):
+                continue
+            if prefix.casefold() == 'common/' and name not in SOURCE_DIRS:
+                continue
+            if prefix.casefold() == 'common/factions/' and name != 'goals':
+                continue
+            rel = prefix + entry.name
+            if entry.is_dir(follow_symlinks=False):
+                if prefix.casefold() == 'common/factions/goals/':
+                    continue
+                # Do not follow Windows junctions into another tree.
+                if (os.name == 'nt' and entry.stat(follow_symlinks=False).st_file_attributes
+                        & stat.FILE_ATTRIBUTE_REPARSE_POINT):
+                    continue
+                ext = suffix or ('.yml' if name == 'localisation' else '.txt')
+                visit(entry.path, rel + '/', ext)
+            elif suffix and name.endswith(suffix) and entry.is_file():
+                path = Path(entry.path)
+                if entry.is_symlink() and root not in path.resolve().parents:
+                    raise ValueError(f'来源文件超出模组目录 {path}')
+                entries[rel.casefold()] = path, rel
+
+    visit(root)
+    if country:
+        # A country preference needs only that country's history, not the entire
+        # history or state database. These files are read for ranking, never patched.
+        folder = root / "history/countries"
+        if folder.is_dir() and root in folder.resolve().parents:
+            for path in sorted(folder.glob("*.txt")):
+                if (path.stem[:3].upper() == country and path.stem[3:4] in ("", " ", "-", "_")
+                        and path.is_file() and root in path.resolve().parents):
+                    rel = path.relative_to(root).as_posix()
+                    entries[rel.casefold()] = path, rel
+    for rel in EXTRA_FILES:
+        path = root / rel
+        if path.is_file():
+            if root not in path.resolve().parents:
+                raise ValueError(f'兼容文件超出模组目录 {path}')
+            entries[rel.casefold()] = path, rel
+    return entries
+
+
+def _effective_files(roots, layers, country=""):
+    # Apply replacements before merging each layer, including external-only declarations.
     chosen, vanilla, providers = {}, {}, {}
     for layer, root in enumerate(roots):
         replaced = layers[layer].get('replace_path', [])
         if replaced:
             prefixes = tuple(rel + '/' for rel in replaced)
             chosen = {k: v for k, v in chosen.items() if k not in replaced and not k.startswith(prefixes)}
-        for key, (_, path, relative) in OverlayRoot('trace', [root]).files.items():
-            if ((key.startswith(SOURCE_PREFIXES) and key.endswith('.txt'))
-                    or (key.startswith('localisation/') and key.endswith('.yml'))):
-                chosen[key] = (layer, path, relative)
-                if layer == 0:
-                    vanilla[key] = relative
-                else:
-                    # Keep even sources later removed by a directory replacement.
-                    providers.setdefault(key, []).append((layer, path, relative))
+        for key, (path, relative) in _source_files(root, country).items():
+            chosen[key] = (layer, path, relative)
+            if layer == 0:
+                vanilla[key] = relative
+            else:
+                # Keep even sources later removed by a directory replacement.
+                providers.setdefault(key, []).append((layer, path, relative))
     return chosen, vanilla, providers
 
 
@@ -155,12 +215,12 @@ def _layer_conflicts(providers, mods):
         if len(replacing | {layer for layer, _, _ in entries}) > 1:
             conflicts[key] = dict(
                 replace_path_layers=sorted(replacing),
-                providers=[dict(layer=layer, relative=rel, sha256=digest(path))
+                providers=[dict(layer=layer, relative=rel, sha256=_digest(path))
                            for layer, path, rel in entries])
     return conflicts
 
 
-def scan_playset(game: Path, user_dir: Path, playset: Path | dict) -> tuple[dict[str, Path], dict[str, dict], dict]:
+def scan_playset(game: Path, user_dir: Path, playset: Path | dict, *, country="") -> tuple[dict[str, Path], dict[str, dict], dict]:
     """Return effective files, their owners, and a JSON-safe input receipt.
 
     Keys use case-insensitive forward-slash paths. The original spelling is
@@ -183,24 +243,34 @@ def scan_playset(game: Path, user_dir: Path, playset: Path | dict) -> tuple[dict
     metadata = json.loads(settings.read_text(encoding='utf-8-sig')) if settings.is_file() else {}
     files, owners, effective = {}, {}, {}
     layers = [dict(name='原版', workshop_id=None)] + mods
-    chosen, vanilla, providers = _effective_files(roots, layers)
+    if country and not re.fullmatch('[A-Z][A-Z0-9]{2}', country):
+        raise ValueError('国家代码应为三位大写字母或数字，以字母开头。')
+    chosen, vanilla, providers = _effective_files(roots, layers, country)
     conflicts = _layer_conflicts(providers, mods)
     for key, (layer, path, relative) in sorted(chosen.items()):
         if key.startswith('localisation/'):
             raw = path.read_bytes()
+            # Most vanilla translations are in other languages. A byte search
+            # can rule them out without running a multiline regex over every line.
+            if b'l_english' not in raw and b'l_simp_chinese' not in raw:
+                continue
             if not LANGUAGE.search(raw.removeprefix(b'\xef\xbb\xbf')):
                 continue
             file_hash = hashlib.sha256(raw).hexdigest()
         else:
-            file_hash = digest(path)
+            file_hash = _digest(path)
         files[key] = path
         owner = layers[layer]
         effective[key] = dict(layer=layer, relative=relative, vanilla_relative=vanilla.get(key),
                               sha256=file_hash)
+        if layer and key == GRAPHICS and (game / GRAPHICS).is_file():
+            effective[key]['base_sha256'] = _digest(game / GRAPHICS)
         owners[key] = dict(effective[key], name=owner['name'], workshop_id=owner['workshop_id'],
                            ambiguous_layer=key in conflicts)
     receipt = dict(game_version=metadata.get('rawVersion'), game_root=str(game), disabled_dlcs=disabled,
                    mods=mods, effective_files=effective)
+    if country:
+        receipt['preferred_country'] = country
     # Hotfix builds can have the same numeric supported_version but a new checksum.
     if 'version' in metadata:
         receipt['game_build'] = metadata['version']

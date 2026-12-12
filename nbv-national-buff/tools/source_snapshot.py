@@ -161,13 +161,18 @@ class SourceSnapshotBuilder:
         for ordinal, display_format in enumerate(display_formats):
             digits = int(re.search(r'\d+$', display_format).group())
             locname = 'nbv_snapshot_source_line_' + str(index) + (f'_p{digits}' if ordinal else '')
-            for locale, separator in zip(self.locales, ('：', ': ')):
+            # Variable-backed dynamic modifiers read the script input. The game
+            # may apply that input only on its next dynamic modifier update.
+            notes = ('（变量值，结算前可能不同）', ' (input value, may differ until applied)') if (
+                entry.get('source_type') == 'dynamic_modifier_variable' and entry.get('value_kind') == 'runtime'
+                and not entry.get('cached_contribution_read')) else ('', '')
+            for locale, separator, note in zip(self.locales, ('：', ': '), notes):
                 source_text = '$' + source_name + '$'
                 if entry.get('source_type') == 'country_leader_trait':
                     source_text = '[?nbv_snapshot_leader.GetName]' + separator + source_text + separator
                 else:
                     source_text += ' '
-                locale[locname] = '\\n' + source_text + '[?' + value + '|' + display_format + ']'
+                locale[locname] = '\\n' + source_text + '[?' + value + '|' + display_format + ']' + note
             commands = [nonzero(variable), 'set_temp_variable = { ' + value + ' = ' + variable + ' }']
             if entry.get('value_kind') == 'runtime':
                 scale = 100 if '%' in display_format and '%%' not in display_format else 1

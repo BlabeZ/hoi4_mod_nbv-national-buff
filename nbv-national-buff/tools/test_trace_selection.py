@@ -13,6 +13,21 @@ def row(key, n, value="0.02", kind="idea", law=False):
 
 
 class TraceSelectionTests(unittest.TestCase):
+    def test_budget_never_splits_an_idea_between_metrics(self):
+        rows = [row('a', 1), row('b', 1), row('c', 2, kind='trait')]
+        self.assertEqual(allocate(rows, 1, (), {}), rows[2:])
+        self.assertEqual(allocate(rows, 2, ('s1',), {}), rows[:2])
+        self.assertEqual(allocate(rows[:2], 1, ('s1',), {}), [])
+
+    def test_preferred_country_and_unprefixed_history_references(self):
+        rows = [row('a', 1, law=True), row('b', 2), row('c', 3), row('c', 4)]
+        rows[2]['source_id'] = 'R56_SOV_industry'
+        rows[3]['source_id'] = 'SOSOV_item'
+        for seq in (rows, list(reversed(rows))):
+            chosen = allocate(seq, 2, (), {}, country='SOV', starting={'s2'})
+            self.assertEqual({r['source_id'] for r in chosen}, {'s2', 'R56_SOV_industry'})
+            self.assertEqual(allocate(seq, 1, ('sosov',), {}, country='SOV', starting={'s2'}), rows[3:])
+
     def setUp(self):
         self.rules = read_rules()
         self.registry = {k: dict(fmt="+=%1", custom=k.startswith("extra"))

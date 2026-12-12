@@ -1,16 +1,16 @@
-# HOI4 模组制作资料
+# 国家 BUFF 统计 UI · 动态适配版
 
-[GitHub 仓库](https://github.com/BlabeZ/hoi4_mod_nbv-national-buff) · [Steam 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3826858105)
+`codex/dynamic-playset` 在启动时扫描玩家启用的模组，生成当前组合专用的统计面板。原[工坊预设版](https://steamcommunity.com/sharedfiles/filedetails/?id=3826858105)在同一仓库的 [`main` 分支](https://github.com/BlabeZ/hoi4_mod_nbv-national-buff/tree/main)维护。只有 `main` 保留原工坊编号和上传入口。
 
 当前本地适配版为 **0.1.18**，对应游戏正式版 **1.20.2.0（1ca0）**。罗马尼亚顾问、民族精神以及暹罗的空军事故加成已按更新后的游戏文件重建。[模组说明](nbv-national-buff/README.md) · [本轮验证](nbv-national-buff/TEST-REPORT.md)
 
-本地试玩可双击 [preview-playset-sources.cmd](preview-playset-sources.cmd) 扫描播放集。进入独立游戏后点右侧账本，在原来的六页统计面板里悬停查看来源。[试玩说明与覆盖范围](nbv-test-workspace/trace-probe/README.md)
+**只订阅并在启动器启用时**，游戏使用模组自带的来源表。它能读取支持的国家修正合计，但不会扫描播放集。当前源码已补上苏联工业企业变体，并给动态变量加上结算提示。这些本地变动尚未发布到工坊。
 
-### 在本机更新已有工坊条目
+**要按播放集生成来源**，可用 [Windows 便携预览工具](nbv-test-workspace/trace-probe/PORTABLE.md)，[配置一次 Steam 启动选项](nbv-test-workspace/trace-probe/STEAM.md)，或在源码目录双击 [preview-playset-sources.cmd](preview-playset-sources.cmd)。启动时自动扫描，使用独立游戏资料。点右侧账本打开面板或点「刷新」，一次更新六页合计和来源。悬停可查看明细。[试玩说明与覆盖范围](nbv-test-workspace/trace-probe/README.md)
 
-Steam 登录原作者账号后，关闭日常 Paradox 启动器，双击项目根目录的 [open-workshop-upload.cmd](open-workshop-upload.cmd)。这个入口从当前源码准备游戏文件，在临时资料目录中登记“国家BUFF统计 UI”。本机游戏安装位置为 `E:\Steam\steamapps\common\Hearts of Iron IV`。
+### 维护动态版
 
-在独立窗口打开“Mod 库 → 上传 MOD”，选择“国家BUFF统计 UI”和“Steam 创意工坊”。确认 Mod ID 为 `3826858105`，核对工坊说明后提交。等上传结束，再关闭启动器，让命令窗口自行退出并清理副本。平时照常从 Steam 启动游戏，日常播放集继续使用订阅版。
+便携工具见 [NBV-Playset-Preview-Windows.zip](dist/NBV-Playset-Preview-Windows.zip)。每个玩家在本机生成的补丁可能包含其他模组的文件，请保留在本机。两条分支共用一份历史，修复通用问题时只移植需要的提交，分别验证。
 
 Git 管理范围是整个工作区根目录，本机位置为 `D:\projects\hoi4_mod\1`。仓库包括 `nbv-national-buff/` 模组源码、`hoi4-modding-guide/` 研究资料、`outputs/` 排序文档、`nbv-test-workspace/` 测试脚本和证据、`dist/` 发布包及根目录图片。依赖缓存、隔离游戏运行目录和本机启动器数据库由 `.gitignore` 排除，保留在本机。
 
@@ -18,16 +18,15 @@ Git 管理范围是整个工作区根目录，本机位置为 `D:\projects\hoi4_
 
 ```powershell
 git lfs install
-git clone https://github.com/BlabeZ/hoi4_mod_nbv-national-buff.git
+git clone --branch codex/dynamic-playset https://github.com/BlabeZ/hoi4_mod_nbv-national-buff.git
 cd hoi4_mod_nbv-national-buff
 git lfs pull
 ```
 
-模组安装和打包命令从工作区根目录运行：
+从仓库根目录核对便携包与动态版源码是否一致。
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\nbv-national-buff\install-local.ps1
-python .\nbv-national-buff\tools\package_mod.py
+python .\nbv-test-workspace\trace-probe\portable.py --verify .\dist\NBV-Playset-Preview-Windows.zip
 ```
 
 本地整理入口：[HOI4 模组制作指南](hoi4-modding-guide/README.md)。

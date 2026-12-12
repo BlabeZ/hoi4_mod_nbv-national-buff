@@ -9,6 +9,19 @@ from trace_view import source_names
 
 
 class TraceLabelsTests(unittest.TestCase):
+    def test_manifest_uses_localized_name_key_and_type(self):
+        row = dict(source_id="manifest", name_loc_key="manifest_title", layer=1,
+                   mirror="m", source_type="faction_manifest")
+        labels = dict(english={"manifest_title": "Global Hegemony"}, simp_chinese={"manifest_title": "全球霸权"})
+        self.assertEqual(source_names([row], labels, "english")["m"], "Faction manifest · Global Hegemony")
+        self.assertEqual(source_names([row], labels, "simp_chinese")["m"], "阵营目标 · 全球霸权")
+
+    def test_building_labels_are_bilingual(self):
+        row = dict(source_id="city_hall", name_loc_key="city_hall", layer=1, mirror="m", source_type="building")
+        labels = dict(english={"city_hall": "City Hall"}, simp_chinese={"city_hall": "市政厅"})
+        self.assertEqual(source_names([row], labels, "english")["m"], "Building · City Hall")
+        self.assertEqual(source_names([row], labels, "simp_chinese")["m"], "建筑 · 市政厅")
+
     def test_status_fallback_and_same_name_across_mods(self):
         names = dict(a="经济改革", b="经济改革", c="经济改革", d="新法律")
         labels = dict(simp_chinese=names, english={"s": "Stability"})
@@ -81,6 +94,24 @@ class TraceLabelsTests(unittest.TestCase):
         self.add('bad', lines)
         labels = self.labels(*(f'alias{i}' for i in range(len(unsafe))))['simp_chinese']
         self.assertEqual(labels, {f'alias{i}': '' for i in range(len(unsafe))})
+
+    def test_icon_decorations_leave_static_names_including_aliases(self):
+        self.add('inflation', ' inflation: "£inflation_texticon §RInflation§! Effect"\n'
+                 ' effect: "$inflation$"\n agent: "£medal|3£Amelia"\n'
+                 ' policy: "Tax £coins£ Policy"\n', lang='english')
+        self.add('cn', ' agent: "§Y£badge£艾米莉亚§!"\n')
+        labels = self.labels('inflation', 'effect', 'agent', 'policy')
+        self.assertEqual(labels['english'], dict(inflation='Inflation Effect', effect='Inflation Effect',
+                                                 agent='Amelia', policy='Tax Policy'))
+        self.assertEqual(labels['simp_chinese'], {'agent': '艾米莉亚'})
+
+    def test_icons_cannot_hide_interpolation_or_unknown_syntax(self):
+        unsafe = ['£icon $name$', '£icon|$frame$ Example', '£icons|bad Example', '£icon [ROOT.GetName]',
+                  '£icon£', '£100 each', '£icon§YName§! Surname', '£icon£ @GER Leader', '£icon £ label']
+        self.add('bad_icons', ' name: "Name"\n' + ''.join(
+            f' key{i}: "{value}"\n' for i, value in enumerate(unsafe)))
+        keys = [f'key{i}' for i in range(len(unsafe))]
+        self.assertEqual(self.labels(*keys)['simp_chinese'], dict.fromkeys(keys, ''))
 
     def test_alias_cycles_missing_targets_and_depth_limit(self):
         chain = ''.join(f' link{i}: "$link{i+1}$"\n' for i in range(9))

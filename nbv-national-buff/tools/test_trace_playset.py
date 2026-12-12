@@ -1,9 +1,12 @@
 """Self-contained playset fixtures. No access to the launcher or real mods."""
 import json
+import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
+import trace_playset
 from trace_playset import scan_playset
 
 
@@ -61,6 +64,128 @@ class TracePlaysetTests(unittest.TestCase):
         self.assertFalse(owners['common/ideas/base.txt']['ambiguous_layer'])
         self.assertEqual(receipt['game_version'], '1.20.2.0')
         self.assertEqual(receipt, json.loads(json.dumps(receipt)))
+
+    def test_track_only_direct_faction_goal_files_and_respect_replacement(self):
+        goal = 'common/factions/goals/example.txt'
+        write(self.game / goal, 'original')
+        original = self.fingerprint()
+        for folder in ('common/factions/rules', 'common/factions/templates', 'common/factions/goals/groups'):
+            write(self.game / folder / 'irrelevant.txt', 'other')
+        self.assertEqual(original, self.fingerprint())
+        write(self.game / goal, 'updated')
+        self.assertNotEqual(original, self.fingerprint())
+        first = self.mod('first', internal='replace_path="common/factions/goals"\n')
+        custom = write(first / 'common/Factions/Goals/New.txt', 'changed')
+        self.enable('first')
+        files, owners, _ = self.scan()
+        self.assertNotIn(goal, files)
+        self.assertEqual(files['common/factions/goals/new.txt'], custom)
+        self.assertFalse(owners['common/factions/goals/new.txt']['ambiguous_layer'])
+        second = self.mod('second')
+        write(second / goal, 'other')
+        self.enable('first', 'second')
+        _, owners, _ = self.scan()
+        self.assertTrue(owners[goal]['ambiguous_layer'])
+
+    @patch('trace_view.window', new=lambda layout, **options: {})
+    def test_building_scan_respects_replacements_conflicts_and_duplicate_ids(self):
+        import build_trace_patch as builder
+
+        def building(name, value):
+            return ('buildings={' + name + '={country_modifiers={modifiers={stability_factor='
+                    + value + '}}}}')
+
+        place = 'common/buildings/sites.txt'
+        write(self.game / place, building('hall', '.01'))
+        first = self.mod('first', '1')
+        second = self.mod('second', '2')
+        write(first / place, building('hall', '.05'))
+        write(first / 'common/buildings/extra.txt', building('tower', '.1'))
+        write(first / 'common/buildings/other.txt', building('square', '.03'))
+        self.enable('first')
+        out = self.root / 'ready'
+        result = builder.build(self.game, self.user, self.playset, out, keys=['stability_factor'])
+        hall, = [r for r in result['rows'] if r['source_id'] == 'hall']
+        self.assertEqual((hall['source_type'], hall['value'], hall['workshop_id']), ('building', '.05', '1'))
+        self.assertIn('stability_factor=.05', (out / place).read_text(encoding='utf-8-sig'))
+        write(second / place, building('hall', '.4'))
+        write(second / 'common/buildings/new.txt', 'buildings={tower={state_modifiers={}}}')
+        self.enable('first', 'second')
+        with self.assertRaises(ValueError):
+            builder.verify(self.game, self.user, self.playset, out)
+        other = self.root / 'changed'
+        result = builder.build(self.game, self.user, self.playset, other, keys=['stability_factor'])
+        self.assertEqual([r['source_id'] for r in result['rows']], ['square'])
+        self.assertFalse((other / place).exists())
+        self.assertFalse((other / 'common/buildings/extra.txt').exists())
+        self.assertTrue(result['skipped']['ambiguous_source_file'])
+        self.assertTrue(result['skipped']['duplicate_definition'])
+
+    def test_scan_prunes_unrelated_trees_and_preserves_mixed_case(self):
+        for name in ('common/unused', 'common/ideastest', 'history', 'events', 'documentation'):
+            write(self.game / name / 'nested/ignore.txt', 'ignore')
+        mixed = 'common/TeChNoLoGies/Nested/Example.TxT'
+        write(self.game / mixed, 'technology')
+        write(self.game / 'common/modifiers/status.TXT', 'status')
+        write(self.game / 'common/ideas/not-a-source.yml', 'ignore')
+        write(self.game / 'localisation/ignore.txt', 'l_english:')
+        write(self.game / 'common/defines/00_graphics.lua', 'audited extra')
+        visits = []
+        scan = os.scandir
+
+        def record(folder):
+            visits.append(Path(folder))
+            return scan(folder)
+
+        with patch('os.scandir', record):
+            files, owners, _ = self.scan()
+        self.assertEqual(owners[mixed.lower()]['relative'], mixed)
+        self.assertEqual(set(files), {mixed.lower(), 'common/ideas/base.txt',
+                                      'common/modifiers/status.txt', 'common/defines/00_graphics.lua'})
+        for name in ('common/unused', 'common/ideastest', 'history', 'events', 'documentation'):
+            self.assertNotIn(self.game / name, visits)
+
+    def test_fast_language_filter_checks_header_even_in_misnamed_files(self):
+        folder = self.game / 'localisation/french'
+        write(folder / 'french.yml', 'l_french:\n title: "Bonjour"\n')
+        write(folder / 'comment.yml', '# l_english:\n title: "l_simp_chinese:"\n')
+        mixed = write(folder / 'bilingual.YML', 'l_french:\n title: "Bonjour"\n  l_english :\n')
+        write(folder / 'other.yml', '# heading\nl_simp_chinese:\n')
+        with patch.object(trace_playset, 'LANGUAGE', wraps=trace_playset.LANGUAGE) as regex:
+            files, _, first = self.scan()
+        self.assertEqual(regex.search.call_count, 3)
+        self.assertEqual(set(files), {'common/ideas/base.txt', 'localisation/french/bilingual.yml',
+                                      'localisation/french/other.yml'})
+        write(mixed, 'l_french:\n')
+        self.assertNotEqual(first['sha256'], self.fingerprint())
+
+    def test_only_byte_identical_descriptors_reuse_parsing(self):
+        root = self.mod('single', '100')
+        self.enable('single')
+        registration = self.user / 'mod/single.mod'
+        descriptor = root / 'descriptor.mod'
+        original = Path.read_bytes
+        reads = []
+
+        def record(path):
+            if path in (registration, descriptor):
+                reads.append(path)
+            return original(path)
+
+        with patch.object(Path, 'read_bytes', record), \
+                patch.object(trace_playset, 'parse_script', wraps=trace_playset.parse_script) as parser:
+            first = self.fingerprint()
+            self.assertEqual(first, self.fingerprint())
+            self.assertEqual(parser.call_count, 2)
+            self.assertEqual(reads.count(registration), 2)
+            self.assertEqual(reads.count(descriptor), 2)
+            before = descriptor.stat()
+            descriptor.write_bytes(original(descriptor).replace(b'single', b'Single'))
+            os.utime(descriptor, ns=(before.st_atime_ns, before.st_mtime_ns))
+            self.assertNotEqual(first, self.fingerprint())
+            self.assertEqual(parser.call_count, 3)
+        trace_playset._descriptor(registration)['replace_path'].append('common/ideas')
+        self.assertEqual(trace_playset._descriptor(registration)['replace_path'], [])
 
     def test_build_checksum_changes_even_when_raw_version_is_unchanged(self):
         settings = self.game / 'launcher-settings.json'

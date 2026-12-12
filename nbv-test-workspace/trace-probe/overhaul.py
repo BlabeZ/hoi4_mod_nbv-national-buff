@@ -92,7 +92,7 @@ def construction_techs(manifest, mod, auto):
     return rows
 
 
-def event_text(mod, rows, run, status=(), technologies=()):
+def event_text(mod, rows, run, status=(), technologies=(), landmark=None, goal=None):
     """The test mod is last in this isolated load order. Never override real events."""
     lines = ["add_namespace = nbv_trace_overhaul",
              "country_event = { id = nbv_trace_overhaul.1 hidden = yes is_triggered_only = yes",
@@ -100,6 +100,17 @@ def event_text(mod, rows, run, status=(), technologies=()):
 
     def sample(phase):
         lines.append("  force_update_dynamic_modifier = yes")
+        lines.append("  nbv_refresh = yes")
+        if landmark:
+            lines.append(f'  log = "NBV_KX_STATUS {run} {phase} '
+                         f'building=[?ROOT.modifier@{landmark["mirror"]}|5] '
+                         f'fulfillment=[?ROOT.faction_manifest_fulfillment|5] threat=[?global.threat|5] '
+                         f'source=[{landmark["function"]}] NBV_KX_END"')
+        if goal:
+            lines.append(f'  log = "NBV_KX_GOAL {run} {phase} '
+                         f'goal=[?ROOT.modifier@{goal["mirror"]}|5] '
+                         f'progress=[?ROOT.faction_manifest_fulfillment|5] '
+                         f'source=[{goal["function"]}] NBV_GOAL_END"')
         if status:
             fields = " ".join(f'{band}=[?ROOT.modifier@{mirror}|6]' for band, mirror in status)
             lines.append(f'  log = "NBV_TNO_STATUS {run} {phase} stability=[?ROOT.has_stability|6] {fields} END_STATE"')
@@ -202,7 +213,18 @@ def prepare(out, mod, auto=False):
                        and r["source_type"] == "status" and r["key"] == "production_speed_buildings_factor"]
             status.append((band, mirror))
     run = uuid.uuid4().hex
-    events = event_text(mod, rows, run, status, technologies)
+    landmark = goal = None
+    if auto and mod == "kx":
+        landmark, = [r for r in report["rows"] if r["source_id"] == "landmark_berlin_reichstag"
+                     and r["key"] == "stability_factor"]
+        if not all(re.fullmatch(r"\w+", landmark[k], re.ASCII) for k in ("mirror", "function")):
+            raise ValueError("Invalid building trace token")
+        if report["schema"] >= 8:
+            goal, = [r for r in report["rows"] if r["source_id"] == "faction_manifest_global_hegemony"
+                     and r["key"] == "war_support_factor"]
+            if not all(re.fullmatch(r"\w+", goal[k], re.ASCII) for k in ("mirror", "function")):
+                raise ValueError("Invalid faction trace token")
+    events = event_text(mod, rows, run, status, technologies, landmark, goal)
     parse_script(events, "events/nbv_trace_overhaul.txt")
     write(addon / "events/nbv_trace_overhaul.txt", events)
     write(addon / "common/on_actions/zzz_nbv_trace_overhaul.txt",
@@ -289,6 +311,28 @@ def check(out, requested_mod=None):
     rows = select_rows(report, mod)
     technologies = construction_techs(report, mod, receipt.get("auto"))
     phases = ["before", "active"] + (["updated"] if mod == "tno" else []) + ["removed"]
+    if mod == "kx" and receipt.get("auto") and report.get("schema", 0) >= 7:
+        for phase in phases:
+            hits = re.findall(rf"NBV_KX_STATUS {run} {phase} building=([-+.\d]+) "
+                              r"fulfillment=[^ ]+ threat=[^ ]+ source=(.*?) NBV_KX_END", text, re.S)
+            checks[phase + "/building"] = (len(hits) == 1 and float(hits[0][0]) == .05
+                                         and displayed(clean(hits[0][1]), "stability_factor") == .05
+                                         and "帝国议会" in hits[0][1])
+    goal_lines = {}
+    if mod == "kx" and receipt.get("auto") and report.get("schema", 0) >= 8:
+        for phase in phases:
+            goals = re.findall(rf"NBV_KX_GOAL {run} {phase} goal=([-+.\d]+) progress=([-+.\d]+) "
+                               r"source=(.*?) NBV_GOAL_END", text, re.S)
+            checks[phase + "/goal"] = False
+            if len(goals) == 1:
+                value, progress, line = goals[0]
+                line = clean(line)
+                shown = displayed(line, "war_support_factor")
+                # Reference coefficient from KX. Only the isolated test uses it.
+                checks[phase + "/goal"] = (float(progress) > 0 and abs(float(value) - .10 * float(progress)) < .00002
+                                           and "全球霸权" in line and shown is not None
+                                           and abs(shown - float(value)) <= .00010001)
+                goal_lines[phase] = line
     stability_effect = {}
     if receipt.get("status"):
         phases.insert(1, "idea_only")
@@ -338,6 +382,10 @@ def check(out, requested_mod=None):
                      if expected else not source))
             observations.append(dict(key=row["key"], source_id=row["source_id"], phase=phase,
                                      expected=expected, indirect=indirect, total=total, trace=trace, source=source, tip=tip))
+            if phase + "/building" in checks and row["key"] == "stability_factor":
+                checks[phase + "/landmark_in_tip"] = tip.count("建筑 · 帝国议会 +5.00%") == 1
+            if phase in goal_lines and row["key"] == "war_support_factor":
+                checks[phase + "/goal_in_tip"] = tip.count(goal_lines[phase]) == 1
             if technologies and row["source_id"] == TRADE:
                 check_construction(checks, observations[-1], technologies, text, run)
     failures = [k for k, v in checks.items() if not v]

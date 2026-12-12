@@ -18,6 +18,15 @@ def put(path, text):
 
 
 class PreviewTests(unittest.TestCase):
+    def test_country_pref_invalidates_cache_without_rewriting_playset(self):
+        before = self.playset.read_bytes()
+        def generate(name, tag):
+            return preview.prepare(self.game, self.user, self.root/name, country=tag)['reused']
+        self.assertFalse(generate('fresh', 'SOV'))
+        self.assertTrue(generate('reuse', 'sov'))
+        self.assertFalse(generate('other-country', 'GER'))
+        self.assertEqual(before, self.playset.read_bytes())
+
     def setUp(self):
         temp = TemporaryDirectory(prefix='nbv-preview-')
         self.addCleanup(temp.cleanup)
@@ -47,6 +56,39 @@ class PreviewTests(unittest.TestCase):
 
     def build(self):
         return preview.prepare(self.game, self.user, self.out, ('stability_factor',), 1, ('bill',))
+
+    def test_steam_requires_active_playset_before_and_after_generation(self):
+        args = ['preview_trace', '--game-root', str(self.game), '--user-dir', str(self.user),
+                '--output', str(self.out), '--require-current-playset']
+        with patch('sys.argv', args), patch.object(preview.patcher, 'build') as build:
+            with self.assertRaisesRegex(ValueError, '未能核实'):
+                preview.main()
+            build.assert_not_called()
+        with patch('sys.argv', args), patch.object(preview, 'prepare') as prepare:
+            prepare.return_value = dict(reused=False, playset_source='export')
+            with self.assertRaisesRegex(ValueError, '未能核实'):
+                preview.main()
+            prepare.assert_called_once()
+        self.assertFalse(self.out.exists())
+
+    @patch('trace_view.window', new=lambda layout, **options: {})
+    def test_strict_launch_preflight_keeps_independent_start_and_end_checks(self):
+        config = json.loads(self.playset.read_text('utf-8'))
+        args = ['preview_trace', '--game-root', str(self.game), '--user-dir', str(self.user),
+                '--output', str(self.out), '--require-current-playset', '--fresh', '--json']
+        with patch('sys.argv', args), patch('builtins.print'), \
+                patch.object(preview, 'current_playset', return_value=(config, 'matched')) as launcher, \
+                patch.object(preview.patcher, 'scan_playset', wraps=preview.patcher.scan_playset) as scan:
+            preview.main()
+            # Prepare and final verification each read the launcher before and after.
+            self.assertEqual(launcher.call_count, 4)
+            self.assertEqual(scan.call_count, 3)
+        args[args.index('--output')] = '--verify'
+        with patch('sys.argv', args), patch.object(preview, 'current_playset', side_effect=[
+                (config, 'matched'), (config, 'fallback')]) as launcher:
+            with self.assertRaisesRegex(ValueError, '复核期间'):
+                preview.main()
+            self.assertEqual(launcher.call_count, 2)
 
     def verify(self):
         return preview.verify(self.game, self.user, self.out, fresh=True)

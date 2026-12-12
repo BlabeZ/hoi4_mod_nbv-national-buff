@@ -9,7 +9,8 @@
   "assumptions": [
     "The scanned vanilla idea definitions must match the definitions loaded by the game.",
     "has_idea is evaluated in the current player country at tooltip evaluation time.",
-    "do_effect, traits, duplicate definitions and nonliteral values are excluded.",
+    "do_effect, trait contributions, duplicate definitions and nonliteral values are excluded.",
+    "Only direct Soviet industrial concern modifiers are accepted after checking trait keys for conflicts.",
     "Availability, visibility and cancellation rules select ownership; they are not substituted for has_idea.",
     "Only the direct modifier block is read; targeted, equipment, research and event-effect blocks are never counted.",
     "This is an incomplete source list, never a replacement for the engine total."
@@ -23,14 +24,14 @@
   "statistics": {
     "selected_modifier_count": 559,
     "covered_modifier_count": 491,
-    "binding_count": 11867,
-    "source_idea_count": 4042,
+    "binding_count": 11969,
+    "source_idea_count": 4062,
     "scanned_file_count": 214,
     "parsed_definition_count": 6695,
     "parse_failure_count": 0,
     "verified_eof_recovery_count": 3,
     "excluded_by_reason": {
-      "category_not_adapted": 2022,
+      "category_not_adapted": 1999,
       "conditional_or_unknown_idea_fields": 37,
       "missing_or_ambiguous_chinese_name": 34,
       "no_direct_modifier": 408,
@@ -42,7 +43,7 @@
       "nested_or_object_modifier": 2,
       "on_add": 55,
       "on_remove": 123,
-      "research_bonus": 61,
+      "research_bonus": 67,
       "targeted_modifier": 147
     }
   },
@@ -70060,6 +70061,90 @@
         "runtime_validated": false
       },
       {
+        "id": "idea:SOV_gosproyektstroy_3_eng_civ:consumer_goods_factor",
+        "source_id": "SOV_gosproyektstroy_3_eng_civ",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_gosproyektstroy_1",
+        "name_zh": "国家建筑设计局",
+        "value": -0.15,
+        "value_literal": "-0.15",
+        "activation": {
+          "has_idea": "SOV_gosproyektstroy_3_eng_civ"
+        },
+        "activation_script": "has_idea = SOV_gosproyektstroy_3_eng_civ",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 9994,
+          "idea_line": 9967,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
+        },
+        "runtime_validated": false
+      },
+      {
+        "id": "idea:SOV_gosproyektstroy_3_ger_civ:consumer_goods_factor",
+        "source_id": "SOV_gosproyektstroy_3_ger_civ",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_gosproyektstroy_1",
+        "name_zh": "国家建筑设计局",
+        "value": -0.15,
+        "value_literal": "-0.15",
+        "activation": {
+          "has_idea": "SOV_gosproyektstroy_3_ger_civ"
+        },
+        "activation_script": "has_idea = SOV_gosproyektstroy_3_ger_civ",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 10115,
+          "idea_line": 10089,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
+        },
+        "runtime_validated": false
+      },
+      {
+        "id": "idea:SOV_gosproyektstroy_3_jap_civ:consumer_goods_factor",
+        "source_id": "SOV_gosproyektstroy_3_jap_civ",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_gosproyektstroy_1",
+        "name_zh": "国家建筑设计局",
+        "value": -0.15,
+        "value_literal": "-0.15",
+        "activation": {
+          "has_idea": "SOV_gosproyektstroy_3_jap_civ"
+        },
+        "activation_script": "has_idea = SOV_gosproyektstroy_3_jap_civ",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 10234,
+          "idea_line": 10208,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
+        },
+        "runtime_validated": false
+      },
+      {
+        "id": "idea:SOV_gosproyektstroy_3_usa_civ:consumer_goods_factor",
+        "source_id": "SOV_gosproyektstroy_3_usa_civ",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_gosproyektstroy_1",
+        "name_zh": "国家建筑设计局",
+        "value": -0.15,
+        "value_literal": "-0.15",
+        "activation": {
+          "has_idea": "SOV_gosproyektstroy_3_usa_civ"
+        },
+        "activation_script": "has_idea = SOV_gosproyektstroy_3_usa_civ",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 9873,
+          "idea_line": 9847,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
+        },
+        "runtime_validated": false
+      },
+      {
         "id": "idea:SOV_honest_serfdom_idea:consumer_goods_factor",
         "source_id": "SOV_honest_serfdom_idea",
         "source_type": "idea",
@@ -71043,6 +71128,27 @@
           "line": 1457,
           "idea_line": 1443,
           "sha256": "5e629b39c3153f29abfbfcee3c8bcce44c9b6c08e75b1bd4b4bd1eeebc9e777a"
+        },
+        "runtime_validated": false
+      },
+      {
+        "id": "idea:stalingrad_tractor_factory_improved:consumer_goods_factor",
+        "source_id": "stalingrad_tractor_factory_improved",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "stalingrad_tractor_factory",
+        "name_zh": "斯大林格勒拖拉机厂",
+        "value": -0.05,
+        "value_literal": "-0.05",
+        "activation": {
+          "has_idea": "stalingrad_tractor_factory_improved"
+        },
+        "activation_script": "has_idea = stalingrad_tractor_factory_improved",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 9642,
+          "idea_line": 9622,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
         },
         "runtime_validated": false
       },
@@ -103638,6 +103744,90 @@
         "runtime_validated": false
       },
       {
+        "id": "idea:SOV_gosproyektstroy_3_eng_dock:industrial_capacity_dockyard",
+        "source_id": "SOV_gosproyektstroy_3_eng_dock",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_gosproyektstroy_1",
+        "name_zh": "国家建筑设计局",
+        "value": 0.05,
+        "value_literal": "0.05",
+        "activation": {
+          "has_idea": "SOV_gosproyektstroy_3_eng_dock"
+        },
+        "activation_script": "has_idea = SOV_gosproyektstroy_3_eng_dock",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 10056,
+          "idea_line": 10029,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
+        },
+        "runtime_validated": false
+      },
+      {
+        "id": "idea:SOV_gosproyektstroy_3_ger_dock:industrial_capacity_dockyard",
+        "source_id": "SOV_gosproyektstroy_3_ger_dock",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_gosproyektstroy_1",
+        "name_zh": "国家建筑设计局",
+        "value": 0.05,
+        "value_literal": "0.05",
+        "activation": {
+          "has_idea": "SOV_gosproyektstroy_3_ger_dock"
+        },
+        "activation_script": "has_idea = SOV_gosproyektstroy_3_ger_dock",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 10175,
+          "idea_line": 10149,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
+        },
+        "runtime_validated": false
+      },
+      {
+        "id": "idea:SOV_gosproyektstroy_3_jap_dock:industrial_capacity_dockyard",
+        "source_id": "SOV_gosproyektstroy_3_jap_dock",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_gosproyektstroy_1",
+        "name_zh": "国家建筑设计局",
+        "value": 0.05,
+        "value_literal": "0.05",
+        "activation": {
+          "has_idea": "SOV_gosproyektstroy_3_jap_dock"
+        },
+        "activation_script": "has_idea = SOV_gosproyektstroy_3_jap_dock",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 10294,
+          "idea_line": 10268,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
+        },
+        "runtime_validated": false
+      },
+      {
+        "id": "idea:SOV_gosproyektstroy_3_usa_dock:industrial_capacity_dockyard",
+        "source_id": "SOV_gosproyektstroy_3_usa_dock",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_gosproyektstroy_1",
+        "name_zh": "国家建筑设计局",
+        "value": 0.05,
+        "value_literal": "0.05",
+        "activation": {
+          "has_idea": "SOV_gosproyektstroy_3_usa_dock"
+        },
+        "activation_script": "has_idea = SOV_gosproyektstroy_3_usa_dock",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 9933,
+          "idea_line": 9907,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
+        },
+        "runtime_validated": false
+      },
+      {
         "id": "idea:SOV_memories_of_1905_idea:industrial_capacity_dockyard",
         "source_id": "SOV_memories_of_1905_idea",
         "source_type": "idea",
@@ -110525,6 +110715,90 @@
           "file": "common/ideas/SOV.txt",
           "line": 2070,
           "idea_line": 2054,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
+        },
+        "runtime_validated": false
+      },
+      {
+        "id": "idea:SOV_gosproyektstroy_3_eng_mil:industrial_capacity_factory",
+        "source_id": "SOV_gosproyektstroy_3_eng_mil",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_gosproyektstroy_1",
+        "name_zh": "国家建筑设计局",
+        "value": 0.05,
+        "value_literal": "0.05",
+        "activation": {
+          "has_idea": "SOV_gosproyektstroy_3_eng_mil"
+        },
+        "activation_script": "has_idea = SOV_gosproyektstroy_3_eng_mil",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 10025,
+          "idea_line": 9998,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
+        },
+        "runtime_validated": false
+      },
+      {
+        "id": "idea:SOV_gosproyektstroy_3_ger_mil:industrial_capacity_factory",
+        "source_id": "SOV_gosproyektstroy_3_ger_mil",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_gosproyektstroy_1",
+        "name_zh": "国家建筑设计局",
+        "value": 0.05,
+        "value_literal": "0.05",
+        "activation": {
+          "has_idea": "SOV_gosproyektstroy_3_ger_mil"
+        },
+        "activation_script": "has_idea = SOV_gosproyektstroy_3_ger_mil",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 10145,
+          "idea_line": 10119,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
+        },
+        "runtime_validated": false
+      },
+      {
+        "id": "idea:SOV_gosproyektstroy_3_jap_mil:industrial_capacity_factory",
+        "source_id": "SOV_gosproyektstroy_3_jap_mil",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_gosproyektstroy_1",
+        "name_zh": "国家建筑设计局",
+        "value": 0.05,
+        "value_literal": "0.05",
+        "activation": {
+          "has_idea": "SOV_gosproyektstroy_3_jap_mil"
+        },
+        "activation_script": "has_idea = SOV_gosproyektstroy_3_jap_mil",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 10264,
+          "idea_line": 10238,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
+        },
+        "runtime_validated": false
+      },
+      {
+        "id": "idea:SOV_gosproyektstroy_3_usa_mil:industrial_capacity_factory",
+        "source_id": "SOV_gosproyektstroy_3_usa_mil",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_gosproyektstroy_1",
+        "name_zh": "国家建筑设计局",
+        "value": 0.05,
+        "value_literal": "0.05",
+        "activation": {
+          "has_idea": "SOV_gosproyektstroy_3_usa_mil"
+        },
+        "activation_script": "has_idea = SOV_gosproyektstroy_3_usa_mil",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 9903,
+          "idea_line": 9877,
           "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
         },
         "runtime_validated": false
@@ -120539,6 +120813,342 @@
           "sha256": "1e07342d3711eef7ae67e3c052ca089dc9e96147fa0cbecf6a713a2d1e4de372"
         },
         "runtime_validated": false
+      },
+      {
+        "id": "idea:SOV_gosproyektstroy_2_eng:license_purchase_cost",
+        "source_id": "SOV_gosproyektstroy_2_eng",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_gosproyektstroy_1",
+        "name_zh": "国家建筑设计局",
+        "value": -0.25,
+        "value_literal": "-0.25",
+        "activation": {
+          "has_idea": "SOV_gosproyektstroy_2_eng"
+        },
+        "activation_script": "has_idea = SOV_gosproyektstroy_2_eng",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 9961,
+          "idea_line": 9937,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
+        },
+        "runtime_validated": false
+      },
+      {
+        "id": "idea:SOV_gosproyektstroy_2_ger:license_purchase_cost",
+        "source_id": "SOV_gosproyektstroy_2_ger",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_gosproyektstroy_1",
+        "name_zh": "国家建筑设计局",
+        "value": -0.25,
+        "value_literal": "-0.25",
+        "activation": {
+          "has_idea": "SOV_gosproyektstroy_2_ger"
+        },
+        "activation_script": "has_idea = SOV_gosproyektstroy_2_ger",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 10084,
+          "idea_line": 10060,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
+        },
+        "runtime_validated": false
+      },
+      {
+        "id": "idea:SOV_gosproyektstroy_2_jap:license_purchase_cost",
+        "source_id": "SOV_gosproyektstroy_2_jap",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_gosproyektstroy_1",
+        "name_zh": "国家建筑设计局",
+        "value": -0.25,
+        "value_literal": "-0.25",
+        "activation": {
+          "has_idea": "SOV_gosproyektstroy_2_jap"
+        },
+        "activation_script": "has_idea = SOV_gosproyektstroy_2_jap",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 10203,
+          "idea_line": 10179,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
+        },
+        "runtime_validated": false
+      },
+      {
+        "id": "idea:SOV_gosproyektstroy_2_usa:license_purchase_cost",
+        "source_id": "SOV_gosproyektstroy_2_usa",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_gosproyektstroy_1",
+        "name_zh": "国家建筑设计局",
+        "value": -0.25,
+        "value_literal": "-0.25",
+        "activation": {
+          "has_idea": "SOV_gosproyektstroy_2_usa"
+        },
+        "activation_script": "has_idea = SOV_gosproyektstroy_2_usa",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 9842,
+          "idea_line": 9818,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
+        },
+        "runtime_validated": false
+      },
+      {
+        "id": "idea:SOV_gosproyektstroy_3_eng_civ:license_purchase_cost",
+        "source_id": "SOV_gosproyektstroy_3_eng_civ",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_gosproyektstroy_1",
+        "name_zh": "国家建筑设计局",
+        "value": -0.25,
+        "value_literal": "-0.25",
+        "activation": {
+          "has_idea": "SOV_gosproyektstroy_3_eng_civ"
+        },
+        "activation_script": "has_idea = SOV_gosproyektstroy_3_eng_civ",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 9991,
+          "idea_line": 9967,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
+        },
+        "runtime_validated": false
+      },
+      {
+        "id": "idea:SOV_gosproyektstroy_3_eng_dock:license_purchase_cost",
+        "source_id": "SOV_gosproyektstroy_3_eng_dock",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_gosproyektstroy_1",
+        "name_zh": "国家建筑设计局",
+        "value": -0.25,
+        "value_literal": "-0.25",
+        "activation": {
+          "has_idea": "SOV_gosproyektstroy_3_eng_dock"
+        },
+        "activation_script": "has_idea = SOV_gosproyektstroy_3_eng_dock",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 10053,
+          "idea_line": 10029,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
+        },
+        "runtime_validated": false
+      },
+      {
+        "id": "idea:SOV_gosproyektstroy_3_eng_mil:license_purchase_cost",
+        "source_id": "SOV_gosproyektstroy_3_eng_mil",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_gosproyektstroy_1",
+        "name_zh": "国家建筑设计局",
+        "value": -0.25,
+        "value_literal": "-0.25",
+        "activation": {
+          "has_idea": "SOV_gosproyektstroy_3_eng_mil"
+        },
+        "activation_script": "has_idea = SOV_gosproyektstroy_3_eng_mil",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 10022,
+          "idea_line": 9998,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
+        },
+        "runtime_validated": false
+      },
+      {
+        "id": "idea:SOV_gosproyektstroy_3_ger_civ:license_purchase_cost",
+        "source_id": "SOV_gosproyektstroy_3_ger_civ",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_gosproyektstroy_1",
+        "name_zh": "国家建筑设计局",
+        "value": -0.25,
+        "value_literal": "-0.25",
+        "activation": {
+          "has_idea": "SOV_gosproyektstroy_3_ger_civ"
+        },
+        "activation_script": "has_idea = SOV_gosproyektstroy_3_ger_civ",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 10113,
+          "idea_line": 10089,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
+        },
+        "runtime_validated": false
+      },
+      {
+        "id": "idea:SOV_gosproyektstroy_3_ger_dock:license_purchase_cost",
+        "source_id": "SOV_gosproyektstroy_3_ger_dock",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_gosproyektstroy_1",
+        "name_zh": "国家建筑设计局",
+        "value": -0.25,
+        "value_literal": "-0.25",
+        "activation": {
+          "has_idea": "SOV_gosproyektstroy_3_ger_dock"
+        },
+        "activation_script": "has_idea = SOV_gosproyektstroy_3_ger_dock",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 10173,
+          "idea_line": 10149,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
+        },
+        "runtime_validated": false
+      },
+      {
+        "id": "idea:SOV_gosproyektstroy_3_ger_mil:license_purchase_cost",
+        "source_id": "SOV_gosproyektstroy_3_ger_mil",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_gosproyektstroy_1",
+        "name_zh": "国家建筑设计局",
+        "value": -0.25,
+        "value_literal": "-0.25",
+        "activation": {
+          "has_idea": "SOV_gosproyektstroy_3_ger_mil"
+        },
+        "activation_script": "has_idea = SOV_gosproyektstroy_3_ger_mil",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 10143,
+          "idea_line": 10119,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
+        },
+        "runtime_validated": false
+      },
+      {
+        "id": "idea:SOV_gosproyektstroy_3_jap_civ:license_purchase_cost",
+        "source_id": "SOV_gosproyektstroy_3_jap_civ",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_gosproyektstroy_1",
+        "name_zh": "国家建筑设计局",
+        "value": -0.25,
+        "value_literal": "-0.25",
+        "activation": {
+          "has_idea": "SOV_gosproyektstroy_3_jap_civ"
+        },
+        "activation_script": "has_idea = SOV_gosproyektstroy_3_jap_civ",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 10232,
+          "idea_line": 10208,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
+        },
+        "runtime_validated": false
+      },
+      {
+        "id": "idea:SOV_gosproyektstroy_3_jap_dock:license_purchase_cost",
+        "source_id": "SOV_gosproyektstroy_3_jap_dock",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_gosproyektstroy_1",
+        "name_zh": "国家建筑设计局",
+        "value": -0.25,
+        "value_literal": "-0.25",
+        "activation": {
+          "has_idea": "SOV_gosproyektstroy_3_jap_dock"
+        },
+        "activation_script": "has_idea = SOV_gosproyektstroy_3_jap_dock",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 10292,
+          "idea_line": 10268,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
+        },
+        "runtime_validated": false
+      },
+      {
+        "id": "idea:SOV_gosproyektstroy_3_jap_mil:license_purchase_cost",
+        "source_id": "SOV_gosproyektstroy_3_jap_mil",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_gosproyektstroy_1",
+        "name_zh": "国家建筑设计局",
+        "value": -0.25,
+        "value_literal": "-0.25",
+        "activation": {
+          "has_idea": "SOV_gosproyektstroy_3_jap_mil"
+        },
+        "activation_script": "has_idea = SOV_gosproyektstroy_3_jap_mil",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 10262,
+          "idea_line": 10238,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
+        },
+        "runtime_validated": false
+      },
+      {
+        "id": "idea:SOV_gosproyektstroy_3_usa_civ:license_purchase_cost",
+        "source_id": "SOV_gosproyektstroy_3_usa_civ",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_gosproyektstroy_1",
+        "name_zh": "国家建筑设计局",
+        "value": -0.25,
+        "value_literal": "-0.25",
+        "activation": {
+          "has_idea": "SOV_gosproyektstroy_3_usa_civ"
+        },
+        "activation_script": "has_idea = SOV_gosproyektstroy_3_usa_civ",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 9871,
+          "idea_line": 9847,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
+        },
+        "runtime_validated": false
+      },
+      {
+        "id": "idea:SOV_gosproyektstroy_3_usa_dock:license_purchase_cost",
+        "source_id": "SOV_gosproyektstroy_3_usa_dock",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_gosproyektstroy_1",
+        "name_zh": "国家建筑设计局",
+        "value": -0.25,
+        "value_literal": "-0.25",
+        "activation": {
+          "has_idea": "SOV_gosproyektstroy_3_usa_dock"
+        },
+        "activation_script": "has_idea = SOV_gosproyektstroy_3_usa_dock",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 9931,
+          "idea_line": 9907,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
+        },
+        "runtime_validated": false
+      },
+      {
+        "id": "idea:SOV_gosproyektstroy_3_usa_mil:license_purchase_cost",
+        "source_id": "SOV_gosproyektstroy_3_usa_mil",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_gosproyektstroy_1",
+        "name_zh": "国家建筑设计局",
+        "value": -0.25,
+        "value_literal": "-0.25",
+        "activation": {
+          "has_idea": "SOV_gosproyektstroy_3_usa_mil"
+        },
+        "activation_script": "has_idea = SOV_gosproyektstroy_3_usa_mil",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 9901,
+          "idea_line": 9877,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
+        },
+        "runtime_validated": false
       }
     ],
     "license_subject_master_purchase_cost": [
@@ -121005,6 +121615,90 @@
           "line": 2352,
           "idea_line": 2335,
           "sha256": "299ff14fd920eeb7a3c7ce8ef769b94a35a528ae74cf00472b15e891ed91eb52"
+        },
+        "runtime_validated": false
+      },
+      {
+        "id": "idea:SOV_gosproyektstroy_2_eng:line_change_production_efficiency_factor",
+        "source_id": "SOV_gosproyektstroy_2_eng",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_gosproyektstroy_1",
+        "name_zh": "国家建筑设计局",
+        "value": 0.1,
+        "value_literal": "0.1",
+        "activation": {
+          "has_idea": "SOV_gosproyektstroy_2_eng"
+        },
+        "activation_script": "has_idea = SOV_gosproyektstroy_2_eng",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 9962,
+          "idea_line": 9937,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
+        },
+        "runtime_validated": false
+      },
+      {
+        "id": "idea:SOV_gosproyektstroy_3_eng_civ:line_change_production_efficiency_factor",
+        "source_id": "SOV_gosproyektstroy_3_eng_civ",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_gosproyektstroy_1",
+        "name_zh": "国家建筑设计局",
+        "value": 0.1,
+        "value_literal": "0.1",
+        "activation": {
+          "has_idea": "SOV_gosproyektstroy_3_eng_civ"
+        },
+        "activation_script": "has_idea = SOV_gosproyektstroy_3_eng_civ",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 9992,
+          "idea_line": 9967,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
+        },
+        "runtime_validated": false
+      },
+      {
+        "id": "idea:SOV_gosproyektstroy_3_eng_dock:line_change_production_efficiency_factor",
+        "source_id": "SOV_gosproyektstroy_3_eng_dock",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_gosproyektstroy_1",
+        "name_zh": "国家建筑设计局",
+        "value": 0.1,
+        "value_literal": "0.1",
+        "activation": {
+          "has_idea": "SOV_gosproyektstroy_3_eng_dock"
+        },
+        "activation_script": "has_idea = SOV_gosproyektstroy_3_eng_dock",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 10054,
+          "idea_line": 10029,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
+        },
+        "runtime_validated": false
+      },
+      {
+        "id": "idea:SOV_gosproyektstroy_3_eng_mil:line_change_production_efficiency_factor",
+        "source_id": "SOV_gosproyektstroy_3_eng_mil",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_gosproyektstroy_1",
+        "name_zh": "国家建筑设计局",
+        "value": 0.1,
+        "value_literal": "0.1",
+        "activation": {
+          "has_idea": "SOV_gosproyektstroy_3_eng_mil"
+        },
+        "activation_script": "has_idea = SOV_gosproyektstroy_3_eng_mil",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 10023,
+          "idea_line": 9998,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
         },
         "runtime_validated": false
       },
@@ -130926,6 +131620,27 @@
           "file": "common/ideas/SOV.txt",
           "line": 1990,
           "idea_line": 1967,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
+        },
+        "runtime_validated": false
+      },
+      {
+        "id": "idea:SOV_soviet_railways_improved:mobilization_speed",
+        "source_id": "SOV_soviet_railways_improved",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_soviet_railways",
+        "name_zh": "苏维埃铁路",
+        "value": 0.02,
+        "value_literal": "0.02",
+        "activation": {
+          "has_idea": "SOV_soviet_railways_improved"
+        },
+        "activation_script": "has_idea = SOV_soviet_railways_improved",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 9776,
+          "idea_line": 9749,
           "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
         },
         "runtime_validated": false
@@ -164712,6 +165427,90 @@
         "runtime_validated": false
       },
       {
+        "id": "idea:SOV_gosproyektstroy_2_ger:production_factory_efficiency_gain_factor",
+        "source_id": "SOV_gosproyektstroy_2_ger",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_gosproyektstroy_1",
+        "name_zh": "国家建筑设计局",
+        "value": 0.05,
+        "value_literal": "0.05",
+        "activation": {
+          "has_idea": "SOV_gosproyektstroy_2_ger"
+        },
+        "activation_script": "has_idea = SOV_gosproyektstroy_2_ger",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 10085,
+          "idea_line": 10060,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
+        },
+        "runtime_validated": false
+      },
+      {
+        "id": "idea:SOV_gosproyektstroy_3_ger_civ:production_factory_efficiency_gain_factor",
+        "source_id": "SOV_gosproyektstroy_3_ger_civ",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_gosproyektstroy_1",
+        "name_zh": "国家建筑设计局",
+        "value": 0.05,
+        "value_literal": "0.05",
+        "activation": {
+          "has_idea": "SOV_gosproyektstroy_3_ger_civ"
+        },
+        "activation_script": "has_idea = SOV_gosproyektstroy_3_ger_civ",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 10114,
+          "idea_line": 10089,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
+        },
+        "runtime_validated": false
+      },
+      {
+        "id": "idea:SOV_gosproyektstroy_3_ger_dock:production_factory_efficiency_gain_factor",
+        "source_id": "SOV_gosproyektstroy_3_ger_dock",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_gosproyektstroy_1",
+        "name_zh": "国家建筑设计局",
+        "value": 0.05,
+        "value_literal": "0.05",
+        "activation": {
+          "has_idea": "SOV_gosproyektstroy_3_ger_dock"
+        },
+        "activation_script": "has_idea = SOV_gosproyektstroy_3_ger_dock",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 10174,
+          "idea_line": 10149,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
+        },
+        "runtime_validated": false
+      },
+      {
+        "id": "idea:SOV_gosproyektstroy_3_ger_mil:production_factory_efficiency_gain_factor",
+        "source_id": "SOV_gosproyektstroy_3_ger_mil",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_gosproyektstroy_1",
+        "name_zh": "国家建筑设计局",
+        "value": 0.05,
+        "value_literal": "0.05",
+        "activation": {
+          "has_idea": "SOV_gosproyektstroy_3_ger_mil"
+        },
+        "activation_script": "has_idea = SOV_gosproyektstroy_3_ger_mil",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 10144,
+          "idea_line": 10119,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
+        },
+        "runtime_validated": false
+      },
+      {
         "id": "idea:SOV_second_five_year_plan_fake_1936_ns:production_factory_efficiency_gain_factor",
         "source_id": "SOV_second_five_year_plan_fake_1936_ns",
         "source_type": "idea",
@@ -166499,6 +167298,90 @@
         "runtime_validated": false
       },
       {
+        "id": "idea:SOV_gosproyektstroy_2_usa:production_factory_max_efficiency_factor",
+        "source_id": "SOV_gosproyektstroy_2_usa",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_gosproyektstroy_1",
+        "name_zh": "国家建筑设计局",
+        "value": 0.1,
+        "value_literal": "0.1",
+        "activation": {
+          "has_idea": "SOV_gosproyektstroy_2_usa"
+        },
+        "activation_script": "has_idea = SOV_gosproyektstroy_2_usa",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 9843,
+          "idea_line": 9818,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
+        },
+        "runtime_validated": false
+      },
+      {
+        "id": "idea:SOV_gosproyektstroy_3_usa_civ:production_factory_max_efficiency_factor",
+        "source_id": "SOV_gosproyektstroy_3_usa_civ",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_gosproyektstroy_1",
+        "name_zh": "国家建筑设计局",
+        "value": 0.1,
+        "value_literal": "0.1",
+        "activation": {
+          "has_idea": "SOV_gosproyektstroy_3_usa_civ"
+        },
+        "activation_script": "has_idea = SOV_gosproyektstroy_3_usa_civ",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 9872,
+          "idea_line": 9847,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
+        },
+        "runtime_validated": false
+      },
+      {
+        "id": "idea:SOV_gosproyektstroy_3_usa_dock:production_factory_max_efficiency_factor",
+        "source_id": "SOV_gosproyektstroy_3_usa_dock",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_gosproyektstroy_1",
+        "name_zh": "国家建筑设计局",
+        "value": 0.1,
+        "value_literal": "0.1",
+        "activation": {
+          "has_idea": "SOV_gosproyektstroy_3_usa_dock"
+        },
+        "activation_script": "has_idea = SOV_gosproyektstroy_3_usa_dock",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 9932,
+          "idea_line": 9907,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
+        },
+        "runtime_validated": false
+      },
+      {
+        "id": "idea:SOV_gosproyektstroy_3_usa_mil:production_factory_max_efficiency_factor",
+        "source_id": "SOV_gosproyektstroy_3_usa_mil",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_gosproyektstroy_1",
+        "name_zh": "国家建筑设计局",
+        "value": 0.1,
+        "value_literal": "0.1",
+        "activation": {
+          "has_idea": "SOV_gosproyektstroy_3_usa_mil"
+        },
+        "activation_script": "has_idea = SOV_gosproyektstroy_3_usa_mil",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 9902,
+          "idea_line": 9877,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
+        },
+        "runtime_validated": false
+      },
+      {
         "id": "idea:SOV_second_five_year_plan_fake_1936_ns:production_factory_max_efficiency_factor",
         "source_id": "SOV_second_five_year_plan_fake_1936_ns",
         "source_type": "idea",
@@ -167213,6 +168096,90 @@
           "sha256": "d03907cca47ea3c0fcc73379306e2fa5ec8af349e0323813cb94b22d2318ee18"
         },
         "runtime_validated": false
+      },
+      {
+        "id": "idea:SOV_gosproyektstroy_2_jap:production_factory_start_efficiency_factor",
+        "source_id": "SOV_gosproyektstroy_2_jap",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_gosproyektstroy_1",
+        "name_zh": "国家建筑设计局",
+        "value": 0.1,
+        "value_literal": "0.1",
+        "activation": {
+          "has_idea": "SOV_gosproyektstroy_2_jap"
+        },
+        "activation_script": "has_idea = SOV_gosproyektstroy_2_jap",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 10204,
+          "idea_line": 10179,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
+        },
+        "runtime_validated": false
+      },
+      {
+        "id": "idea:SOV_gosproyektstroy_3_jap_civ:production_factory_start_efficiency_factor",
+        "source_id": "SOV_gosproyektstroy_3_jap_civ",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_gosproyektstroy_1",
+        "name_zh": "国家建筑设计局",
+        "value": 0.1,
+        "value_literal": "0.1",
+        "activation": {
+          "has_idea": "SOV_gosproyektstroy_3_jap_civ"
+        },
+        "activation_script": "has_idea = SOV_gosproyektstroy_3_jap_civ",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 10233,
+          "idea_line": 10208,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
+        },
+        "runtime_validated": false
+      },
+      {
+        "id": "idea:SOV_gosproyektstroy_3_jap_dock:production_factory_start_efficiency_factor",
+        "source_id": "SOV_gosproyektstroy_3_jap_dock",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_gosproyektstroy_1",
+        "name_zh": "国家建筑设计局",
+        "value": 0.1,
+        "value_literal": "0.1",
+        "activation": {
+          "has_idea": "SOV_gosproyektstroy_3_jap_dock"
+        },
+        "activation_script": "has_idea = SOV_gosproyektstroy_3_jap_dock",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 10293,
+          "idea_line": 10268,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
+        },
+        "runtime_validated": false
+      },
+      {
+        "id": "idea:SOV_gosproyektstroy_3_jap_mil:production_factory_start_efficiency_factor",
+        "source_id": "SOV_gosproyektstroy_3_jap_mil",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_gosproyektstroy_1",
+        "name_zh": "国家建筑设计局",
+        "value": 0.1,
+        "value_literal": "0.1",
+        "activation": {
+          "has_idea": "SOV_gosproyektstroy_3_jap_mil"
+        },
+        "activation_script": "has_idea = SOV_gosproyektstroy_3_jap_mil",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 10263,
+          "idea_line": 10238,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
+        },
+        "runtime_validated": false
       }
     ],
     "production_lack_of_resource_penalty_factor": [
@@ -167633,6 +168600,90 @@
           "line": 65,
           "idea_line": 55,
           "sha256": "d03907cca47ea3c0fcc73379306e2fa5ec8af349e0323813cb94b22d2318ee18"
+        },
+        "runtime_validated": false
+      },
+      {
+        "id": "idea:SOV_gosproyektstroy_2_eng:production_lack_of_resource_penalty_factor",
+        "source_id": "SOV_gosproyektstroy_2_eng",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_gosproyektstroy_1",
+        "name_zh": "国家建筑设计局",
+        "value": -0.1,
+        "value_literal": "-0.1",
+        "activation": {
+          "has_idea": "SOV_gosproyektstroy_2_eng"
+        },
+        "activation_script": "has_idea = SOV_gosproyektstroy_2_eng",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 9963,
+          "idea_line": 9937,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
+        },
+        "runtime_validated": false
+      },
+      {
+        "id": "idea:SOV_gosproyektstroy_3_eng_civ:production_lack_of_resource_penalty_factor",
+        "source_id": "SOV_gosproyektstroy_3_eng_civ",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_gosproyektstroy_1",
+        "name_zh": "国家建筑设计局",
+        "value": -0.1,
+        "value_literal": "-0.1",
+        "activation": {
+          "has_idea": "SOV_gosproyektstroy_3_eng_civ"
+        },
+        "activation_script": "has_idea = SOV_gosproyektstroy_3_eng_civ",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 9993,
+          "idea_line": 9967,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
+        },
+        "runtime_validated": false
+      },
+      {
+        "id": "idea:SOV_gosproyektstroy_3_eng_dock:production_lack_of_resource_penalty_factor",
+        "source_id": "SOV_gosproyektstroy_3_eng_dock",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_gosproyektstroy_1",
+        "name_zh": "国家建筑设计局",
+        "value": -0.1,
+        "value_literal": "-0.1",
+        "activation": {
+          "has_idea": "SOV_gosproyektstroy_3_eng_dock"
+        },
+        "activation_script": "has_idea = SOV_gosproyektstroy_3_eng_dock",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 10055,
+          "idea_line": 10029,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
+        },
+        "runtime_validated": false
+      },
+      {
+        "id": "idea:SOV_gosproyektstroy_3_eng_mil:production_lack_of_resource_penalty_factor",
+        "source_id": "SOV_gosproyektstroy_3_eng_mil",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_gosproyektstroy_1",
+        "name_zh": "国家建筑设计局",
+        "value": -0.1,
+        "value_literal": "-0.1",
+        "activation": {
+          "has_idea": "SOV_gosproyektstroy_3_eng_mil"
+        },
+        "activation_script": "has_idea = SOV_gosproyektstroy_3_eng_mil",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 10024,
+          "idea_line": 9998,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
         },
         "runtime_validated": false
       },
@@ -171800,6 +172851,363 @@
           "line": 180,
           "idea_line": 165,
           "sha256": "10414ef3976c6081846849024b0c880bcac13ff8b7818ba2dbe215ced6069d15"
+        },
+        "runtime_validated": false
+      },
+      {
+        "id": "idea:SOV_gosproyektstroy_1:production_speed_arms_factory_factor",
+        "source_id": "SOV_gosproyektstroy_1",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_gosproyektstroy_1",
+        "name_zh": "国家建筑设计局",
+        "value": 0.05,
+        "value_literal": "0.05",
+        "activation": {
+          "has_idea": "SOV_gosproyektstroy_1"
+        },
+        "activation_script": "has_idea = SOV_gosproyektstroy_1",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 9813,
+          "idea_line": 9790,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
+        },
+        "runtime_validated": false
+      },
+      {
+        "id": "idea:SOV_gosproyektstroy_2_eng:production_speed_arms_factory_factor",
+        "source_id": "SOV_gosproyektstroy_2_eng",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_gosproyektstroy_1",
+        "name_zh": "国家建筑设计局",
+        "value": 0.05,
+        "value_literal": "0.05",
+        "activation": {
+          "has_idea": "SOV_gosproyektstroy_2_eng"
+        },
+        "activation_script": "has_idea = SOV_gosproyektstroy_2_eng",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 9959,
+          "idea_line": 9937,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
+        },
+        "runtime_validated": false
+      },
+      {
+        "id": "idea:SOV_gosproyektstroy_2_ger:production_speed_arms_factory_factor",
+        "source_id": "SOV_gosproyektstroy_2_ger",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_gosproyektstroy_1",
+        "name_zh": "国家建筑设计局",
+        "value": 0.05,
+        "value_literal": "0.05",
+        "activation": {
+          "has_idea": "SOV_gosproyektstroy_2_ger"
+        },
+        "activation_script": "has_idea = SOV_gosproyektstroy_2_ger",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 10082,
+          "idea_line": 10060,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
+        },
+        "runtime_validated": false
+      },
+      {
+        "id": "idea:SOV_gosproyektstroy_2_jap:production_speed_arms_factory_factor",
+        "source_id": "SOV_gosproyektstroy_2_jap",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_gosproyektstroy_1",
+        "name_zh": "国家建筑设计局",
+        "value": 0.05,
+        "value_literal": "0.05",
+        "activation": {
+          "has_idea": "SOV_gosproyektstroy_2_jap"
+        },
+        "activation_script": "has_idea = SOV_gosproyektstroy_2_jap",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 10201,
+          "idea_line": 10179,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
+        },
+        "runtime_validated": false
+      },
+      {
+        "id": "idea:SOV_gosproyektstroy_2_usa:production_speed_arms_factory_factor",
+        "source_id": "SOV_gosproyektstroy_2_usa",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_gosproyektstroy_1",
+        "name_zh": "国家建筑设计局",
+        "value": 0.05,
+        "value_literal": "0.05",
+        "activation": {
+          "has_idea": "SOV_gosproyektstroy_2_usa"
+        },
+        "activation_script": "has_idea = SOV_gosproyektstroy_2_usa",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 9840,
+          "idea_line": 9818,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
+        },
+        "runtime_validated": false
+      },
+      {
+        "id": "idea:SOV_gosproyektstroy_3_eng_civ:production_speed_arms_factory_factor",
+        "source_id": "SOV_gosproyektstroy_3_eng_civ",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_gosproyektstroy_1",
+        "name_zh": "国家建筑设计局",
+        "value": 0.05,
+        "value_literal": "0.05",
+        "activation": {
+          "has_idea": "SOV_gosproyektstroy_3_eng_civ"
+        },
+        "activation_script": "has_idea = SOV_gosproyektstroy_3_eng_civ",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 9989,
+          "idea_line": 9967,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
+        },
+        "runtime_validated": false
+      },
+      {
+        "id": "idea:SOV_gosproyektstroy_3_eng_dock:production_speed_arms_factory_factor",
+        "source_id": "SOV_gosproyektstroy_3_eng_dock",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_gosproyektstroy_1",
+        "name_zh": "国家建筑设计局",
+        "value": 0.05,
+        "value_literal": "0.05",
+        "activation": {
+          "has_idea": "SOV_gosproyektstroy_3_eng_dock"
+        },
+        "activation_script": "has_idea = SOV_gosproyektstroy_3_eng_dock",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 10051,
+          "idea_line": 10029,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
+        },
+        "runtime_validated": false
+      },
+      {
+        "id": "idea:SOV_gosproyektstroy_3_eng_mil:production_speed_arms_factory_factor",
+        "source_id": "SOV_gosproyektstroy_3_eng_mil",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_gosproyektstroy_1",
+        "name_zh": "国家建筑设计局",
+        "value": 0.1,
+        "value_literal": "0.1",
+        "activation": {
+          "has_idea": "SOV_gosproyektstroy_3_eng_mil"
+        },
+        "activation_script": "has_idea = SOV_gosproyektstroy_3_eng_mil",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 10020,
+          "idea_line": 9998,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
+        },
+        "runtime_validated": false
+      },
+      {
+        "id": "idea:SOV_gosproyektstroy_3_ger_civ:production_speed_arms_factory_factor",
+        "source_id": "SOV_gosproyektstroy_3_ger_civ",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_gosproyektstroy_1",
+        "name_zh": "国家建筑设计局",
+        "value": 0.05,
+        "value_literal": "0.05",
+        "activation": {
+          "has_idea": "SOV_gosproyektstroy_3_ger_civ"
+        },
+        "activation_script": "has_idea = SOV_gosproyektstroy_3_ger_civ",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 10111,
+          "idea_line": 10089,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
+        },
+        "runtime_validated": false
+      },
+      {
+        "id": "idea:SOV_gosproyektstroy_3_ger_dock:production_speed_arms_factory_factor",
+        "source_id": "SOV_gosproyektstroy_3_ger_dock",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_gosproyektstroy_1",
+        "name_zh": "国家建筑设计局",
+        "value": 0.05,
+        "value_literal": "0.05",
+        "activation": {
+          "has_idea": "SOV_gosproyektstroy_3_ger_dock"
+        },
+        "activation_script": "has_idea = SOV_gosproyektstroy_3_ger_dock",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 10171,
+          "idea_line": 10149,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
+        },
+        "runtime_validated": false
+      },
+      {
+        "id": "idea:SOV_gosproyektstroy_3_ger_mil:production_speed_arms_factory_factor",
+        "source_id": "SOV_gosproyektstroy_3_ger_mil",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_gosproyektstroy_1",
+        "name_zh": "国家建筑设计局",
+        "value": 0.1,
+        "value_literal": "0.1",
+        "activation": {
+          "has_idea": "SOV_gosproyektstroy_3_ger_mil"
+        },
+        "activation_script": "has_idea = SOV_gosproyektstroy_3_ger_mil",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 10141,
+          "idea_line": 10119,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
+        },
+        "runtime_validated": false
+      },
+      {
+        "id": "idea:SOV_gosproyektstroy_3_jap_civ:production_speed_arms_factory_factor",
+        "source_id": "SOV_gosproyektstroy_3_jap_civ",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_gosproyektstroy_1",
+        "name_zh": "国家建筑设计局",
+        "value": 0.05,
+        "value_literal": "0.05",
+        "activation": {
+          "has_idea": "SOV_gosproyektstroy_3_jap_civ"
+        },
+        "activation_script": "has_idea = SOV_gosproyektstroy_3_jap_civ",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 10230,
+          "idea_line": 10208,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
+        },
+        "runtime_validated": false
+      },
+      {
+        "id": "idea:SOV_gosproyektstroy_3_jap_dock:production_speed_arms_factory_factor",
+        "source_id": "SOV_gosproyektstroy_3_jap_dock",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_gosproyektstroy_1",
+        "name_zh": "国家建筑设计局",
+        "value": 0.05,
+        "value_literal": "0.05",
+        "activation": {
+          "has_idea": "SOV_gosproyektstroy_3_jap_dock"
+        },
+        "activation_script": "has_idea = SOV_gosproyektstroy_3_jap_dock",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 10290,
+          "idea_line": 10268,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
+        },
+        "runtime_validated": false
+      },
+      {
+        "id": "idea:SOV_gosproyektstroy_3_jap_mil:production_speed_arms_factory_factor",
+        "source_id": "SOV_gosproyektstroy_3_jap_mil",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_gosproyektstroy_1",
+        "name_zh": "国家建筑设计局",
+        "value": 0.1,
+        "value_literal": "0.1",
+        "activation": {
+          "has_idea": "SOV_gosproyektstroy_3_jap_mil"
+        },
+        "activation_script": "has_idea = SOV_gosproyektstroy_3_jap_mil",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 10260,
+          "idea_line": 10238,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
+        },
+        "runtime_validated": false
+      },
+      {
+        "id": "idea:SOV_gosproyektstroy_3_usa_civ:production_speed_arms_factory_factor",
+        "source_id": "SOV_gosproyektstroy_3_usa_civ",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_gosproyektstroy_1",
+        "name_zh": "国家建筑设计局",
+        "value": 0.05,
+        "value_literal": "0.05",
+        "activation": {
+          "has_idea": "SOV_gosproyektstroy_3_usa_civ"
+        },
+        "activation_script": "has_idea = SOV_gosproyektstroy_3_usa_civ",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 9869,
+          "idea_line": 9847,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
+        },
+        "runtime_validated": false
+      },
+      {
+        "id": "idea:SOV_gosproyektstroy_3_usa_dock:production_speed_arms_factory_factor",
+        "source_id": "SOV_gosproyektstroy_3_usa_dock",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_gosproyektstroy_1",
+        "name_zh": "国家建筑设计局",
+        "value": 0.05,
+        "value_literal": "0.05",
+        "activation": {
+          "has_idea": "SOV_gosproyektstroy_3_usa_dock"
+        },
+        "activation_script": "has_idea = SOV_gosproyektstroy_3_usa_dock",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 9929,
+          "idea_line": 9907,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
+        },
+        "runtime_validated": false
+      },
+      {
+        "id": "idea:SOV_gosproyektstroy_3_usa_mil:production_speed_arms_factory_factor",
+        "source_id": "SOV_gosproyektstroy_3_usa_mil",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_gosproyektstroy_1",
+        "name_zh": "国家建筑设计局",
+        "value": 0.1,
+        "value_literal": "0.1",
+        "activation": {
+          "has_idea": "SOV_gosproyektstroy_3_usa_mil"
+        },
+        "activation_script": "has_idea = SOV_gosproyektstroy_3_usa_mil",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 9899,
+          "idea_line": 9877,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
         },
         "runtime_validated": false
       },
@@ -181955,6 +183363,363 @@
         "runtime_validated": false
       },
       {
+        "id": "idea:SOV_gosproyektstroy_1:production_speed_dockyard_factor",
+        "source_id": "SOV_gosproyektstroy_1",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_gosproyektstroy_1",
+        "name_zh": "国家建筑设计局",
+        "value": 0.05,
+        "value_literal": "0.05",
+        "activation": {
+          "has_idea": "SOV_gosproyektstroy_1"
+        },
+        "activation_script": "has_idea = SOV_gosproyektstroy_1",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 9814,
+          "idea_line": 9790,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
+        },
+        "runtime_validated": false
+      },
+      {
+        "id": "idea:SOV_gosproyektstroy_2_eng:production_speed_dockyard_factor",
+        "source_id": "SOV_gosproyektstroy_2_eng",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_gosproyektstroy_1",
+        "name_zh": "国家建筑设计局",
+        "value": 0.05,
+        "value_literal": "0.05",
+        "activation": {
+          "has_idea": "SOV_gosproyektstroy_2_eng"
+        },
+        "activation_script": "has_idea = SOV_gosproyektstroy_2_eng",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 9960,
+          "idea_line": 9937,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
+        },
+        "runtime_validated": false
+      },
+      {
+        "id": "idea:SOV_gosproyektstroy_2_ger:production_speed_dockyard_factor",
+        "source_id": "SOV_gosproyektstroy_2_ger",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_gosproyektstroy_1",
+        "name_zh": "国家建筑设计局",
+        "value": 0.05,
+        "value_literal": "0.05",
+        "activation": {
+          "has_idea": "SOV_gosproyektstroy_2_ger"
+        },
+        "activation_script": "has_idea = SOV_gosproyektstroy_2_ger",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 10083,
+          "idea_line": 10060,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
+        },
+        "runtime_validated": false
+      },
+      {
+        "id": "idea:SOV_gosproyektstroy_2_jap:production_speed_dockyard_factor",
+        "source_id": "SOV_gosproyektstroy_2_jap",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_gosproyektstroy_1",
+        "name_zh": "国家建筑设计局",
+        "value": 0.05,
+        "value_literal": "0.05",
+        "activation": {
+          "has_idea": "SOV_gosproyektstroy_2_jap"
+        },
+        "activation_script": "has_idea = SOV_gosproyektstroy_2_jap",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 10202,
+          "idea_line": 10179,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
+        },
+        "runtime_validated": false
+      },
+      {
+        "id": "idea:SOV_gosproyektstroy_2_usa:production_speed_dockyard_factor",
+        "source_id": "SOV_gosproyektstroy_2_usa",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_gosproyektstroy_1",
+        "name_zh": "国家建筑设计局",
+        "value": 0.05,
+        "value_literal": "0.05",
+        "activation": {
+          "has_idea": "SOV_gosproyektstroy_2_usa"
+        },
+        "activation_script": "has_idea = SOV_gosproyektstroy_2_usa",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 9841,
+          "idea_line": 9818,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
+        },
+        "runtime_validated": false
+      },
+      {
+        "id": "idea:SOV_gosproyektstroy_3_eng_civ:production_speed_dockyard_factor",
+        "source_id": "SOV_gosproyektstroy_3_eng_civ",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_gosproyektstroy_1",
+        "name_zh": "国家建筑设计局",
+        "value": 0.05,
+        "value_literal": "0.05",
+        "activation": {
+          "has_idea": "SOV_gosproyektstroy_3_eng_civ"
+        },
+        "activation_script": "has_idea = SOV_gosproyektstroy_3_eng_civ",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 9990,
+          "idea_line": 9967,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
+        },
+        "runtime_validated": false
+      },
+      {
+        "id": "idea:SOV_gosproyektstroy_3_eng_dock:production_speed_dockyard_factor",
+        "source_id": "SOV_gosproyektstroy_3_eng_dock",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_gosproyektstroy_1",
+        "name_zh": "国家建筑设计局",
+        "value": 0.1,
+        "value_literal": "0.1",
+        "activation": {
+          "has_idea": "SOV_gosproyektstroy_3_eng_dock"
+        },
+        "activation_script": "has_idea = SOV_gosproyektstroy_3_eng_dock",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 10052,
+          "idea_line": 10029,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
+        },
+        "runtime_validated": false
+      },
+      {
+        "id": "idea:SOV_gosproyektstroy_3_eng_mil:production_speed_dockyard_factor",
+        "source_id": "SOV_gosproyektstroy_3_eng_mil",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_gosproyektstroy_1",
+        "name_zh": "国家建筑设计局",
+        "value": 0.05,
+        "value_literal": "0.05",
+        "activation": {
+          "has_idea": "SOV_gosproyektstroy_3_eng_mil"
+        },
+        "activation_script": "has_idea = SOV_gosproyektstroy_3_eng_mil",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 10021,
+          "idea_line": 9998,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
+        },
+        "runtime_validated": false
+      },
+      {
+        "id": "idea:SOV_gosproyektstroy_3_ger_civ:production_speed_dockyard_factor",
+        "source_id": "SOV_gosproyektstroy_3_ger_civ",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_gosproyektstroy_1",
+        "name_zh": "国家建筑设计局",
+        "value": 0.05,
+        "value_literal": "0.05",
+        "activation": {
+          "has_idea": "SOV_gosproyektstroy_3_ger_civ"
+        },
+        "activation_script": "has_idea = SOV_gosproyektstroy_3_ger_civ",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 10112,
+          "idea_line": 10089,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
+        },
+        "runtime_validated": false
+      },
+      {
+        "id": "idea:SOV_gosproyektstroy_3_ger_dock:production_speed_dockyard_factor",
+        "source_id": "SOV_gosproyektstroy_3_ger_dock",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_gosproyektstroy_1",
+        "name_zh": "国家建筑设计局",
+        "value": 0.1,
+        "value_literal": "0.1",
+        "activation": {
+          "has_idea": "SOV_gosproyektstroy_3_ger_dock"
+        },
+        "activation_script": "has_idea = SOV_gosproyektstroy_3_ger_dock",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 10172,
+          "idea_line": 10149,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
+        },
+        "runtime_validated": false
+      },
+      {
+        "id": "idea:SOV_gosproyektstroy_3_ger_mil:production_speed_dockyard_factor",
+        "source_id": "SOV_gosproyektstroy_3_ger_mil",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_gosproyektstroy_1",
+        "name_zh": "国家建筑设计局",
+        "value": 0.05,
+        "value_literal": "0.05",
+        "activation": {
+          "has_idea": "SOV_gosproyektstroy_3_ger_mil"
+        },
+        "activation_script": "has_idea = SOV_gosproyektstroy_3_ger_mil",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 10142,
+          "idea_line": 10119,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
+        },
+        "runtime_validated": false
+      },
+      {
+        "id": "idea:SOV_gosproyektstroy_3_jap_civ:production_speed_dockyard_factor",
+        "source_id": "SOV_gosproyektstroy_3_jap_civ",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_gosproyektstroy_1",
+        "name_zh": "国家建筑设计局",
+        "value": 0.05,
+        "value_literal": "0.05",
+        "activation": {
+          "has_idea": "SOV_gosproyektstroy_3_jap_civ"
+        },
+        "activation_script": "has_idea = SOV_gosproyektstroy_3_jap_civ",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 10231,
+          "idea_line": 10208,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
+        },
+        "runtime_validated": false
+      },
+      {
+        "id": "idea:SOV_gosproyektstroy_3_jap_dock:production_speed_dockyard_factor",
+        "source_id": "SOV_gosproyektstroy_3_jap_dock",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_gosproyektstroy_1",
+        "name_zh": "国家建筑设计局",
+        "value": 0.1,
+        "value_literal": "0.1",
+        "activation": {
+          "has_idea": "SOV_gosproyektstroy_3_jap_dock"
+        },
+        "activation_script": "has_idea = SOV_gosproyektstroy_3_jap_dock",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 10291,
+          "idea_line": 10268,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
+        },
+        "runtime_validated": false
+      },
+      {
+        "id": "idea:SOV_gosproyektstroy_3_jap_mil:production_speed_dockyard_factor",
+        "source_id": "SOV_gosproyektstroy_3_jap_mil",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_gosproyektstroy_1",
+        "name_zh": "国家建筑设计局",
+        "value": 0.05,
+        "value_literal": "0.05",
+        "activation": {
+          "has_idea": "SOV_gosproyektstroy_3_jap_mil"
+        },
+        "activation_script": "has_idea = SOV_gosproyektstroy_3_jap_mil",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 10261,
+          "idea_line": 10238,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
+        },
+        "runtime_validated": false
+      },
+      {
+        "id": "idea:SOV_gosproyektstroy_3_usa_civ:production_speed_dockyard_factor",
+        "source_id": "SOV_gosproyektstroy_3_usa_civ",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_gosproyektstroy_1",
+        "name_zh": "国家建筑设计局",
+        "value": 0.05,
+        "value_literal": "0.05",
+        "activation": {
+          "has_idea": "SOV_gosproyektstroy_3_usa_civ"
+        },
+        "activation_script": "has_idea = SOV_gosproyektstroy_3_usa_civ",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 9870,
+          "idea_line": 9847,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
+        },
+        "runtime_validated": false
+      },
+      {
+        "id": "idea:SOV_gosproyektstroy_3_usa_dock:production_speed_dockyard_factor",
+        "source_id": "SOV_gosproyektstroy_3_usa_dock",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_gosproyektstroy_1",
+        "name_zh": "国家建筑设计局",
+        "value": 0.1,
+        "value_literal": "0.1",
+        "activation": {
+          "has_idea": "SOV_gosproyektstroy_3_usa_dock"
+        },
+        "activation_script": "has_idea = SOV_gosproyektstroy_3_usa_dock",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 9930,
+          "idea_line": 9907,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
+        },
+        "runtime_validated": false
+      },
+      {
+        "id": "idea:SOV_gosproyektstroy_3_usa_mil:production_speed_dockyard_factor",
+        "source_id": "SOV_gosproyektstroy_3_usa_mil",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_gosproyektstroy_1",
+        "name_zh": "国家建筑设计局",
+        "value": 0.05,
+        "value_literal": "0.05",
+        "activation": {
+          "has_idea": "SOV_gosproyektstroy_3_usa_mil"
+        },
+        "activation_script": "has_idea = SOV_gosproyektstroy_3_usa_mil",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 9900,
+          "idea_line": 9877,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
+        },
+        "runtime_validated": false
+      },
+      {
         "id": "idea:SOV_memories_of_1905_idea:production_speed_dockyard_factor",
         "source_id": "SOV_memories_of_1905_idea",
         "source_type": "idea",
@@ -185844,6 +187609,363 @@
           "line": 179,
           "idea_line": 165,
           "sha256": "10414ef3976c6081846849024b0c880bcac13ff8b7818ba2dbe215ced6069d15"
+        },
+        "runtime_validated": false
+      },
+      {
+        "id": "idea:SOV_gosproyektstroy_1:production_speed_industrial_complex_factor",
+        "source_id": "SOV_gosproyektstroy_1",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_gosproyektstroy_1",
+        "name_zh": "国家建筑设计局",
+        "value": 0.05,
+        "value_literal": "0.05",
+        "activation": {
+          "has_idea": "SOV_gosproyektstroy_1"
+        },
+        "activation_script": "has_idea = SOV_gosproyektstroy_1",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 9812,
+          "idea_line": 9790,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
+        },
+        "runtime_validated": false
+      },
+      {
+        "id": "idea:SOV_gosproyektstroy_2_eng:production_speed_industrial_complex_factor",
+        "source_id": "SOV_gosproyektstroy_2_eng",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_gosproyektstroy_1",
+        "name_zh": "国家建筑设计局",
+        "value": 0.05,
+        "value_literal": "0.05",
+        "activation": {
+          "has_idea": "SOV_gosproyektstroy_2_eng"
+        },
+        "activation_script": "has_idea = SOV_gosproyektstroy_2_eng",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 9958,
+          "idea_line": 9937,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
+        },
+        "runtime_validated": false
+      },
+      {
+        "id": "idea:SOV_gosproyektstroy_2_ger:production_speed_industrial_complex_factor",
+        "source_id": "SOV_gosproyektstroy_2_ger",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_gosproyektstroy_1",
+        "name_zh": "国家建筑设计局",
+        "value": 0.05,
+        "value_literal": "0.05",
+        "activation": {
+          "has_idea": "SOV_gosproyektstroy_2_ger"
+        },
+        "activation_script": "has_idea = SOV_gosproyektstroy_2_ger",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 10081,
+          "idea_line": 10060,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
+        },
+        "runtime_validated": false
+      },
+      {
+        "id": "idea:SOV_gosproyektstroy_2_jap:production_speed_industrial_complex_factor",
+        "source_id": "SOV_gosproyektstroy_2_jap",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_gosproyektstroy_1",
+        "name_zh": "国家建筑设计局",
+        "value": 0.05,
+        "value_literal": "0.05",
+        "activation": {
+          "has_idea": "SOV_gosproyektstroy_2_jap"
+        },
+        "activation_script": "has_idea = SOV_gosproyektstroy_2_jap",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 10200,
+          "idea_line": 10179,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
+        },
+        "runtime_validated": false
+      },
+      {
+        "id": "idea:SOV_gosproyektstroy_2_usa:production_speed_industrial_complex_factor",
+        "source_id": "SOV_gosproyektstroy_2_usa",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_gosproyektstroy_1",
+        "name_zh": "国家建筑设计局",
+        "value": 0.05,
+        "value_literal": "0.05",
+        "activation": {
+          "has_idea": "SOV_gosproyektstroy_2_usa"
+        },
+        "activation_script": "has_idea = SOV_gosproyektstroy_2_usa",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 9839,
+          "idea_line": 9818,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
+        },
+        "runtime_validated": false
+      },
+      {
+        "id": "idea:SOV_gosproyektstroy_3_eng_civ:production_speed_industrial_complex_factor",
+        "source_id": "SOV_gosproyektstroy_3_eng_civ",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_gosproyektstroy_1",
+        "name_zh": "国家建筑设计局",
+        "value": 0.1,
+        "value_literal": "0.1",
+        "activation": {
+          "has_idea": "SOV_gosproyektstroy_3_eng_civ"
+        },
+        "activation_script": "has_idea = SOV_gosproyektstroy_3_eng_civ",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 9988,
+          "idea_line": 9967,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
+        },
+        "runtime_validated": false
+      },
+      {
+        "id": "idea:SOV_gosproyektstroy_3_eng_dock:production_speed_industrial_complex_factor",
+        "source_id": "SOV_gosproyektstroy_3_eng_dock",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_gosproyektstroy_1",
+        "name_zh": "国家建筑设计局",
+        "value": 0.05,
+        "value_literal": "0.05",
+        "activation": {
+          "has_idea": "SOV_gosproyektstroy_3_eng_dock"
+        },
+        "activation_script": "has_idea = SOV_gosproyektstroy_3_eng_dock",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 10050,
+          "idea_line": 10029,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
+        },
+        "runtime_validated": false
+      },
+      {
+        "id": "idea:SOV_gosproyektstroy_3_eng_mil:production_speed_industrial_complex_factor",
+        "source_id": "SOV_gosproyektstroy_3_eng_mil",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_gosproyektstroy_1",
+        "name_zh": "国家建筑设计局",
+        "value": 0.05,
+        "value_literal": "0.05",
+        "activation": {
+          "has_idea": "SOV_gosproyektstroy_3_eng_mil"
+        },
+        "activation_script": "has_idea = SOV_gosproyektstroy_3_eng_mil",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 10019,
+          "idea_line": 9998,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
+        },
+        "runtime_validated": false
+      },
+      {
+        "id": "idea:SOV_gosproyektstroy_3_ger_civ:production_speed_industrial_complex_factor",
+        "source_id": "SOV_gosproyektstroy_3_ger_civ",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_gosproyektstroy_1",
+        "name_zh": "国家建筑设计局",
+        "value": 0.1,
+        "value_literal": "0.1",
+        "activation": {
+          "has_idea": "SOV_gosproyektstroy_3_ger_civ"
+        },
+        "activation_script": "has_idea = SOV_gosproyektstroy_3_ger_civ",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 10110,
+          "idea_line": 10089,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
+        },
+        "runtime_validated": false
+      },
+      {
+        "id": "idea:SOV_gosproyektstroy_3_ger_dock:production_speed_industrial_complex_factor",
+        "source_id": "SOV_gosproyektstroy_3_ger_dock",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_gosproyektstroy_1",
+        "name_zh": "国家建筑设计局",
+        "value": 0.05,
+        "value_literal": "0.05",
+        "activation": {
+          "has_idea": "SOV_gosproyektstroy_3_ger_dock"
+        },
+        "activation_script": "has_idea = SOV_gosproyektstroy_3_ger_dock",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 10170,
+          "idea_line": 10149,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
+        },
+        "runtime_validated": false
+      },
+      {
+        "id": "idea:SOV_gosproyektstroy_3_ger_mil:production_speed_industrial_complex_factor",
+        "source_id": "SOV_gosproyektstroy_3_ger_mil",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_gosproyektstroy_1",
+        "name_zh": "国家建筑设计局",
+        "value": 0.05,
+        "value_literal": "0.05",
+        "activation": {
+          "has_idea": "SOV_gosproyektstroy_3_ger_mil"
+        },
+        "activation_script": "has_idea = SOV_gosproyektstroy_3_ger_mil",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 10140,
+          "idea_line": 10119,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
+        },
+        "runtime_validated": false
+      },
+      {
+        "id": "idea:SOV_gosproyektstroy_3_jap_civ:production_speed_industrial_complex_factor",
+        "source_id": "SOV_gosproyektstroy_3_jap_civ",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_gosproyektstroy_1",
+        "name_zh": "国家建筑设计局",
+        "value": 0.1,
+        "value_literal": "0.1",
+        "activation": {
+          "has_idea": "SOV_gosproyektstroy_3_jap_civ"
+        },
+        "activation_script": "has_idea = SOV_gosproyektstroy_3_jap_civ",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 10229,
+          "idea_line": 10208,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
+        },
+        "runtime_validated": false
+      },
+      {
+        "id": "idea:SOV_gosproyektstroy_3_jap_dock:production_speed_industrial_complex_factor",
+        "source_id": "SOV_gosproyektstroy_3_jap_dock",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_gosproyektstroy_1",
+        "name_zh": "国家建筑设计局",
+        "value": 0.05,
+        "value_literal": "0.05",
+        "activation": {
+          "has_idea": "SOV_gosproyektstroy_3_jap_dock"
+        },
+        "activation_script": "has_idea = SOV_gosproyektstroy_3_jap_dock",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 10289,
+          "idea_line": 10268,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
+        },
+        "runtime_validated": false
+      },
+      {
+        "id": "idea:SOV_gosproyektstroy_3_jap_mil:production_speed_industrial_complex_factor",
+        "source_id": "SOV_gosproyektstroy_3_jap_mil",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_gosproyektstroy_1",
+        "name_zh": "国家建筑设计局",
+        "value": 0.05,
+        "value_literal": "0.05",
+        "activation": {
+          "has_idea": "SOV_gosproyektstroy_3_jap_mil"
+        },
+        "activation_script": "has_idea = SOV_gosproyektstroy_3_jap_mil",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 10259,
+          "idea_line": 10238,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
+        },
+        "runtime_validated": false
+      },
+      {
+        "id": "idea:SOV_gosproyektstroy_3_usa_civ:production_speed_industrial_complex_factor",
+        "source_id": "SOV_gosproyektstroy_3_usa_civ",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_gosproyektstroy_1",
+        "name_zh": "国家建筑设计局",
+        "value": 0.1,
+        "value_literal": "0.1",
+        "activation": {
+          "has_idea": "SOV_gosproyektstroy_3_usa_civ"
+        },
+        "activation_script": "has_idea = SOV_gosproyektstroy_3_usa_civ",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 9868,
+          "idea_line": 9847,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
+        },
+        "runtime_validated": false
+      },
+      {
+        "id": "idea:SOV_gosproyektstroy_3_usa_dock:production_speed_industrial_complex_factor",
+        "source_id": "SOV_gosproyektstroy_3_usa_dock",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_gosproyektstroy_1",
+        "name_zh": "国家建筑设计局",
+        "value": 0.05,
+        "value_literal": "0.05",
+        "activation": {
+          "has_idea": "SOV_gosproyektstroy_3_usa_dock"
+        },
+        "activation_script": "has_idea = SOV_gosproyektstroy_3_usa_dock",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 9928,
+          "idea_line": 9907,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
+        },
+        "runtime_validated": false
+      },
+      {
+        "id": "idea:SOV_gosproyektstroy_3_usa_mil:production_speed_industrial_complex_factor",
+        "source_id": "SOV_gosproyektstroy_3_usa_mil",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "SOV_gosproyektstroy_1",
+        "name_zh": "国家建筑设计局",
+        "value": 0.05,
+        "value_literal": "0.05",
+        "activation": {
+          "has_idea": "SOV_gosproyektstroy_3_usa_mil"
+        },
+        "activation_script": "has_idea = SOV_gosproyektstroy_3_usa_mil",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 9898,
+          "idea_line": 9877,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
         },
         "runtime_validated": false
       },
@@ -229989,6 +232111,27 @@
         "runtime_validated": false
       },
       {
+        "id": "idea:leningrad_polytechnical_institute_improved:supply_consumption_factor",
+        "source_id": "leningrad_polytechnical_institute_improved",
+        "source_type": "idea",
+        "source_category": "industrial_concern",
+        "name_loc_key": "leningrad_polytechnical_institute",
+        "name_zh": "列宁格勒工业研究所",
+        "value": -0.02,
+        "value_literal": "-0.02",
+        "activation": {
+          "has_idea": "leningrad_polytechnical_institute_improved"
+        },
+        "activation_script": "has_idea = leningrad_polytechnical_institute_improved",
+        "source": {
+          "file": "common/ideas/SOV.txt",
+          "line": 9705,
+          "idea_line": 9685,
+          "sha256": "0dfd23aca2f9429e94ed146fccf151a5f187f8fe4a446c60103e18aa5c1aa236"
+        },
+        "runtime_validated": false
+      },
+      {
         "id": "idea:logistical_focus_spirit:supply_consumption_factor",
         "source_id": "logistical_focus_spirit",
         "source_type": "idea",
@@ -265878,167 +268021,6 @@
       "source_line": 9550,
       "reason": "category_not_adapted",
       "category": "materiel_manufacturer"
-    },
-    {
-      "source_id": "stalingrad_tractor_factory",
-      "source_file": "common/ideas/SOV.txt",
-      "source_line": 9601,
-      "reason": "category_not_adapted",
-      "category": "industrial_concern"
-    },
-    {
-      "source_id": "stalingrad_tractor_factory_improved",
-      "source_file": "common/ideas/SOV.txt",
-      "source_line": 9622,
-      "reason": "category_not_adapted",
-      "category": "industrial_concern"
-    },
-    {
-      "source_id": "leningrad_polytechnical_institute",
-      "source_file": "common/ideas/SOV.txt",
-      "source_line": 9664,
-      "reason": "category_not_adapted",
-      "category": "industrial_concern"
-    },
-    {
-      "source_id": "leningrad_polytechnical_institute_improved",
-      "source_file": "common/ideas/SOV.txt",
-      "source_line": 9685,
-      "reason": "category_not_adapted",
-      "category": "industrial_concern"
-    },
-    {
-      "source_id": "SOV_soviet_railways",
-      "source_file": "common/ideas/SOV.txt",
-      "source_line": 9719,
-      "reason": "category_not_adapted",
-      "category": "industrial_concern"
-    },
-    {
-      "source_id": "SOV_soviet_railways_improved",
-      "source_file": "common/ideas/SOV.txt",
-      "source_line": 9749,
-      "reason": "category_not_adapted",
-      "category": "industrial_concern"
-    },
-    {
-      "source_id": "SOV_gosproyektstroy_1",
-      "source_file": "common/ideas/SOV.txt",
-      "source_line": 9790,
-      "reason": "category_not_adapted",
-      "category": "industrial_concern"
-    },
-    {
-      "source_id": "SOV_gosproyektstroy_2_usa",
-      "source_file": "common/ideas/SOV.txt",
-      "source_line": 9818,
-      "reason": "category_not_adapted",
-      "category": "industrial_concern"
-    },
-    {
-      "source_id": "SOV_gosproyektstroy_3_usa_civ",
-      "source_file": "common/ideas/SOV.txt",
-      "source_line": 9847,
-      "reason": "category_not_adapted",
-      "category": "industrial_concern"
-    },
-    {
-      "source_id": "SOV_gosproyektstroy_3_usa_mil",
-      "source_file": "common/ideas/SOV.txt",
-      "source_line": 9877,
-      "reason": "category_not_adapted",
-      "category": "industrial_concern"
-    },
-    {
-      "source_id": "SOV_gosproyektstroy_3_usa_dock",
-      "source_file": "common/ideas/SOV.txt",
-      "source_line": 9907,
-      "reason": "category_not_adapted",
-      "category": "industrial_concern"
-    },
-    {
-      "source_id": "SOV_gosproyektstroy_2_eng",
-      "source_file": "common/ideas/SOV.txt",
-      "source_line": 9937,
-      "reason": "category_not_adapted",
-      "category": "industrial_concern"
-    },
-    {
-      "source_id": "SOV_gosproyektstroy_3_eng_civ",
-      "source_file": "common/ideas/SOV.txt",
-      "source_line": 9967,
-      "reason": "category_not_adapted",
-      "category": "industrial_concern"
-    },
-    {
-      "source_id": "SOV_gosproyektstroy_3_eng_mil",
-      "source_file": "common/ideas/SOV.txt",
-      "source_line": 9998,
-      "reason": "category_not_adapted",
-      "category": "industrial_concern"
-    },
-    {
-      "source_id": "SOV_gosproyektstroy_3_eng_dock",
-      "source_file": "common/ideas/SOV.txt",
-      "source_line": 10029,
-      "reason": "category_not_adapted",
-      "category": "industrial_concern"
-    },
-    {
-      "source_id": "SOV_gosproyektstroy_2_ger",
-      "source_file": "common/ideas/SOV.txt",
-      "source_line": 10060,
-      "reason": "category_not_adapted",
-      "category": "industrial_concern"
-    },
-    {
-      "source_id": "SOV_gosproyektstroy_3_ger_civ",
-      "source_file": "common/ideas/SOV.txt",
-      "source_line": 10089,
-      "reason": "category_not_adapted",
-      "category": "industrial_concern"
-    },
-    {
-      "source_id": "SOV_gosproyektstroy_3_ger_mil",
-      "source_file": "common/ideas/SOV.txt",
-      "source_line": 10119,
-      "reason": "category_not_adapted",
-      "category": "industrial_concern"
-    },
-    {
-      "source_id": "SOV_gosproyektstroy_3_ger_dock",
-      "source_file": "common/ideas/SOV.txt",
-      "source_line": 10149,
-      "reason": "category_not_adapted",
-      "category": "industrial_concern"
-    },
-    {
-      "source_id": "SOV_gosproyektstroy_2_jap",
-      "source_file": "common/ideas/SOV.txt",
-      "source_line": 10179,
-      "reason": "category_not_adapted",
-      "category": "industrial_concern"
-    },
-    {
-      "source_id": "SOV_gosproyektstroy_3_jap_civ",
-      "source_file": "common/ideas/SOV.txt",
-      "source_line": 10208,
-      "reason": "category_not_adapted",
-      "category": "industrial_concern"
-    },
-    {
-      "source_id": "SOV_gosproyektstroy_3_jap_mil",
-      "source_file": "common/ideas/SOV.txt",
-      "source_line": 10238,
-      "reason": "category_not_adapted",
-      "category": "industrial_concern"
-    },
-    {
-      "source_id": "SOV_gosproyektstroy_3_jap_dock",
-      "source_file": "common/ideas/SOV.txt",
-      "source_line": 10268,
-      "reason": "category_not_adapted",
-      "category": "industrial_concern"
     },
     {
       "source_id": "SPA_anti_republican_offensive",

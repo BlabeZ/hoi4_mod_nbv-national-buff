@@ -17,6 +17,23 @@ class SourceSnapshotTests(unittest.TestCase):
     def builder(self):
         return SourceSnapshotBuilder({'vanilla': 'vanilla_available', 'kr': 'kr_available'}, ({}, {}))
 
+    def test_only_dynamic_inputs_warn_about_engine_update_timing(self):
+        builder = self.builder()
+        expression = dict(variable="ROOT.test_input", coefficient="1", offset="0")
+        for index, (kind, cached) in enumerate([("dynamic_modifier_variable", False),
+                                               ("dynamic_modifier_variable", True),
+                                               ("advisor_trait", False)], 1):
+            source = entry(value_kind="runtime", source_type=kind, value_expression=expression,
+                           cached_contribution_read=cached)
+            builder.add_source(source, index, 1, "industry", ["+=%1", "+=%2"])
+        builder.add_source(entry(source_type="dynamic_modifier"), 4, 1, "static", ["+=%1"])
+        for locale, note in zip(builder.locales, ("变量值，结算前可能不同", "input value, may differ until applied")):
+            self.assertIn(note, locale["nbv_snapshot_source_line_1"])
+            self.assertIn(note, locale["nbv_snapshot_source_line_1_p2"])
+            for index in (2, 3, 4):
+                self.assertNotIn(note, locale[f"nbv_snapshot_source_line_{index}"])
+        self.assertNotIn("force_update_dynamic_modifier", builder.capture_effect())
+
     def test_refresh_clears_removed_sources_and_deduplicates_activation(self):
         builder = self.builder()
         builder.add_source(entry(), 1, 1, 'test_spirit', ['%+=1'])

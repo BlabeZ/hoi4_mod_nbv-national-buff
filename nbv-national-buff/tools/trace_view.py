@@ -1,4 +1,4 @@
-"""Use the shipped national viewer with live engine totals and playset-specific tips."""
+"""Display playset-specific totals and sources from the last explicit capture."""
 from collections import defaultdict
 from decimal import Decimal
 import json
@@ -12,8 +12,10 @@ from display_names import metric_display_name
 ROOT = Path(__file__).resolve().parents[1]
 LANGS = ("simp_chinese", "english")
 SOURCE_LABEL = {
-    "simp_chinese": dict(law="法律", trait="特质", decision="决议", dynamic="动态修正", idea="", status="国家状态", technology="科技"),
-    "english": dict(law="Law", trait="Trait", decision="Decision", dynamic="Dynamic modifier", idea="", status="Country status", technology="Technology"),
+    "simp_chinese": dict(law="法律", trait="特质", decision="决议", dynamic="动态修正", idea="", status="国家状态",
+                         technology="科技", building="建筑", faction_manifest="阵营目标"),
+    "english": dict(law="Law", trait="Trait", decision="Decision", dynamic="Dynamic modifier", idea="", status="Country status",
+                    technology="Technology", building="Building", faction_manifest="Faction manifest"),
 }
 STATUS_ZH = {
     "stability_good_modifier": "高稳定度", "stability_bad_modifier": "低稳定度",
@@ -107,7 +109,7 @@ def viewer_layout(base, registry, metrics):
     return records
 
 
-def window(layout, *, show_all=False, source_tests=None):
+def window(layout, *, show_all=False, sources=None):
     """Bundle the original geometry, sprites and slot dispatch, without its old snapshots."""
     files = ["interface/nbv.gui", "interface/nbv.gfx", "interface/nbv_modifier_icons.gfx",
              "common/scripted_localisation/nbv_scripted_localisation.txt"]
@@ -115,7 +117,7 @@ def window(layout, *, show_all=False, source_tests=None):
                  for path in sorted((ROOT / "gfx/nbv_modifier_icons").glob("*.dds")))
     payload = {rel: (ROOT / rel).read_bytes() for rel in files}
     payload.update({rel: text.encode("utf8") for rel, text in
-                    build_backend.outputs(layout, live=True, show_all=show_all, source_tests=source_tests).items()})
+                    build_backend.outputs(layout, playset=True, show_all=show_all, sources=sources).items()})
     return payload
 
 
@@ -134,16 +136,10 @@ def row_labels(locale, layout, labels):
                 name = labels[lang].get(key) or labels["english"].get(key) or key.replace("_", " ").capitalize()
             strings[f"nbv_row_name_{ident}"] = name
             # Compact cell values use the same units, colours and precision as the original UI.
-            value = f"[?ROOT.modifier@{key}|{row['fmt']}]"
+            value = f"[?nbv_snapshot_total_{ident}|{row['fmt']}]"
             strings[f"nbv_row_value_{ident}"] = value
             note = "此项尚未接入来源明细" if lang == LANGS[0] else "Source details unavailable for this modifier"
             strings[f"nbv_row_tooltip_{ident}"] = f"§Y{name}§!  {value}\\n§g{note}§!"
-
-
-def source_test(row):
-    if row["source_type"] == "technology":
-        return row["activation"]
-    return "NOT = { check_variable = { ROOT.modifier@" + row["mirror"] + " = 0 } }"
 
 
 def technology_value(literal, fmt):
@@ -158,10 +154,11 @@ def technology_value(literal, fmt):
 
 
 def render_view(rows, metrics, labels, layout, *, show_all=False):
-    source_tests = defaultdict(list)
-    for row in rows:
-        source_tests[row["key"]].append(source_test(row))
-    payload = window(layout, show_all=show_all, source_tests=source_tests)
+    sources = defaultdict(list)
+    for index, row in enumerate(rows, 1):
+        row["snapshot"] = f"nbvt_values^{index}"
+        sources[row["key"]].append(row)
+    payload = window(layout, show_all=show_all, sources=sources)
     script, definitions = [], []
     locale = dict(zip(LANGS, viewer_strings()))
     locale["simp_chinese"].update(nbv_filter_all="全部词条", nbv_filter_active="仅看生效")
@@ -185,16 +182,13 @@ def render_view(rows, metrics, labels, layout, *, show_all=False):
         for strings in locale.values():
             strings[name] = text
 
-    sources = defaultdict(list)
-    for row in rows:
-        sources[row["key"]].append(row)
     next_source = 0
     for i, m in enumerate(metrics):
         key = m["key"]
         m.update(tip=f"NBVTMetric{i}", count=len(sources[key]))
         fmt = re.sub(r"\d+$", lambda match: str(max(int(match[0]), 2)), m["fmt"])
-        total = "[?ROOT.modifier@" + key + "|" + fmt + "]"
         ident = ids[key]
+        total = f"[?nbv_snapshot_total_{ident}|{fmt}]"
         m["id"] = ident
         for lang in LANGS:
             base = m["name"] if lang == LANGS[0] else key.replace("_", " ").capitalize()
@@ -209,12 +203,16 @@ def render_view(rows, metrics, labels, layout, *, show_all=False):
             unit = "percentage_in_hundred" if "%%" in fmt else "percentage" if "%" in fmt else "number"
             rowfmt = re.sub(r"\d+$", lambda v: str(max(int(v[0]), 3)), fmt) if "%" not in fmt or "%%" in fmt else fmt
             technology = row["source_type"] == "technology"
+            slot = row["snapshot"]
+            condition = f"NOT = {{ check_variable = {{ {slot} = 0 }} }}"
             if technology:
                 amount = technology_value(row["value"], rowfmt)
             else:
                 definitions.append(mirror + " = { color_type = neutral value_type = " + unit +
                                    " precision = 3 category = country }")
-                amount = "[?ROOT.modifier@" + mirror + "|" + rowfmt + "]"
+                variable = f"nbvt_amount_{next_source}"
+                condition += f" set_temp_variable = {{ {variable} = {slot} }}"
+                amount = f"[?{variable}|{rowfmt}]"
             for lang in LANGS:
                 name = titles[lang][mirror]
                 # Dynamic variable references cannot be put in hidden_modifier.
@@ -223,7 +221,7 @@ def render_view(rows, metrics, labels, layout, *, show_all=False):
                 if not technology:
                     locale[lang][mirror] = label + " · " + locale[lang][f"nbvt_name_{i}"]
                 locale[lang][mirror+"_line"] = "\\n" + name + " " + amount
-            branch(fn, [(source_test(row), mirror+"_line")])
+            branch(fn, [(condition, mirror+"_line")])
             leaves.append(f"[{fn}]")
         # Short nested localisations prevent the engine truncating long source lists.
         level = 0
@@ -239,7 +237,7 @@ def render_view(rows, metrics, labels, layout, *, show_all=False):
         # A coverage ratio is about the scanner, never a guarantee that the
         # engine's total is explained by the visible contributions.
         state = f"NBVTState{i}"
-        zero = "check_variable = { ROOT.modifier@" + key + " = 0 }"
+        zero = f"check_variable = {{ nbv_snapshot_total_{ident} = 0 }}"
         branch(state, [
             (f"NOT = {{ {zero} }} nbvt_active_{ident} = no", "nbvt_no_match"),
             (f"{zero} nbvt_active_{ident} = yes", "nbvt_zero_total"),

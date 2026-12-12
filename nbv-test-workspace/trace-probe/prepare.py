@@ -180,6 +180,7 @@ def status_lines(patch):
         for phase, value in (("initial", None), ("low", "0.1"), ("high", "0.85")):
             if value is not None:
                 result += [f"    set_{driver} = {value}", "    force_update_dynamic_modifier = yes"]
+            result.append("    nbv_refresh = yes")
             result.append(f'    log = "NBV_STATUS {driver} {phase} {" ".join(fields)} [{tip}] END_STATUS"')
     return result
 
@@ -210,6 +211,8 @@ def write_events(addon, run_id, rows, tips, extra=()):
     lines = ["nbx_experiment = {"]
     for phase, effect in STEPS:
         lines.append("    " + effect)
+        if rows:
+            lines.append("    nbv_refresh = yes")
         fields = ["input=[?nbx_policy_input|3]"] + [k + "=[?modifier@" + k + "|3]" for k in METRICS]
         fields.extend(f"m{i}=[?modifier@{row['mirror']}|3]" for i, row in enumerate(rows))
         lines.append(f'    log = "NBV_TRACE_VALUES {phase} {" ".join(fields)} END_VALUES"')
@@ -217,6 +220,24 @@ def write_events(addon, run_id, rows, tips, extra=()):
             lines.append(f'    log = "NBV_TRACE_LINE {phase} m{i} [{row["function"]}] END_LINE"')
         for key, fn in tips.items():
             lines.append(f'    log = "NBV_TRACE_TIP {phase} {key} [{fn}] END_TIP"')
+    if rows:
+        # The engine changes twice without refreshing. Both the value and
+        # contributor must remain frozen through navigation and filtering.
+        for phase, action in (
+            ("open", "add_ideas = nbx_green_law nbv_open = yes"),
+            ("hold", "remove_ideas = nbx_green_law set_variable = { nbx_policy_input = 0.31 } "
+                     "add_dynamic_modifier = { modifier = nbx_policy_adjustment } "
+                     "force_update_dynamic_modifier = yes nbv_select_page_2 = yes "
+                     "nbv_toggle_zero_filter = yes nbv_select_page_1 = yes nbv_toggle_zero_filter = yes"),
+            ("refresh", "nbv_refresh = yes"),
+            ("removed", "remove_dynamic_modifier = { modifier = nbx_policy_adjustment } "
+                        "force_update_dynamic_modifier = yes"),
+            ("reopen", "nbv_close = yes nbv_open = yes"),
+        ):
+            lines += ["    " + action,
+                      f'    log = "NBV_MANUAL {phase} actual=[?ROOT.modifier@nbx_prosperity|5] '
+                      f'[{tips["nbx_prosperity"]}] END_MANUAL"']
+        lines.append("    nbv_close = yes")
     lines.extend(extra)
     lines += [f'    log = "NBV_TRACE_PROBE_DONE run={run_id}"', "}", ""]
     files = {
@@ -231,7 +252,9 @@ def write_events(addon, run_id, rows, tips, extra=()):
         put(addon / path, text)
 
 
-def prepare(out, game, user_dir=None, playset=None, baseline=False, showcase=False, limit=None, status=False):
+def prepare(out, game, user_dir=None, playset=None, baseline=False, showcase=False, limit=None, status=False, extra=False):
+    if extra and baseline:
+        raise ValueError("--extra needs a trace patch")
     if status and (baseline or not showcase):
         raise ValueError("--status needs --showcase without --baseline")
     if limit is not None and (limit < 1 or baseline):
@@ -251,6 +274,10 @@ def prepare(out, game, user_dir=None, playset=None, baseline=False, showcase=Fal
         (profile / name).write_bytes(data)
     for folder, text in FILES.items():
         put(addon / "common" / folder / "nbx_sample.txt", text)
+    if extra:
+        import extra_sources
+        for rel, text in extra_sources.sample_files().items():
+            put(addon / rel, text, bom=rel.endswith(".yml"))
     for lang in ("english", "simp_chinese"):
         put(addon / "localisation" / lang / f"nbx_l_{lang}.yml",
             f"l_{lang}:\n" + "".join(f' {key}:0 "{value}"\n' for key, value in NAMES.items()), bom=True)
@@ -274,21 +301,25 @@ def prepare(out, game, user_dir=None, playset=None, baseline=False, showcase=Fal
         config["enabled_mods"].append(PATCH)
         put(profile / "dlc_load.json", json_text(config))
     run_id = uuid.uuid4().hex
-    extra = []
+    additional = []
     if status:
         # Supply an untracked effect only to the disposable probe after scanning.
         # The viewer must still read its true total and report the missing source.
         put(addon / "common/ideas/nbx_untracked.txt",
             "ideas = { country = { nbx_untracked = { allowed = { always = no } "
             "modifier = { nbx_prosperity = 0.04 } } } }\n")
-        extra = status_lines(patch) + filter_lines(patch)
-    write_events(addon, run_id, rows, tips, extra)
+        additional = status_lines(patch) + filter_lines(patch)
+    if extra:
+        report = json.loads((patch / "nbv-trace-manifest.json").read_text(encoding="utf8"))
+        additional.extend(extra_sources.events(report))
+    write_events(addon, run_id, rows, tips, additional)
     language = "simp_chinese" if showcase else "english"
     put(profile / "settings.txt", f'language="l_{language}"\n' + 'graphics={ size={ x=1280 y=720 } '
         'min_gui={ x=1280 y=720 } gui_scale=1.000000 fullScreen=no borderless=no shadows=no '
         'multi_sampling=0 maxanisotropy=4 gamma=50.000000 vsync=yes }\nmaster_volume=0.000000\n'
         'autosave="NEVER"\nautosave_tocloud=no\nsave_career_to_cloud=no\nhints=no\n')
     meta = dict(run_id=run_id, profile=str(profile), baseline=baseline, showcase=showcase, status=status, filters=status,
+                manual=not baseline, extra=extra,
                 sample_rows=rows, tips=tips, enabled_mods=config["enabled_mods"], disabled_dlcs=disabled)
     put(out / "prepared.json", json_text(meta))
     print(json_text(dict(profile=str(profile), baseline=baseline, mods=len(config["enabled_mods"]),
@@ -302,6 +333,7 @@ if __name__ == "__main__":
     parser.add_argument("--user-dir", type=Path)
     parser.add_argument("--playset", type=Path)
     parser.add_argument("--baseline", action="store_true")
+    parser.add_argument("--extra", action="store_true", help="Include additional isolated mechanics")
     parser.add_argument("--status", action="store_true", help="Add native scaling probes on the vanilla game")
     parser.add_argument("--limit", type=int, help="Override the source budget to exercise larger patches")
     parser.add_argument("--showcase", action="store_true", help="Use the Chinese UI and default discovery, prioritising sample rows")

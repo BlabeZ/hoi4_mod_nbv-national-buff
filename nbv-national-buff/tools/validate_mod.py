@@ -423,6 +423,10 @@ class ScriptModel:
         assert isinstance(entry.value, list) and len(entry.value) == 1
         item = entry.value[0]
         key, value = item.key, self.value(item.value)
+        if name == "set_variable" and "^" in key:
+            array, position = key.split("^", 1)
+            self.arrays[array][int(self.value(position))] = value
+            return
         old = target.get(key, 0)
         if name.startswith("set_"):
             target[key] = value
@@ -505,6 +509,12 @@ class ScriptModel:
                 self.flags.discard(val)
             elif key == "clear_array":
                 self.arrays[val] = []
+            elif key == "resize_array":
+                name = one(val, "array").value
+                size = int(self.value(one(val, "size").value))
+                initial = self.value(one(val, "value").value)
+                items = self.arrays.setdefault(name, [])
+                self.arrays[name] = items[:size] + [initial] * max(0, size - len(items))
             elif key == "add_to_array":
                 item = val[0]
                 self.arrays.setdefault(item.key, []).append(int(self.value(item.value)))
