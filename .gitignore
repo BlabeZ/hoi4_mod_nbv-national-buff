@@ -1,0 +1,5 @@
+# Keep independent linked worktrees and the machine-local archive out of the navigation branch.
+/*
+!/.gitignore
+!/README.md
+!/AGENTS.md
