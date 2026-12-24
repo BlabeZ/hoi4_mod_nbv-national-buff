@@ -1,0 +1,488 @@
+{
+  "executable_sha256": "7c0be4eabf7dff4b9f0196850587325668f383180ae27a6d50623ce307683ecf",
+  "addressing": "RVA",
+  "serialization": {
+    "country_writer": "0x762910",
+    "politics_writer": "0xc07650",
+    "container_writer": "0x65ab30",
+    "instance_writer": "0x65ad10",
+    "evaluation_value_store": "0x5a049a",
+    "country_fields": [
+      {
+        "site": "0x763122",
+        "token": "0x2ffa",
+        "key": "politics"
+      },
+      {
+        "site": "0x762a9c",
+        "token": "0x3c01",
+        "key": "dynamic_modifier"
+      }
+    ],
+    "politics_fields": [
+      {
+        "site": "0xc076d0",
+        "token": "0x2fef",
+        "key": "ideas"
+      },
+      {
+        "site": "0xc07807",
+        "token": "0x346c",
+        "key": "timed_idea"
+      }
+    ],
+    "dynamic_container_field": {
+      "site": "0x65ab63",
+      "token": "0x2965",
+      "key": "modifier"
+    },
+    "dynamic_entry_fields": [
+      {
+        "site": "0x65ad2f",
+        "token": "0x2965",
+        "key": "modifier"
+      },
+      {
+        "site": "0x65ad42",
+        "token": "0x1b7",
+        "key": "state"
+      },
+      {
+        "site": "0x65ad64",
+        "token": "0x2a02",
+        "key": "tag"
+      },
+      {
+        "site": "0x65ad77",
+        "token": "0x308",
+        "key": "value"
+      },
+      {
+        "site": "0x65adf9",
+        "token": "0x2c1",
+        "key": "enabled"
+      },
+      {
+        "site": "0x65ae14",
+        "token": "0x296d",
+        "key": "days"
+      }
+    ],
+    "note": "Serialization code only. Value entries are positional. Matching keys need the loaded definition."
+  },
+  "recognized_country_paths": {
+    "0x35d820": "add dynamic modifier or update duration",
+    "0x35db30": "remove dynamic modifier",
+    "0x3f48b0": "has_dynamic_modifier",
+    "0x712de0": "construct container",
+    "0x714ce0": "release storage",
+    "0x723f00": "country.calc_modifier",
+    "0x72bf60": "clear instances",
+    "0x7307f0": "country.daily",
+    "0x74f4b0": "country reader",
+    "0x762910": "country writer"
+  },
+  "excluded_container_match": {
+    "0x12cd520": "CEventWindow destructor"
+  },
+  "additional_idea_readers": {
+    "has_idea_with_trait": {
+      "fn": "0x3f5620",
+      "trait_match": "0x3f5810",
+      "returns": "boolean"
+    },
+    "amount_taken_ideas": {
+      "fn": "0x408fe0",
+      "skip_spirits": "0x409264",
+      "returns": "count"
+    },
+    "intel_ledger": {
+      "fn": "0x1f20000",
+      "skip_spirits": "0x1f2008f",
+      "panels": {
+        "0x1f2ec00": "0x1f2efa0",
+        "0x1f3b720": "0x1f3bb78",
+        "0x1f450d0": "0x1f45277",
+        "0x1f4f4b0": "0x1f4f906"
+      }
+    },
+    "design_team_icon": {
+      "fn": "0x1f83080",
+      "selection": "0x1f7bee0"
+    },
+    "list_ideas": {
+      "fn": "0x27d7d0",
+      "registration": "0xfd90",
+      "context": "console"
+    }
+  },
+  "explicit_country_callbacks_with_idea_field_candidates": [],
+  "inventory": {
+    "candidate_blocks": 451,
+    "dynamic_data_count_pairs": {
+      "0x1629f10": [
+        "0x162a2dc",
+        "0x162a2e3",
+        "0x1629ff2",
+        "0x1629ff9"
+      ],
+      "0x1695db0": [
+        "0x1695e17",
+        "0x1695e1e",
+        "0x169615f",
+        "0x1696166"
+      ]
+    },
+    "container_address_candidates": {
+      "0x35d820": [
+        "0x35d859"
+      ],
+      "0x35db30": [
+        "0x35db6c"
+      ],
+      "0x3f48b0": [
+        "0x3f48e6"
+      ],
+      "0x712de0": [
+        "0x713492"
+      ],
+      "0x714ce0": [
+        "0x715716"
+      ],
+      "0x723f00": [
+        "0x725f15"
+      ],
+      "0x72bf60": [
+        "0x72c238"
+      ],
+      "0x7307f0": [
+        "0x73116d",
+        "0x731309"
+      ],
+      "0x74f4b0": [
+        "0x7535a5"
+      ],
+      "0x762910": [
+        "0x762a85",
+        "0x762a95"
+      ],
+      "0x12cd520": [
+        "0x12cd5bb"
+      ]
+    },
+    "politics_reads": {
+      "accessor": 565,
+      "inline": 38
+    },
+    "idea_field_candidates": {
+      "0x24b750": [
+        {
+          "source": "0x24b88f",
+          "kind": "accessor",
+          "fields": {
+            "0x24b8d8": "0x5c",
+            "0x24b8e3": "0x50"
+          }
+        }
+      ],
+      "0x24c0e0": [
+        {
+          "source": "0x24c21f",
+          "kind": "accessor",
+          "fields": {
+            "0x24c241": "0x50",
+            "0x24c245": "0x5c"
+          }
+        }
+      ],
+      "0x27d7d0": [
+        {
+          "source": "0x27d926",
+          "kind": "accessor",
+          "fields": {
+            "0x27d92b": "0x50",
+            "0x27d92f": "0x5c"
+          }
+        }
+      ],
+      "0x293d70": [
+        {
+          "source": "0x293ee4",
+          "kind": "accessor",
+          "fields": {
+            "0x293f63": "0x50",
+            "0x293f97": "0x5c",
+            "0x293fa6": "0x50"
+          }
+        }
+      ],
+      "0x365990": [
+        {
+          "source": "0x3659fe",
+          "kind": "accessor",
+          "fields": {
+            "0x365a06": "0x5c",
+            "0x365a14": "0x50"
+          }
+        }
+      ],
+      "0x3775d0": [
+        {
+          "source": "0x37776a",
+          "kind": "accessor",
+          "fields": {
+            "0x3777ad": "0x5c",
+            "0x3777b2": "0x50"
+          }
+        }
+      ],
+      "0x380000": [
+        {
+          "source": "0x380024",
+          "kind": "accessor",
+          "fields": {
+            "0x380067": "0x5c",
+            "0x380072": "0x50"
+          }
+        }
+      ],
+      "0x3f51f0": [
+        {
+          "source": "0x3f55d6",
+          "kind": "accessor",
+          "fields": {
+            "0x3f55db": "0x5c",
+            "0x3f55ed": "0x50"
+          }
+        }
+      ],
+      "0x3f5620": [
+        {
+          "source": "0x3f57d7",
+          "kind": "accessor",
+          "fields": {
+            "0x3f57dc": "0x50",
+            "0x3f57e0": "0x5c"
+          }
+        }
+      ],
+      "0x74f2af": [
+        {
+          "source": "0x74f345",
+          "kind": "inline",
+          "fields": {
+            "0x74f351": "0x5c",
+            "0x74f360": "0x50"
+          }
+        }
+      ],
+      "0xd81b00": [
+        {
+          "source": "0xd81cc4",
+          "kind": "accessor",
+          "fields": {
+            "0xd81ccc": "0x5c",
+            "0xd81ce0": "0x50"
+          }
+        }
+      ],
+      "0xd8cdc0": [
+        {
+          "source": "0xd8cfae",
+          "kind": "accessor",
+          "fields": {
+            "0xd8cfb3": "0x5c",
+            "0xd8cfc1": "0x50"
+          }
+        }
+      ],
+      "0xd8e2d0": [
+        {
+          "source": "0xd8e699",
+          "kind": "accessor",
+          "fields": {
+            "0xd8e69e": "0x5c",
+            "0xd8e6ac": "0x50"
+          }
+        }
+      ],
+      "0x10e3050": [
+        {
+          "source": "0x10e3ead",
+          "kind": "accessor",
+          "fields": {
+            "0x10e3eb6": "0x5c",
+            "0x10e3ebf": "0x50"
+          }
+        }
+      ],
+      "0x10e71f0": [
+        {
+          "source": "0x10e7c9b",
+          "kind": "accessor",
+          "fields": {
+            "0x10e7ca4": "0x5c",
+            "0x10e7cad": "0x50"
+          }
+        }
+      ],
+      "0x11586e0": [
+        {
+          "source": "0x115876e",
+          "kind": "accessor",
+          "fields": {
+            "0x11588ca": "0x5c",
+            "0x11588d5": "0x50"
+          }
+        }
+      ],
+      "0x11f414e": [
+        {
+          "source": "0x11f4187",
+          "kind": "accessor",
+          "fields": {
+            "0x11f419c": "0x5c",
+            "0x11f41a4": "0x50"
+          }
+        }
+      ],
+      "0x11f87ea": [
+        {
+          "source": "0x11f8807",
+          "kind": "accessor",
+          "fields": {
+            "0x11f8812": "0x5c",
+            "0x11f881a": "0x50"
+          }
+        }
+      ],
+      "0x11fbdd0": [
+        {
+          "source": "0x11fbe87",
+          "kind": "accessor",
+          "fields": {
+            "0x11fbe9a": "0x5c",
+            "0x11fbea2": "0x50"
+          }
+        }
+      ],
+      "0x11fc1c0": [
+        {
+          "source": "0x11fc26f",
+          "kind": "accessor",
+          "fields": {
+            "0x11fc27e": "0x5c",
+            "0x11fc28c": "0x50"
+          }
+        }
+      ],
+      "0x139be80": [
+        {
+          "source": "0x139c3f4",
+          "kind": "accessor",
+          "fields": {
+            "0x139c3fd": "0x5c",
+            "0x139c406": "0x50"
+          }
+        }
+      ],
+      "0x1626250": [
+        {
+          "source": "0x1626288",
+          "kind": "accessor",
+          "fields": {
+            "0x16262a3": "0x5c",
+            "0x16262ae": "0x50"
+          }
+        }
+      ],
+      "0x1629f10": [
+        {
+          "source": "0x1629f4e",
+          "kind": "accessor",
+          "fields": {
+            "0x1629f53": "0x50"
+          }
+        }
+      ],
+      "0x1694280": [
+        {
+          "source": "0x169431a",
+          "kind": "accessor",
+          "fields": {
+            "0x169441c": "0x50",
+            "0x1694420": "0x5c"
+          }
+        }
+      ],
+      "0x1695320": [
+        {
+          "source": "0x1695633",
+          "kind": "accessor",
+          "fields": {
+            "0x1695638": "0x50"
+          }
+        }
+      ],
+      "0x1695db0": [
+        {
+          "source": "0x1695df7",
+          "kind": "accessor",
+          "fields": {
+            "0x1695e00": "0x5c"
+          }
+        }
+      ],
+      "0x169b9a0": [
+        {
+          "source": "0x169bd16",
+          "kind": "accessor",
+          "fields": {
+            "0x169bd1e": "0x5c",
+            "0x169bd30": "0x50"
+          }
+        }
+      ],
+      "0x1cea9a0": [
+        {
+          "source": "0x1cea9f9",
+          "kind": "accessor",
+          "fields": {
+            "0x1ceaa11": "0x5c",
+            "0x1ceaa1f": "0x50"
+          }
+        }
+      ],
+      "0x1cecaf0": [
+        {
+          "source": "0x1cecb3c",
+          "kind": "accessor",
+          "fields": {
+            "0x1cecba8": "0x5c",
+            "0x1cecbb3": "0x50"
+          }
+        }
+      ],
+      "0x1f20000": [
+        {
+          "source": "0x1f2005b",
+          "kind": "accessor",
+          "fields": {
+            "0x1f20060": "0x50",
+            "0x1f20064": "0x5c"
+          }
+        }
+      ],
+      "0x1f7c6c0": [
+        {
+          "source": "0x1f7c7df",
+          "kind": "accessor",
+          "fields": {
+            "0x1f7c7e4": "0x50"
+          }
+        }
+      ]
+    }
+  },
+  "limits": "Version-specific static evidence. The inventory checks unindexed displacement loads inside unwind blocks. Idea aliases are candidates within 96 subsequent instructions. Branches, stack spills, inlining and indirect access can hide or mimic reads. Serialization is not a script API."
+}

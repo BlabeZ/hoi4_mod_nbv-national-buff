@@ -1,0 +1,322 @@
+{
+  "executable_sha256": "7c0be4eabf7dff4b9f0196850587325668f383180ae27a6d50623ce307683ecf",
+  "addressing": "RVA keys, raw operands include image base",
+  "tooltip_slot_zero": {
+    "0x2a5f8e0": {
+      "type": ".?AVCNationalSpiritItemSmall@@",
+      "handler": "0x1cdf820",
+      "table_references": [
+        "0x162a1f3",
+        "0x1696070",
+        "0x1fc9bb2"
+      ]
+    },
+    "0x2a5f998": {
+      "type": ".?AVCNationalSpiritItemBig@@",
+      "handler": "0x1cdf820",
+      "table_references": [
+        "0x162a283",
+        "0x1696102",
+        "0x1fc9a12"
+      ]
+    },
+    "0x2adc9e8": {
+      "type": ".?AVCNationalSpiritItem@@",
+      "handler": "0x1cdf820",
+      "table_references": [
+        "0x1cde524"
+      ]
+    },
+    "0x2a5faf0": {
+      "type": ".?AVCDynamicModifierItem@@",
+      "handler": "0x1cdf7b0",
+      "table_references": [
+        "0x162a416",
+        "0x162a5b9",
+        "0x1696282",
+        "0x1696419"
+      ]
+    },
+    "0x2a5fba8": {
+      "type": ".?AVCDynamicModifierSmallItem@@",
+      "handler": "0x1cdf7b0",
+      "table_references": [
+        "0x162a4c2",
+        "0x169631d"
+      ]
+    },
+    "0x2a5fc80": {
+      "type": ".?AVCDynamicModifierBigItem@@",
+      "handler": "0x1cdf7b0",
+      "table_references": [
+        "0x162a665",
+        "0x16964b4"
+      ]
+    },
+    "0x2a7f088": {
+      "type": ".?AVCStateDynamicModifierItem@@",
+      "handler": "0x17e95f0",
+      "table_references": [
+        "0x17e4f44",
+        "0x17e58f9"
+      ]
+    },
+    "0x2b1dd00": {
+      "type": ".?AVCGameSetupIdeaItem@@",
+      "handler": "0x1fc3790",
+      "table_references": [
+        "0x1fca82d"
+      ]
+    }
+  },
+  "paths": {
+    "spirit_item_and_description": {
+      "0x162a1ee": "call 0x141cde450",
+      "0x162a1f3": "lea rax,[rip+0x14356e6] # 0x142a5f8e0",
+      "0x162a27e": "call 0x141cde450",
+      "0x162a283": "lea rax,[rip+0x143570e] # 0x142a5f998",
+      "0x1cde46f": "mov rdi,r8",
+      "0x1cde4c4": "mov r9,rdi",
+      "0x1cde4ce": "lea rcx,[rsi+0x8]",
+      "0x1cde4d2": "call 0x141cdb9d0",
+      "0x1cdb9da": "mov rdi,r9",
+      "0x1cdb9ec": "mov QWORD PTR [rbx+0x18],rdi",
+      "0x1cde6ea": "mov rdx,rsi",
+      "0x1cde6ed": "call QWORD PTR [rax+0x238]",
+      "0x1cdfaa0": "lea rcx,[r15+0x8]",
+      "0x1cdfac1": "jmp 0x141cdca60",
+      "0x1cdca98": "lea rsi,[rcx+0x18]",
+      "0x1cdcabb": "call 0x14105c780",
+      "0x1cdce98": "call 0x14105ba70",
+      "0x1fc379a": "jmp 0x141cdca60"
+    },
+    "dynamic_enabled_icon_and_value_copy": {
+      "0x162a310": "cmp BYTE PTR [rsi+0x20],0x0",
+      "0x162a314": "je 0x14162a793",
+      "0x162a31a": "mov rax,QWORD PTR [rsi+0x18]",
+      "0x162a31e": "cmp QWORD PTR [rax+0x18],0x0",
+      "0x162a323": "je 0x14162a793",
+      "0x162a45c": "call 0x141ce39c0",
+      "0x162a461": "mov rdx,rsi",
+      "0x162a467": "call 0x141ce35a0",
+      "0x162a4c2": "lea rax,[rip+0x14356df] # 0x142a5fba8",
+      "0x162a4c9": "mov QWORD PTR [rdi+0x18],rax",
+      "0x162a665": "lea rax,[rip+0x1435614] # 0x142a5fc80",
+      "0x162a66c": "mov QWORD PTR [rdi+0x18],rax",
+      "0x1ce3a0b": "lea rbx,[rdi+0x18]",
+      "0x1ce3a1c": "call QWORD PTR [r8+0x238]",
+      "0x1ce3a6f": "rex.WB jmp QWORD PTR [r8+0x238]",
+      "0x1ce35be": "mov rax,QWORD PTR [rdx+0x18]",
+      "0x1ce35c2": "mov QWORD PTR [rcx+0x38],rax",
+      "0x1ce35c6": "movzx eax,BYTE PTR [rdx+0x20]",
+      "0x1ce35d7": "mov BYTE PTR [rcx+0x40],al",
+      "0x1ce35ca": "add rdx,0x28",
+      "0x1ce35d3": "lea r14,[rcx+0x48]",
+      "0x1ce35f1": "mov r12,QWORD PTR [rdx]",
+      "0x1ce3675": "mov rdx,r12",
+      "0x1ce3678": "shl r8,0x3",
+      "0x1ce367c": "call 0x142611de0"
+    },
+    "dynamic_tooltip_instance_values": {
+      "0x1cdf7e7": "lea rcx,[rbx+0x8]",
+      "0x1cdf7eb": "call 0x1405a5bc0",
+      "0x1cdf7fd": "call 0x1405a1d40",
+      "0x17e9cfe": "call 0x1405a5bc0",
+      "0x17e9d0f": "call 0x1405a1d40",
+      "0x5a5beb": "mov r15,rcx",
+      "0x5a63cc": "mov rax,QWORD PTR [r15+0x18]",
+      "0x5a63d0": "add rax,0x1b8",
+      "0x5a6400": "mov rax,QWORD PTR [r15+0x28]",
+      "0x5a6404": "mov rdx,QWORD PTR [rax+rbx*8]",
+      "0x5a640b": "je 0x1405a643b",
+      "0x5a6411": "mov ecx,DWORD PTR [r12+rax*1]",
+      "0x5a6436": "call 0x14059fe70",
+      "0x5a643e": "add r12,0xd8",
+      "0x5a64ab": "call 0x1405a30e0"
+    },
+    "add_remove_preview_definition_values": {
+      "0x3bf50c": "call 0x1405a36c0",
+      "0x3bf511": "mov QWORD PTR [rbx+0x58],rax",
+      "0x386d27": "mov rcx,QWORD PTR [r14+0x58]",
+      "0x386d2b": "call 0x1405a2b60",
+      "0x3870d3": "call 0x1405a2b60",
+      "0x387147": "mov rcx,QWORD PTR [r14+0x58]",
+      "0x38714b": "call 0x1405a2b60",
+      "0x38784b": "call 0x1405a2b60",
+      "0x387bf9": "call 0x1405a2b60",
+      "0x387c6c": "mov rcx,QWORD PTR [r14+0x58]",
+      "0x387c70": "call 0x1405a2b60",
+      "0x5a2b83": "mov rsi,rcx",
+      "0x5a2bc6": "call 0x1405a35b0",
+      "0x5a2c50": "mov rdi,QWORD PTR [rsi+0x1b8]",
+      "0x5a2c57": "movsxd rax,DWORD PTR [rsi+0x1c4]",
+      "0x5a2c90": "mov ebp,DWORD PTR [rdi]",
+      "0x5a2c92": "lea rcx,[rdi+0x8]",
+      "0x5a2ca9": "call 0x14058d7a0",
+      "0x5a2d28": "call 0x1405a4760",
+      "0x5a2d2d": "add rdi,0xd8"
+    },
+    "aggregate_controls": {
+      "0x15996d4": "call 0x1405a68b0",
+      "0x15995bb": "call 0x140741b00",
+      "0x741cfb": "call 0x1405a68b0"
+    }
+  },
+  "candidate_reachability": {
+    "container_inventory_sha256": "e79dc01020283c0a0b1c166c214372c558c07bff15880d5c21a77c5131dec628",
+    "callback_tables": 225,
+    "callback_entries": 213,
+    "unwind_blocks": 141021,
+    "merged_fragments": 35190,
+    "extra_leaf_ends": {
+      "0x7189b0": "0x7189b8",
+      "0x1fc3790": "0x1fc379f",
+      "0x20c0c0": "0x20c10a"
+    },
+    "politics_accessor_positive_controls": [
+      "country_leader",
+      "current_party_ideology_group",
+      "days_until_next_election",
+      "highest_party_ideology",
+      "highest_party_popularity",
+      "party_popularity",
+      "party_popularity_100",
+      "political_power"
+    ],
+    "idea_candidates": {
+      "seeds": [
+        "0x10e3050",
+        "0x10e71f0",
+        "0x11586e0",
+        "0x11f414e",
+        "0x11f87ea",
+        "0x11fbdd0",
+        "0x11fc1c0",
+        "0x139be80",
+        "0x1626250",
+        "0x1629f10",
+        "0x1694280",
+        "0x1695320",
+        "0x1695db0",
+        "0x169b9a0",
+        "0x1cea9a0",
+        "0x1cecaf0",
+        "0x1f20000",
+        "0x1f7c6c0",
+        "0x24b750",
+        "0x24c0e0",
+        "0x27d7d0",
+        "0x293d70",
+        "0x365990",
+        "0x3775d0",
+        "0x380000",
+        "0x3f51f0",
+        "0x3f5620",
+        "0x408fe0",
+        "0x74f2af",
+        "0xc07650",
+        "0xd81b00",
+        "0xd8cdc0",
+        "0xd8e2d0"
+      ],
+      "candidate_nodes_including_seeds": 434,
+      "nodes_by_depth": [
+        33,
+        23,
+        38,
+        63,
+        69,
+        49,
+        23,
+        17,
+        10,
+        9,
+        4,
+        6,
+        7,
+        7,
+        32,
+        7,
+        18,
+        6,
+        4,
+        4,
+        4,
+        1
+      ],
+      "callback_hits": []
+    },
+    "dynamic_lookup_membership_update": {
+      "seeds": [
+        "0x5a0120",
+        "0x5a36c0",
+        "0x5a7af0"
+      ],
+      "candidate_nodes_including_seeds": 1310,
+      "nodes_by_depth": [
+        3,
+        7,
+        80,
+        166,
+        229,
+        169,
+        152,
+        143,
+        106,
+        74,
+        57,
+        27,
+        24,
+        44,
+        7,
+        8,
+        4,
+        2,
+        3,
+        4,
+        1
+      ],
+      "callback_hits": []
+    },
+    "grid_and_tooltip": {
+      "seeds": [
+        "0x1629f10",
+        "0x1695db0",
+        "0x1cdca60",
+        "0x1cde450",
+        "0x1cdf7b0",
+        "0x1cdf820",
+        "0x1ce35a0",
+        "0x1ce39c0",
+        "0x5a1d40",
+        "0x5a2b60",
+        "0x5a5bc0"
+      ],
+      "candidate_nodes_including_seeds": 122,
+      "nodes_by_depth": [
+        11,
+        8,
+        8,
+        14,
+        15,
+        7,
+        4,
+        8,
+        6,
+        2,
+        2,
+        21,
+        1,
+        3,
+        2,
+        2,
+        3,
+        4,
+        1
+      ],
+      "callback_hits": []
+    }
+  },
+  "comparison": "Political tooltip pairs definition keys with copied instance values. The add/remove effect description evaluates definition expressions in scope. That preview alone cannot establish ownership or that enable passed.",
+  "limits": "Offline only. Rel32 call/jump byte candidates, RIP-relative LEA references to known function entries, and references to eight selected handler tables. Counts are search nodes, not confirmed call edges. Unrecognized leaves, inlining, dispatch through other pointers or callbacks and other ways to obtain objects may be missed."
+}

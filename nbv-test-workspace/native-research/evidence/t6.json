@@ -1,0 +1,60 @@
+{
+  "game_log_sha256": "992038098e28a9423a091d44f5a42c2343687fd47e613ef7c93b720b0eb1be96",
+  "marker": "NBR_DONE_2ec9785936ac4b73a442ca3d92dfc831",
+  "stages": [
+    "base",
+    "both",
+    "lag",
+    "changed",
+    "removed",
+    "ready"
+  ],
+  "meta_checks": 30,
+  "variable_checks": 12,
+  "disabled_present": true,
+  "delta_after_settlement": "0.10000",
+  "scripted_pin_log": true,
+  "manual_button_logs": [],
+  "registered": {
+    "first": 20115,
+    "membership_checks": 12,
+    "held": [
+      "nbz_bd06de_b_normal",
+      "nbz_bd06de_c_hidden"
+    ]
+  },
+  "guide": {
+    "rows": 19,
+    "metrics": 44,
+    "distinct_slots": 43,
+    "sample_210": "0.00000"
+  },
+  "experiment_errors": {},
+  "payload": {
+    "game_log_sha256": "992038098e28a9423a091d44f5a42c2343687fd47e613ef7c93b720b0eb1be96",
+    "marker": "NBR_DONE_2ec9785936ac4b73a442ca3d92dfc831",
+    "stages": [
+      "base",
+      "both",
+      "lag",
+      "changed",
+      "removed",
+      "ready"
+    ],
+    "meta_checks": 30,
+    "variable_checks": 12,
+    "disabled_present": true,
+    "delta_after_settlement": "0.10000",
+    "scripted_pin_log": true,
+    "manual_button_logs": [],
+    "errors": {
+      "unrelated": [
+        "incorrect checksum for DLC"
+      ],
+      "probe_or_unclassified": []
+    },
+    "files": 356,
+    "pid": 5372,
+    "zip_sha256": "4e9e9c9307e77c83d2b33a8e19c376ecb2be2e86c07fa42d60e4c79f5d1e2490"
+  }
+}

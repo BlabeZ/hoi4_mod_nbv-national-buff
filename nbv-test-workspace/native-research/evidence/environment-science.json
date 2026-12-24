@@ -1,0 +1,97 @@
+{
+  "test_reporters": 0,
+  "daily_files": 89,
+  "changed": [],
+  "game_data": "%USER_DOCUMENTS%/Paradox Interactive/Hearts of Iron IV",
+  "launcher_equal": true,
+  "copy_launcher_equal": true,
+  "playset_equal": true,
+  "exe_equal": true,
+  "mods": 84,
+  "local_mods": 0,
+  "distinct_ids": 84,
+  "test_results": [
+    {
+      "name": "probe-s1",
+      "pid": 25132,
+      "absent": true,
+      "completed": true,
+      "restored": true,
+      "unchanged": true,
+      "stopped": true
+    },
+    {
+      "name": "probe-s10",
+      "pid": 10716,
+      "absent": true,
+      "completed": true,
+      "restored": true,
+      "unchanged": true,
+      "stopped": true
+    },
+    {
+      "name": "probe-s2",
+      "pid": 2752,
+      "absent": true,
+      "completed": true,
+      "restored": true,
+      "unchanged": true,
+      "stopped": true
+    },
+    {
+      "name": "probe-s4",
+      "pid": 5608,
+      "absent": true,
+      "completed": false,
+      "restored": true,
+      "unchanged": true,
+      "stopped": true
+    },
+    {
+      "name": "probe-s5",
+      "pid": 6784,
+      "absent": true,
+      "completed": true,
+      "restored": true,
+      "unchanged": true,
+      "stopped": true
+    },
+    {
+      "name": "probe-s6",
+      "pid": 8188,
+      "absent": true,
+      "completed": true,
+      "restored": true,
+      "unchanged": true,
+      "stopped": true
+    },
+    {
+      "name": "probe-s7",
+      "pid": 20736,
+      "absent": true,
+      "completed": true,
+      "restored": true,
+      "unchanged": true,
+      "stopped": true
+    },
+    {
+      "name": "probe-s8",
+      "pid": 432,
+      "absent": true,
+      "completed": true,
+      "restored": true,
+      "unchanged": true,
+      "stopped": true
+    },
+    {
+      "name": "probe-s9",
+      "pid": 8208,
+      "absent": true,
+      "completed": true,
+      "restored": true,
+      "unchanged": true,
+      "stopped": true
+    }
+  ],
+  "other_hoi4_at_check": 0
+}

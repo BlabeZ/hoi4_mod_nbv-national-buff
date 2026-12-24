@@ -1,0 +1,78 @@
+{
+  "daily_files": 89,
+  "changed": [],
+  "game_data": "%USER_DOCUMENTS%/Paradox Interactive/Hearts of Iron IV",
+  "launcher_equal": true,
+  "copy_launcher_equal": true,
+  "playset_equal": true,
+  "exe_equal": true,
+  "mods": 84,
+  "local_mods": 0,
+  "distinct_ids": 84,
+  "test_results": [
+    {
+      "name": "probe-d1",
+      "pid": 13316,
+      "absent": true,
+      "completed": true,
+      "restored": true,
+      "unchanged": true,
+      "stopped": true
+    },
+    {
+      "name": "probe-d2",
+      "pid": 10560,
+      "absent": true,
+      "completed": true,
+      "restored": true,
+      "unchanged": true,
+      "stopped": true
+    },
+    {
+      "name": "probe-d3",
+      "pid": 13764,
+      "absent": true,
+      "completed": true,
+      "restored": true,
+      "unchanged": true,
+      "stopped": true
+    },
+    {
+      "name": "probe-d4",
+      "pid": 24312,
+      "absent": true,
+      "completed": true,
+      "restored": true,
+      "unchanged": true,
+      "stopped": true
+    },
+    {
+      "name": "probe-d5",
+      "pid": 9512,
+      "absent": true,
+      "completed": true,
+      "restored": true,
+      "unchanged": true,
+      "stopped": true
+    },
+    {
+      "name": "probe-d6",
+      "pid": 24716,
+      "absent": true,
+      "completed": true,
+      "restored": true,
+      "unchanged": true,
+      "stopped": true
+    },
+    {
+      "name": "probe-d7",
+      "pid": 18624,
+      "absent": true,
+      "completed": true,
+      "restored": true,
+      "unchanged": true,
+      "stopped": true
+    }
+  ],
+  "other_hoi4_at_check": 0
+}

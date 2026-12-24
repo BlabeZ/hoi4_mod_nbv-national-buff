@@ -1,0 +1,210 @@
+[
+  {
+    "name": "probe-s5",
+    "case": "kr",
+    "tag": "GER",
+    "workshop_id": "1521695605",
+    "fields": [
+      "supply_consumption_factor",
+      "crypto_strength"
+    ],
+    "content": "Kaiserreich",
+    "descriptor_sha256": "a02a078c25b3d384bd7713acfeb211e0c67d0b8d91c35bbc8f4561964d360d27",
+    "states": [
+      "base 55 55 0 0 0.00000 0.00000 0.00000 0.00000",
+      "lag0 55 56 0 0 0.00000 0.00000 0.00000 0.00000",
+      "fresh0 56 56 0 0 0.00000 0.00000 0.00000 0.00000",
+      "lag1 56 57 0 0 0.00000 0.00000 0.00000 2.00000",
+      "fresh1 57 57 0 0 0.00000 0.00000 2.00000 2.00000"
+    ],
+    "projects": [],
+    "record_filter": [],
+    "custom_values": [],
+    "tech_rows": 57,
+    "distinct_techs": 57,
+    "expected_techs": [
+      "tech_improved_logistics",
+      "tech_improved_encryption"
+    ],
+    "labels_equal_to_key": 3,
+    "targets": [
+      "45 tech_improved_encryption Improved Encryption",
+      "46 tech_improved_logistics Improved Logistics Companies"
+    ],
+    "log_sha256": {
+      "game": "23897d7c0c9508c2d7ff4ca0465cf1cbea94267a4bb5859626b56c98767ef7ea",
+      "system": "ea98c5c8b0766d75fd87ea8bae76f60e6e972a3e8d6a829067480c5f102006b4",
+      "error": "f71c165e1a59f8114b1f9539dfecbf04110988a3391270a004581484e0eed8f9",
+      "text": "56bd56267d8a2aa5d5eb37fa5cc2dcb7347ad6a05b990403be5118552ed14e67"
+    },
+    "error_and_text_lines": 17,
+    "payload_errors": [],
+    "zip_bytes": 382549,
+    "files": 358,
+    "zip_sha256": "90476b9b04bdcf10ab5fbab52d99f1dc6b77702e7af8f350409bf344cda89e16",
+    "screenshots": {
+      "encryption": "caa59ad89fa21c6a3f12a72c5e046636197fe0f520815f839199c6ebdac66dfe",
+      "logistics": "3df20dbc56025326d582bc6beee44fcea1eaa82e8242812775ff86e6bce5d7b8"
+    }
+  },
+  {
+    "name": "probe-s6",
+    "case": "tno",
+    "tag": "GER",
+    "workshop_id": "2438003901",
+    "fields": [
+      "supply_consumption_factor"
+    ],
+    "content": "The New Order: Last Days of Europe",
+    "descriptor_sha256": "07db912f4d0f8713bd2e0ee2759db6efd3e15869404cf61c4a8bc743be734d89",
+    "states": [
+      "base 218 218 0 0 -0.22131 -0.22131",
+      "lag0 218 219 0 0 -0.22131 -0.25131",
+      "fresh0 219 219 0 0 -0.25131 -0.25131"
+    ],
+    "projects": [],
+    "record_filter": [],
+    "custom_values": [
+      "before 0.97000 0.25000",
+      "after 0.95000 0.30000"
+    ],
+    "tech_rows": 219,
+    "distinct_techs": 219,
+    "expected_techs": [
+      "military_infrastructure4"
+    ],
+    "labels_equal_to_key": 79,
+    "targets": [
+      "200 military_infrastructure4 Modern Military Infrastructure"
+    ],
+    "log_sha256": {
+      "game": "951842d7794eba1a069cea30939545d1e55903b3bf84e89fd8abbcc98835f05f",
+      "system": "e08744d1913f2a14e61d801326b4a5aff8409491dd7938ecc461210f681e6ce9",
+      "error": "e97cb1f18d8f3e056604369eece113c94fc9b8875c010d098dce99ff82d4efba",
+      "text": "b754cc1cd9620754f8d3c6ffbeb4bbedc501a571ef753e820f2592eceafed4bb"
+    },
+    "error_and_text_lines": 44,
+    "payload_errors": [],
+    "zip_bytes": 382549,
+    "files": 358,
+    "zip_sha256": "90476b9b04bdcf10ab5fbab52d99f1dc6b77702e7af8f350409bf344cda89e16",
+    "screenshots": {
+      "infra": "8d819230c1a9fba2f080d7c72fd7fb45a2a945ecdfc6725a672695b4eac18c5f"
+    }
+  },
+  {
+    "name": "probe-s7",
+    "case": "local",
+    "tag": "GER",
+    "workshop_id": null,
+    "fields": [
+      "supply_consumption_factor"
+    ],
+    "content": null,
+    "descriptor_sha256": null,
+    "states": [
+      "base 55 55 0 0 0.15000 0.15000",
+      "lag0 55 56 0 1 0.15000 0.03000",
+      "fresh0 56 56 1 1 0.03000 0.03000",
+      "lag1 56 56 1 2 0.03000 0.10000",
+      "fresh1 56 56 2 2 0.10000 0.10000",
+      "lag2 56 57 2 3 0.10000 0.10000",
+      "fresh2 57 57 3 3 0.10000 0.10000",
+      "lag3 57 58 3 3 0.10000 0.10000",
+      "fresh3 58 58 3 3 0.10000 0.10000"
+    ],
+    "projects": [
+      "0 2684.35457 项目甲  调度研究 GER",
+      "1 2684.35475 项目乙  统筹试验 GER",
+      "2 2684.35501 雷达 GER"
+    ],
+    "record_filter": [
+      "6 3"
+    ],
+    "custom_values": [],
+    "tech_rows": 58,
+    "distinct_techs": 58,
+    "expected_techs": [
+      "basic_machine_tools",
+      "nbs_research_ed82920",
+      "radio_detection"
+    ],
+    "labels_equal_to_key": 9,
+    "targets": [
+      "0 basic_machine_tools 基础机床",
+      "1 radio_detection 雷达",
+      "3 nbs_research_ed82920 试验调度系统"
+    ],
+    "log_sha256": {
+      "game": "726ed1a00799a3a14a9b3fdd7657fdfa47bce9bd0fea803a193f2bd801ff3581",
+      "system": "56059562fe8957ad59072fcd4e3893b8999a3bb4afb3654d81d6949beb37fd50",
+      "error": "0f38ece7e42731dfc8a8e458fb120956f8ae2e14d026cae0050fcf2d16b99a7b",
+      "text": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "error_and_text_lines": 1,
+    "payload_errors": [],
+    "zip_bytes": 382549,
+    "files": 358,
+    "zip_sha256": "90476b9b04bdcf10ab5fbab52d99f1dc6b77702e7af8f350409bf344cda89e16",
+    "screenshots": {
+      "project": "0ac89cc92af4e0ae3f761187efdff92469b87d4299beaa3b86b143a79614472a",
+      "radar": "2950ebf66fd9eea98016046d2a5acabb6303dbe15f7dbc6f72869ad4e4fef228",
+      "refresh": "87d6a2f86d04500f401ab1813f68f79a02e4640fc3ed6e3279ec6447aaa7eeea",
+      "spirit": "6f1d98fb9c46ecbf047b5af1ccc976731eb31b86a8ce4f32349cdbdc1f334b6d",
+      "tech": "ca7ea09fc70dd2bb5bdb937b363a71fb61300e0efac068eba1216c09e0474453"
+    }
+  },
+  {
+    "name": "probe-s8",
+    "case": "eaw",
+    "tag": "YAK",
+    "workshop_id": "1826643372",
+    "fields": [
+      "supply_consumption_factor",
+      "attrition",
+      "supply_node_range",
+      "supply_combat_penalties_on_core_factor"
+    ],
+    "content": "Equestria at War",
+    "descriptor_sha256": "6c8c4c2ed705805fc6a7715577d15f2264855eaebae2e9e770349e0f89f5645b",
+    "states": [
+      "base 22 22 0 0 -0.60000 -0.60000 0.00000 0.00000 0.00000 0.00000 0.00000 0.00000",
+      "lag0 22 23 0 0 -0.60000 -0.70000 0.00000 -0.10000 0.00000 0.10000 0.00000 0.00000",
+      "fresh0 23 23 0 0 -0.70000 -0.70000 -0.10000 -0.10000 0.10000 0.10000 0.00000 0.00000",
+      "lag1 23 24 0 1 -0.70000 -0.70000 -0.10000 -0.20000 0.10000 0.10000 0.00000 -0.05000",
+      "fresh1 24 24 1 1 -0.70000 -0.70000 -0.20000 -0.20000 0.10000 0.10000 -0.05000 -0.05000"
+    ],
+    "projects": [
+      "0 2684.35887 Magical Supply Organisation YAK"
+    ],
+    "record_filter": [],
+    "custom_values": [],
+    "tech_rows": 24,
+    "distinct_techs": 24,
+    "expected_techs": [
+      "tech_yak_logistics_of_legend",
+      "tech_magical_supply_organisation"
+    ],
+    "labels_equal_to_key": 2,
+    "targets": [
+      "0 tech_magical_supply_organisation Magitech Depot",
+      "23 tech_yak_logistics_of_legend Logistics of Legend"
+    ],
+    "log_sha256": {
+      "game": "43bf1eca8e49327ca4379c0c64e8ec19a4b7ee4a53ec2496b2ff9ef8429b5753",
+      "system": "8d4e485fb2a00d3e9b798357af279e5ca9a69e5582096b21a85734ba5bc4eafe",
+      "error": "899d93fecaecdee98295b05c8843b72f1eebd4d00aaa6fde15221676fc53cf48",
+      "text": "01ab3403843b6fc883ba974db595ccd70d5cde4f7c93c49f9f9e7996bec646cc"
+    },
+    "error_and_text_lines": 62,
+    "payload_errors": [],
+    "zip_bytes": 382549,
+    "files": 358,
+    "zip_sha256": "90476b9b04bdcf10ab5fbab52d99f1dc6b77702e7af8f350409bf344cda89e16",
+    "screenshots": {
+      "depot": "fdded947928c5c9e10169fb61146862a506badc9ea005d52814326393839b3b0",
+      "project": "c7cf8b7d9caf82f8cf39f46765272a134270c0d801ddab8dc8f0eddd3ff5a4ed",
+      "yak": "41e07ac497d863c78a7b00e4e383393aa7906d8fac2fc11f45577641468a6d90"
+    }
+  }
+]

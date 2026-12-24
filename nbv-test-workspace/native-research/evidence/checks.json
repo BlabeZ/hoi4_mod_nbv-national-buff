@@ -1,0 +1,188 @@
+{
+  "passed": true,
+  "failures": [],
+  "run": {
+    "marker": "NBR_DONE_31562c0f43d047049a941de6a328b1fe",
+    "version": "1.20.2.0",
+    "started": "2026-12-13T05:49:25.4371430Z",
+    "finished": "2026-12-13T05:50:06.2670908Z",
+    "pid": 6104,
+    "original_hash": "A71E5B0AA7BEE0F3BBD2D59FED7609141A6CCECDEC8A836A6BD65237C81C6D34",
+    "playset_hash": "887A524CFE0D1EC4AFE0FAE939D4A1B6D7A46E7719C7706F85856B1EE6DA3E5E",
+    "launcher_restored": true,
+    "process_stopped": true,
+    "user_playset_unchanged": true,
+    "restored_before_exit": true,
+    "marker_seen": true,
+    "completed": true,
+    "effects_sha256": "2fbb4196895efbf0b1729dbf7c439c3a3e2dc58a94157c96885062997b700ba0"
+  },
+  "errors": {
+    "unrelated": [
+      "incorrect checksum for DLC",
+      "The game has loc key collisions. Check logs/text.log for more details",
+      "l_english: Duplicate localization found, key: march_of_the_eagles, file: localisation/la_resistance_preorder_bonus_l_english.yml, value: March of the Eagles",
+      "l_english: Duplicate localization found, key: march_of_the_eagles, file: localisation/english/la_resistance_preorder_bonus_l_english.yml, value: March of the Eagles"
+    ],
+    "probe_or_unclassified": []
+  },
+  "game_log_sha256": "4a7323941e0410775c886afd5ffadf943c6548611d9dcd6154eb862466894f41",
+  "runtime_files": 354,
+  "samples": {
+    "empty": {
+      "live": "0.18400",
+      "saved": "0.18400",
+      "stability": "0.16000",
+      "advisors": 0,
+      "techs": 55
+    },
+    "stale": {
+      "live": "0.35400",
+      "saved": "0.18400",
+      "stability": "0.16000",
+      "advisors": 0,
+      "techs": 55
+    },
+    "static": {
+      "live": "0.35400",
+      "saved": "0.35400",
+      "stability": "0.16000",
+      "advisors": 0,
+      "techs": 55
+    },
+    "dynamic": {
+      "live": "0.35400",
+      "saved": "0.35400",
+      "stability": "0.16000",
+      "advisors": 0,
+      "techs": 55
+    },
+    "both": {
+      "live": "0.42400",
+      "saved": "0.42400",
+      "stability": "0.16000",
+      "advisors": 0,
+      "techs": 55
+    },
+    "lag": {
+      "live": "0.42400",
+      "saved": "0.42400",
+      "stability": "0.16000",
+      "advisors": 0,
+      "techs": 55
+    },
+    "settled": {
+      "live": "0.66400",
+      "saved": "0.66400",
+      "stability": "0.16000",
+      "advisors": 0,
+      "techs": 55
+    },
+    "removed": {
+      "live": "0.18400",
+      "saved": "0.18400",
+      "stability": "0.16000",
+      "advisors": 0,
+      "techs": 55
+    },
+    "range": {
+      "live": "0.15600",
+      "saved": "0.15600",
+      "stability": "0.02000",
+      "advisors": 0,
+      "techs": 55
+    },
+    "hired": {
+      "live": "0.15600",
+      "saved": "0.15600",
+      "stability": "0.02000",
+      "advisors": 1,
+      "techs": 56
+    },
+    "fired": {
+      "live": "0.15600",
+      "saved": "0.15600",
+      "stability": "0.02000",
+      "advisors": 0,
+      "techs": 56
+    }
+  },
+  "idea": [
+    "stale",
+    "static",
+    "both",
+    "lag",
+    "settled"
+  ],
+  "dynamic": [
+    "dynamic",
+    "both",
+    "lag",
+    "settled"
+  ],
+  "pages": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6"
+  ],
+  "rows": 528,
+  "nonzero_rows": 50,
+  "mismatches": [],
+  "guesses": [
+    "ideas",
+    "country_ideas",
+    "national_spirits",
+    "dynamic_modifiers",
+    "active_modifiers",
+    "country_modifiers",
+    "modifiers",
+    "modifier_sources",
+    "active_ideas",
+    "national_spirit",
+    "dynamic_modifier",
+    "idea",
+    "modifiers@political_power_factor",
+    "modifier_sources@political_power_factor"
+  ],
+  "array_checks": 165,
+  "index_pairs": 11,
+  "idea_description": "Probe static, which grants Political Power Gain: +17%.",
+  "ranges": {
+    "empty": "Middle Modifiers: Stability: +11.00% END_RANGE",
+    "stale": "Middle Modifiers: Stability: +11.00% END_RANGE",
+    "static": "Middle Modifiers: Stability: +11.00% END_RANGE",
+    "dynamic": "Middle Modifiers: Stability: +11.00% END_RANGE",
+    "both": "Middle Modifiers: Stability: +11.00% END_RANGE",
+    "lag": "Middle Modifiers: Stability: +11.00% END_RANGE",
+    "settled": "Middle Modifiers: Stability: +11.00% END_RANGE",
+    "removed": "Middle Modifiers: Stability: +11.00% END_RANGE",
+    "range": "Upper Modifiers: Stability: -3.00% END_RANGE",
+    "hired": "Upper Modifiers: Stability: -3.00% END_RANGE",
+    "fired": "Upper Modifiers: Stability: -3.00% END_RANGE"
+  },
+  "tech_description": "\u0013prod_eff_cap Production Efficiency Cap: +10.00% Equipment Conversion Speed: +20%",
+  "tech_count": 56,
+  "untranslated_tech_keys": [
+    "early_ship_hull_light",
+    "basic_ship_hull_light",
+    "early_ship_hull_cruiser",
+    "early_ship_hull_heavy",
+    "panzerschiffe",
+    "gw_artillery",
+    "bba_early_transport_plane",
+    "infantry_weapons1",
+    "tech_trucks"
+  ],
+  "advisors": [
+    "Hjalmar Schacht"
+  ],
+  "characters": [
+    "Hjalmar Schacht"
+  ],
+  "leader": [
+    "Adolf Hitler"
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "summary": {
+    "d2": {
+      "dynamic_queries": 8,
+      "disabled_also_attached": true,
+      "clicks": 4,
+      "idea_positives": 3,
+      "invalid_idea_inputs": [
+        "basic_machine_tools",
+        "nbd_23a52a1024",
+        "nbd_f84abf3b91"
+      ],
+      "technology_hits": [
+        "basic_machine_tools"
+      ],
+      "unsynced_token_warnings": 9,
+      "dlc_checksum_warnings": 1
+    },
+    "d3": {
+      "advisor_id": 5368,
+      "advisor_name": "亚尔马·沙赫特",
+      "advisor_token_key": "",
+      "setup_open_close_total": "0.15000",
+      "dlc_checksum_warnings": 1
+    },
+    "limits": "Screenshot hashes identify files only. Displayed text requires visual review. Offline replay checks retained diagnostics, not the original files."
+  },
+  "inputs": {
+    "d2": {
+      "run": "probe-d2",
+      "version": "1.20.2.0",
+      "game_log_sha256": "af9a6badfb452c88d7e3952338deed89906d7e2326bb85e5948c7af3964887c7",
+      "error_log_sha256": "36aa22fc435c77346c443a5ec0eb0be3c3104b2a8f47e69afef0d2e7d4fa3312",
+      "marker": "NBR_DONE_845d8eb8defe42edac426ae20532c4d5",
+      "lines": [
+        "NBD_PHASE base 0.15000",
+        "NBD_DYN base nbd_f84abf3b91 0",
+        "NBD_DYN base nbd_a17b8e1b82 0",
+        "NBD_PHASE owned 0.23000",
+        "NBD_DYN owned nbd_f84abf3b91 1",
+        "NBD_DYN owned nbd_a17b8e1b82 1",
+        "NBD_FILTER nbd_8d526386ae tech=0 meta=1",
+        "NBD_FILTER nbd_0d39cf8134 tech=0 meta=1",
+        "NBD_FILTER nbd_cc7db9e74a tech=0 meta=1",
+        "NBD_FILTER basic_machine_tools tech=1 meta=0",
+        "NBD_FILTER nbd_23a52a1024 tech=0 meta=0",
+        "NBD_FILTER nbd_f84abf3b91 tech=0 meta=0",
+        "NBD_RANGE 38340 45146 6806",
+        "NBD_PHASE partial 0.19000",
+        "NBD_DYN partial nbd_f84abf3b91 0",
+        "NBD_DYN partial nbd_a17b8e1b82 0",
+        "NBD_PHASE clear 0.15000",
+        "NBD_DYN clear nbd_f84abf3b91 0",
+        "NBD_DYN clear nbd_a17b8e1b82 0",
+        "NBR_DONE_845d8eb8defe42edac426ae20532c4d5",
+        "NBD_CLICK valid 0.15000",
+        "NBD_CLICK hidden 0.15000",
+        "NBD_CLICK foreign 0.15000",
+        "NBD_CLICK flag 0.15000"
+      ],
+      "errors": [
+        "incorrect checksum for DLC",
+        "Token nbd_range_first is a dynamic token, this can cause OOS depending on how it's used, please add it as a synchronized dynamic token to prevent OOS:es",
+        "Token nbd_range_last is a dynamic token, this can cause OOS depending on how it's used, please add it as a synchronized dynamic token to prevent OOS:es",
+        "Token nbd_8d526386ae is a dynamic token, this can cause OOS depending on how it's used, please add it as a synchronized dynamic token to prevent OOS:es",
+        "Token nbd_0d39cf8134 is a dynamic token, this can cause OOS depending on how it's used, please add it as a synchronized dynamic token to prevent OOS:es",
+        "Token nbd_23a52a1024 is a dynamic token, this can cause OOS depending on how it's used, please add it as a synchronized dynamic token to prevent OOS:es",
+        "Token nbd_f84abf3b91 is a dynamic token, this can cause OOS depending on how it's used, please add it as a synchronized dynamic token to prevent OOS:es",
+        "Token nbd_a17b8e1b82 is a dynamic token, this can cause OOS depending on how it's used, please add it as a synchronized dynamic token to prevent OOS:es",
+        "Token nbd_range_first is a dynamic token, this can cause OOS depending on how it's used, please add it as a synchronized dynamic token to prevent OOS:es",
+        "Token nbd_range_last is a dynamic token, this can cause OOS depending on how it's used, please add it as a synchronized dynamic token to prevent OOS:es",
+        "2 errors.",
+        "=============================",
+        "memfile:1: has_idea: basic_machine_tools is not A valid Idea",
+        "memfile:1: has_idea: nbd_23a52a1024 is not A valid Idea",
+        "memfile:1: has_idea: nbd_f84abf3b91 is not A valid Idea"
+      ],
+      "samples": {
+        "normal": "nbd_8d526386ae",
+        "hidden": "nbd_0d39cf8134",
+        "absent": "nbd_5351e0f1cf",
+        "synced": "nbd_cc7db9e74a",
+        "shared": "nbd_3e1b0a12ce",
+        "dyn": "nbd_f84abf3b91",
+        "off": "nbd_a17b8e1b82",
+        "reg": "nbd_20e3b6b82b",
+        "noise": "nbd_6416792af9"
+      },
+      "control_flag": "nbd_23a52a1024",
+      "survey": {
+        "first": 38340,
+        "end_exclusive": 45146,
+        "count": 6806,
+        "controls": {
+          "nbd_8d526386ae": 38341,
+          "nbd_0d39cf8134": 43081,
+          "nbd_23a52a1024": 43139,
+          "nbd_f84abf3b91": 43140,
+          "nbd_a17b8e1b82": 43141,
+          "nbd_5351e0f1cf": 45144
+        }
+      },
+      "screenshots": {
+        "flag.jpg": "bbb8c1aa56aee5a10026b996a6fce6a366228227ecde7bcecc4ee17f809cb0da",
+        "hidden.jpg": "cd4fc488c8737063f4f59ed479967e01425d907bd7153baf71ff7742f8a6bd5d",
+        "tech.jpg": "acca1034ee069bcec0ec9c4c6c82212782fb8f497bc2020d588cbfd89f031402",
+        "valid.jpg": "7657e7c269da77ba3da3aaec3ba3c6048323a2501cb313ddc9376bc5aaf1bad3"
+      }
+    },
+    "d3": {
+      "run": "probe-d3",
+      "version": "1.20.2.0",
+      "game_log_sha256": "43e7b5f4edca5948a2c0d447a6ae28d85aa407017986ac21d3d4f635c6517b6f",
+      "error_log_sha256": "39019512d34d7db1611598846c245b0d2d3ed58f0f206ede46ca90172628966f",
+      "marker": "NBR_DONE_a29bbb777ab3410b926e9f59117cda16",
+      "lines": [
+        "NBD_ADVISOR 5368 亚尔马·沙赫特 ",
+        "NBD_CHARACTER 5368 亚尔马·沙赫特",
+        "NBD_SETUP nbd_4ed6c1ab2e nbd_f33ebcb47d basic_machine_tools 0.15000",
+        "NBR_DONE_a29bbb777ab3410b926e9f59117cda16",
+        "NBD_OPEN 0.15000",
+        "NBD_CLOSE 0.15000"
+      ],
+      "errors": [
+        "incorrect checksum for DLC"
+      ],
+      "samples": {
+        "normal": "nbd_0e1fee1788",
+        "hidden": "nbd_aec2384a5a",
+        "absent": "nbd_624a48071b",
+        "synced": "nbd_4ed6c1ab2e",
+        "shared": "nbd_ecdabc0603",
+        "dyn": "nbd_46351966f6",
+        "off": "nbd_04b84558df",
+        "reg": "nbd_77024aca3b",
+        "noise": "nbd_f33ebcb47d"
+      },
+      "control_flag": null,
+      "survey": null,
+      "screenshots": {
+        "fixed.jpg": "12ae2891c9281651d78cd57ec8fbeef2e0197fc97ca92302677eb7197c357794",
+        "meta.jpg": "5283027eb8d5184f116cdb44772cbf32bfa425f06103837544f82d9f65dd73d6",
+        "mixed.jpg": "19039502e49bd3a0a9a7fbec78c16e7fba2306d31dc4d1be3b8678b0e5beaa4d",
+        "tech.jpg": "5a362dca8893db6651ea03ee36bb1e4999b5230ed7576f4c7756fcb68fbbea61"
+      }
+    }
+  }
+}

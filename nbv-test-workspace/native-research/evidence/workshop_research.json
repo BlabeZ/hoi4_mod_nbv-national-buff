@@ -1,0 +1,274 @@
+{
+  "mods": {
+    "1826643372": {
+      "name": "Equestria at War",
+      "version": null,
+      "supported_version": "1.20.*",
+      "selected_replace_paths": [
+        "common/technologies",
+        "common/technology_sharing",
+        "history/countries"
+      ],
+      "sha256": {
+        "descriptor.mod": "6c8c4c2ed705805fc6a7715577d15f2264855eaebae2e9e770349e0f89f5645b",
+        "common/technologies/yak_tech.txt": "e33ad1ee17fac41fb41d91153307738c357e7765d8a2f2dd1d251e75adbafec8",
+        "common/special_projects/projects/magical_projects.txt": "93d0b673b7aa0dadf1ac0816e6c2b433e376ad3b41de74676bd200dda84e3d0b",
+        "common/technologies/special_projects_tech.txt": "d3559732a520ae675b959d2edf3bc7594cfb89c4b6507f3472d4802f3c4936c1"
+      },
+      "technologies": {
+        "tech_yak_logistics_of_legend": {
+          "source": "common/technologies/yak_tech.txt",
+          "line": 336,
+          "folder": "yak_folder",
+          "allow_always_no": false,
+          "country": {
+            "attrition": -0.1,
+            "supply_consumption_factor": -0.1,
+            "supply_node_range": 0.1
+          },
+          "country_count": 3,
+          "metric_ids": {
+            "attrition": 225,
+            "supply_consumption_factor": 210,
+            "supply_node_range": 355
+          },
+          "unit_scopes": {},
+          "unit_modifier_count": 0,
+          "start_year": 1007
+        },
+        "tech_magical_supply_organisation": {
+          "source": "common/technologies/special_projects_tech.txt",
+          "line": 262,
+          "folder": null,
+          "allow_always_no": true,
+          "country": {
+            "attrition": -0.1,
+            "supply_combat_penalties_on_core_factor": -0.05
+          },
+          "country_count": 2,
+          "metric_ids": {
+            "attrition": 225,
+            "supply_combat_penalties_on_core_factor": 354
+          },
+          "unit_scopes": {},
+          "unit_modifier_count": 0,
+          "start_year": 1008
+        },
+        "tech_magical_supply_organisation_supply_node_range": {
+          "source": "common/technologies/special_projects_tech.txt",
+          "line": 275,
+          "folder": null,
+          "allow_always_no": true,
+          "country": {
+            "supply_node_range": 0.1
+          },
+          "country_count": 1,
+          "metric_ids": {
+            "supply_node_range": 355
+          },
+          "unit_scopes": {},
+          "unit_modifier_count": 0,
+          "start_year": 1008
+        },
+        "tech_magical_depot_organisation_supply_grace": {
+          "source": "common/technologies/special_projects_tech.txt",
+          "line": 287,
+          "folder": null,
+          "allow_always_no": true,
+          "country": {
+            "no_supply_grace": 24.0
+          },
+          "country_count": 1,
+          "metric_ids": {
+            "no_supply_grace": 340
+          },
+          "unit_scopes": {},
+          "unit_modifier_count": 0,
+          "start_year": 1008
+        },
+        "tech_magical_depot_organisation_sf_supply_grace": {
+          "source": "common/technologies/special_projects_tech.txt",
+          "line": 299,
+          "folder": null,
+          "allow_always_no": true,
+          "country": {
+            "special_forces_no_supply_grace": 48.0
+          },
+          "country_count": 1,
+          "metric_ids": {
+            "special_forces_no_supply_grace": 352
+          },
+          "unit_scopes": {},
+          "unit_modifier_count": 0,
+          "start_year": 1008
+        }
+      },
+      "project": {
+        "key": "sp_magical_supply_organisation",
+        "source": "common/special_projects/projects/magical_projects.txt",
+        "line": 317,
+        "specialization": "specialization_magical",
+        "completion": {
+          "technology": "tech_magical_supply_organisation",
+          "line": 344,
+          "effect_tooltip_matches": true
+        },
+        "prototype_options": [
+          {
+            "technology": "tech_magical_supply_organisation_supply_node_range",
+            "line": 388,
+            "effect_tooltip_matches": true
+          },
+          {
+            "technology": "tech_magical_depot_organisation_supply_grace",
+            "line": 402,
+            "effect_tooltip_matches": true
+          },
+          {
+            "technology": "tech_magical_depot_organisation_sf_supply_grace",
+            "line": 416,
+            "effect_tooltip_matches": true
+          }
+        ]
+      }
+    },
+    "1521695605": {
+      "name": "Kaiserreich",
+      "version": "1.7.2",
+      "supported_version": "1.20.2.*",
+      "selected_replace_paths": [
+        "common/modifier_definitions",
+        "common/special_projects/projects",
+        "common/special_projects/prototype_rewards",
+        "common/technologies",
+        "common/technology_sharing",
+        "common/technology_tags",
+        "history/countries"
+      ],
+      "sha256": {
+        "descriptor.mod": "a02a078c25b3d384bd7713acfeb211e0c67d0b8d91c35bbc8f4561964d360d27",
+        "common/technologies/hidden.txt": "007bd91005481d8eaddd3dc94422540b9465dcc6177e6e43330d6cb92516cc22",
+        "common/scripted_effects/00_hidden_tech_effects.txt": "ea1599b278533bb58781f9f0e6382f005b21adda9827c054cf9e0054c22af7e8"
+      },
+      "technologies": {
+        "tech_improved_logistics": {
+          "source": "common/technologies/hidden.txt",
+          "line": 365,
+          "folder": null,
+          "allow_always_no": true,
+          "country": {},
+          "country_count": 0,
+          "metric_ids": {},
+          "unit_scopes": {
+            "logistics_company": {
+              "supply_consumption_factor": -0.1,
+              "fuel_consumption_factor": -0.05
+            },
+            "helicopter_transport": {
+              "supply_consumption_factor": -0.1,
+              "fuel_consumption_factor": -0.05
+            }
+          },
+          "unit_modifier_count": 4,
+          "grant": {
+            "effect": "enable_tech_improved_logistics",
+            "source": "common/scripted_effects/00_hidden_tech_effects.txt",
+            "line": 266
+          }
+        },
+        "tech_improved_encryption": {
+          "source": "common/technologies/hidden.txt",
+          "line": 298,
+          "folder": null,
+          "allow_always_no": true,
+          "country": {
+            "crypto_strength": 2.0
+          },
+          "country_count": 1,
+          "metric_ids": {
+            "crypto_strength": 524
+          },
+          "unit_scopes": {},
+          "unit_modifier_count": 0,
+          "grant": {
+            "effect": "enable_tech_improved_encryption",
+            "source": "common/scripted_effects/00_hidden_tech_effects.txt",
+            "line": 211
+          }
+        }
+      }
+    },
+    "2438003901": {
+      "name": "The New Order: Last Days of Europe",
+      "version": "1.10.0c",
+      "supported_version": "1.20.*",
+      "selected_replace_paths": [
+        "common/special_projects/projects",
+        "common/technologies",
+        "common/technology_sharing",
+        "history/countries"
+      ],
+      "sha256": {
+        "descriptor.mod": "07db912f4d0f8713bd2e0ee2759db6efd3e15869404cf61c4a8bc743be734d89",
+        "common/technologies/support.txt": "8821b74790443a2a36ffb45247902e3ea87491f96e3ab1194b5bca4f0f54511a",
+        "common/modifier_definitions/TNO_economic_modifiers_definition.txt": "415ec14f1e9159d8f581d85360eae64d2a3b71ad7114a03ca867578d00010d42",
+        "history/countries/GER - Germany.txt": "be298982a21366993990f1a53e505ca52755a847aa206efcc2191c363add8783"
+      },
+      "technologies": {
+        "military_infrastructure4": {
+          "source": "common/technologies/support.txt",
+          "line": 104,
+          "folder": "support_folder",
+          "allow_always_no": false,
+          "country": {
+            "supply_consumption_factor": -0.03,
+            "military_expenditures_factor": -0.02,
+            "barracks_coverage_modifier": 0.05
+          },
+          "country_count": 3,
+          "metric_ids": {
+            "supply_consumption_factor": 210,
+            "military_expenditures_factor": null,
+            "barracks_coverage_modifier": null
+          },
+          "unit_scopes": {},
+          "unit_modifier_count": 0,
+          "start_year": 1975,
+          "allow": {
+            "TNO_KD_Can_Research_Modern_Tech": "yes"
+          },
+          "custom_modifiers": {
+            "military_expenditures_factor": {
+              "source": "common/modifier_definitions/TNO_economic_modifiers_definition.txt",
+              "line": 225,
+              "value_type": "percentage",
+              "category": "country"
+            },
+            "barracks_coverage_modifier": {
+              "source": "common/modifier_definitions/TNO_economic_modifiers_definition.txt",
+              "line": 555,
+              "value_type": "percentage",
+              "category": "country"
+            }
+          }
+        }
+      },
+      "germany_history": {
+        "source": "history/countries/GER - Germany.txt",
+        "direct_grants": {
+          "military_infrastructure1": 379,
+          "military_infrastructure2": 380
+        },
+        "target_directly_granted": false,
+        "txt_files_checked": 6705,
+        "target_literal_lines": {
+          "common/technologies/support.txt": [
+            79,
+            104
+          ]
+        }
+      }
+    }
+  },
+  "limits": "Local loose files, selected samples only. Missing descriptor version or NBV metric is null. Country and unit values are raw definition numbers, not verified net effects. Prototype choices are separate from completion. German direct grants cover top-level set_technology only. Literal line scan ignores text after # and cannot exclude runtime grants from generated scripts, other mods, history dates, saves or engine code."
+}

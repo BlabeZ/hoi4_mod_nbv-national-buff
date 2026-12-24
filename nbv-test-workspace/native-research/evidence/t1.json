@@ -1,0 +1,36 @@
+{
+  "game_log_sha256": "390e307ba3b6c4ae66c1daf78b9348d11ad943010cc7629ad6ed1b437771c30d",
+  "marker": "NBR_DONE_06c9b3ef6dcc480481a3c08d1d51b242",
+  "stages": [
+    "base",
+    "both",
+    "lag",
+    "changed",
+    "removed",
+    "ready"
+  ],
+  "meta_checks": 30,
+  "variable_checks": 12,
+  "disabled_present": true,
+  "delta_after_settlement": "0.10000",
+  "scripted_pin_log": true,
+  "manual_button_logs": [],
+  "registered": {
+    "first": 20115,
+    "membership_checks": 12,
+    "held": [
+      "nbz_b43c2f_b_normal",
+      "nbz_b43c2f_c_hidden"
+    ]
+  },
+  "experiment_errors": {
+    "Error: \"Unexpected token: alwaystransparent, near line: 6\" in file: \"interface/nbz_test.gui\" near line: 6": 1,
+    "Error: \"Unexpected token: alwaystransparent, near line: 14\" in file: \"interface/nbz_test.gui\" near line: 14": 1,
+    "Error: \"Unexpected token: alwaystransparent, near line: 22\" in file: \"interface/nbz_test.gui\" near line: 22": 1,
+    "Error: \"Unexpected token: alwaystransparent, near line: 30\" in file: \"interface/nbz_test.gui\" near line: 30": 1,
+    "events/nbr.txt:259: has_idea: variable does not reference a valid idea: Error in variable 'nbz_wrong' token:basic_machine_tools ": 1,
+    "events/nbr.txt:259: has_idea: var:nbz_wrong is not A valid Idea": 1,
+    "Formatter tech_effect requires a localization context to be used": 942,
+    "Trying to do scoped tooltip localization on GUI type nbz_context (interface/nbz_test.gui:45) that doesn't support it": 644
+  }
+}

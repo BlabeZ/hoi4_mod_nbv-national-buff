@@ -1,0 +1,15 @@
+{
+  "workshop": "3461785410",
+  "installed": {
+    "size": 56600184,
+    "sha256": "7c0be4eabf7dff4b9f0196850587325668f383180ae27a6d50623ce307683ecf",
+    "sections": 6
+  },
+  "mod": {
+    "size": 56600184,
+    "sha256": "28294192d7e7c4fb4dd8c2191c3f8497a0e1fa4f59b930674b13f0e6317e0794",
+    "sections": 6
+  },
+  "section_headers_identical": true,
+  "byte_differences": 1
+}

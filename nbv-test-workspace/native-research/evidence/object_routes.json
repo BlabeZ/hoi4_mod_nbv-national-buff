@@ -1,0 +1,152 @@
+{
+  "executable_sha256": "7c0be4eabf7dff4b9f0196850587325668f383180ae27a6d50623ce307683ecf",
+  "addressing": "RVA",
+  "ui": {
+    "politics": {
+      "init": "0x1626740",
+      "grids": [
+        "spirit_grid",
+        "spirit_grid_over_defined"
+      ],
+      "update_call": "0x1628d26",
+      "builder": "0x1629f10",
+      "politics_access": "0x1629f4e",
+      "spirit_creation": [
+        "0x162a1ee",
+        "0x162a27e"
+      ],
+      "dynamic_flag_check": "0x162a310",
+      "icon_check": "0x162a31e",
+      "stride_instruction": "0x162a793",
+      "dynamic_small": "0x162a4b8",
+      "dynamic_large": "0x162a65b"
+    },
+    "diplomacy": {
+      "init": "0x168f380",
+      "grids": [
+        "national_spirit_ideas_grid",
+        "nat_spirit_ideas_grid_over_defined"
+      ],
+      "update_call": "0x1691b4a",
+      "builder": "0x1695db0",
+      "politics_access": "0x1695df7",
+      "spirit_creation": [
+        "0x169606b",
+        "0x16960fd"
+      ],
+      "dynamic_flag_check": "0x1696180",
+      "icon_check": "0x169618e",
+      "stride_instruction": "0x16964f3",
+      "dynamic_small": "0x1696313",
+      "dynamic_large": "0x16964aa"
+    }
+  },
+  "templates": [
+    "spirit_idea_entry_small",
+    "spirit_idea_entry",
+    "spirit_modifier_entry_small",
+    "spirit_modifier_entry"
+  ],
+  "dynamic_record_bytes": 64,
+  "dynamic_flag_writes": [
+    "0x5a02cf",
+    "0x5a0305"
+  ],
+  "has_idea": {
+    "vtable": "0x2815bd8",
+    "validate": "0x453f40",
+    "evaluate": "0x3f51f0",
+    "parse": "0x3c1fa0",
+    "variable_parse_call": "0x3c22c2",
+    "resolve": "0x382a90",
+    "politics_accessor": "0x7189b0",
+    "membership_compare": "0x3f55f1"
+  },
+  "has_dynamic_modifier": {
+    "vtable": "0x2824520",
+    "validate": "0x453ad0",
+    "evaluate": "0x3f48b0",
+    "definition_lookup": "0x5a36c0",
+    "membership": "0x5a7af0",
+    "definition_compare": "0x5a7b20",
+    "direct_enable_flag_test_in_membership": false
+  },
+  "global_arrays": {
+    "registration": "0x1e1260",
+    "trampoline": "0x65b010",
+    "callback": "0x20c0c0",
+    "initialiser": "0x194ab0",
+    "routes": {
+      "ideology_groups": {
+        "name_site": "0x197f84",
+        "init_call": "0x197fa4",
+        "builder": "0x17e310",
+        "registration_call": "0x17e57f",
+        "call_target": "0x65b010"
+      },
+      "operations": {
+        "name_site": "0x19a6e7",
+        "init_call": "0x19a707",
+        "builder": "0x17e690",
+        "registration_call": "0x17e8ff",
+        "call_target": "0x65b010"
+      },
+      "technology": {
+        "name_site": "0xb24cb9",
+        "init_call": "0x19a4aa",
+        "builder": "0xb24ae0",
+        "registration_call": "0xb24ce1",
+        "call_target": "0x1e1260"
+      }
+    }
+  },
+  "variable_scan": {
+    "matching_function_tables": 225,
+    "distinct_entries": 213,
+    "with_unwind_bounds": 212,
+    "bounded_leaf": "0x20c0c0",
+    "country_late_name_fragments": [
+      "ai_strategy_",
+      "ai_",
+      "_weight",
+      "total_constructed_"
+    ],
+    "country_late_callbacks": [
+      "0x1598a80",
+      "0x15993f0",
+      "0x1599c40"
+    ],
+    "country_variables_using_politics_accessor": [
+      "country_leader",
+      "current_party_ideology_group",
+      "days_until_next_election",
+      "highest_party_ideology",
+      "highest_party_popularity",
+      "party_popularity",
+      "party_popularity_100",
+      "political_power"
+    ],
+    "direct_branch_callers": {
+      "0x5a2180": [],
+      "0x5a68b0": [
+        "0xc83ec0",
+        "0xc83f80",
+        "0x15995d0"
+      ],
+      "0x5a7af0": [],
+      "0x7189b0": [
+        "0x15984d0",
+        "0x1598a50",
+        "0x1599710",
+        "0x1599830",
+        "0x15999a0",
+        "0x1599a90",
+        "0x1599bc0",
+        "0x159c120"
+      ],
+      "0x1629f10": [],
+      "0x1695db0": []
+    }
+  },
+  "limits": "Static direct calls and near jumps in matched callbacks only. Indirect and transitive paths remain open."
+}

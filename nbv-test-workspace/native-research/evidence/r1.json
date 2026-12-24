@@ -1,0 +1,27 @@
+{
+  "game_log_sha256": "6b60e5e0220ca029d32a2e297227128d6a2d607b7f4900bd76c570c8e3c0b2a8",
+  "marker": "NBR_DONE_e79d19d5d5c4435dbc27074cb951f897",
+  "stages": [
+    "base",
+    "both",
+    "lag",
+    "changed",
+    "removed",
+    "ready"
+  ],
+  "meta_checks": 30,
+  "variable_checks": 12,
+  "disabled_present": true,
+  "delta_after_settlement": "0.10000",
+  "scripted_pin_log": false,
+  "manual_button_logs": [],
+  "errors": {
+    "unrelated": [
+      "incorrect checksum for DLC"
+    ],
+    "probe_or_unclassified": []
+  },
+  "files": 354,
+  "pid": 22572,
+  "zip_sha256": "3ac36398a133dab130911a5f40a5874fc066768234370f0ae888c4b4c4bba5d3"
+}

@@ -1,0 +1,81 @@
+{
+  "run": "probe-s4",
+  "version": "1.20.2.0",
+  "workshop_id": "1826643372",
+  "sprite": "GFX_HIE_JRNL_book_turn_2",
+  "gui_lines": [
+    351,
+    357
+  ],
+  "gfx_line": 376,
+  "details": {
+    "exception": "0xe06d7363",
+    "throw_info_rva": "0x31068a8",
+    "types": [
+      ".?AVbad_alloc@std@@",
+      ".?AVexception@std@@"
+    ],
+    "stack_frames_checked": [
+      2,
+      31
+    ],
+    "frame_context": [
+      {
+        "frame": 29,
+        "return_rva": "0xe50b56",
+        "reference": "LOAD_GFX"
+      },
+      {
+        "frame": 26,
+        "return_rva": "0xbdfd12",
+        "reference": ".?AVCScriptedWindow@@"
+      },
+      {
+        "frame": 21,
+        "return_rva": "0x23349d1",
+        "reference": ".?AVCContainerWindow@@"
+      },
+      {
+        "frame": 17,
+        "return_rva": "0x2383242",
+        "reference": ".?AVCIcon@@"
+      },
+      {
+        "frame": 6,
+        "return_rva": "0x249b570",
+        "reference": "Failed to load image '"
+      }
+    ],
+    "texture": "gfx/interface/hie_gui/journal/page_turn_2.png",
+    "width": 13200,
+    "height": 609,
+    "bytes_per_pixel": 4,
+    "requested_bytes": 32155200,
+    "memory_at_dump_bytes": {
+      "available_physical": 688136192,
+      "system_commit": 33744744448,
+      "commit_limit": 34139697152,
+      "peak_commit": 33745006592,
+      "remaining_commit": 394952704,
+      "process_private": 10018926592
+    }
+  },
+  "sha256": {
+    "hoi4.exe": "7c0be4eabf7dff4b9f0196850587325668f383180ae27a6d50623ce307683ecf",
+    "prepared.json": "0ac6b8007acc5e108cb4d7d1fc4b00b663644f03bfa9516bb1f2c769e01b349e",
+    "profile/result.json": "3482d22d27de8d4c938eae224f5489161f0ba49232976aade7c24dbfe560cffb",
+    "profile/logs/game.log": "1e699da0b47337cf4f5f6d7aaf8f89e2ae7a11999c29b4a7ffef3bddcac270ec",
+    "exception.txt": "85771bb22b0dd4f86f97f3e2c3bf7e90578c6a542c1602aa8df638ce02c345f3",
+    "minidump.dmp": "8d46ef1e8fa86767464b267d9132efb9373899b060dd587d28ad8ee717be5ddf",
+    "profile/mod/00_content.mod": "a9475b3e897baa4a6697d48f36a008f535d3fb16b2e36b8cb4825aa628886e5b",
+    "descriptor.mod": "6c8c4c2ed705805fc6a7715577d15f2264855eaebae2e9e770349e0f89f5645b",
+    "gfx/interface/hie_gui/journal/page_turn_2.png": "684946c6bf86cf948a361601950c77652876f0f591398f5cc02252d8845a85c8",
+    "interface/eaw_HIE_Alchemical_Superprojects.gui": "2041c8974f466c76d936933fcab70f98ba47ec7dcb83e5d0e88c6ab91db290e4",
+    "interface/eaw_HIE_Alchemical_Superprojects.gfx": "1d8b4fa2d88a5e3069552938264c547a874bb45e0bc8618655bd650759107268"
+  },
+  "limits": [
+    "S4 在加载 EaW 翻页图片时发生 std::bad_alloc。栈中的 PHYSFS 名称是相邻导出符号，不能据此判定文件系统出错。",
+    "转储时系统内存提交额度接近上限。数据反映转储时刻，无法据此确定分配失败的全部原因或各模组的内存占用。",
+    "日志已进入图形资源加载，未见 NBS_START 或完成标记。出错栈没有直接指向统计面板、科技脚本或测试事件。此次运行不能用作适配通过的证据。"
+  ]
+}

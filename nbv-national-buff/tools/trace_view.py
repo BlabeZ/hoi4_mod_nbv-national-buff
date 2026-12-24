@@ -13,9 +13,9 @@ ROOT = Path(__file__).resolve().parents[1]
 LANGS = ("simp_chinese", "english")
 SOURCE_LABEL = {
     "simp_chinese": dict(law="法律", trait="特质", decision="决议", dynamic="动态修正", idea="", status="国家状态",
-                         technology="科技", building="建筑", faction_manifest="阵营目标"),
+                         power_balance="权力平衡", technology="科技", building="建筑", faction_manifest="阵营目标"),
     "english": dict(law="Law", trait="Trait", decision="Decision", dynamic="Dynamic modifier", idea="", status="Country status",
-                    technology="Technology", building="Building", faction_manifest="Faction manifest"),
+                    power_balance="Power balance", technology="Technology", building="Building", faction_manifest="Faction manifest"),
 }
 STATUS_ZH = {
     "stability_good_modifier": "高稳定度", "stability_bad_modifier": "低稳定度",
@@ -129,7 +129,13 @@ def row_labels(locale, layout, labels):
     for row in layout:
         key, ident = row["key"], row["id"]
         for lang, strings in locale.items():
-            if key in icons:
+            if key == "unit_artillery_brigade_design_cost_factor":
+                name = row["name"] if lang == "simp_chinese" else "Artillery Unit Design Cost"
+            elif key == "naval_morale_factor":
+                name = "海军组织度恢复速率系数" if lang == "simp_chinese" else "Naval Organization Regain Factor"
+            elif key == "experience_gain_air":
+                name = "每日空军经验" if lang == "simp_chinese" else "Daily Air Experience"
+            elif key in icons:
                 name = metric_display_name(row, lang, english.get(key) if lang == "english" else None)
                 name = "£" + icons[key] + " " + name
             else:

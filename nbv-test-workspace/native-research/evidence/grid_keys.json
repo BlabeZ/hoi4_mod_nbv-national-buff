@@ -1,0 +1,845 @@
+[
+  {
+    "group": "army",
+    "index": 1,
+    "builder": "0x17af6e0",
+    "entry_call": "0x17af85d",
+    "secondary": false,
+    "id": 259,
+    "key": "land_night_attack",
+    "token": "0x31c3",
+    "loc": "MODIFIER_LAND_NIGHT_ATTACK",
+    "registrations": [
+      "0x5f9600",
+      "0x5f96de",
+      "0x5f97bc",
+      "0x5f989a"
+    ]
+  },
+  {
+    "group": "army",
+    "index": 2,
+    "builder": "0x17af6e0",
+    "entry_call": "0x17af882",
+    "secondary": false,
+    "id": 43,
+    "key": "army_speed_factor",
+    "token": "0x3206",
+    "loc": "MODIFIER_ARMY_SPEED_FACTOR",
+    "registrations": [
+      "0x601256",
+      "0x601334",
+      "0x601412",
+      "0x6014f0"
+    ]
+  },
+  {
+    "group": "army",
+    "index": 3,
+    "builder": "0x17af6e0",
+    "entry_call": "0x17af8a7",
+    "secondary": false,
+    "id": 254,
+    "key": "planning_speed",
+    "token": "0x31bb",
+    "loc": "MODIFIER_PLANNING_SPEED",
+    "registrations": [
+      "0x5f78fd",
+      "0x5f79db",
+      "0x5f7ab9",
+      "0x5f7b97"
+    ]
+  },
+  {
+    "group": "army",
+    "index": 4,
+    "builder": "0x17af6e0",
+    "entry_call": "0x17af8cc",
+    "secondary": false,
+    "id": 255,
+    "key": "max_planning",
+    "token": "0x31c0",
+    "loc": "MODIFIER_MAX_PLANNING",
+    "registrations": [
+      "0x5f7d22",
+      "0x5f7e00",
+      "0x5f7ede",
+      "0x5f7fbc"
+    ]
+  },
+  {
+    "group": "army",
+    "index": 5,
+    "builder": "0x17af6e0",
+    "entry_call": "0x17af8f1",
+    "secondary": false,
+    "id": 131,
+    "key": "dig_in_speed",
+    "token": "0x31c2",
+    "loc": "MODIFIER_DIG_IN_SPEED",
+    "registrations": [
+      "0x5f8991",
+      "0x5f8a6f",
+      "0x5f8b4d",
+      "0x5f8c2b"
+    ]
+  },
+  {
+    "group": "army",
+    "index": 5,
+    "builder": "0x17af6e0",
+    "entry_call": "0x17af8f1",
+    "secondary": true,
+    "id": 132,
+    "parent_id": 131,
+    "description_calls": [
+      "0x1dc1698",
+      "0x1dc16f2"
+    ],
+    "key": "dig_in_speed_factor",
+    "token": "0x3273",
+    "loc": "MODIFIER_DIG_IN_SPEED_FACTOR",
+    "registrations": [
+      "0x5f856c",
+      "0x5f864a",
+      "0x5f8728",
+      "0x5f8806"
+    ]
+  },
+  {
+    "group": "army",
+    "index": 6,
+    "builder": "0x17af6e0",
+    "entry_call": "0x17af916",
+    "secondary": false,
+    "id": 257,
+    "key": "max_dig_in",
+    "token": "0x31c1",
+    "loc": "MODIFIER_MAX_DIG_IN",
+    "registrations": [
+      "0x5f8db6",
+      "0x5f8e94",
+      "0x5f8f72",
+      "0x5f9050"
+    ]
+  },
+  {
+    "group": "army",
+    "index": 6,
+    "builder": "0x17af6e0",
+    "entry_call": "0x17af916",
+    "secondary": true,
+    "id": 258,
+    "parent_id": 257,
+    "description_calls": [
+      "0x1dc1a5a",
+      "0x1dc1ab4"
+    ],
+    "key": "max_dig_in_factor",
+    "token": "0x34e5",
+    "loc": "MODIFIER_MAX_DIG_IN_FACTOR",
+    "registrations": [
+      "0x5f91db",
+      "0x5f92b9",
+      "0x5f9397",
+      "0x5f9475"
+    ]
+  },
+  {
+    "group": "army",
+    "index": 7,
+    "builder": "0x17af6e0",
+    "entry_call": "0x17af93b",
+    "secondary": false,
+    "id": 230,
+    "key": "experience_loss_factor",
+    "token": "0x343f",
+    "loc": "MODIFIER_EXPERIENCE_LOSS_FACTOR",
+    "registrations": [
+      "0x5ac41d",
+      "0x5ac4fb",
+      "0x5ac5d9",
+      "0x5ac6b7"
+    ]
+  },
+  {
+    "group": "army",
+    "index": 8,
+    "builder": "0x17af6e0",
+    "entry_call": "0x17af960",
+    "secondary": false,
+    "id": 133,
+    "key": "army_bonus_air_superiority_factor",
+    "token": "0x3275",
+    "loc": "MODIFIER_ARMY_BONUS_AIR_SUPERIORITY_FACTOR",
+    "registrations": [
+      "0x5e6773",
+      "0x5e6851",
+      "0x5e692f",
+      "0x5e6a0d"
+    ]
+  },
+  {
+    "group": "army",
+    "index": 9,
+    "builder": "0x17af6e0",
+    "entry_call": "0x17af985",
+    "secondary": false,
+    "id": 251,
+    "key": "land_reinforce_rate",
+    "token": "0x31c4",
+    "loc": "MODIFIER_LAND_REINFORCE_RATE",
+    "registrations": [
+      "0x5c12af",
+      "0x5c138d",
+      "0x5c146b",
+      "0x5c1549"
+    ]
+  },
+  {
+    "group": "army",
+    "index": 10,
+    "builder": "0x17af6e0",
+    "entry_call": "0x17af9aa",
+    "secondary": false,
+    "id": 97,
+    "key": "supply_consumption_factor",
+    "token": "0x3135",
+    "loc": "MODIFIER_SUPPLY_CONSUMPTION_FACTOR",
+    "registrations": [
+      "0x602b34",
+      "0x602c12",
+      "0x602cf0",
+      "0x602dce"
+    ]
+  },
+  {
+    "group": "army",
+    "index": 11,
+    "builder": "0x17af6e0",
+    "entry_call": "0x17af9cf",
+    "secondary": false,
+    "id": 79,
+    "key": "attrition",
+    "token": "0x2923",
+    "loc": "MODIFIER_ATTRITION",
+    "registrations": [
+      "0x5fcbe1",
+      "0x5fccbf",
+      "0x5fcd9d",
+      "0x5fce7b"
+    ]
+  },
+  {
+    "group": "army",
+    "index": 12,
+    "builder": "0x17af6e0",
+    "entry_call": "0x17af9f4",
+    "secondary": false,
+    "id": 94,
+    "key": "out_of_supply_factor",
+    "token": "0x312e",
+    "loc": "MODIFIER_OUT_OF_SUPPLY_FACTOR",
+    "registrations": [
+      "0x5ff553",
+      "0x5ff631",
+      "0x5ff70f",
+      "0x5ff7ed"
+    ]
+  },
+  {
+    "group": "army",
+    "index": 13,
+    "builder": "0x17af6e0",
+    "entry_call": "0x17afa19",
+    "secondary": false,
+    "id": 266,
+    "key": "no_supply_grace",
+    "token": "0x31c5",
+    "loc": "MODIFIER_NO_SUPPLY_GRACE",
+    "registrations": [
+      "0x5f9e4a",
+      "0x5f9f28",
+      "0x5fa006",
+      "0x5fa0e4"
+    ]
+  },
+  {
+    "group": "army",
+    "index": 14,
+    "builder": "0x17af6e0",
+    "entry_call": "0x17afa3e",
+    "secondary": false,
+    "id": 77,
+    "key": "org_loss_when_moving",
+    "token": "0x35c1",
+    "loc": "MODIFIER_ORG_LOSS_WHEN_MOVING",
+    "registrations": [
+      "0x5fc397",
+      "0x5fc475",
+      "0x5fc553",
+      "0x5fc631"
+    ]
+  },
+  {
+    "group": "navy",
+    "index": 1,
+    "builder": "0x17b06d0",
+    "entry_call": "0x17b084d",
+    "secondary": false,
+    "id": 270,
+    "key": "convoy_escort_efficiency",
+    "token": "0x32ae",
+    "loc": "MODIFIER_MISSION_CONVOY_ESCORT_EFFICIENCY",
+    "registrations": [
+      "0x61da0c",
+      "0x61daea",
+      "0x61dbc8",
+      "0x61dca6"
+    ]
+  },
+  {
+    "group": "navy",
+    "index": 2,
+    "builder": "0x17b06d0",
+    "entry_call": "0x17b0872",
+    "secondary": false,
+    "id": 36,
+    "key": "sortie_efficiency",
+    "token": "0x32aa",
+    "loc": "CARRIER_SORTIE_EFFICIENCY_FACTOR",
+    "registrations": [
+      "0x6224a6",
+      "0x622584",
+      "0x622662",
+      "0x622740"
+    ]
+  },
+  {
+    "group": "navy",
+    "index": 3,
+    "builder": "0x17b06d0",
+    "entry_call": "0x17b0897",
+    "secondary": false,
+    "id": 23,
+    "key": "naval_strike_targetting_factor",
+    "token": "0x320b",
+    "loc": "MODIFIER_NAVAL_STRIKE_TARGETTING_FACTOR",
+    "registrations": [
+      "0x5e35b7",
+      "0x5e3695",
+      "0x5e3773",
+      "0x5e3851"
+    ]
+  },
+  {
+    "group": "navy",
+    "index": 4,
+    "builder": "0x17b06d0",
+    "entry_call": "0x17b08bc",
+    "secondary": false,
+    "id": 267,
+    "key": "port_strike",
+    "token": "0x32ab",
+    "loc": "MODIFIER_PORT_STRIKE_ATTACK_FACTOR",
+    "registrations": [
+      "0x61d1c2",
+      "0x61d2a0",
+      "0x61d37e",
+      "0x61d45c"
+    ]
+  },
+  {
+    "group": "navy",
+    "index": 5,
+    "builder": "0x17b06d0",
+    "entry_call": "0x17b08e1",
+    "secondary": false,
+    "id": 268,
+    "key": "carrier_capacity_penalty_reduction",
+    "token": "0x32ac",
+    "loc": "MODIFIER_CARRIER_CAPACITY_PENALTY_REDUCTION",
+    "registrations": [
+      "0x61d5e7",
+      "0x61d6c5",
+      "0x61d7a3",
+      "0x61d881"
+    ]
+  },
+  {
+    "group": "navy",
+    "index": 6,
+    "builder": "0x17b06d0",
+    "entry_call": "0x17b0906",
+    "secondary": false,
+    "id": 204,
+    "key": "convoy_raiding_efficiency_factor",
+    "token": "0x32d2",
+    "loc": "MODIFIER_CONVOY_RAIDING_EFFICIENCY_FACTOR",
+    "registrations": [
+      "0x61cd9d",
+      "0x61ce7b",
+      "0x61cf59",
+      "0x61d037"
+    ]
+  },
+  {
+    "group": "navy",
+    "index": 7,
+    "builder": "0x17b06d0",
+    "entry_call": "0x17b092b",
+    "secondary": false,
+    "id": 32,
+    "key": "naval_invasion_division_cap",
+    "token": "0x27b8",
+    "loc": "MODIFIER_NAVAL_INVASION_DIVISION_CAP",
+    "registrations": [
+      "0x620fed",
+      "0x6210cb",
+      "0x6211a9",
+      "0x621287"
+    ]
+  },
+  {
+    "group": "navy",
+    "index": 8,
+    "builder": "0x17b06d0",
+    "entry_call": "0x17b0950",
+    "secondary": false,
+    "id": 387,
+    "key": "naval_invasion_plan_cap",
+    "token": "0x27b6",
+    "loc": "MODIFIER_NAVAL_INVASION_PLAN_CAP",
+    "registrations": [
+      "0x6159c1",
+      "0x615a9f",
+      "0x615b7d",
+      "0x615c5b"
+    ]
+  },
+  {
+    "group": "navy",
+    "index": 9,
+    "builder": "0x17b06d0",
+    "entry_call": "0x17b0975",
+    "secondary": false,
+    "id": 388,
+    "key": "naval_invasion_prep_days",
+    "token": "0x27b5",
+    "loc": "MODIFIER_NAVAL_INVASION_PREPARATION_DAYS",
+    "registrations": [
+      "0x615de3",
+      "0x615ebe",
+      "0x615f99",
+      "0x616074"
+    ]
+  },
+  {
+    "group": "navy",
+    "index": 10,
+    "builder": "0x17b06d0",
+    "entry_call": "0x17b099a",
+    "secondary": false,
+    "id": 452,
+    "key": "naval_supply_consumption_factor",
+    "token": "0x27d9",
+    "loc": "MODIFIER_NAVAL_SUPPLY_CONSUMPTION_FACTOR",
+    "registrations": [
+      "0x632177",
+      "0x632255",
+      "0x632333",
+      "0x632411"
+    ]
+  },
+  {
+    "group": "air",
+    "index": 1,
+    "builder": "0x17aebe0",
+    "entry_call": "0x17aed5d",
+    "secondary": false,
+    "id": 11,
+    "key": "air_superiority_efficiency",
+    "token": "0x355a",
+    "loc": "MODIFIER_AIR_SUPERIORITY_EFFICIENCY",
+    "registrations": [
+      "0x5ddeae",
+      "0x5ddf8c",
+      "0x5de06a",
+      "0x5de148"
+    ]
+  },
+  {
+    "group": "air",
+    "index": 2,
+    "builder": "0x17aebe0",
+    "entry_call": "0x17aed82",
+    "secondary": false,
+    "id": 12,
+    "key": "air_escort_efficiency",
+    "token": "0x355b",
+    "loc": "MODIFIER_AIR_ESCORT_EFFICIENCY",
+    "registrations": [
+      "0x5de2d3",
+      "0x5de3b1",
+      "0x5de48f",
+      "0x5de56d"
+    ]
+  },
+  {
+    "group": "air",
+    "index": 3,
+    "builder": "0x17aebe0",
+    "entry_call": "0x17aeda7",
+    "secondary": false,
+    "id": 13,
+    "key": "air_intercept_efficiency",
+    "token": "0x355c",
+    "loc": "MODIFIER_AIR_INTERCEPT_EFFICIENCY",
+    "registrations": [
+      "0x5de6f8",
+      "0x5de7d6",
+      "0x5de8b4",
+      "0x5de992"
+    ]
+  },
+  {
+    "group": "air",
+    "index": 4,
+    "builder": "0x17aebe0",
+    "entry_call": "0x17aedcc",
+    "secondary": false,
+    "id": 15,
+    "key": "air_cas_efficiency",
+    "token": "0x355d",
+    "loc": "MODIFIER_AIR_CAS_EFFICIENCY",
+    "registrations": [
+      "0x5deb1d",
+      "0x5debfb",
+      "0x5decd9",
+      "0x5dedb7"
+    ]
+  },
+  {
+    "group": "air",
+    "index": 5,
+    "builder": "0x17aebe0",
+    "entry_call": "0x17aedf1",
+    "secondary": false,
+    "id": 16,
+    "key": "air_nav_efficiency",
+    "token": "0x355e",
+    "loc": "MODIFIER_AIR_NAV_EFFICIENCY",
+    "registrations": [
+      "0x5def42",
+      "0x5df020",
+      "0x5df0fe",
+      "0x5df1dc"
+    ]
+  },
+  {
+    "group": "air",
+    "index": 6,
+    "builder": "0x17aebe0",
+    "entry_call": "0x17aee16",
+    "secondary": false,
+    "id": 118,
+    "key": "air_strategic_bomber_defence_factor",
+    "token": "0x3222",
+    "loc": "MODIFIER_STRATEGIC_BOMBER_DEFENCE_FACTOR",
+    "registrations": [
+      "0x5e3e01",
+      "0x5e3edf",
+      "0x5e3fbd",
+      "0x5e409b"
+    ]
+  },
+  {
+    "group": "air",
+    "index": 7,
+    "builder": "0x17aebe0",
+    "entry_call": "0x17aee3b",
+    "secondary": false,
+    "id": 10,
+    "key": "air_strategic_bomber_bombing_factor",
+    "token": "0x322d",
+    "loc": "MODIFIER_STRATEGIC_BOMBER_BOMBING_FACTOR",
+    "registrations": [
+      "0x5dfbb1",
+      "0x5dfc8f",
+      "0x5dfd6d",
+      "0x5dfe4b"
+    ]
+  },
+  {
+    "group": "air",
+    "index": 8,
+    "builder": "0x17aebe0",
+    "entry_call": "0x17aee60",
+    "secondary": false,
+    "id": 7,
+    "key": "air_ace_generation_chance_factor",
+    "token": "0x3209",
+    "loc": "MODIFIER_AIR_ACE_GENERATION_CHANCE_FACTOR",
+    "registrations": [
+      "0x5e5f29",
+      "0x5e6007",
+      "0x5e60e5",
+      "0x5e61c3"
+    ]
+  },
+  {
+    "group": "air",
+    "index": 9,
+    "builder": "0x17aebe0",
+    "entry_call": "0x17aee85",
+    "secondary": false,
+    "id": 260,
+    "key": "air_strategic_bomber_night_penalty",
+    "token": "0x354b",
+    "loc": "MODIFIER_AIR_STRAT_BOMBER_NIGHT_PENALTY",
+    "registrations": [
+      "0x5e4226",
+      "0x5e4304",
+      "0x5e43e2",
+      "0x5e44c0"
+    ]
+  },
+  {
+    "group": "air",
+    "index": 10,
+    "builder": "0x17aebe0",
+    "entry_call": "0x17aeeaa",
+    "secondary": false,
+    "id": 4,
+    "key": "strategic_bomb_visibility",
+    "token": "0x3538",
+    "loc": "MODIFIER_STRAT_BOMBING_VISIBILITY",
+    "registrations": [
+      "0x5e148f",
+      "0x5e156d",
+      "0x5e164b",
+      "0x5e1729"
+    ]
+  },
+  {
+    "group": "air",
+    "index": 11,
+    "builder": "0x17aebe0",
+    "entry_call": "0x17aeecf",
+    "secondary": false,
+    "id": 9,
+    "key": "air_superiority_detect_factor",
+    "token": "0x32d7",
+    "loc": "MODIFIER_AIR_SUPERIORITY_DETECT_FACTOR",
+    "registrations": [
+      "0x5e889b",
+      "0x5e8979",
+      "0x5e8a57",
+      "0x5e8b35"
+    ]
+  },
+  {
+    "group": "air",
+    "index": 12,
+    "builder": "0x17aebe0",
+    "entry_call": "0x17aeef4",
+    "secondary": false,
+    "id": 8,
+    "key": "air_interception_detect_factor",
+    "token": "0x32d6",
+    "loc": "MODIFIER_AIR_INTERCEPTION_DETECT_FACTOR",
+    "registrations": [
+      "0x5e8476",
+      "0x5e8554",
+      "0x5e8632",
+      "0x5e8710"
+    ]
+  },
+  {
+    "group": "air",
+    "index": 13,
+    "builder": "0x17aebe0",
+    "entry_call": "0x17aef19",
+    "secondary": false,
+    "id": 135,
+    "key": "air_cas_present_factor",
+    "token": "0x3374",
+    "loc": "MODIFIER_AIR_CAS_PRESENT_FACTOR",
+    "registrations": [
+      "0x5e6fbd",
+      "0x5e709b",
+      "0x5e7179",
+      "0x5e7257"
+    ]
+  },
+  {
+    "group": "air",
+    "index": 14,
+    "builder": "0x17aebe0",
+    "entry_call": "0x17aef3e",
+    "secondary": false,
+    "id": 134,
+    "key": "enemy_army_bonus_air_superiority_factor",
+    "token": "0x330b",
+    "loc": "MODIFIER_ENEMY_ARMY_BONUS_AIR_SUPERIORITY_FACTOR",
+    "registrations": [
+      "0x5e6b98",
+      "0x5e6c76",
+      "0x5e6d54",
+      "0x5e6e32"
+    ]
+  },
+  {
+    "group": "special",
+    "index": 1,
+    "builder": "0x17b1740",
+    "entry_call": "0x17b18bd",
+    "secondary": false,
+    "id": 367,
+    "key": "special_forces_cap",
+    "token": "0x398f",
+    "loc": "MODIFIER_SPECIAL_FORCES_CAP",
+    "registrations": [
+      "0x6071a9",
+      "0x607287",
+      "0x607365",
+      "0x607443"
+    ]
+  },
+  {
+    "group": "special",
+    "index": 2,
+    "builder": "0x17b1740",
+    "entry_call": "0x17b18e2",
+    "secondary": false,
+    "id": 187,
+    "key": "special_forces_attack_factor",
+    "token": "0x32be",
+    "loc": "MODIFIER_SPECIAL_FORCES_ATTACK_FACTOR",
+    "registrations": [
+      "0x5f431c",
+      "0x5f43fa",
+      "0x5f44d8",
+      "0x5f45b6"
+    ]
+  },
+  {
+    "group": "special",
+    "index": 3,
+    "builder": "0x17b1740",
+    "entry_call": "0x17b1907",
+    "secondary": false,
+    "id": 381,
+    "key": "special_forces_training_time_factor",
+    "token": "0x39ef",
+    "loc": "MODIFIER_SPECIAL_FORCES_TRAINING_TIME_FACTOR",
+    "registrations": [
+      "0x5fe09a",
+      "0x5fe178",
+      "0x5fe256",
+      "0x5fe334"
+    ]
+  },
+  {
+    "group": "special",
+    "index": 4,
+    "builder": "0x17b1740",
+    "entry_call": "0x17b192c",
+    "secondary": false,
+    "id": 383,
+    "key": "special_forces_out_of_supply_factor",
+    "token": "0x39f2",
+    "loc": "MODIFIER_SPECIAL_FORCES_OUT_OF_SUPPLY_FACTOR",
+    "registrations": [
+      "0x5ff978",
+      "0x5ffa56",
+      "0x5ffb34",
+      "0x5ffc12"
+    ]
+  },
+  {
+    "group": "special",
+    "index": 5,
+    "builder": "0x17b1740",
+    "entry_call": "0x17b1951",
+    "secondary": false,
+    "id": 188,
+    "key": "special_forces_defence_factor",
+    "token": "0x32bf",
+    "loc": "MODIFIER_SPECIAL_FORCES_DEFENCE_FACTOR",
+    "registrations": [
+      "0x5f4741",
+      "0x5f481f",
+      "0x5f48fd",
+      "0x5f49db"
+    ]
+  },
+  {
+    "group": "special",
+    "index": 6,
+    "builder": "0x17b1740",
+    "entry_call": "0x17b1976",
+    "secondary": false,
+    "id": 610,
+    "key": "mountaineers_special_forces_contribution_factor",
+    "token": "0x383d",
+    "loc": "MODIFIER_MOUNTAINEERS_SPECIAL_FORCES_CONTRIBUTION_FACTOR",
+    "registrations": [
+      "0x608662",
+      "0x608740",
+      "0x60881e",
+      "0x6088fc"
+    ]
+  },
+  {
+    "group": "special",
+    "index": 7,
+    "builder": "0x17b1740",
+    "entry_call": "0x17b199b",
+    "secondary": false,
+    "id": 609,
+    "key": "marines_special_forces_contribution_factor",
+    "token": "0x3800",
+    "loc": "MODIFIER_MARINES_SPECIAL_FORCES_CONTRIBUTION_FACTOR",
+    "registrations": [
+      "0x60823d",
+      "0x60831b",
+      "0x6083f9",
+      "0x6084d7"
+    ]
+  },
+  {
+    "group": "special",
+    "index": 8,
+    "builder": "0x17b1740",
+    "entry_call": "0x17b19c0",
+    "secondary": false,
+    "id": 608,
+    "key": "paratroopers_special_forces_contribution_factor",
+    "token": "0x37ff",
+    "loc": "MODIFIER_PARATROOPERS_SPECIAL_FORCES_CONTRIBUTION_FACTOR",
+    "registrations": [
+      "0x607e18",
+      "0x607ef6",
+      "0x607fd4",
+      "0x6080b2"
+    ]
+  },
+  {
+    "group": "special",
+    "index": 9,
+    "builder": "0x17b1740",
+    "entry_call": "0x17b19e5",
+    "secondary": false,
+    "id": 611,
+    "key": "rangers_special_forces_contribution_factor",
+    "token": "0x445c",
+    "loc": "MODIFIER_RANGERS_SPECIAL_FORCES_CONTRIBUTION_FACTOR",
+    "registrations": [
+      "0x608a87",
+      "0x608b65",
+      "0x608c43",
+      "0x608d21"
+    ]
+  }
+]

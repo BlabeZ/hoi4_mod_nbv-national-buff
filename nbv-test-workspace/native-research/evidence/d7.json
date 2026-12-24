@@ -1,0 +1,41 @@
+{
+  "name": "probe-d7",
+  "game_log_sha256": "bb81b1ae37581e1868e60807281f7967da0719bbc8d273661625c86a858d9bd2",
+  "marker": "NBR_DONE_fc87a7158cb5447f873e777ba14e7e11",
+  "lines": [
+    "NBP_BEFORE 55 0.15000",
+    "NBP_CACHED 55 0.15000 0.03000",
+    "NBP_REFRESH 57 0.03000 0.03000",
+    "NBR_DONE_fc87a7158cb5447f873e777ba14e7e11",
+    "NBP_PENDING nbd_c460703585",
+    "NBP_PENDING nbd_c460703585",
+    "NBP_RETURN 2 57 0.03000 0.03000",
+    "NBP_PENDING basic_machine_tools",
+    "NBP_RETURN 2 57 0.03000 0.03000"
+  ],
+  "selected": [
+    "NBP_ROW 0 basic_machine_tools 基础机床",
+    "NBP_ROW 2 nbd_c460703585 物流调度试验"
+  ],
+  "distinct_rows": 57,
+  "negative_control": "nbd_eb3e5ff83e",
+  "negative_control_seen": false,
+  "conflict_risk_messages": 1,
+  "errors": {
+    "unrelated": [
+      "incorrect checksum for DLC"
+    ],
+    "probe_or_unclassified": []
+  },
+  "files": 357,
+  "pid": 18624,
+  "zip_sha256": "b43b90b53fb5f1422841e571ddf2bcaad33ce5abb6c4bd1f0ed6a7201a4d691d",
+  "zip_bytes": 381466,
+  "screenshots": {
+    "list": "92c893bc3ae08fae5e389981f844e8ffa612e79c5c8b6264065ab97cfe688a0e",
+    "custom": "fa803f71f6dbd183bdf6a4594bc7249e0e70bd253ba877722fedd433054d5a39",
+    "basic": "d7fed57168c2244aac755d20d54a6028fd90a28a96ebef866eda472dd5818c36",
+    "crosscheck": "3629b69775ac12e9d00e5bcfa77861e60980be7f5caaeb394d04c25789bc3009"
+  },
+  "visual_check": "Screenshot hashes only. Values in tooltips were checked by visual inspection."
+}

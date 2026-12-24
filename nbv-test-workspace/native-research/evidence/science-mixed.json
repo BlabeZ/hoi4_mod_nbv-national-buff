@@ -1,0 +1,48 @@
+{
+  "states": [
+    "base 55 55 0 0 0.00000 0.00000 0.15000 0.15000 0.00000 0.00000 0.00000 0.00000 0.00000 0.00000",
+    "lag0 55 56 0 0 0.00000 -0.10000 0.15000 0.05000 0.00000 0.10000 0.00000 0.00000 0.00000 0.00000",
+    "fresh0 56 56 0 0 -0.10000 -0.10000 0.05000 0.05000 0.10000 0.10000 0.00000 0.00000 0.00000 0.00000",
+    "lag1 56 57 0 1 -0.10000 -0.20000 0.05000 0.05000 0.10000 0.10000 0.00000 -0.05000 0.00000 0.00000",
+    "fresh1 57 57 1 1 -0.20000 -0.20000 0.05000 0.05000 0.10000 0.10000 -0.05000 -0.05000 0.00000 0.00000",
+    "lag2 57 58 1 1 -0.20000 -0.20000 0.05000 0.05000 0.10000 0.10000 -0.05000 -0.05000 0.00000 0.00000",
+    "fresh2 58 58 1 1 -0.20000 -0.20000 0.05000 0.05000 0.10000 0.10000 -0.05000 -0.05000 0.00000 0.00000",
+    "lag3 58 59 1 1 -0.20000 -0.20000 0.05000 0.05000 0.10000 0.10000 -0.05000 -0.05000 0.00000 2.00000",
+    "fresh3 59 59 1 1 -0.20000 -0.20000 0.05000 0.05000 0.10000 0.10000 -0.05000 -0.05000 2.00000 2.00000",
+    "lag4 59 60 1 1 -0.20000 -0.20000 0.05000 0.02000 0.10000 0.10000 -0.05000 -0.05000 2.00000 2.00000",
+    "fresh4 60 60 1 1 -0.20000 -0.20000 0.02000 0.02000 0.10000 0.10000 -0.05000 -0.05000 2.00000 2.00000"
+  ],
+  "projects": [
+    "0 2684.35457 Magical Supply Organisation GER"
+  ],
+  "custom_values": [
+    "before 0.00000 0.00000",
+    "after -0.02000 0.05000"
+  ],
+  "tech_rows": 60,
+  "targets": [
+    "0 tech_magical_supply_organisation Magitech Depot",
+    "2 tech_yak_logistics_of_legend Logistics of Legend",
+    "3 tech_improved_logistics Improved Logistics Companies",
+    "4 tech_improved_encryption Improved Encryption",
+    "5 military_infrastructure4 Modern Military Infrastructure"
+  ],
+  "name": "probe-s10",
+  "tag": "GER",
+  "case": "samples",
+  "fields": [
+    "attrition",
+    "supply_consumption_factor",
+    "supply_node_range",
+    "supply_combat_penalties_on_core_factor",
+    "crypto_strength"
+  ],
+  "limits": "Vanilla GER effect samples only. No overhaul, tree placement, prerequisites, or prototype rewards. Hidden direct grants. EaW completion uses specialization_air in place of specialization_magical. No unit or tooltip rendering proof from logs.",
+  "zip_sha256": "90476b9b04bdcf10ab5fbab52d99f1dc6b77702e7af8f350409bf344cda89e16",
+  "log_sha256": "69eaeb7d850ff0f51e3b20d9acd1cf07dee6ecf8d8f31011e7d4196dadcee91a",
+  "prepared_sha256": "bcb5b8f39964a905c4a61f1fd2039c693454915321a7aa37cb909f324ec52097",
+  "payload_errors": [],
+  "screenshots": {
+    "mix": "28843cd102b9cfc183b43a6f91459a7bc4f23989587b40486d5549c194cce8f3"
+  }
+}

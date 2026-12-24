@@ -1,0 +1,473 @@
+{
+  "executable_sha256": "7c0be4eabf7dff4b9f0196850587325668f383180ae27a6d50623ce307683ecf",
+  "fields": {
+    "parser_rvas": {
+      "CScriptedWindowTemplate": "0x1643290",
+      "SPropertyInfo@CScriptedWindowTemplate": "0xb0fb60",
+      "SDynamicListInfo@CScriptedWindowTemplate": "0xb0f450",
+      "CButtonType": "0x22ca0d0",
+      "CGridBoxType": "0x23f23a0",
+      "CContainerWindowType": "0x2398c70"
+    },
+    "scripted_gui": [
+      "visible",
+      "mapmode",
+      "dirty",
+      "context_type",
+      "triggers",
+      "window_name",
+      "parent_window_token",
+      "effects",
+      "ai_test_interval",
+      "ai_test_variance",
+      "ai_max_weight_taken_per_test",
+      "ai_test_scopes",
+      "ai_enabled",
+      "ai_check",
+      "ai_weights",
+      "ai_check_scope",
+      "ai_test_parent",
+      "properties",
+      "parent_window_name",
+      "dynamic_lists",
+      "parent_scripted_gui",
+      "mapicon_targets"
+    ],
+    "properties": [
+      "x",
+      "y",
+      "frame",
+      "image"
+    ],
+    "dynamic_lists": [
+      "index",
+      "value",
+      "ai_weights",
+      "array",
+      "entry_container",
+      "country_scope_entry_container",
+      "state_scope_entry_container",
+      "change_scope"
+    ],
+    "gridBoxType": [
+      "size",
+      "position",
+      "format",
+      "background",
+      "orientation",
+      "add_horizontal",
+      "max_slots",
+      "max_slots_vertical",
+      "max_slots_horizontal",
+      "padding",
+      "slotsize"
+    ],
+    "buttonType": [
+      "font",
+      "size",
+      "spriteType",
+      "position",
+      "scale",
+      "origo",
+      "format",
+      "upSprite",
+      "downSprite",
+      "dissableSprite",
+      "overSprite",
+      "quadTextureSprite",
+      "borderSize",
+      "parent",
+      "text",
+      "buttonText",
+      "buttonFont",
+      "orientation",
+      "frame",
+      "upsound",
+      "downsound",
+      "oversound",
+      "clicksound",
+      "shortcut",
+      "luaClick",
+      "rotation",
+      "alwaystransparent",
+      "centerPosition",
+      "no_clicksound",
+      "vertical_alignment",
+      "callback_type",
+      "callback_argument",
+      "web_link",
+      "enabled",
+      "open_browser",
+      "multiline",
+      "keybind",
+      "keybind_tooltip"
+    ],
+    "containerWindowType": [
+      "size",
+      "position",
+      "scale",
+      "origo",
+      "scrollbarType",
+      "background",
+      "moveable",
+      "verticalScrollbar",
+      "horizontalScrollbar",
+      "listBoxType",
+      "editBoxType",
+      "positionType",
+      "iconType",
+      "orientation",
+      "checkboxType",
+      "upsound",
+      "downsound",
+      "instantTextBoxType",
+      "OverlappingElementsBoxType",
+      "click_to_front",
+      "show_position",
+      "hide_position",
+      "animation_type",
+      "animation_time",
+      "smoothListboxType",
+      "containerWindowType",
+      "extendedScrollbarType",
+      "dropDownBoxType",
+      "show_animation_type",
+      "hide_animation_type",
+      "show_animation_time",
+      "hide_animation_time",
+      "buttontype",
+      "scroll_wheel_factor",
+      "autohide_scrollbars",
+      "drag_scroll",
+      "gridboxtype",
+      "margin",
+      "clipping",
+      "browserType",
+      "curveGraphType",
+      "fade_time",
+      "fade_type",
+      "show_sound",
+      "hide_sound",
+      "vertical_scroll_step",
+      "horizontal_scroll_step",
+      "closed_position",
+      "open_position",
+      "peek_position",
+      "peek_check_top_left",
+      "peek_check_size",
+      "smooth_scrolling",
+      "background_margin",
+      "fade_delay"
+    ],
+    "common_gui_fields": [
+      "name",
+      "tooltip",
+      "tooltipText",
+      "delayedTooltipText",
+      "dontRender",
+      "pdx_tooltip",
+      "pdx_tooltip_delayed",
+      "hint_tag",
+      "hide",
+      "pdx_tooltip_anchor",
+      "pdx_disabled_tooltip",
+      "pdx_disabled_tooltip_delayed",
+      "context_aware_tooltip",
+      "bound_tooltip"
+    ]
+  },
+  "references": {
+    "entry_pool": {
+      "rva": "0x17a38a0",
+      "direct_callers": {
+        "0x17aebe0": [
+          "0x17aed5d",
+          "0x17aed82",
+          "0x17aeda7",
+          "0x17aedcc",
+          "0x17aedf1",
+          "0x17aee16",
+          "0x17aee3b",
+          "0x17aee60",
+          "0x17aee85",
+          "0x17aeeaa",
+          "0x17aeecf",
+          "0x17aeef4",
+          "0x17aef19",
+          "0x17aef3e"
+        ],
+        "0x17af6e0": [
+          "0x17af85d",
+          "0x17af882",
+          "0x17af8a7",
+          "0x17af8cc",
+          "0x17af8f1",
+          "0x17af916",
+          "0x17af93b",
+          "0x17af960",
+          "0x17af985",
+          "0x17af9aa",
+          "0x17af9cf",
+          "0x17af9f4",
+          "0x17afa19",
+          "0x17afa3e"
+        ],
+        "0x17b06d0": [
+          "0x17b084d",
+          "0x17b0872",
+          "0x17b0897",
+          "0x17b08bc",
+          "0x17b08e1",
+          "0x17b0906",
+          "0x17b092b",
+          "0x17b0950",
+          "0x17b0975",
+          "0x17b099a"
+        ],
+        "0x17b1740": [
+          "0x17b18bd",
+          "0x17b18e2",
+          "0x17b1907",
+          "0x17b192c",
+          "0x17b1951",
+          "0x17b1976",
+          "0x17b199b",
+          "0x17b19c0",
+          "0x17b19e5"
+        ]
+      },
+      "absolute_references": [],
+      "lea_references": []
+    },
+    "new_entry": {
+      "rva": "0x1dc0ef0",
+      "direct_callers": {
+        "0x17a38a0": [
+          "0x17a390b"
+        ]
+      },
+      "absolute_references": [],
+      "lea_references": []
+    },
+    "reuse_entry": {
+      "rva": "0x1dc2700",
+      "direct_callers": {
+        "0x17a38a0": [
+          "0x17a38dc"
+        ]
+      },
+      "absolute_references": [],
+      "lea_references": []
+    },
+    "draw_entry": {
+      "rva": "0x1dc2720",
+      "direct_callers": {
+        "0x1dc2700": [
+          "0x1dc270d"
+        ],
+        "0x1dc0ef0": [
+          "0x1dc0fca"
+        ]
+      },
+      "absolute_references": [],
+      "lea_references": []
+    },
+    "set_button_callback": {
+      "rva": "0x2358f70",
+      "direct_callers": {
+        "0xb8f4d0": [
+          "0xb8f4d9"
+        ]
+      },
+      "absolute_references": [],
+      "lea_references": []
+    },
+    "button_callback": {
+      "rva": "0xb8e9a0",
+      "direct_callers": {},
+      "absolute_references": [],
+      "lea_references": [
+        "0xb8f4d0"
+      ]
+    },
+    "alias_button_constructor": {
+      "rva": "0x20f6b10",
+      "direct_callers": {
+        "0x20fa370": [
+          "0x20fa3ef"
+        ],
+        "0x20fa480": [
+          "0x20fa515"
+        ]
+      },
+      "absolute_references": [],
+      "lea_references": []
+    }
+  },
+  "template_factory": {
+    "vtable_offset": "0x60",
+    "factory": "0x22c3ea0",
+    "calls": {
+      "script_root": "0xbdd10c",
+      "script_child": "0x233b2f7",
+      "native_grid_item": "0x234d3cf"
+    },
+    "template_type": {
+      "0x22c3ef3": "call 0x1422c5230",
+      "0x22c3efd": "cmp DWORD PTR [rax+0x8],0x264",
+      "0x22c3f16": "call 0x142398c00"
+    },
+    "allocation": {
+      "0x2398c20": "mov ecx,0x1938",
+      "0x2398c25": "call 0x1425aa5ec",
+      "0x2398c4a": "call 0x142333560"
+    },
+    "container": {
+      "0x23335ac": "lea rax,[rip+0x8957cd] # 0x142bc8d80",
+      "0x23335b7": "lea rax,[rip+0x895a3a] # 0x142bc8ff8"
+    }
+  },
+  "rejected_non_instruction_matches": [
+    "0x1dc2680"
+  ],
+  "top_bar": {
+    "officer_corp_button": {
+      "shortcut": "shift+e",
+      "lookup": "0x19353d8",
+      "bind": "0x1935421",
+      "observer": "lea rdx,[rdi+0x5450]"
+    },
+    "army_button": {
+      "shortcut": "o",
+      "lookup": "0x193543a",
+      "bind": "0x193548d",
+      "observer": "lea rdx,[rdi+0x5f60]"
+    },
+    "navy_button": {
+      "shortcut": "p",
+      "lookup": "0x19354a2",
+      "bind": "0x19354f5",
+      "observer": "lea rdx,[rdi+0x64e8]"
+    },
+    "air_button": {
+      "shortcut": "l",
+      "lookup": "0x193550a",
+      "bind": "0x193555d",
+      "observer": "lea rdx,[rdi+0x6a70]"
+    }
+  },
+  "native_entry": {
+    "template": "modifier_entry",
+    "new": {
+      "0x1dc0f1b": "movsd xmm0,QWORD PTR [rip+0xd30325] # 0x142af1248",
+      "0x1dc0f49": "call 0x14234d3a0",
+      "0x1dc0f96": "lea rax,[rip+0xd30243] # 0x142af11e0",
+      "0x1dc0fb4": "call QWORD PTR [rax+0x238]",
+      "0x1dc0fba": "mov rax,QWORD PTR [rdi]",
+      "0x1dc0fbd": "mov QWORD PTR [rbx+0x20],rax",
+      "0x1dc0fc1": "mov eax,DWORD PTR [rdi+0x8]",
+      "0x1dc0fc4": "mov DWORD PTR [rbx+0x28],eax",
+      "0x1dc0fca": "call 0x141dc2720"
+    },
+    "reuse": {
+      "0x1dc2700": "mov rax,QWORD PTR [rdx]",
+      "0x1dc2703": "mov QWORD PTR [rcx+0x20],rax",
+      "0x1dc2707": "mov eax,DWORD PTR [rdx+0x8]",
+      "0x1dc270a": "mov DWORD PTR [rcx+0x28],eax",
+      "0x1dc270d": "jmp 0x141dc2720"
+    },
+    "description_calls": [
+      "0x1dc1698",
+      "0x1dc16f2",
+      "0x1dc1a5a",
+      "0x1dc1ab4",
+      "0x1dc1db7"
+    ]
+  },
+  "parenting": {
+    "button_parent": {
+      "0x22c8b4a": "lea rdx,[r12+0x1d0]",
+      "0x22c8b67": "call 0x1422c2550",
+      "0x22c8b80": "mov rdi,QWORD PTR [r12+0xf8]",
+      "0x22c8bab": "call 0x1422cad80"
+    },
+    "script_child": {
+      "0xbdcd00": "mov eax,DWORD PTR [r13+0x2c]",
+      "0xbdcdb6": "mov QWORD PTR [rdi+0x100],rax",
+      "0xbdcea1": "cmp QWORD PTR [rdi+0x100],0x0",
+      "0xbdceb2": "add rdx,0x50",
+      "0xbdcecb": "call 0x1422c50d0",
+      "0xbdceeb": "call 0x1425cdcc0",
+      "0xbdcef0": "mov QWORD PTR [rdi+0x100],rax",
+      "0xbdcf43": "add rdx,0x30",
+      "0xbdcfa0": "lea rdx,[rip+0x1df9ae9] # 0x1429d6a90",
+      "0xbdd0b1": "call 0x14233b2d0",
+      "0xbdd0b6": "mov QWORD PTR [rdi+0xf8],rax",
+      "0xbdd10c": "call QWORD PTR [rax+0x60]",
+      "0xbdd131": "mov rdx,QWORD PTR [rdi+0xf8]",
+      "0xbdd138": "mov QWORD PTR [rcx+0x28],rdx",
+      "0xbdd159": "jmp 0x140be0970"
+    },
+    "descend": {
+      "0xbe098b": "mov rdi,rdx",
+      "0xbe0991": "call 0x14233f230",
+      "0xbe09b9": "call 0x140bde240",
+      "0xbe09c4": "call 0x140bddc50",
+      "0xbe0aa3": "call 0x14233cd20",
+      "0xbe0ab2": "call 0x140be0970"
+    }
+  },
+  "tooltip_fields": {
+    "0x236550a": "sub ecx,0xc7",
+    "0x2365510": "je 0x14236553c",
+    "0x236552e": "call 0x142428b70",
+    "0x2365533": "mov QWORD PTR [rdi+0x98],rax",
+    "0x2365553": "call 0x142428b70",
+    "0x2365558": "mov QWORD PTR [rdi+0x90],rax",
+    "0x2365610": "lea rdx,[rdi+0x68]",
+    "0x2365617": "call 0x14254d9a0",
+    "0x2365681": "lea rdx,[rdi+0x68]",
+    "0x2365688": "call 0x14254d9a0",
+    "0x236568d": "mov BYTE PTR [rdi+0x88],0x1"
+  },
+  "button_callback": {
+    "parsed_fields": {
+      "0x22ca1f0": "lea rdx,[rbx+0x1d0]",
+      "0x22ca4af": "lea rdx,[rbx+0x1f0]",
+      "0x22ca531": "lea rdx,[rbx+0x228]",
+      "0x22ca663": "lea rdx,[rbx+0x250]",
+      "0x22ca67a": "lea rcx,[rbx+0x250]",
+      "0x22ca687": "lea rdx,[rip+0x708502] # 0x1429d2b90",
+      "0x22ca693": "lea rdx,[rbx+0x270]"
+    },
+    "registration": {
+      "0xb8f4d0": "lea rdx,[rip+0xfffffffffffff4c9] # 0x140b8e9a0",
+      "0xb8f4d7": "xor ecx,ecx",
+      "0xb8f4d9": "jmp 0x142358f70"
+    },
+    "setter": {
+      "0x2358f70": "mov QWORD PTR [rip+0x11e6a51],rcx # 0x14353f9c8",
+      "0x2358f77": "mov QWORD PTR [rip+0x11e6a52],rdx # 0x14353f9d0"
+    },
+    "dispatch": {
+      "0x23587f0": "mov rax,QWORD PTR [rip+0x11e71d9] # 0x14353f9d0",
+      "0x2358803": "mov rcx,QWORD PTR [rip+0x11e71be] # 0x14353f9c8",
+      "0x235880a": "lea r8,[rdx+0x270]",
+      "0x2358811": "add rdx,0x250",
+      "0x235881d": "rex.W jmp rax"
+    },
+    "guard_literal": "web_link",
+    "guard": {
+      "0xb8e9d9": "cmp r8,0x8",
+      "0xb8e9dd": "jne 0x140b8f183",
+      "0xb8e9e3": "lea rdx,[rip+0x1e441a6] # 0x1429d2b90",
+      "0xb8e9ed": "call 0x142611ce0",
+      "0xb8e9f2": "test eax,eax",
+      "0xb8e9f4": "sete al",
+      "0xb8e9f7": "test al,al",
+      "0xb8e9f9": "je 0x140b8f183",
+      "0xb8f183": "lea r11,[rsp+0xa0]",
+      "0xb8f19f": "ret"
+    }
+  }
+}

@@ -1,0 +1,158 @@
+{
+  "sha256": "7c0be4eabf7dff4b9f0196850587325668f383180ae27a6d50623ce307683ecf",
+  "addresses": "Keys and table entries are RVAs. Operands use image base.",
+  "slots": {
+    "7": "own text",
+    "8": "preview",
+    "12": "execute wrapper",
+    "13": "execute body"
+  },
+  "tables": {
+    "CEffect": {
+      "rva": "0x285e230",
+      "7": "0x17f840",
+      "8": "0x587ae0",
+      "12": "0x586430",
+      "13": "0x586b80"
+    },
+    "CMetaEffect": {
+      "rva": "0x2800c00",
+      "7": "0x17f840",
+      "8": "0x385300",
+      "12": "0x586430",
+      "13": "0x374940"
+    },
+    "CEffectTooltipEffect": {
+      "rva": "0x2a3ee48",
+      "7": "0x17f840",
+      "8": "0x587ae0",
+      "12": "0x586430",
+      "13": "0x1542e0"
+    },
+    "CHiddenEffect": {
+      "rva": "0x2a3ed78",
+      "7": "0x17f840",
+      "8": "0x143b0d0",
+      "12": "0x586430",
+      "13": "0x586b80"
+    },
+    "CAddIdeasEffect": {
+      "rva": "0x27f04c8",
+      "7": "0x38d660",
+      "8": "0x587ae0",
+      "12": "0x586430",
+      "13": "0x3635a0"
+    }
+  },
+  "strings": {
+    "0x12cd9e6": "event_option_background",
+    "0x1213c62": "geteffectdesc",
+    "0x1213cbb": "Invalid event option index",
+    "0x3749c6": "meta_effect"
+  },
+  "paths": {
+    "option_ctor": {
+      "0x1213025": "lea rax,[rip+0x180fc0c] # 0x142a22c38",
+      "0x121303c": "lea rcx,[rdi+0x120]",
+      "0x1213043": "call 0x140585a20",
+      "0x121307c": "mov DWORD PTR [rdi+0x1f0],ebx",
+      "0x585a3c": "lea rax,[rip+0x22d87ed] # 0x14285e230",
+      "0x585a43": "mov QWORD PTR [rbx],rax"
+    },
+    "option_background": {
+      "0x12cd9e6": "lea rdx,[rip+0x175fd33] # 0x142a2d720",
+      "0x12cd9f0": "call 0x142611ce0",
+      "0x12cd9fc": "je 0x1412ce365",
+      "0x12cda27": "mov r9d,DWORD PTR [r14+0x1f0]",
+      "0x12cda2e": "lea r8,[rbp-0x30]",
+      "0x12cda3a": "call 0x141213c30",
+      "0x1213c62": "lea r8,[rip+0x180f0ef] # 0x142a22d58",
+      "0x1213c76": "jns 0x141213cef",
+      "0x1213cbb": "lea rcx,[rip+0x180f0a6] # 0x142a22d68",
+      "0x1213cef": "mov rax,QWORD PTR [rdi+0x368]",
+      "0x1213cfc": "mov rcx,QWORD PTR [rax+rsi*8]",
+      "0x1213d00": "call 0x1415dcba0",
+      "0x15dcba9": "add rcx,0x120",
+      "0x15dcbb0": "mov rax,QWORD PTR [rcx]",
+      "0x15dcbbb": "call QWORD PTR [rax+0x40]"
+    },
+    "base_preview": {
+      "0x587b04": "mov r13,r8",
+      "0x587b0a": "mov r12,rcx",
+      "0x587bf7": "call QWORD PTR [rax+0x38]",
+      "0x587cc0": "movsxd rax,DWORD PTR [r12+0x14]",
+      "0x587cc7": "jle 0x140587dc5",
+      "0x587ce0": "mov rax,QWORD PTR [r12+0x8]",
+      "0x587ce5": "mov rcx,QWORD PTR [rax+rsi*8]",
+      "0x587ce9": "mov rax,QWORD PTR [rcx]",
+      "0x587cef": "mov r8,r13",
+      "0x587cf6": "call QWORD PTR [rax+0x40]",
+      "0x587dbf": "jl 0x140587ce0"
+    },
+    "hidden_preview": {
+      "0x143b0da": "mov rbx,rdx",
+      "0x143b0dd": "xor edi,edi",
+      "0x143b0df": "lea rdx,[rsp+0x28]",
+      "0x143b0e4": "call 0x140587ae0",
+      "0x143b125": "mov rax,rbx",
+      "0x143b12b": "mov QWORD PTR [rbx+0x10],rdi",
+      "0x143b137": "mov BYTE PTR [rbx],dil"
+    },
+    "tooltip_execution": {
+      "0x1542e0": "ret 0x0"
+    },
+    "meta_preview": {
+      "0x38531a": "mov rsi,r8",
+      "0x385323": "lea rcx,[rsp+0x60]",
+      "0x385328": "call 0x140585a20",
+      "0x38532e": "or DWORD PTR [rsp+0x84],0x800",
+      "0x385339": "lea rcx,[rbx+0x58]",
+      "0x38533d": "lea rax,[rbx+0x78]",
+      "0x385346": "mov r9,rsi",
+      "0x385349": "lea r8,[rsp+0x60]",
+      "0x385353": "call 0x1414c4340",
+      "0x385394": "mov r8,rsi",
+      "0x38539a": "lea rcx,[rsp+0x60]",
+      "0x38539f": "call 0x140587ae0",
+      "0x3853aa": "call 0x140585be0"
+    },
+    "shared_expansion": {
+      "0x14c4357": "mov rdi,r8",
+      "0x14c4388": "call 0x1414c44e0",
+      "0x14c4458": "call 0x142548210",
+      "0x14c446e": "call 0x14254bb70",
+      "0x14c4474": "mov rax,QWORD PTR [rdi]",
+      "0x14c4485": "mov rcx,rdi",
+      "0x14c4488": "call QWORD PTR [rax+0x18]"
+    },
+    "meta_execution": {
+      "0x374952": "mov rsi,rdx",
+      "0x374958": "lea rcx,[rsp+0x70]",
+      "0x37495d": "call 0x140585a20",
+      "0x374963": "or DWORD PTR [rsp+0x94],0x800",
+      "0x37496e": "lea rcx,[rdi+0x58]",
+      "0x374972": "lea rax,[rdi+0x78]",
+      "0x37497b": "mov r9,rsi",
+      "0x37497e": "lea r8,[rsp+0x70]",
+      "0x374988": "call 0x1414c4340",
+      "0x37498e": "cmp BYTE PTR [rdi+0x90],0x0",
+      "0x374995": "je 0x140374a9d",
+      "0x3749c6": "lea rdx,[rip+0x248c2fb] # 0x142800cc8",
+      "0x374a9d": "mov rdx,rsi",
+      "0x374aa0": "lea rcx,[rsp+0x70]",
+      "0x374aa5": "call 0x140586430",
+      "0x58666d": "call QWORD PTR [rax+0x68]",
+      "0x374afc": "call 0x140585be0"
+    }
+  },
+  "interpretation": [
+    "The event-option background requests the indexed option's effect preview at +0x120. The standard effect preview obtains own text (slot 7), then previews children (slot 8).",
+    "CMetaEffect overrides slot 8. It builds a temporary effect in the supplied scope and hands it to the standard preview. The execution body calls the same builder but then invokes the execution wrapper. Only that body contains the optional meta_effect log.",
+    "effect_tooltip uses standard preview and a return-only execution body.",
+    "hidden_effect invokes the standard preview into a temporary and returns empty text. This wrapper alone does not prevent preview-time work in nested effects."
+  ],
+  "limits": [
+    "Offline call paths only. Requires a reached option and a successfully parsed subtree. Does not establish that any specific variable or generated syntax resolves, that text survives UI filtering, or that all nested preview handlers are free of side effects.",
+    "No inference about player input timing, hover caching, other UI paths or other builds."
+  ]
+}

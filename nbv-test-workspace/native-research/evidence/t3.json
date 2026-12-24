@@ -1,0 +1,42 @@
+{
+  "game_log_sha256": "7a6a02b2a10c84514f86c1fd12a3933acc476ec25e05c4f931ac93cbdda0d25a",
+  "marker": "NBR_DONE_71fe77ece83942cd882ae5e191db347f",
+  "stages": [
+    "base",
+    "both",
+    "lag",
+    "changed",
+    "removed",
+    "ready"
+  ],
+  "meta_checks": 30,
+  "variable_checks": 12,
+  "disabled_present": true,
+  "delta_after_settlement": "0.10000",
+  "scripted_pin_log": true,
+  "manual_button_logs": [],
+  "registered": {
+    "first": 20115,
+    "membership_checks": 12,
+    "held": [
+      "nbz_aa92b9_b_normal",
+      "nbz_aa92b9_c_hidden"
+    ]
+  },
+  "unknown": {
+    "first": 43137,
+    "middle": [
+      "nbu_idea_3fadb3f8",
+      "nbu_idea_1b4c35d0",
+      "nbu_idea_a1a9bd8d"
+    ],
+    "membership_checks": 16,
+    "dynamic_span": 0
+  },
+  "experiment_errors": {
+    "Token nbu_idea_start is a dynamic token, this can cause OOS depending on how it's used, please add it as a synchronized dynamic token to prevent OOS:es": 1,
+    "Token nbu_idea_end is a dynamic token, this can cause OOS depending on how it's used, please add it as a synchronized dynamic token to prevent OOS:es": 1,
+    "Tried to get dynamic token that does not exist: nbu_dyn_start": 1,
+    "Tried to get dynamic token that does not exist: nbu_dyn_end": 1
+  }
+}

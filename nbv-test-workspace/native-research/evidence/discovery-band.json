@@ -1,0 +1,930 @@
+{
+  "runs": {
+    "probe-d1": {
+      "requested_order": "ab",
+      "pack_names": {
+        "a": "Discovery a",
+        "b": "Discovery b"
+      },
+      "pack_dirs": {
+        "a": "a",
+        "b": "b"
+      },
+      "requested_mod_files": [
+        "mod/a.mod",
+        "mod/b.mod"
+      ],
+      "shared_winner": "b",
+      "shared_directory": "b",
+      "supply_consumption_factor": {
+        "base": "0.15000",
+        "owned": "0.23000",
+        "partial": "0.19000",
+        "clear": "0.15000"
+      },
+      "first": 38340,
+      "end_exclusive": 45142,
+      "rows": 6802,
+      "distinct": 6802,
+      "band_sha256": "9e3bf9f64eb5d08578ed569c6112ba28472d089d0e7a8930b377513e899fb790",
+      "masked_band_sha256": "48b503ec38db83097d79ea600b1d8d128e26c75cf8c9207afdd24ab0c5d4ae1c",
+      "packs": {
+        "a": {
+          "normal": {
+            "name": "nbd_8d526386ae",
+            "index": 38341
+          },
+          "hidden": {
+            "name": "nbd_0d39cf8134",
+            "index": 43081
+          },
+          "absent": {
+            "name": "nbd_5351e0f1cf",
+            "index": 45140
+          },
+          "synced": {
+            "name": "nbd_cc7db9e74a",
+            "index": null
+          },
+          "shared": {
+            "name": "nbd_3e1b0a12ce",
+            "index": null
+          },
+          "dyn": {
+            "name": "nbd_f84abf3b91",
+            "index": null
+          },
+          "off": {
+            "name": "nbd_a17b8e1b82",
+            "index": null
+          },
+          "reg": {
+            "name": "nbd_20e3b6b82b",
+            "index": null
+          },
+          "noise": {
+            "name": "nbd_6416792af9",
+            "index": null
+          }
+        },
+        "b": {
+          "normal": {
+            "name": "nbd_e6723287db",
+            "index": 38342
+          },
+          "hidden": {
+            "name": "nbd_015390e3ef",
+            "index": 43082
+          },
+          "absent": {
+            "name": "nbd_205eff3eb3",
+            "index": 45141
+          },
+          "synced": {
+            "name": "nbd_06fd294ae1",
+            "index": null
+          },
+          "shared": {
+            "name": "nbd_4b8ccf4d95",
+            "index": 43138
+          },
+          "dyn": {
+            "name": "nbd_9203ce5257",
+            "index": null
+          },
+          "off": {
+            "name": "nbd_a2f905f18d",
+            "index": null
+          },
+          "reg": {
+            "name": "nbd_d5ab663e3a",
+            "index": null
+          },
+          "noise": {
+            "name": "nbd_d4cc6682c0",
+            "index": null
+          }
+        }
+      },
+      "system_order": "ab",
+      "warnings": [],
+      "fixture_content": {
+        "files": 28,
+        "sha256": "c6c79f5c138666d7c9856f0a36b5d4b209b79dcd695491898e5743ba151b9460"
+      },
+      "loose_files": {
+        "band_keys": 6802,
+        "distinct_keys": 6802,
+        "idea_keys": 6668,
+        "category_counts": {
+          "academy_spirit": 15,
+          "air_chief": 98,
+          "air_force_command_spirit": 10,
+          "air_force_spirit": 8,
+          "aircraft_manufacturer": 203,
+          "army_chief": 112,
+          "army_spirit": 16,
+          "country": 4162,
+          "division_command_spirit": 13,
+          "economy": 14,
+          "hidden_ideas": 360,
+          "high_command": 234,
+          "industrial_concern": 290,
+          "materiel_manufacturer": 232,
+          "mobilization_laws": 11,
+          "naval_academy_spirit": 10,
+          "naval_command_spirit": 15,
+          "naval_manufacturer": 164,
+          "navy_chief": 98,
+          "navy_spirit": 10,
+          "political_advisor": 297,
+          "tank_manufacturer": 143,
+          "theorist": 145,
+          "trade_laws": 8
+        },
+        "non_idea_keys": 134,
+        "flag_keys": 134,
+        "flag_kinds": {
+          "clr_country_flag": 2,
+          "has_country_flag": 126,
+          "has_global_flag": 1,
+          "set_country_flag": 5
+        },
+        "other_keys": 0,
+        "flags_without_suffix": 24,
+        "missing_ideas": 38,
+        "missing_by_category": {
+          "aircraft_manufacturer": 1,
+          "country": 32,
+          "materiel_manufacturer": 4,
+          "tank_manufacturer": 1
+        },
+        "missing_synchronized": 17,
+        "shadowed_files": [
+          {
+            "file": "nbd_shared.txt",
+            "previous": "a",
+            "winner": "b"
+          }
+        ],
+        "shared_winner": "b",
+        "override_assumption": "Use the sole in-band marker to select nbd_shared.txt. Other same-path collisions would follow requested order. This classification is conditional on the observation.",
+        "unbalanced_files": [
+          "SOV.txt",
+          "persia.txt",
+          "switzerland.txt"
+        ],
+        "limits": "Loose files in this test only. Literal nested keys, first category and first flag occurrence. Brace imbalance, DLC archives and script expansion can affect counts. The upper sentinel is excluded from missing names."
+      },
+      "run": {
+        "ui_review": false,
+        "review_done": false,
+        "version": "1.20.2.0",
+        "pid": 13316,
+        "started": "2026-12-13T08:05:02.3585920Z",
+        "finished": "2026-12-13T08:05:51.6688267Z",
+        "original_hash": "A71E5B0AA7BEE0F3BBD2D59FED7609141A6CCECDEC8A836A6BD65237C81C6D34",
+        "playset_hash": "887A524CFE0D1EC4AFE0FAE939D4A1B6D7A46E7719C7706F85856B1EE6DA3E5E",
+        "marker_seen": true,
+        "process_stopped": true,
+        "launcher_restored": true,
+        "restored_before_exit": true,
+        "user_playset_unchanged": true,
+        "completed": true,
+        "marker": "NBR_DONE_e9a307280ca74e1ea114b71ed1ebc740",
+        "log_marker_verified": true
+      },
+      "reader_sha256": "dfc4925408eb83ec0886811ed7cdccac978c0ec70af6fbf156def6f789fb8051",
+      "literal_test_keys_in_reader": 0,
+      "game_log_sha256": "0cb4b411634bb7e7939efd1f0faf5ebe162d3b24aa2c0e057e3b6f754af86e1d",
+      "error_log_sha256": "f9d324c4805fd0d27874b73d06b10ed7dd10615ef9ac3ab8c1826f96007d0346",
+      "system_log_sha256": "8a957843212d5246697623535d394944d40f88f192878426e49ea4bf15a1f72f",
+      "dlc_load_sha256": "7923ea6622405b089e6bdd0d1d3ce9e10b3290e37576297240cbfdd0b3d1673c",
+      "event_sha256": "0a12caa3c464741b959f28ed9983ec38403fec5dabe96eacee9aa77a15f9821e",
+      "result_sha256": "cddcc47c230def435ca78ec27312a1b4442be46121ac43f3920dbf66b9ccf2e7"
+    },
+    "probe-d2": {
+      "requested_order": "ba",
+      "pack_names": {
+        "a": "Discovery a",
+        "b": "Discovery b"
+      },
+      "pack_dirs": {
+        "a": "a",
+        "b": "b"
+      },
+      "requested_mod_files": [
+        "mod/b.mod",
+        "mod/a.mod"
+      ],
+      "shared_winner": "b",
+      "shared_directory": "b",
+      "supply_consumption_factor": {
+        "base": "0.15000",
+        "owned": "0.23000",
+        "partial": "0.19000",
+        "clear": "0.15000"
+      },
+      "first": 38340,
+      "end_exclusive": 45146,
+      "rows": 6806,
+      "distinct": 6806,
+      "band_sha256": "c03ad9cd5a46f05b73d680751b9ec65a00e5f7591935d0839e0346250cf142ef",
+      "masked_band_sha256": "afa34a4dadebfad01197e3b40f6b83a79d64115772ea19c256dd52630c17e89c",
+      "packs": {
+        "a": {
+          "normal": {
+            "name": "nbd_8d526386ae",
+            "index": 38341
+          },
+          "hidden": {
+            "name": "nbd_0d39cf8134",
+            "index": 43081
+          },
+          "absent": {
+            "name": "nbd_5351e0f1cf",
+            "index": 45144
+          },
+          "synced": {
+            "name": "nbd_cc7db9e74a",
+            "index": null
+          },
+          "shared": {
+            "name": "nbd_3e1b0a12ce",
+            "index": null
+          },
+          "dyn": {
+            "name": "nbd_f84abf3b91",
+            "index": 43140
+          },
+          "off": {
+            "name": "nbd_a17b8e1b82",
+            "index": 43141
+          },
+          "reg": {
+            "name": "nbd_20e3b6b82b",
+            "index": null
+          },
+          "noise": {
+            "name": "nbd_6416792af9",
+            "index": null
+          }
+        },
+        "b": {
+          "normal": {
+            "name": "nbd_e6723287db",
+            "index": 38342
+          },
+          "hidden": {
+            "name": "nbd_015390e3ef",
+            "index": 43082
+          },
+          "absent": {
+            "name": "nbd_205eff3eb3",
+            "index": 45145
+          },
+          "synced": {
+            "name": "nbd_06fd294ae1",
+            "index": null
+          },
+          "shared": {
+            "name": "nbd_4b8ccf4d95",
+            "index": 43142
+          },
+          "dyn": {
+            "name": "nbd_9203ce5257",
+            "index": null
+          },
+          "off": {
+            "name": "nbd_a2f905f18d",
+            "index": null
+          },
+          "reg": {
+            "name": "nbd_d5ab663e3a",
+            "index": null
+          },
+          "noise": {
+            "name": "nbd_d4cc6682c0",
+            "index": null
+          }
+        }
+      },
+      "controls": {
+        "unowned_idea": {
+          "name": "nbd_with_flag",
+          "index": 43138
+        },
+        "flag": {
+          "name": "nbd_23a52a1024",
+          "index": 43139
+        }
+      },
+      "system_order": "ab",
+      "warnings": [
+        "Requested order differs from the system.log Active Mod listing.",
+        "Observed shared marker differs from the last requested pack."
+      ],
+      "fixture_content": {
+        "files": 33,
+        "sha256": "f0c7850a08ad85ad20b14bbd75a880121cb8f49a7119c7b764a8064f3d44117c"
+      },
+      "loose_files": {
+        "band_keys": 6806,
+        "distinct_keys": 6806,
+        "idea_keys": 6669,
+        "category_counts": {
+          "academy_spirit": 15,
+          "air_chief": 98,
+          "air_force_command_spirit": 10,
+          "air_force_spirit": 8,
+          "aircraft_manufacturer": 203,
+          "army_chief": 112,
+          "army_spirit": 16,
+          "country": 4163,
+          "division_command_spirit": 13,
+          "economy": 14,
+          "hidden_ideas": 360,
+          "high_command": 234,
+          "industrial_concern": 290,
+          "materiel_manufacturer": 232,
+          "mobilization_laws": 11,
+          "naval_academy_spirit": 10,
+          "naval_command_spirit": 15,
+          "naval_manufacturer": 164,
+          "navy_chief": 98,
+          "navy_spirit": 10,
+          "political_advisor": 297,
+          "tank_manufacturer": 143,
+          "theorist": 145,
+          "trade_laws": 8
+        },
+        "non_idea_keys": 137,
+        "flag_keys": 137,
+        "flag_kinds": {
+          "clr_country_flag": 2,
+          "has_country_flag": 129,
+          "has_global_flag": 1,
+          "set_country_flag": 5
+        },
+        "other_keys": 0,
+        "flags_without_suffix": 27,
+        "missing_ideas": 38,
+        "missing_by_category": {
+          "aircraft_manufacturer": 1,
+          "country": 32,
+          "materiel_manufacturer": 4,
+          "tank_manufacturer": 1
+        },
+        "missing_synchronized": 17,
+        "shadowed_files": [
+          {
+            "file": "nbd_shared.txt",
+            "previous": "a",
+            "winner": "b"
+          }
+        ],
+        "shared_winner": "b",
+        "override_assumption": "Use the sole in-band marker to select nbd_shared.txt. Other same-path collisions would follow requested order. This classification is conditional on the observation.",
+        "unbalanced_files": [
+          "SOV.txt",
+          "persia.txt",
+          "switzerland.txt"
+        ],
+        "limits": "Loose files in this test only. Literal nested keys, first category and first flag occurrence. Brace imbalance, DLC archives and script expansion can affect counts. The upper sentinel is excluded from missing names."
+      },
+      "run": {
+        "ui_review": true,
+        "review_done": true,
+        "version": "1.20.2.0",
+        "pid": 10560,
+        "started": "2026-12-13T08:20:27.9230434Z",
+        "finished": "2026-12-13T08:21:55.7292338Z",
+        "original_hash": "A71E5B0AA7BEE0F3BBD2D59FED7609141A6CCECDEC8A836A6BD65237C81C6D34",
+        "playset_hash": "887A524CFE0D1EC4AFE0FAE939D4A1B6D7A46E7719C7706F85856B1EE6DA3E5E",
+        "marker_seen": false,
+        "process_stopped": true,
+        "launcher_restored": true,
+        "restored_before_exit": true,
+        "user_playset_unchanged": true,
+        "completed": true,
+        "marker": "NBR_DONE_845d8eb8defe42edac426ae20532c4d5",
+        "log_marker_verified": true
+      },
+      "reader_sha256": "dfc4925408eb83ec0886811ed7cdccac978c0ec70af6fbf156def6f789fb8051",
+      "literal_test_keys_in_reader": 0,
+      "game_log_sha256": "af9a6badfb452c88d7e3952338deed89906d7e2326bb85e5948c7af3964887c7",
+      "error_log_sha256": "36aa22fc435c77346c443a5ec0eb0be3c3104b2a8f47e69afef0d2e7d4fa3312",
+      "system_log_sha256": "2eb56c0912f5919bfe0803dcae0c142f45ccc82836ed67adc5429fd390283074",
+      "dlc_load_sha256": "c739c400cd5afdb9b2829464bf140f68921e154098e30331b9f2a53e8247cf73",
+      "event_sha256": "b127524a37ff1c2779bf002715f29d9633a0664961afe523972eb82abc88d9c5",
+      "result_sha256": "4fdba16c6ddde3a89494abfc82870a9251d0720b591fd75865bf0bfa019efdc2"
+    },
+    "probe-d4": {
+      "requested_order": "ba",
+      "pack_names": {
+        "a": "Discovery 2 a",
+        "b": "Discovery 1 b"
+      },
+      "pack_dirs": {
+        "a": "a",
+        "b": "b"
+      },
+      "requested_mod_files": [
+        "mod/b.mod",
+        "mod/a.mod"
+      ],
+      "shared_winner": "b",
+      "shared_directory": "b",
+      "supply_consumption_factor": {
+        "base": "0.15000",
+        "owned": "0.23000",
+        "partial": "0.19000",
+        "clear": "0.15000"
+      },
+      "first": 38340,
+      "end_exclusive": 45142,
+      "rows": 6802,
+      "distinct": 6802,
+      "band_sha256": "9e3bf9f64eb5d08578ed569c6112ba28472d089d0e7a8930b377513e899fb790",
+      "masked_band_sha256": "48b503ec38db83097d79ea600b1d8d128e26c75cf8c9207afdd24ab0c5d4ae1c",
+      "packs": {
+        "a": {
+          "normal": {
+            "name": "nbd_8d526386ae",
+            "index": 38341
+          },
+          "hidden": {
+            "name": "nbd_0d39cf8134",
+            "index": 43081
+          },
+          "absent": {
+            "name": "nbd_5351e0f1cf",
+            "index": 45140
+          },
+          "synced": {
+            "name": "nbd_cc7db9e74a",
+            "index": null
+          },
+          "shared": {
+            "name": "nbd_3e1b0a12ce",
+            "index": null
+          },
+          "dyn": {
+            "name": "nbd_f84abf3b91",
+            "index": null
+          },
+          "off": {
+            "name": "nbd_a17b8e1b82",
+            "index": null
+          },
+          "reg": {
+            "name": "nbd_20e3b6b82b",
+            "index": null
+          },
+          "noise": {
+            "name": "nbd_6416792af9",
+            "index": null
+          }
+        },
+        "b": {
+          "normal": {
+            "name": "nbd_e6723287db",
+            "index": 38342
+          },
+          "hidden": {
+            "name": "nbd_015390e3ef",
+            "index": 43082
+          },
+          "absent": {
+            "name": "nbd_205eff3eb3",
+            "index": 45141
+          },
+          "synced": {
+            "name": "nbd_06fd294ae1",
+            "index": null
+          },
+          "shared": {
+            "name": "nbd_4b8ccf4d95",
+            "index": 43138
+          },
+          "dyn": {
+            "name": "nbd_9203ce5257",
+            "index": null
+          },
+          "off": {
+            "name": "nbd_a2f905f18d",
+            "index": null
+          },
+          "reg": {
+            "name": "nbd_d5ab663e3a",
+            "index": null
+          },
+          "noise": {
+            "name": "nbd_d4cc6682c0",
+            "index": null
+          }
+        }
+      },
+      "system_order": "ba",
+      "warnings": [
+        "Observed shared marker differs from the last requested pack.",
+        "Observed shared marker differs from the last pack listed in system.log."
+      ],
+      "fixture_content": {
+        "files": 28,
+        "sha256": "c6c79f5c138666d7c9856f0a36b5d4b209b79dcd695491898e5743ba151b9460"
+      },
+      "loose_files": {
+        "band_keys": 6802,
+        "distinct_keys": 6802,
+        "idea_keys": 6668,
+        "category_counts": {
+          "academy_spirit": 15,
+          "air_chief": 98,
+          "air_force_command_spirit": 10,
+          "air_force_spirit": 8,
+          "aircraft_manufacturer": 203,
+          "army_chief": 112,
+          "army_spirit": 16,
+          "country": 4162,
+          "division_command_spirit": 13,
+          "economy": 14,
+          "hidden_ideas": 360,
+          "high_command": 234,
+          "industrial_concern": 290,
+          "materiel_manufacturer": 232,
+          "mobilization_laws": 11,
+          "naval_academy_spirit": 10,
+          "naval_command_spirit": 15,
+          "naval_manufacturer": 164,
+          "navy_chief": 98,
+          "navy_spirit": 10,
+          "political_advisor": 297,
+          "tank_manufacturer": 143,
+          "theorist": 145,
+          "trade_laws": 8
+        },
+        "non_idea_keys": 134,
+        "flag_keys": 134,
+        "flag_kinds": {
+          "clr_country_flag": 2,
+          "has_country_flag": 126,
+          "has_global_flag": 1,
+          "set_country_flag": 5
+        },
+        "other_keys": 0,
+        "flags_without_suffix": 24,
+        "missing_ideas": 38,
+        "missing_by_category": {
+          "aircraft_manufacturer": 1,
+          "country": 32,
+          "materiel_manufacturer": 4,
+          "tank_manufacturer": 1
+        },
+        "missing_synchronized": 17,
+        "shadowed_files": [
+          {
+            "file": "nbd_shared.txt",
+            "previous": "a",
+            "winner": "b"
+          }
+        ],
+        "shared_winner": "b",
+        "override_assumption": "Use the sole in-band marker to select nbd_shared.txt. Other same-path collisions would follow requested order. This classification is conditional on the observation.",
+        "unbalanced_files": [
+          "SOV.txt",
+          "persia.txt",
+          "switzerland.txt"
+        ],
+        "limits": "Loose files in this test only. Literal nested keys, first category and first flag occurrence. Brace imbalance, DLC archives and script expansion can affect counts. The upper sentinel is excluded from missing names."
+      },
+      "run": {
+        "ui_review": false,
+        "review_done": false,
+        "version": "1.20.2.0",
+        "pid": 24312,
+        "started": "2026-12-13T08:24:24.5279707Z",
+        "finished": "2026-12-13T08:25:07.2535014Z",
+        "original_hash": "A71E5B0AA7BEE0F3BBD2D59FED7609141A6CCECDEC8A836A6BD65237C81C6D34",
+        "playset_hash": "887A524CFE0D1EC4AFE0FAE939D4A1B6D7A46E7719C7706F85856B1EE6DA3E5E",
+        "marker_seen": true,
+        "process_stopped": true,
+        "launcher_restored": true,
+        "restored_before_exit": true,
+        "user_playset_unchanged": true,
+        "completed": true,
+        "marker": "NBR_DONE_c553439bed0d4c6baa8779b1f135296e",
+        "log_marker_verified": true
+      },
+      "reader_sha256": "dfc4925408eb83ec0886811ed7cdccac978c0ec70af6fbf156def6f789fb8051",
+      "literal_test_keys_in_reader": 0,
+      "game_log_sha256": "c6f11899808d01df4a4c1f440f95dc01cdf3b8866466d08cf8d4d95cd02b7042",
+      "error_log_sha256": "9689680a6da460d496ce20d1350bfa14ee696e75f6f3192dbf73f715e657784f",
+      "system_log_sha256": "36219b71ddcade088b6339c3e8ff9434dd0fc82ac98e053a7d19d9f0ac71270d",
+      "dlc_load_sha256": "c739c400cd5afdb9b2829464bf140f68921e154098e30331b9f2a53e8247cf73",
+      "event_sha256": "2b5f950042c63c64e71e9b7a9c1a8a6ec3002794f697ecb6d5bee1a396d0fe0e",
+      "result_sha256": "eab60af6f8bf637810d673ce214ca2aae06088fb38a684e1cbcec84df7458fba"
+    },
+    "probe-d5": {
+      "requested_order": "ba",
+      "pack_names": {
+        "a": "Discovery 2 a",
+        "b": "Discovery 1 b"
+      },
+      "pack_dirs": {
+        "a": "b",
+        "b": "a"
+      },
+      "requested_mod_files": [
+        "mod/a.mod",
+        "mod/b.mod"
+      ],
+      "shared_winner": "a",
+      "shared_directory": "b",
+      "supply_consumption_factor": {
+        "base": "0.15000",
+        "owned": "0.23000",
+        "partial": "0.19000",
+        "clear": "0.15000"
+      },
+      "first": 38340,
+      "end_exclusive": 45142,
+      "rows": 6802,
+      "distinct": 6802,
+      "band_sha256": "a33cd5a40d3313fda0b0c0776076cfed63bd9c558599c06a78e620c5e944a436",
+      "masked_band_sha256": "48b503ec38db83097d79ea600b1d8d128e26c75cf8c9207afdd24ab0c5d4ae1c",
+      "packs": {
+        "a": {
+          "normal": {
+            "name": "nbd_8d526386ae",
+            "index": 38341
+          },
+          "hidden": {
+            "name": "nbd_0d39cf8134",
+            "index": 43081
+          },
+          "absent": {
+            "name": "nbd_5351e0f1cf",
+            "index": 45140
+          },
+          "synced": {
+            "name": "nbd_cc7db9e74a",
+            "index": null
+          },
+          "shared": {
+            "name": "nbd_3e1b0a12ce",
+            "index": 43138
+          },
+          "dyn": {
+            "name": "nbd_f84abf3b91",
+            "index": null
+          },
+          "off": {
+            "name": "nbd_a17b8e1b82",
+            "index": null
+          },
+          "reg": {
+            "name": "nbd_20e3b6b82b",
+            "index": null
+          },
+          "noise": {
+            "name": "nbd_6416792af9",
+            "index": null
+          }
+        },
+        "b": {
+          "normal": {
+            "name": "nbd_e6723287db",
+            "index": 38342
+          },
+          "hidden": {
+            "name": "nbd_015390e3ef",
+            "index": 43082
+          },
+          "absent": {
+            "name": "nbd_205eff3eb3",
+            "index": 45141
+          },
+          "synced": {
+            "name": "nbd_06fd294ae1",
+            "index": null
+          },
+          "shared": {
+            "name": "nbd_4b8ccf4d95",
+            "index": null
+          },
+          "dyn": {
+            "name": "nbd_9203ce5257",
+            "index": null
+          },
+          "off": {
+            "name": "nbd_a2f905f18d",
+            "index": null
+          },
+          "reg": {
+            "name": "nbd_d5ab663e3a",
+            "index": null
+          },
+          "noise": {
+            "name": "nbd_d4cc6682c0",
+            "index": null
+          }
+        }
+      },
+      "system_order": "ba",
+      "warnings": [],
+      "fixture_content": {
+        "files": 28,
+        "sha256": "c6c79f5c138666d7c9856f0a36b5d4b209b79dcd695491898e5743ba151b9460"
+      },
+      "loose_files": {
+        "band_keys": 6802,
+        "distinct_keys": 6802,
+        "idea_keys": 6668,
+        "category_counts": {
+          "academy_spirit": 15,
+          "air_chief": 98,
+          "air_force_command_spirit": 10,
+          "air_force_spirit": 8,
+          "aircraft_manufacturer": 203,
+          "army_chief": 112,
+          "army_spirit": 16,
+          "country": 4162,
+          "division_command_spirit": 13,
+          "economy": 14,
+          "hidden_ideas": 360,
+          "high_command": 234,
+          "industrial_concern": 290,
+          "materiel_manufacturer": 232,
+          "mobilization_laws": 11,
+          "naval_academy_spirit": 10,
+          "naval_command_spirit": 15,
+          "naval_manufacturer": 164,
+          "navy_chief": 98,
+          "navy_spirit": 10,
+          "political_advisor": 297,
+          "tank_manufacturer": 143,
+          "theorist": 145,
+          "trade_laws": 8
+        },
+        "non_idea_keys": 134,
+        "flag_keys": 134,
+        "flag_kinds": {
+          "clr_country_flag": 2,
+          "has_country_flag": 126,
+          "has_global_flag": 1,
+          "set_country_flag": 5
+        },
+        "other_keys": 0,
+        "flags_without_suffix": 24,
+        "missing_ideas": 38,
+        "missing_by_category": {
+          "aircraft_manufacturer": 1,
+          "country": 32,
+          "materiel_manufacturer": 4,
+          "tank_manufacturer": 1
+        },
+        "missing_synchronized": 17,
+        "shadowed_files": [
+          {
+            "file": "nbd_shared.txt",
+            "previous": "b",
+            "winner": "a"
+          }
+        ],
+        "shared_winner": "a",
+        "override_assumption": "Use the sole in-band marker to select nbd_shared.txt. Other same-path collisions would follow requested order. This classification is conditional on the observation.",
+        "unbalanced_files": [
+          "SOV.txt",
+          "persia.txt",
+          "switzerland.txt"
+        ],
+        "limits": "Loose files in this test only. Literal nested keys, first category and first flag occurrence. Brace imbalance, DLC archives and script expansion can affect counts. The upper sentinel is excluded from missing names."
+      },
+      "run": {
+        "ui_review": false,
+        "review_done": false,
+        "version": "1.20.2.0",
+        "pid": 9512,
+        "started": "2026-12-13T08:25:56.9065547Z",
+        "finished": "2026-12-13T08:26:38.5243155Z",
+        "original_hash": "A71E5B0AA7BEE0F3BBD2D59FED7609141A6CCECDEC8A836A6BD65237C81C6D34",
+        "playset_hash": "887A524CFE0D1EC4AFE0FAE939D4A1B6D7A46E7719C7706F85856B1EE6DA3E5E",
+        "marker_seen": true,
+        "process_stopped": true,
+        "launcher_restored": true,
+        "restored_before_exit": true,
+        "user_playset_unchanged": true,
+        "completed": true,
+        "marker": "NBR_DONE_2954e0e00f7844d78a13ba5cb8d81ada",
+        "log_marker_verified": true
+      },
+      "reader_sha256": "dfc4925408eb83ec0886811ed7cdccac978c0ec70af6fbf156def6f789fb8051",
+      "literal_test_keys_in_reader": 0,
+      "game_log_sha256": "00269a327268f67ba8db350b4fd107e2208be6bc2f50c56560ed64fb1dfbc3d3",
+      "error_log_sha256": "34e47aee221ffe61995af048889af0145d3382782734e8ed7ef851441cdb4a0e",
+      "system_log_sha256": "8bed2e4bc0a1c3080cf619ebc9b43e599cb1a8f26fc3ee0ffc5f568a7aabbbd8",
+      "dlc_load_sha256": "7923ea6622405b089e6bdd0d1d3ce9e10b3290e37576297240cbfdd0b3d1673c",
+      "event_sha256": "b90544280b2d6e482b7b26f7975e5b465b06db5d0395361c1232fc4facabda87",
+      "result_sha256": "e8957aa5735b67a70eacc842838bb82f1344099b99f06e4514d62ef89fb835c4"
+    }
+  },
+  "baseline": "probe-d1",
+  "comparisons": {
+    "probe-d2": {
+      "requested_reversed": true,
+      "system_reversed": false,
+      "winner_changed": false,
+      "warnings": [
+        "The requested reversal did not reverse the system.log listing.",
+        "The requested reversal did not change the observed shared-file winner."
+      ],
+      "same_reader": true,
+      "pack_dirs_changed": false,
+      "same_fixture_content": false,
+      "same_winning_directory": true,
+      "same_indexed_names": false,
+      "same_except_shared_name": false,
+      "same_pack_names": true,
+      "same_test_keys": true,
+      "same_flag_controls": false,
+      "row_delta": 4,
+      "roles_with_index_change": [
+        "a.absent",
+        "a.dyn",
+        "a.off",
+        "b.absent",
+        "b.shared"
+      ]
+    },
+    "probe-d4": {
+      "requested_reversed": true,
+      "system_reversed": true,
+      "winner_changed": false,
+      "warnings": [
+        "The requested reversal did not change the observed shared-file winner.",
+        "The system.log listing reversed while the observed shared-file winner stayed the same."
+      ],
+      "same_reader": true,
+      "pack_dirs_changed": false,
+      "same_fixture_content": true,
+      "same_winning_directory": true,
+      "same_indexed_names": true,
+      "same_except_shared_name": true,
+      "same_pack_names": false,
+      "same_test_keys": true,
+      "same_flag_controls": true,
+      "row_delta": 0,
+      "roles_with_index_change": []
+    },
+    "probe-d5": {
+      "requested_reversed": true,
+      "system_reversed": true,
+      "winner_changed": true,
+      "warnings": [
+        "Directory and .mod filename changed together. Their effects cannot be separated."
+      ],
+      "same_reader": true,
+      "pack_dirs_changed": true,
+      "same_fixture_content": true,
+      "same_winning_directory": true,
+      "same_indexed_names": false,
+      "same_except_shared_name": true,
+      "same_pack_names": false,
+      "same_test_keys": true,
+      "same_flag_controls": true,
+      "row_delta": 0,
+      "roles_with_index_change": [
+        "a.shared",
+        "b.shared"
+      ]
+    }
+  },
+  "path_comparisons": {
+    "probe-d4 vs probe-d5": {
+      "requested_reversed": false,
+      "system_reversed": false,
+      "winner_changed": true,
+      "warnings": [
+        "Directory and .mod filename changed together. Their effects cannot be separated."
+      ],
+      "same_reader": true,
+      "pack_dirs_changed": true,
+      "same_fixture_content": true,
+      "same_winning_directory": true,
+      "same_indexed_names": false,
+      "same_except_shared_name": true,
+      "same_pack_names": true,
+      "same_test_keys": true,
+      "same_flag_controls": true,
+      "row_delta": 0,
+      "roles_with_index_change": [
+        "a.shared",
+        "b.shared"
+      ]
+    }
+  },
+  "fixture_hash_input": "Logical a, b and fixture contents except descriptor.mod. The event completion marker is replaced with <marker>.",
+  "band_hash_input": "Timestamp-free NBD_NAME lines in logged order, UTF-8, LF after every line. The masked hash replaces the sole shared name with <shared>.",
+  "limits": "Single-player fixture only. Indices are observations, null means outside this half-open interval. Names do not show ownership, type or enablement. system_order denotes the Active Mod listing only. shared_winner is inferred from the sole observed marker of the controlled file, not a general load order. Diagnostic errors and UI behavior are outside this verification."
+}

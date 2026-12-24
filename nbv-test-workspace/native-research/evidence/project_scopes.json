@@ -1,0 +1,87 @@
+{
+  "run": "probe-s2",
+  "version": "1.20.2.0",
+  "marker": "NBR_DONE_477987b9174940788e2d44e28d8221f2",
+  "refs": [
+    "nbs_result_2d4f87f",
+    "nbs_bonus_2d4f87f",
+    "nbs_skip_2d4f87f"
+  ],
+  "summary": {
+    "hit_offsets": [
+      0,
+      18,
+      44,
+      96
+    ],
+    "owner_pass_offsets": [
+      0,
+      18,
+      44
+    ],
+    "uncompleted_offset": 51,
+    "hook_list_ids": [
+      1,
+      19,
+      45
+    ]
+  },
+  "markers": [
+    "NBS_START GER",
+    "NBS_STATE base 55 55 0 0 0.15000 0.15000",
+    "NBS_REF nbs_result_2d4f87f 2684.35457 \u0011Y项目甲  调度研究\u0011! GER",
+    "NBS_REF nbs_bonus_2d4f87f 2684.35475 \u0011Y项目乙  统筹试验\u0011! GER",
+    "NBS_REF nbs_skip_2d4f87f 2684.35508 \u0011Y项目丙  未完成\u0011! GER",
+    "NBS_REF sp_air_radar 2684.35501 \u0011Y雷达\u0011! GER",
+    "NBS_STATE lag0 55 56 0 1 0.15000 0.03000",
+    "NBS_STATE fresh0 56 56 1 1 0.03000 0.03000",
+    "NBS_STATE lag1 56 56 1 2 0.03000 0.10000",
+    "NBS_STATE fresh1 56 56 2 2 0.10000 0.10000",
+    "NBS_STATE lag2 56 57 2 3 0.10000 0.10000",
+    "NBS_STATE fresh2 57 57 3 3 0.10000 0.10000",
+    "NBS_STATE lag3 57 58 3 3 0.10000 0.10000",
+    "NBS_STATE fresh3 58 58 3 3 0.10000 0.10000",
+    "NBS_HIT 0 2684.35457 \u0011Y项目甲  调度研究\u0011! GER",
+    "NBS_HOME 0",
+    "NBS_HIT 18 2684.35475 \u0011Y项目乙  统筹试验\u0011! GER",
+    "NBS_HOME 18",
+    "NBS_HIT 44 2684.35501 \u0011Y雷达\u0011! GER",
+    "NBS_HOME 44",
+    "NBS_HIT 96 2684.35553 \u0011Y雷达\u0011! GER",
+    "NBS_PROJECT 0 2684.35457 \u0011Y项目甲  调度研究\u0011! GER",
+    "NBS_PROJECT 1 2684.35475 \u0011Y项目乙  统筹试验\u0011! GER",
+    "NBS_PROJECT 2 2684.35501 \u0011Y雷达\u0011! GER",
+    "NBR_DONE_477987b9174940788e2d44e28d8221f2"
+  ],
+  "controls": [
+    "FRA = { complete_special_project = sp:sp_air_radar }",
+    "complete_special_project = sp:nbs_result_2d4f87f",
+    "complete_special_project = sp:nbs_bonus_2d4f87f",
+    "complete_special_project = sp:sp_air_radar"
+  ],
+  "diagnostic_scan": "set_temp_variable = { nbs_x = sp:nbs_result_2d4f87f }\nfor_loop_effect = {\n start = 0 end = 100 value = nbs_id\n if = { limit = { is_special_project_completed = var:nbs_x }\n  log = \"NBS_HIT [?nbs_id|0] [?nbs_x|5] [?nbs_x.GetName] [?nbs_x.Owner.GetTag]\"\n  if = { limit = { var:nbs_x = { owner = { tag = ROOT } } } log = \"NBS_HOME [?nbs_id|0]\" }\n }\n add_to_temp_variable = { nbs_x = 0.00001 }\n}",
+  "tested_on_action": "on_actions = {\n    on_project_completion = {\n        effect = { add_to_array = { nbc_records = FROM } }\n    }\n}",
+  "errors": [
+    "incorrect checksum for DLC",
+    "Invalid token for idea_desc"
+  ],
+  "sha256": {
+    "prepared.json": "73bf2d642f24c29d16681da4c09965a7c656e57f3bc7b03a05a9f8b3f8e9b918",
+    "profile/result.json": "a4f563a5b2874d4ab4a52311bf891efe8cbea57c5bd4a8cdfdf77294849fc071",
+    "profile/launch.json": "75c6255a2130165e5a96d59a54a4d43bbae278619b3042dcf24141f75a978db1",
+    "fixture/events/nbr.txt": "6f36b35a0e00e8fe092aa07dd9758a10792812aabd9ab6559816ef050272e7b1",
+    "fixture/common/on_actions/nbr.txt": "b7f2cd53da9ba5f2c465ad01f35b7d466161e33ce3908729ef502cd6dcd10ade",
+    "early.zip": "e0275306561a0b61915ea9523a066f273c0c814a4d9ace718ec7a4ba599b5f5d",
+    "profile/logs/game.log": "3eb3efd68c7e64d713a38a0122181063a12d80f859ad2e98987720233057825b",
+    "profile/logs/error.log": "eb8d65d175d8d443b3ee87f3c87a46299e920abf7847f91fb2a1f07f3b7ae599",
+    "profile/logs/text.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "profile/logs/system.log": "a5cdb2482f72d17fc7826c35b36da41a76994d70d8b4a7f92ba1f48904864088",
+    "fixture/common/scripted_localisation/nbr.txt": "38232adc92cb04bc3ef4a803ac354e8fbce3d480739bac77deef05854e4f2b53",
+    "fixture/common/ideas/nbr.txt": "23a63bd978a34d35053d48cf97f0774e6326754dd469f3a0455c7a17f61e804c"
+  },
+  "notes": [
+    "偏移从德国项目甲开始。未完成的项目丙没有命中。命中 96 的第二个雷达未通过 owner 条件，Owner.GetTag 却同样显示 GER。按法国完成雷达的对照脚本推定其归属，日志未直接打印 FRA。",
+    "early.zip 在项目完成时用 FROM 记下引用，刷新时按记录检查完成状态并去重。编号扫描只在测试事件中运行，起点用了已知项目名。两份结果相同，不能证明已补齐旧存档或所有国家的项目。",
+    "S2 保留了 DLC 校验报错和脚本本地化报错。测试文件仍引用 idea_desc|nbr_static，但 nbr_static 已移除。压缩包脚本未包含该表达式。本记录只核查早期诊断版。"
+  ]
+}

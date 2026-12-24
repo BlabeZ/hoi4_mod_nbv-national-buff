@@ -1,0 +1,233 @@
+{
+  "executable_sha256": "7c0be4eabf7dff4b9f0196850587325668f383180ae27a6d50623ce307683ecf",
+  "content": {
+    "documented_project_variables": [
+      "facility_province_id",
+      "facility_state",
+      "scientist"
+    ],
+    "documented_country_global_matches": {
+      "country": [
+        "num_of_civilian_factories_available_for_projects",
+        "researched_techs"
+      ],
+      "global": [
+        "technology"
+      ]
+    },
+    "promotions": [
+      "Owner"
+    ],
+    "properties": [
+      "GetName"
+    ],
+    "on_action": "on_project_completion",
+    "on_action_scopes": {
+      "ROOT": "country",
+      "FROM": "project"
+    },
+    "by_file": {
+      "air_projects.txt": 8,
+      "land_projects.txt": 9,
+      "naval_projects.txt": 19,
+      "nuclear_projects.txt": 6,
+      "radar_projects.txt": 1,
+      "rocket_projects.txt": 6
+    },
+    "totals": {
+      "definitions": 49,
+      "explicit_set_technology_in_output": 9,
+      "no_explicit_set_technology_in_output": 40
+    },
+    "projects_by_output_block": {
+      "country_effects": 49,
+      "enable_equipment_modules": 24,
+      "enable_equipments": 31,
+      "enable_subunits": 17,
+      "facility_state_effects": 8,
+      "scientist_effects": 6
+    },
+    "limits": "Loose vanilla files, including conditional branches, excluding prototype rewards and indirect scripted effects. Direct completions without facilities do not reproduce facility state and scientist effects."
+  },
+  "addressing": "RVAs, with preferred absolute addresses in objdump operands",
+  "tables": {
+    "0x284c6f0": {
+      "type": ".?AVCIsProjectCompletedTrigger@NProject@@",
+      "slots": {
+        "22": "0x4c09d0"
+      }
+    },
+    "0x2848478": {
+      "type": ".?AVCCompleteProjectEffect@?A0x1e43f532@NProject@@",
+      "slots": {
+        "7": "0x4b4970",
+        "13": "0x4b23e0"
+      }
+    },
+    "0x2a0bcf0": {
+      "type": ".?AVCProject@NProject@@",
+      "slots": {
+        "8": "0x106eef0"
+      }
+    },
+    "0x2a4df48": {
+      "type": ".?AVCProjectPool@NProject@@",
+      "slots": {
+        "4": "0x15262b0",
+        "8": "0x1526040"
+      }
+    }
+  },
+  "literals": {
+    "0x58f7df": "sp:",
+    "0x4b4b5a": "EFFECT_COMPLETE_SPECIAL_PROJECT",
+    "0x1ad58c5": "on_project_completion_",
+    "0x1ad59c6": "on_project_completion",
+    "0x1ad3cfb": "facility_state",
+    "0x1ad3e7d": "facility_province_id",
+    "0x1ad3fe3": "scientist"
+  },
+  "routes": {
+    "country_pool_new_instance": {
+      "0x1526b8c": "mov rdi,QWORD PTR [rip+0x1ec749d] # 0x1433ee030",
+      "0x1526b93": "mov ebx,DWORD PTR [rsi+0x8]",
+      "0x1526b96": "call 0x1404b5880",
+      "0x1526b9b": "mov rdx,QWORD PTR [rax+0x50]",
+      "0x1526b9f": "movsxd rax,DWORD PTR [rax+0x5c]",
+      "0x1526bba": "lea r9,[rdi+0x770]",
+      "0x1526bd0": "call 0x141524d80",
+      "0x1524d85": "mov QWORD PTR [rsp+0x20],r9",
+      "0x1524da6": "mov edi,edx",
+      "0x1524e21": "call QWORD PTR [rax+0x18]",
+      "0x1524e26": "je 0x141525048",
+      "0x1524f00": "cmp DWORD PTR [r8+0x18],eax",
+      "0x1524f04": "je 0x141524fec",
+      "0x1524ff2": "call 0x141070a70",
+      "0x1525003": "mov r8d,edi",
+      "0x1525009": "call 0x14106bb00",
+      "0x106bb47": "lea rax,[rip+0x19a01a2] # 0x142a0bcf0",
+      "0x106bb51": "mov DWORD PTR [rcx+0x1c],r8d",
+      "0x1525026": "mov rbx,QWORD PTR [rbp+0x58]",
+      "0x152502a": "mov eax,DWORD PTR [rbx+0x8]",
+      "0x152502d": "inc eax",
+      "0x152502f": "mov DWORD PTR [rbx+0x8],eax",
+      "0x1525032": "mov DWORD PTR [rbp-0x40],0x56",
+      "0x1525039": "mov DWORD PTR [rbp-0x3c],eax",
+      "0x1525043": "call 0x14228db50",
+      "0x1525054": "jne 0x141524e10"
+    },
+    "additional_instance_registration": {
+      "0x1526049": "call 0x141526070",
+      "0x152622a": "call QWORD PTR [rax+0x18]",
+      "0x152623c": "call 0x141524460",
+      "0x1526241": "mov ecx,DWORD PTR [r15+0x778]",
+      "0x1526248": "inc ecx",
+      "0x152624a": "mov DWORD PTR [r15+0x778],ecx",
+      "0x1526251": "mov DWORD PTR [rsp+0x110],0x56",
+      "0x1526271": "call 0x14228db50"
+    },
+    "sp_name_to_current_country_object": {
+      "0x58f847": "call 0x140246f60",
+      "0x58f84e": "mov DWORD PTR [rdi+0x38],eax",
+      "0x58d9c1": "cmp DWORD PTR [rdi+0x38],0x4c17",
+      "0x58d9ce": "call 0x140c0b990",
+      "0x58d9d3": "mov rcx,QWORD PTR [rax+0xfa8]",
+      "0x58d9da": "mov edx,DWORD PTR [rdi+0x38]",
+      "0x58d9dd": "mov rcx,QWORD PTR [rcx+0x18]",
+      "0x58d9e1": "call 0x1415259b0",
+      "0x1525a43": "imul rax,rcx,0x1c0",
+      "0x1525a4a": "add rax,QWORD PTR [r9+0x10]",
+      "0x58d9eb": "mov r14d,DWORD PTR [rax+0xc]",
+      "0x58d9ef": "bts r14,0x1c"
+    },
+    "scope_to_reference": {
+      "0x58cc30": "mov eax,DWORD PTR [rax+0xc]",
+      "0x58cc33": "bts rax,0x1c"
+    },
+    "reference_to_project": {
+      "0x58cf59": "and rax,0xfffffffff0000000",
+      "0x58cf79": "cmp rax,0x10000000",
+      "0x58cf85": "je 0x14058d250",
+      "0x58d250": "mov DWORD PTR [rbp+0x50],0x56",
+      "0x58d259": "and eax,0xfffffff",
+      "0x58d265": "call 0x14228e760",
+      "0x58d27c": "call 0x140583f40"
+    },
+    "owner_promotion": {
+      "0x1521eee": "call 0x14057e200",
+      "0x1521eff": "call 0x14057e200",
+      "0x1521f04": "mov ecx,DWORD PTR [rax+0x1c]",
+      "0x1521f14": "jmp 0x141522f48",
+      "0x1522f4e": "call 0x140583010"
+    },
+    "is_special_project_completed": {
+      "0x4c09db": "call 0x14058d6c0",
+      "0x58d6dc": "call 0x14058d7a0",
+      "0x58d6f9": "call 0x14058cf30",
+      "0x58d703": "call 0x14057e200",
+      "0x4c09e0": "test rax,rax",
+      "0x4c09e9": "ret",
+      "0x4c09f1": "jmp 0x14106f350",
+      "0x106f350": "mov rcx,QWORD PTR [rcx+0x28]",
+      "0x106f354": "jmp 0x141ad23d0",
+      "0x1ad23d4": "cmp BYTE PTR [rcx+0x10],0x0",
+      "0x1ad23da": "lea rax,[rcx+0xe8]",
+      "0x1ad23e1": "cmp QWORD PTR [rcx+0x8],rax"
+    },
+    "preview": {
+      "0x4b49ac": "call 0x14058d6c0",
+      "0x4b49c0": "call 0x14106eb30",
+      "0x4b4be4": "cmp BYTE PTR [rsi+0x2c8],0x0",
+      "0x4b4beb": "je 0x1404b4d29",
+      "0x4b4bf4": "je 0x1404b4d29",
+      "0x4b4c68": "call 0x141501060"
+    },
+    "execution_and_guarded_completion_dispatch": {
+      "0x4b2417": "call 0x14058d6c0",
+      "0x4b24ed": "call 0x14106f350",
+      "0x4b29e4": "call 0x14106e400",
+      "0x4b2b57": "call 0x14106e400",
+      "0x106e41c": "call 0x141ad0b10",
+      "0x106e439": "jmp 0x14106fa20",
+      "0x106fa3f": "jne 0x14106fe93",
+      "0x106fe05": "mov ecx,DWORD PTR [rbp+0x1c]",
+      "0x106fe0b": "call 0x141ad5680",
+      "0x1ad583d": "cmp BYTE PTR [rax+0xa39],sil",
+      "0x1ad5844": "je 0x141ad5a60",
+      "0x1ad587b": "call 0x141ad4f60",
+      "0x1ad4f73": "call 0x140583f40",
+      "0x1ad4f78": "mov eax,DWORD PTR [rbx+0x1c]",
+      "0x1ad4f91": "call 0x140583010",
+      "0x1ad5983": "call 0x140acecf0",
+      "0x1ad5a01": "call 0x140acecf0"
+    }
+  },
+  "variable_calls": {
+    "tables": 225,
+    "unique_entries": 213,
+    "targets": [
+      "0x106eb30",
+      "0x106f350",
+      "0x15259b0",
+      "0x1ad23d0",
+      "0x4b5880",
+      "0x57e200",
+      "0x58d6c0"
+    ],
+    "direct": {
+      "0x1ad448c": "0x57e200",
+      "0x1ad44ec": "0x57e200",
+      "0x1ad454c": "0x57e200"
+    }
+  },
+  "fixed_point_observations": {
+    "0x1ad44ec": "call 0x14057e200",
+    "0x1ad450f": "imul rcx,rax,0x186a0",
+    "0x1ad4519": "mov QWORD PTR [rbx],rcx"
+  },
+  "limits": [
+    "The compiled scope selects a country pool for sp:name, while typed references resolve individual project instances. The completed predicate tests that object's state. Verify owner separately.",
+    "New instances receive incrementing identifiers. Existing or later restored objects can have gaps. Neither a country interval nor a stable ordering of projects is guaranteed.",
+    "This is a version-specific static check of selected routes, direct calls and near jumps. It does not cover all indirect or inlined paths, runtime availability, save migration, or multiplayer."
+  ]
+}

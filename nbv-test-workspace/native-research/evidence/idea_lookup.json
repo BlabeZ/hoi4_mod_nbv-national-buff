@@ -1,0 +1,239 @@
+{
+  "sha256": "7c0be4eabf7dff4b9f0196850587325668f383180ae27a6d50623ce307683ecf",
+  "scope": "Offline only. RVAs as keys, objdump operands use image base.",
+  "documented_triggers": [
+    "amount_taken_ideas",
+    "has_allowed_idea_with_traits",
+    "has_available_idea_with_traits",
+    "has_idea",
+    "has_idea_with_trait",
+    "has_operation_token"
+  ],
+  "candidate_literals": [
+    "has_allowed_idea_with_traits",
+    "has_available_idea_with_traits",
+    "has_idea",
+    "has_idea_with_trait",
+    "has_operation_token"
+  ],
+  "vtable_slots": {
+    "0x2815bd8": {
+      "type": ".?AVCHasIdeaTrigger@@",
+      "slots": {
+        "13": "0x453f40",
+        "21": "0x42c5c0",
+        "22": "0x3f51f0"
+      }
+    },
+    "0x2829888": {
+      "type": ".?AV?$CHasAvailableOrAllowedIdeaWithTraitsTrigger@$0A@@@",
+      "slots": {
+        "13": "0x452b60"
+      }
+    },
+    "0x2829960": {
+      "type": ".?AV?$CHasAvailableOrAllowedIdeaWithTraitsTrigger@$00@@",
+      "slots": {
+        "13": "0x452b60"
+      }
+    },
+    "0x27f04c8": {
+      "type": ".?AVCAddIdeasEffect@@",
+      "slots": {
+        "7": "0x38d660",
+        "13": "0x3635a0"
+      }
+    },
+    "0x27f1148": {
+      "type": ".?AVCRemoveIdeasEffect@@",
+      "slots": {
+        "7": "0x3a2d30",
+        "13": "0x376f30"
+      }
+    },
+    "0x27f0620": {
+      "type": ".?AVCShowIdeasTooltipEffect@@",
+      "slots": {
+        "7": "0x3ae310",
+        "13": "0x1542e0"
+      }
+    }
+  },
+  "direct_callsite_to_owner": {
+    "db_ref": {
+      "0x363aa6": "0x3635a0",
+      "0x3659c8": "0x365990",
+      "0x374c78": "0x374c40",
+      "0x377418": "0x376f30",
+      "0x380059": "0x380000",
+      "0x3800fc": "0x380000",
+      "0x3832f1": "0x382d50",
+      "0x383832": "0x382d50",
+      "0x392484": "0x392430",
+      "0x39efb7": "0x39ef40",
+      "0x3b0439": "0x3b03d0",
+      "0x3b046b": "0x3b03d0",
+      "0x3b76b2": "0x3b7670",
+      "0x3f54d2": "0x3f51f0",
+      "0x42ce79": "0x42c5c0"
+    },
+    "variable": {
+      "0x382b05": "0x382a90"
+    },
+    "by_name": {
+      "0x25172e": "0x251490",
+      "0x294058": "0x293d70",
+      "0x343f86": "0x343e90",
+      "0x3bf7b5": "0x3bf650",
+      "0x452f81": "0x452b60",
+      "0xc0542d": "0xc05380",
+      "0x1d29cf2": "0x1d29c40"
+    },
+    "by_token": {
+      "0x57a484": "0x57a430",
+      "0x57a734": "0x57a6e0",
+      "0x57ad7c": "0x57ad50",
+      "0x57ae8c": "0x57ae60",
+      "0x57af85": "0x57af70",
+      "0x57b015": "0x57b000",
+      "0x6c765a": "0x6c6dc0",
+      "0x70c665": "0x70c430",
+      "0xc04e5b": "0xc04990",
+      "0xc3833e": "0xc37f90",
+      "0xc3836d": "0xc37f90",
+      "0xd8cf9e": "0xd8cdc0",
+      "0xd8e688": "0xd8e2d0",
+      "0x11fceb9": "0x11fce70",
+      "0x11ffb12": "0x11ffac0",
+      "0x11ffb39": "0x11ffac0"
+    }
+  },
+  "absolute_pointer_or_rip_lea_hits": 0,
+  "diagnostic_flag_by_db_ref_callsite": {
+    "0x363aa6": "0x363a93 mov r9b,0x1  ExecuteActual@CAddIdeasEffect",
+    "0x3659c8": "0x3659c2 mov r9b,0x1  ExecuteActual@CAddTimedIdeaEffect",
+    "0x374c78": "0x374c72 mov r9b,0x1  ExecuteActual@CModifyTimedIdeaEffect",
+    "0x377418": "0x377402 mov r9b,0x1  ExecuteActual@CRemoveIdeasEffect",
+    "0x380059": "0x380038 mov r9b,0x1  ExecuteActual@CSwapIdeasEffect",
+    "0x3800fc": "0x3800ec mov r9b,0x1  ExecuteActual@CSwapIdeasEffect",
+    "0x3832f1": "0x3832e0 xor r9d,r9d  GetForTooltip@?$CDbRefVariable@VCIdea",
+    "0x383832": "0x38381d xor r9d,r9d  GetForTooltip@?$CDbRefVariable@VCIdea",
+    "0x392484": "0x392479 xor r9d,r9d  GetForTooltip@?$CDbRefVariable@VCIdea",
+    "0x39efb7": "0x39efaa xor r9d,r9d  GetForTooltip@?$CDbRefVariable@VCIdea",
+    "0x3b0439": "0x3b042c xor r9d,r9d  GetForTooltip@?$CDbRefVariable@VCIdea",
+    "0x3b046b": "0x3b045e xor r9d,r9d  GetForTooltip@?$CDbRefVariable@VCIdea",
+    "0x3b76b2": "0x3b76a8 xor r9d,r9d  GetForTooltip@?$CDbRefVariable@VCIdea",
+    "0x3f54d2": "0x3f54c7 mov r9b,0x1  ActualEvaluate@CHasIdeaTrigger",
+    "0x42ce79": "0x42ce6c mov r9b,0x1  GetToolTip@CHasIdeaTrigger"
+  },
+  "paths": {
+    "separate_stored_key_and_db_ref": {
+      "0x453fae": "lea rcx,[r14+0xa0]",
+      "0x453fb5": "call 0x1401216e0",
+      "0x45404d": "add r14,0xc8",
+      "0x454072": "call 0x140343c50",
+      "0x3f53c9": "lea rdi,[r14+0xa0]",
+      "0x3f53d3": "call 0x140702650",
+      "0x3f53da": "je 0x1403f54a6",
+      "0x3f54a6": "lea rcx,[r14+0xc8]"
+    },
+    "validation": {
+      "0x4540dd": "call 0x1403bf650",
+      "0x3bf6c5": "mov rdi,rbp",
+      "0x3bf6c8": "jmp 0x1403bf810",
+      "0x3bf7b5": "call 0x140a93d40",
+      "0x3bf7bd": "cmp BYTE PTR [rax+0x38],0x0",
+      "0x3bf89d": "mov al,0x1"
+    },
+    "variable_error_gate": {
+      "0x382aaa": "movzx edi,r9b",
+      "0x382ad9": "mov BYTE PTR [rsp+0x68],dil",
+      "0x382b00": "lea rcx,[rsp+0x20]",
+      "0x382b05": "call 0x140343e90",
+      "0x343ee5": "call 0x14058d7a0",
+      "0x343f0a": "call 0x142549140",
+      "0x343f86": "call 0x140a93d40",
+      "0x343f8e": "cmp BYTE PTR [rsi+0x48],0x0",
+      "0x343f92": "je 0x140344120",
+      "0x343f98": "cmp BYTE PTR [rax+0x38],0x0",
+      "0x343f9c": "jne 0x140344120",
+      "0x344120": "mov rax,rbx"
+    },
+    "has_idea": {
+      "0x3f5219": "xor ebx,ebx",
+      "0x3f54c7": "mov r9b,0x1",
+      "0x3f54d2": "call 0x140382a90",
+      "0x3f54da": "cmp BYTE PTR [rax+0x38],bl",
+      "0x3f54dd": "jne 0x1403f55ca",
+      "0x3f55d6": "call 0x1407189b0",
+      "0x3f55db": "movsxd rcx,DWORD PTR [rax+0x5c]",
+      "0x3f55ed": "mov rax,QWORD PTR [rax+0x50]",
+      "0x3f55f1": "cmp QWORD PTR [rax],rsi",
+      "0x3f560c": "setne al",
+      "0x42ce79": "call 0x140382a90"
+    },
+    "trait_filter": {
+      "0x452f81": "call 0x140a93d40",
+      "0x452f86": "cmp BYTE PTR [rax+0x38],0x0",
+      "0x452f8a": "je 0x140453043"
+    },
+    "single_idea_tooltip": {
+      "0x38d68f": "call 0x140382d50",
+      "0x3a2d64": "call 0x140382d50",
+      "0x3832c2": "call 0x1403bf650",
+      "0x3832e0": "xor r9d,r9d",
+      "0x3832f1": "call 0x140382a90",
+      "0x3832fe": "cmp BYTE PTR [rax+0x38],0x0",
+      "0x383302": "je 0x1403833a0",
+      "0x383312": "call 0x141059d60",
+      "0x38d747": "lea rdx,[rip+0x2462eba] # 0x1427f0608",
+      "0x38d753": "call 0x1422b89a0"
+    },
+    "multi_idea_tooltip": {
+      "0x383832": "call 0x140382a90",
+      "0x383840": "cmp BYTE PTR [rax+0x38],0x0",
+      "0x383844": "je 0x1403838c0",
+      "0x383851": "call 0x14105c780"
+    },
+    "show_ideas_tooltip": {
+      "0x3ae5b6": "call 0x142549140",
+      "0x3ae7c5": "call 0x14057ad50",
+      "0x57ad7c": "call 0x140a93e80",
+      "0x57ad81": "cmp BYTE PTR [rax+0x38],bpl",
+      "0x57ad85": "je 0x14057ad9a",
+      "0x57ad90": "call 0x141059d60"
+    },
+    "idea_desc": {
+      "0x57aa5f": "lea rax,[rip+0xfffffffffffff9ca] # 0x14057a430",
+      "0x57aa6a": "lea rax,[rip+0x4ff] # 0x14057af70",
+      "0x57a484": "call 0x140a93e80",
+      "0x57a498": "call 0x141059d60",
+      "0x57af85": "call 0x140a93e80"
+    },
+    "idea_name": {
+      "0x57ac3f": "lea rax,[rip+0xfffffffffffffa9a] # 0x14057a6e0",
+      "0x57ac4a": "lea rax,[rip+0x3af] # 0x14057b000",
+      "0x57a734": "call 0x140a93e80",
+      "0x57a749": "call 0x14105c780",
+      "0x57b015": "call 0x140a93e80"
+    }
+  },
+  "literals_by_site": {
+    "0x3bf7d7": "Invalid %s: %s. If you wanted to reference a variable, you need to explicitly prefix it with var: or temp_var:.",
+    "0x343fc8": "variable does not reference a valid %s: %s",
+    "0x3f5541": " is not A valid Idea",
+    "0x453134": "Invalid idea: %s",
+    "0x38d747": "EFFECT_ADD_IDEA",
+    "0x57adc2": "Idea token ",
+    "0x57adeb": " is not associated with any idea\n",
+    "0x57afb8": "Invalid token for idea_desc\n",
+    "0x57b048": "Invalid token for idea_name\n"
+  },
+  "limits": [
+    "No silent idea-type predicate found among these triggers or direct DB-ref callers.",
+    "The earlier has_idea branch tests the stored key at +0xa0 before the database variable at +0xc8 is resolved. It does not filter evaluated numeric candidates.",
+    "GetForTooltip skips the variable diagnostic. The single-item effect description skips the inner renderer on invalid objects. An outer EFFECT_ADD_IDEA label may remain.",
+    "Rendering a definition does not test current ownership. Inlined paths and indirect dispatch beyond the checked references are not excluded."
+  ],
+  "tooltip_only_probe": "effect_tooltip = { add_ideas = var:nbx_candidate }"
+}

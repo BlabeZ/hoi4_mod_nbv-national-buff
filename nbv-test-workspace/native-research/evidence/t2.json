@@ -1,0 +1,114 @@
+{
+  "game_log_sha256": "f7b1663f06de9fcda516b916f9665093290bdeba491bed65ea3b8d374fad3f2c",
+  "marker": "NBR_DONE_f782fc89bbc64598a3470a14c53d7bfc",
+  "stages": [
+    "base",
+    "both",
+    "lag",
+    "changed",
+    "removed",
+    "ready"
+  ],
+  "meta_checks": 30,
+  "variable_checks": 12,
+  "disabled_present": true,
+  "delta_after_settlement": "0.10000",
+  "scripted_pin_log": true,
+  "manual_button_logs": [],
+  "registered": {
+    "first": 20117,
+    "membership_checks": 12,
+    "held": [
+      "nbz_f50321_b_normal",
+      "nbz_f50321_c_hidden"
+    ]
+  },
+  "band": {
+    "tag": "f50321",
+    "bands": {
+      "before": {
+        "bounds": [
+          43139,
+          43143
+        ],
+        "observed": {
+          "43139": "nbband_f50321_i0",
+          "43140": "nbband_f50321_i1",
+          "43141": "nbband_f50321_i2",
+          "43142": "nbband_f50321_i3",
+          "43143": "nbband_f50321_i4"
+        },
+        "middle": [
+          "nbband_f50321_i1",
+          "nbband_f50321_i2",
+          "nbband_f50321_i3"
+        ],
+        "truncated": false
+      },
+      "owned": {
+        "bounds": [
+          43139,
+          43143
+        ],
+        "observed": {
+          "43139": "nbband_f50321_i0",
+          "43140": "nbband_f50321_i1",
+          "43141": "nbband_f50321_i2",
+          "43142": "nbband_f50321_i3",
+          "43143": "nbband_f50321_i4"
+        },
+        "middle": [
+          "nbband_f50321_i1",
+          "nbband_f50321_i2",
+          "nbband_f50321_i3"
+        ],
+        "truncated": false
+      },
+      "cleared": {
+        "bounds": [
+          43139,
+          43143
+        ],
+        "observed": {
+          "43139": "nbband_f50321_i0",
+          "43140": "nbband_f50321_i1",
+          "43141": "nbband_f50321_i2",
+          "43142": "nbband_f50321_i3",
+          "43143": "nbband_f50321_i4"
+        },
+        "middle": [
+          "nbband_f50321_i1",
+          "nbband_f50321_i2",
+          "nbband_f50321_i3"
+        ],
+        "truncated": false
+      }
+    },
+    "known_dynamic": {
+      "empty": {
+        "enable_condition": "da=1 db=0",
+        "both_attached": false,
+        "total": "0.16200"
+      },
+      "held": {
+        "enable_condition": "da=1 db=0",
+        "both_attached": true,
+        "total": "0.16200"
+      },
+      "switched": {
+        "enable_condition": "da=0 db=1",
+        "both_attached": true,
+        "total": "0.16200"
+      },
+      "removed": {
+        "enable_condition": "da=0 db=1",
+        "both_attached": false,
+        "total": "0.16200"
+      }
+    }
+  },
+  "experiment_errors": {
+    "Token nbband_f50321_i0 is a dynamic token, this can cause OOS depending on how it's used, please add it as a synchronized dynamic token to prevent OOS:es": 1,
+    "Token nbband_f50321_i4 is a dynamic token, this can cause OOS depending on how it's used, please add it as a synchronized dynamic token to prevent OOS:es": 1
+  }
+}

@@ -1,0 +1,274 @@
+{
+  "executable_sha256": "7c0be4eabf7dff4b9f0196850587325668f383180ae27a6d50623ce307683ecf",
+  "addressing": "RVA, objdump operands include image base",
+  "country_variables": {
+    "documented": 265,
+    "explicit": 109,
+    "trigger_generated": 72,
+    "other_name_families": {
+      "ai_strategy_": 20,
+      "ai_attitude_": 7,
+      "total_constructed_": 18,
+      "total_equipment_produced_": 39
+    },
+    "late_callbacks": [
+      "0x1598a80",
+      "0x15993f0",
+      "0x1599c40"
+    ],
+    "indexed": {
+      "researched_techs": {
+        "callback": "0x1599910",
+        "index_read": "0x159991a",
+        "count_branch": "0x1599931"
+      },
+      "controlled_states": {
+        "callback": "0x1599cc0",
+        "index_read": "0x1599cca",
+        "count_branch": "0x1599cd9"
+      },
+      "owned_states": {
+        "callback": "0x1599dc0",
+        "index_read": "0x1599dca",
+        "count_branch": "0x1599dd9"
+      },
+      "core_states": {
+        "callback": "0x1599e70",
+        "index_read": "0x1599e7a",
+        "count_branch": "0x1599e89"
+      },
+      "owned_controlled_states": {
+        "callback": "0x1599f90",
+        "index_read": "0x1599fac",
+        "count_branch": "0x159a01d"
+      },
+      "enemies": {
+        "callback": "0x159a070",
+        "index_read": "0x159a07a",
+        "count_branch": "0x159a090"
+      },
+      "potential_and_current_enemies": {
+        "callback": "0x159a180",
+        "index_read": "0x159a18a",
+        "count_branch": "0x159a1a0"
+      },
+      "enemies_of_allies": {
+        "callback": "0x159a210",
+        "index_read": "0x159a21a",
+        "count_branch": "0x159a230"
+      },
+      "subjects": {
+        "callback": "0x159a2a0",
+        "index_read": "0x159a2aa",
+        "count_branch": "0x159a2c0"
+      },
+      "neighbors": {
+        "callback": "0x159a330",
+        "index_read": "0x159a33a",
+        "count_branch": "0x159a349"
+      },
+      "neighbors_owned": {
+        "callback": "0x159a3b0",
+        "index_read": "0x159a3ba",
+        "count_branch": "0x159a3c9"
+      },
+      "exiles": {
+        "callback": "0x159a480",
+        "index_read": "0x159a48a",
+        "count_branch": "0x159a4a0"
+      },
+      "allies": {
+        "callback": "0x159a560",
+        "index_read": "0x159a574",
+        "count_branch": "0x159a5cd"
+      },
+      "faction_members": {
+        "callback": "0x159a700",
+        "index_read": "0x159a70a",
+        "count_branch": "0x159a72c"
+      },
+      "occupied_countries": {
+        "callback": "0x159b890",
+        "index_read": "0x159b89a",
+        "count_branch": "0x159b8b1"
+      },
+      "army_leaders": {
+        "callback": "0x159bab0",
+        "index_read": "0x159babd",
+        "count_branch": "0x159badd"
+      },
+      "navy_leaders": {
+        "callback": "0x159bb50",
+        "index_read": "0x159bb5d",
+        "count_branch": "0x159bb77"
+      },
+      "operatives": {
+        "callback": "0x159bbe0",
+        "index_read": "0x159bbea",
+        "count_branch": "0x159bc09"
+      },
+      "political_advisor": {
+        "callback": "0x1597f30",
+        "index_read": "0x1597f45",
+        "count_branch": "0x1597ff0"
+      },
+      "high_command": {
+        "callback": "0x1598060",
+        "index_read": "0x159806d",
+        "count_branch": "0x1598103"
+      }
+    },
+    "index_read_without_count_test": {
+      "num_equipment": "0x159ad8f"
+    },
+    "equipment_helper_first_r9_use": "0x159064d",
+    "indexed_without_array_in_description": [
+      "army_leaders",
+      "exiles",
+      "navy_leaders",
+      "operatives"
+    ],
+    "fixed_role_key_sites": {
+      "political_advisor": "0x1597f76",
+      "high_command": "0x1598086"
+    }
+  },
+  "triggers": {
+    "country_variable_registration": {
+      "0x144f550": {
+        "kind": "CCountryTargetedValueTrigger",
+        "registration_call": "0x144f581",
+        "registration": "0x71b640",
+        "callback": "0x764180",
+        "tables_before_scope_filter": 4
+      },
+      "0x144f5e0": {
+        "kind": "CIntTrigger",
+        "registration_call": "0x144f611",
+        "registration": "0x71b8c0",
+        "callback": "0x20c110",
+        "tables_before_scope_filter": 59
+      },
+      "0x144f690": {
+        "kind": "CValueTrigger",
+        "registration_call": "0x144f6c1",
+        "registration": "0x71bb40",
+        "callback": "0x20c140",
+        "tables_before_scope_filter": 63
+      }
+    },
+    "registration_slot": 18,
+    "empty_handler": "0x1542e0",
+    "without_registration": {
+      ".?AVCAmountTakenIdeasTrigger@@": "0x281c3e0",
+      ".?AVCHasIdeaTrigger@@": "0x2815bd8",
+      ".?AVCHasIdeaWithTraitTrigger@@": "0x2816310",
+      ".?AVCHasDynamicModifierTrigger@@": "0x2824520",
+      ".?AV?$CHasAvailableOrAllowedIdeaWithTraitsTrigger@$0A@@@": "0x2829888",
+      ".?AV?$CHasAvailableOrAllowedIdeaWithTraitsTrigger@$00@@": "0x2829960"
+    },
+    "trait_match": {
+      "0x3f5649": "call 0x1407690c0",
+      "0x3f577b": "call 0x1402ea9e0",
+      "0x3f57d7": "call 0x1407189b0",
+      "0x3f57dc": "mov r9,QWORD PTR [rax+0x50]",
+      "0x3f57e0": "movsxd rax,DWORD PTR [rax+0x5c]",
+      "0x3f5804": "mov rax,QWORD PTR [rax+0xb00]",
+      "0x3f5810": "cmp QWORD PTR [rax],rbx",
+      "0x3f5838": "mov al,0x1",
+      "0x3f574c": "xor al,al"
+    },
+    "remove_ideas_with_trait_preview": [
+      "COUNTRY",
+      "TRAIT",
+      "EFFECT_REMOVE_IDEAS_WITH_TRAIT"
+    ]
+  },
+  "collections": {
+    "input_description_builders": {
+      "game:all_countries": "0x123f9a0",
+      "game:all_possible_countries": "0x123fda0",
+      "game:all_states": "0x123ffa0",
+      "game:scope": "0x12401a0",
+      "game:all_majors": "0x123fba0",
+      "collection:NAME": "0x12405b0",
+      "constant:NAME": "0x12405b0"
+    },
+    "scope_diagnostics": {
+      "GetSize": {
+        "error_sites": 71,
+        "functions_by_type": {
+          "ace": 1,
+          "character": 1,
+          "combatant": 1,
+          "country": 1,
+          "faction": 1,
+          "operation_instance": 1,
+          "industrial_organisation": 1,
+          "project": 1,
+          "purchase_contract": 1,
+          "raid_instance": 1,
+          "state": 1,
+          "strategic_region": 1,
+          "unit": 1
+        }
+      },
+      "[Parallel]ForEach": {
+        "error_sites": 1065,
+        "functions_by_type": {
+          "ace": 15,
+          "character": 15,
+          "combatant": 15,
+          "country": 15,
+          "faction": 15,
+          "operation_instance": 15,
+          "industrial_organisation": 15,
+          "project": 15,
+          "purchase_contract": 15,
+          "raid_instance": 15,
+          "state": 15,
+          "strategic_region": 15,
+          "unit": 15
+        }
+      }
+    },
+    "country_size_cases": {
+      "faction_members": {
+        "token": "0x4c80",
+        "entry": "0xa6475d",
+        "control": "mov ecx,DWORD PTR [rcx+0x64]"
+      },
+      "owned_states": {
+        "token": "0x3021",
+        "entry": "0xa64787",
+        "control": "mov eax,DWORD PTR [r8+0x484]"
+      },
+      "controlled_states": {
+        "token": "0x3020",
+        "entry": "0xa64798",
+        "control": "mov eax,DWORD PTR [r8+0x46c]"
+      },
+      "country_and_all_subjects": {
+        "token": "0x27fd",
+        "entry": "0xa647a9",
+        "control": "mov ecx,DWORD PTR [rax+0x17c]"
+      },
+      "limit": {
+        "token": "0x2a0a",
+        "entry": "0xa647c2",
+        "control": "call QWORD PTR [rax+0x18]"
+      },
+      "is_core_of": {
+        "token": "0x337a",
+        "entry": "0xa648a6",
+        "control": "call 0x1403e68f0"
+      },
+      "is_not_core_of": {
+        "token": "0x43fc",
+        "entry": "0xa6493a",
+        "control": "call 0x1403e69b0"
+      }
+    }
+  },
+  "limits": "Offline only. Array pattern tests a first index load followed by comparison with -1. Other index encodings, indirect calls, alternate scope systems and bespoke mod scripts are not excluded. Scope names come from native operator diagnostics. No item-list output established by the checked trigger and preview paths."
+}

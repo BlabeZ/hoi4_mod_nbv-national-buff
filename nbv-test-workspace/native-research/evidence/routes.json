@@ -1,0 +1,6679 @@
+{
+  "sha256": "7c0be4eabf7dff4b9f0196850587325668f383180ae27a6d50623ce307683ecf",
+  "candidates": 325,
+  "confirmed": 325,
+  "by_target": {
+    "0x5a2180": 295,
+    "0x5a2e60": 27,
+    "0x5a2f90": 3
+  },
+  "by_op": {
+    "call": 325
+  },
+  "references": {
+    "0x5a2180": {
+      "pointers": [],
+      "lea": []
+    },
+    "0x5a2e60": {
+      "pointers": [],
+      "lea": []
+    },
+    "0x5a2f90": {
+      "pointers": [],
+      "lea": []
+    }
+  },
+  "upstream": {
+    "levels": [
+      {
+        "depth": 2,
+        "new_candidate_functions": 334,
+        "unmatched_ownership": 1,
+        "formatter_callback_candidates": [],
+        "callback_candidates": [
+          "0x15995a0",
+          "0x159b990"
+        ]
+      },
+      {
+        "depth": 3,
+        "new_candidate_functions": 546,
+        "unmatched_ownership": 11,
+        "formatter_callback_candidates": [],
+        "callback_candidates": [
+          "0x1a3d570",
+          "0x1a3d5e0",
+          "0xa2fa30",
+          "0xc84df0"
+        ]
+      },
+      {
+        "depth": 4,
+        "new_candidate_functions": 494,
+        "unmatched_ownership": 17,
+        "formatter_callback_candidates": [
+          "0x57b090"
+        ],
+        "callback_candidates": [
+          "0x1a3d610",
+          "0xc84c40",
+          "0xc84cb0"
+        ]
+      },
+      {
+        "depth": 5,
+        "new_candidate_functions": 413,
+        "unmatched_ownership": 51,
+        "formatter_callback_candidates": [],
+        "callback_candidates": []
+      }
+    ],
+    "matched_callback_entries": 213,
+    "callback_examples": {
+      "0x57b090": [
+        [
+          "0x57b122",
+          "0x57b4c0"
+        ],
+        [
+          "0x57b5cc",
+          "0xf5ce60"
+        ],
+        [
+          "0xf5d442",
+          "0xf60e10"
+        ],
+        [
+          "0xf613b1",
+          "0x5a2180"
+        ]
+      ],
+      "0xa2fa30": [
+        [
+          "0xa2fa4d",
+          "0xa1e730"
+        ],
+        [
+          "0xa1e92a",
+          "0xa27230"
+        ],
+        [
+          "0xa272b1",
+          "0x5a2180"
+        ]
+      ],
+      "0xc84c40": [
+        [
+          "0xc84c77",
+          "0xc82040"
+        ],
+        [
+          "0xc820f0",
+          "0xc81af0"
+        ],
+        [
+          "0xc81db7",
+          "0xa26f40"
+        ],
+        [
+          "0xa27104",
+          "0x5a2180"
+        ]
+      ],
+      "0xc84cb0": [
+        [
+          "0xc84ce7",
+          "0xc82040"
+        ],
+        [
+          "0xc820f0",
+          "0xc81af0"
+        ],
+        [
+          "0xc81db7",
+          "0xa26f40"
+        ],
+        [
+          "0xa27104",
+          "0x5a2180"
+        ]
+      ],
+      "0xc84df0": [
+        [
+          "0xc84ea3",
+          "0xc81af0"
+        ],
+        [
+          "0xc81db7",
+          "0xa26f40"
+        ],
+        [
+          "0xa27104",
+          "0x5a2180"
+        ]
+      ],
+      "0x15995a0": [
+        [
+          "0x15995bb",
+          "0x741b00"
+        ],
+        [
+          "0x742373",
+          "0x5a2180"
+        ]
+      ],
+      "0x159b990": [
+        [
+          "0x159b9c4",
+          "0x149c2b0"
+        ],
+        [
+          "0x149c57a",
+          "0x5a2180"
+        ]
+      ],
+      "0x1a3d570": [
+        [
+          "0x1a3d586",
+          "0xe2c670"
+        ],
+        [
+          "0xe2c6a0",
+          "0xe2c830"
+        ],
+        [
+          "0xe2c9c9",
+          "0x5a2180"
+        ]
+      ],
+      "0x1a3d5e0": [
+        [
+          "0x1a3d5fa",
+          "0xe2c5a0"
+        ],
+        [
+          "0xe2c5c9",
+          "0xe2c830"
+        ],
+        [
+          "0xe2c9c9",
+          "0x5a2180"
+        ]
+      ],
+      "0x1a3d610": [
+        [
+          "0x1a3d62d",
+          "0x1a3c370"
+        ],
+        [
+          "0x1a3c4c0",
+          "0xe27d60"
+        ],
+        [
+          "0xe27dff",
+          "0xa1f020"
+        ],
+        [
+          "0xa1f0ca",
+          "0x5a2180"
+        ]
+      ]
+    },
+    "formatter_callback_count": 27,
+    "first_level_formatter_candidates": [],
+    "first_level_callback_candidates": [],
+    "note": "Depth 2 incoming edges decoded. Levels count over-approximated candidate functions. Only static branches to function starts with known owners, no indirect calls."
+  },
+  "skipped_branches": {
+    "stability": {
+      "callback": "0x15995a0",
+      "zero_argument": "0x15995b2",
+      "shared_function": "0x741b00",
+      "null_check": "0x742333",
+      "skip_to": "0x7424c2",
+      "skipped_calls": [
+        "0x742373"
+      ]
+    },
+    "decryption_speed": {
+      "callback": "0x159b990",
+      "zero_argument": "0x159b9b7",
+      "shared_function": "0x149c2b0",
+      "null_check": "0x149c348",
+      "skip_to": "0x149c953",
+      "skipped_calls": [
+        "0x149c57a",
+        "0x149c5de",
+        "0x149c768"
+      ]
+    },
+    "tech_effect": {
+      "formatter_call": "0x57b122",
+      "disabled_option": "0x57b5b4",
+      "option_check": "0xf5d402",
+      "skip_to": "0xf5d924",
+      "skipped_cost_call": "0xf5d442",
+      "nested_description_call": "0xf613b1"
+    }
+  },
+  "formatters": {
+    "building_state_modifier": {
+      "registration": "0x577510",
+      "callbacks": [
+        "0x577410",
+        "0x5772f0",
+        "0x577cf0"
+      ]
+    },
+    "advisor_desc": {
+      "registration": "0x578470",
+      "callbacks": [
+        "0x577ec0",
+        "0x577d80",
+        "0x5794e0"
+      ]
+    },
+    "character_name": {
+      "registration": "0x578650",
+      "callbacks": [
+        "0x578050",
+        "0x577fb0",
+        "0x579680"
+      ]
+    },
+    "country_leader_desc": {
+      "registration": "0x578840",
+      "callbacks": [
+        "0x578350",
+        "0x578210",
+        "0x579820"
+      ]
+    },
+    "country_culture": {
+      "registration": "0x57a180",
+      "callbacks": [
+        "0x57a0a0",
+        "0x579e80",
+        "0x57a380"
+      ]
+    },
+    "idea_desc": {
+      "registration": "0x57a990",
+      "callbacks": [
+        "0x57a5f0",
+        "0x57a430",
+        "0x57af70"
+      ]
+    },
+    "idea_name": {
+      "registration": "0x57ab70",
+      "callbacks": [
+        "0x57a8a0",
+        "0x57a6e0",
+        "0x57b000"
+      ]
+    },
+    "tech_effect": {
+      "registration": "0x57b2d0",
+      "callbacks": [
+        "0x57b1d0",
+        "0x57b090",
+        "0x57b6c0"
+      ]
+    },
+    "equipment_directories_that_can_use_module": {
+      "registration": "0x2026c80",
+      "callbacks": [
+        "0x2026c10",
+        "0x2026b90",
+        "0x2027340"
+      ]
+    }
+  },
+  "template_path": {
+    "0x175c440": {
+      "to": "0x17f92e0",
+      "site": "0x175cac4"
+    },
+    "0x1805760": {
+      "to": "0x17f92e0",
+      "site": "0x180629f"
+    },
+    "0x17f92e0": {
+      "to": "0x1546d00",
+      "site": "0x17f9627"
+    },
+    "0x1546d00": {
+      "to": "0x5a2180",
+      "site": "0x1546d8f"
+    }
+  },
+  "callers": [
+    {
+      "fn": "0x5a2180",
+      "calls": [
+        {
+          "pc": "0x5a23cb",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "DWORD PTR [rbp+0x47]"
+        }
+      ],
+      "strings": [],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": []
+    },
+    {
+      "fn": "0x5a2e60",
+      "calls": [
+        {
+          "pc": "0x5a2eff",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "esi"
+        }
+      ],
+      "strings": [],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0xb26fa0",
+          "pc": "0xb27070"
+        },
+        {
+          "fn": "0xb26fa0",
+          "pc": "0xb27218"
+        },
+        {
+          "fn": "0xc00560",
+          "pc": "0xc00704"
+        },
+        {
+          "fn": "0xc00560",
+          "pc": "0xc0170f"
+        },
+        {
+          "fn": "0xc00560",
+          "pc": "0xc01782"
+        },
+        {
+          "fn": "0xce5870",
+          "pc": "0xce5b29"
+        },
+        {
+          "fn": "0xce5870",
+          "pc": "0xce5bc5"
+        },
+        {
+          "fn": "0xce5870",
+          "pc": "0xce5cc3"
+        },
+        {
+          "fn": "0xce5870",
+          "pc": "0xce5d5f"
+        },
+        {
+          "fn": "0xed8ef0",
+          "pc": "0xed98d1"
+        },
+        {
+          "fn": "0xed8ef0",
+          "pc": "0xed9a18"
+        },
+        {
+          "fn": "0xedf320",
+          "pc": "0xedf46e"
+        },
+        {
+          "fn": "0xff5cb0",
+          "pc": "0xff615e"
+        },
+        {
+          "fn": "0xff5cb0",
+          "pc": "0xff62b6"
+        },
+        {
+          "fn": "0xff6c60",
+          "pc": "0xff6fb5"
+        },
+        {
+          "fn": "0x121d0e0",
+          "pc": "0x121d310"
+        },
+        {
+          "fn": "0x12328f0",
+          "pc": "0x1232b77"
+        },
+        {
+          "fn": "0x166df70",
+          "pc": "0x166e017"
+        },
+        {
+          "fn": "0x17b69a0",
+          "pc": "0x17b711d"
+        },
+        {
+          "fn": "0x17dc670",
+          "pc": "0x17dcef4"
+        },
+        {
+          "fn": "0x17dc670",
+          "pc": "0x17dd342"
+        },
+        {
+          "fn": "0x17dc670",
+          "pc": "0x17dd624"
+        },
+        {
+          "fn": "0x17dc670",
+          "pc": "0x17dd8d6"
+        },
+        {
+          "fn": "0x17dc670",
+          "pc": "0x17de10d"
+        },
+        {
+          "fn": "0x17dc670",
+          "pc": "0x17de262"
+        },
+        {
+          "fn": "0x19c75c0",
+          "pc": "0x19c79a8"
+        },
+        {
+          "fn": "0x1de8bc0",
+          "pc": "0x1de92db"
+        }
+      ]
+    },
+    {
+      "fn": "0x5a2f90",
+      "calls": [
+        {
+          "pc": "0x5a3001",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "r10d"
+        }
+      ],
+      "strings": [],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0xed8100",
+          "pc": "0xed83e6"
+        },
+        {
+          "fn": "0xed8100",
+          "pc": "0xed84ca"
+        },
+        {
+          "fn": "0x1698a70",
+          "pc": "0x1699aba"
+        }
+      ]
+    },
+    {
+      "fn": "0x726400",
+      "calls": [
+        {
+          "pc": "0x72675b",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0xe1"
+        }
+      ],
+      "strings": [
+        "VALUE",
+        "TRADE_FACTOR_OPERATIVE_MISSION"
+      ],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0x7307f0",
+          "pc": "0x730e81"
+        },
+        {
+          "fn": "0x75eac0",
+          "pc": "0x75ecbb"
+        },
+        {
+          "fn": "0x75ed10",
+          "pc": "0x75eda0"
+        },
+        {
+          "fn": "0x19ea730",
+          "pc": "0x19ea7ce"
+        },
+        {
+          "fn": "0x1d4e530",
+          "pc": "0x1d4e5a9"
+        },
+        {
+          "fn": "0x1d53220",
+          "pc": "0x1d53be3"
+        },
+        {
+          "fn": "0x1d53220",
+          "pc": "0x1d54f00"
+        }
+      ]
+    },
+    {
+      "fn": "0x737aa0",
+      "calls": [
+        {
+          "pc": "0x737b6c",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x14a"
+        },
+        {
+          "pc": "0x737bf0",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x14c"
+        }
+      ],
+      "strings": [
+        "COMMAND_POWER_TOOLTIP_PREFIX",
+        "VALUE",
+        "NAME",
+        "REASON",
+        "COMMAND_POWER_CONSUMPTION_ENTRY_WITH_REASON",
+        "COMMAND_POWER_CONSUMPTION_ENTRY",
+        "COMMAND_POWER_BASE"
+      ],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0x192d900",
+          "pc": "0x1930334"
+        }
+      ]
+    },
+    {
+      "fn": "0x73aec0",
+      "calls": [
+        {
+          "pc": "0x73b1f4",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x14b"
+        },
+        {
+          "pc": "0x73b28e",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x14d"
+        }
+      ],
+      "strings": [
+        "COMMAND_POWER_TOOLTIP_PREFIX",
+        "VALUE",
+        "MODIFIER_BASE_VALUE",
+        "COMMAND_POWER_ALLOCATED"
+      ],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0x192d900",
+          "pc": "0x1930401"
+        }
+      ]
+    },
+    {
+      "fn": "0x73b670",
+      "calls": [
+        {
+          "pc": "0x73b6d8",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "r14d"
+        },
+        {
+          "pc": "0x73b76c",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "r14d"
+        }
+      ],
+      "strings": [],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0x11cab20",
+          "pc": "0x11cae99"
+        },
+        {
+          "fn": "0x11cab20",
+          "pc": "0x11cafdd"
+        }
+      ]
+    },
+    {
+      "fn": "0x73b940",
+      "calls": [
+        {
+          "pc": "0x73bc6c",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x8e"
+        },
+        {
+          "pc": "0x73bd24",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x8f"
+        }
+      ],
+      "strings": [
+        "VALUE",
+        "BASE_VALUE",
+        "VAL",
+        "STABILITY_WEEKLY_TOTAL_CHANGE"
+      ],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0x741b00",
+          "pc": "0x742448"
+        },
+        {
+          "fn": "0x762400",
+          "pc": "0x7624bc"
+        }
+      ]
+    },
+    {
+      "fn": "0x741b00",
+      "calls": [
+        {
+          "pc": "0x742373",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x8d"
+        }
+      ],
+      "strings": [
+        "VALUE",
+        "BASE_CONTRIBUTION",
+        "STABILITY_WAR_FACTOR",
+        "STABILITY_POPULARITY_FACTOR",
+        "STABILITY_PROPAGANDA",
+        "NUM",
+        "WEEKLY_CHANGE_NUM",
+        "STABILITY_CORE_COASTAL_STATES_PROTECTION_FACTOR",
+        "STABILITY",
+        "KEY",
+        "HEADER",
+        "STABILITY_EFFECT_HEADER"
+      ],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0x40ca40",
+          "pc": "0x40ca7c"
+        },
+        {
+          "fn": "0x435e20",
+          "pc": "0x435ed9"
+        },
+        {
+          "fn": "0x723f00",
+          "pc": "0x726015"
+        },
+        {
+          "fn": "0xb31390",
+          "pc": "0xb314a6"
+        },
+        {
+          "fn": "0x101fad0",
+          "pc": "0x10201d0"
+        },
+        {
+          "fn": "0x11c6dd0",
+          "pc": "0x11c72b5"
+        },
+        {
+          "fn": "0x15995a0",
+          "pc": "0x15995bb"
+        },
+        {
+          "fn": "0x1688770",
+          "pc": "0x1689aa9"
+        },
+        {
+          "fn": "0x1696e70",
+          "pc": "0x16977e4"
+        },
+        {
+          "fn": "0x192d900",
+          "pc": "0x192e5f4"
+        },
+        {
+          "fn": "0x19333a0",
+          "pc": "0x193344f"
+        }
+      ]
+    },
+    {
+      "fn": "0x742fa0",
+      "calls": [
+        {
+          "pc": "0x743022",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "?"
+        },
+        {
+          "pc": "0x7430ca",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "r14d"
+        }
+      ],
+      "strings": [],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0x10b8270",
+          "pc": "0x10b8437"
+        }
+      ]
+    },
+    {
+      "fn": "0x743220",
+      "calls": [
+        {
+          "pc": "0x744374",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x95"
+        }
+      ],
+      "strings": [
+        "VALUE",
+        "BASE_CONTRIBUTION",
+        "WAR_SUPPORT_AT_OFFENSIVE_WAR",
+        "WAR_SUPPORT_AT_DEFENSIVE_WAR",
+        "NUM",
+        "WAR_SUPPORT_TENSION",
+        "WEEKLY_CHANGE_NUM",
+        "WAR_SUPPORT_BEING_BOMBED",
+        "WAR_SUPPORT_INTERCEPTION",
+        "WAR_SUPPORT_HEROES_BEING_KILLED",
+        "WAR_SUPPORT_CONVOYS_BEING_RAIDED",
+        "WAR_SUPPORT_PROPAGANDA",
+        "WAR_SUPPORT",
+        "KEY",
+        "HEADER",
+        "WAR_SUPPORT_EFFECT_HEADER"
+      ],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0x40ca90",
+          "pc": "0x40cacc"
+        },
+        {
+          "fn": "0x439ae0",
+          "pc": "0x439b99"
+        },
+        {
+          "fn": "0x723f00",
+          "pc": "0x725f31"
+        },
+        {
+          "fn": "0x11a03d0",
+          "pc": "0x11a09e1"
+        },
+        {
+          "fn": "0x1688770",
+          "pc": "0x1689b28"
+        },
+        {
+          "fn": "0x1696e70",
+          "pc": "0x169784b"
+        },
+        {
+          "fn": "0x192d900",
+          "pc": "0x192e966"
+        },
+        {
+          "fn": "0x192d900",
+          "pc": "0x192eb8f"
+        },
+        {
+          "fn": "0x19333a0",
+          "pc": "0x193347f"
+        }
+      ]
+    },
+    {
+      "fn": "0x744890",
+      "calls": [
+        {
+          "pc": "0x744bbc",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x96"
+        },
+        {
+          "pc": "0x744c74",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x97"
+        }
+      ],
+      "strings": [
+        "VALUE",
+        "BASE_VALUE",
+        "VAL",
+        "WAR_SUPPORT_WEEKLY_TOTAL_CHANGE"
+      ],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0x743220",
+          "pc": "0x744463"
+        },
+        {
+          "fn": "0x762140",
+          "pc": "0x76226a"
+        }
+      ]
+    },
+    {
+      "fn": "0x748620",
+      "calls": [
+        {
+          "pc": "0x748763",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x236"
+        }
+      ],
+      "strings": [
+        "CalcMod for "
+      ],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0x1f85f0",
+          "pc": "0x1f86cd"
+        },
+        {
+          "fn": "0x71d020",
+          "pc": "0x71e956"
+        },
+        {
+          "fn": "0x71d020",
+          "pc": "0x71e963"
+        },
+        {
+          "fn": "0x71ed10",
+          "pc": "0x71ed32"
+        },
+        {
+          "fn": "0x71ede0",
+          "pc": "0x71ee23"
+        },
+        {
+          "fn": "0x729080",
+          "pc": "0x729566"
+        },
+        {
+          "fn": "0x729080",
+          "pc": "0x729573"
+        },
+        {
+          "fn": "0x732530",
+          "pc": "0x732580"
+        },
+        {
+          "fn": "0x74edf0",
+          "pc": "0x74ee1f"
+        },
+        {
+          "fn": "0x759680",
+          "pc": "0x7596a2"
+        },
+        {
+          "fn": "0xbff440",
+          "pc": "0xbfff2a"
+        },
+        {
+          "fn": "0xd8cdc0",
+          "pc": "0xd8d002"
+        },
+        {
+          "fn": "0xd8cdc0",
+          "pc": "0xd8d024"
+        },
+        {
+          "fn": "0xd8e2d0",
+          "pc": "0xd8e6f3"
+        },
+        {
+          "fn": "0xd8e2d0",
+          "pc": "0xd8e715"
+        },
+        {
+          "fn": "0xdf99dc",
+          "pc": "0xdf99e4"
+        },
+        {
+          "fn": "0xdfaa43",
+          "pc": "0xdfaa71"
+        },
+        {
+          "fn": "0xdfdd07",
+          "pc": "0xdfdfac"
+        },
+        {
+          "fn": "0xdfe310",
+          "pc": "0xdfe5c1"
+        },
+        {
+          "fn": "0xdfea76",
+          "pc": "0xdfeaa1"
+        },
+        {
+          "fn": "0xdff17f",
+          "pc": "0xdff1b1"
+        },
+        {
+          "fn": "0xe49ab0",
+          "pc": "0xe4a047"
+        },
+        {
+          "fn": "0xe49ab0",
+          "pc": "0xe4a0c7"
+        },
+        {
+          "fn": "0xe49ab0",
+          "pc": "0xe4a0f4"
+        },
+        {
+          "fn": "0xe49ab0",
+          "pc": "0xe4a115"
+        },
+        {
+          "fn": "0xe49ab0",
+          "pc": "0xe4a1a5"
+        },
+        {
+          "fn": "0xe49ab0",
+          "pc": "0xe4a1d2"
+        },
+        {
+          "fn": "0xe5a4b0",
+          "pc": "0xe5a773"
+        },
+        {
+          "fn": "0xeb9950",
+          "pc": "0xeb9a6a"
+        },
+        {
+          "fn": "0xeb9950",
+          "pc": "0xeb9c37"
+        },
+        {
+          "fn": "0xeb9950",
+          "pc": "0xeb9ded"
+        },
+        {
+          "fn": "0xeb9950",
+          "pc": "0xeba0c7"
+        },
+        {
+          "fn": "0x11e1b80",
+          "pc": "0x11e1c25"
+        },
+        {
+          "fn": "0x11e8610",
+          "pc": "0x11e8a7c"
+        },
+        {
+          "fn": "0x11e8610",
+          "pc": "0x11e8ab1"
+        },
+        {
+          "fn": "0x11e9608",
+          "pc": "0x11e967d"
+        },
+        {
+          "fn": "0x11e9e50",
+          "pc": "0x11e9ef6"
+        },
+        {
+          "fn": "0x11eaf60",
+          "pc": "0x11eaff3"
+        },
+        {
+          "fn": "0x123249e",
+          "pc": "0x12324ab"
+        },
+        {
+          "fn": "0x1237b00",
+          "pc": "0x1237b2b"
+        },
+        {
+          "fn": "0x14cb350",
+          "pc": "0x14cb4a1"
+        },
+        {
+          "fn": "0x14cb350",
+          "pc": "0x14cb4d9"
+        },
+        {
+          "fn": "0x15dd110",
+          "pc": "0x15dde31"
+        }
+      ]
+    },
+    {
+      "fn": "0xa1f020",
+      "calls": [
+        {
+          "pc": "0xa1f0ca",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "DWORD PTR [rbx+0x70]"
+        }
+      ],
+      "strings": [],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0xc671f0",
+          "pc": "0xc67283"
+        },
+        {
+          "fn": "0xc671f0",
+          "pc": "0xc67290"
+        },
+        {
+          "fn": "0xc67360",
+          "pc": "0xc673f6"
+        },
+        {
+          "fn": "0xc67360",
+          "pc": "0xc67403"
+        },
+        {
+          "fn": "0xc67360",
+          "pc": "0xc67410"
+        },
+        {
+          "fn": "0xc6e9a0",
+          "pc": "0xc6ea36"
+        },
+        {
+          "fn": "0xc6e9a0",
+          "pc": "0xc6ea43"
+        },
+        {
+          "fn": "0xc81af0",
+          "pc": "0xc81e63"
+        },
+        {
+          "fn": "0xe27d60",
+          "pc": "0xe27dff"
+        },
+        {
+          "fn": "0xe27d60",
+          "pc": "0xe27e6f"
+        },
+        {
+          "fn": "0xe27d60",
+          "pc": "0xe27ea4"
+        }
+      ]
+    },
+    {
+      "fn": "0xa202a0",
+      "calls": [
+        {
+          "pc": "0xa20392",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "DWORD PTR [rbp+0x7]"
+        }
+      ],
+      "strings": [],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0xa1e670",
+          "pc": "0xa1e706"
+        },
+        {
+          "fn": "0x12881e0",
+          "pc": "0x1288572"
+        }
+      ]
+    },
+    {
+      "fn": "0xa204d0",
+      "calls": [
+        {
+          "pc": "0xa20597",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "DWORD PTR [r13+0xf0]"
+        },
+        {
+          "pc": "0xa2087e",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "DWORD PTR [r13+0xf4]"
+        },
+        {
+          "pc": "0xa20a3b",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x223"
+        }
+      ],
+      "strings": [
+        "NUM",
+        "RESOURCE",
+        "RESOURCES_ADDITIONAL_TOOLTIP",
+        "FACTOR",
+        "RESOURCE_FACTOR_TOOLTIP"
+      ],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0xa21c80",
+          "pc": "0xa21cce"
+        },
+        {
+          "fn": "0xa22830",
+          "pc": "0xa2288e"
+        },
+        {
+          "fn": "0xa274a6",
+          "pc": "0xa274c8"
+        }
+      ]
+    },
+    {
+      "fn": "0xa26f40",
+      "calls": [
+        {
+          "pc": "0xa27104",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "r15d"
+        }
+      ],
+      "strings": [],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0x6a40c0",
+          "pc": "0x6a49ba"
+        },
+        {
+          "fn": "0x6d1ee0",
+          "pc": "0x6d1f46"
+        },
+        {
+          "fn": "0xa1ebc8",
+          "pc": "0xa1ec63"
+        },
+        {
+          "fn": "0xa22990",
+          "pc": "0xa22ec3"
+        },
+        {
+          "fn": "0xa22990",
+          "pc": "0xa22fe8"
+        },
+        {
+          "fn": "0xa2583c",
+          "pc": "0xa25a7e"
+        },
+        {
+          "fn": "0xa2583c",
+          "pc": "0xa25b24"
+        },
+        {
+          "fn": "0xa2e960",
+          "pc": "0xa2e9a8"
+        },
+        {
+          "fn": "0xc81af0",
+          "pc": "0xc81db7"
+        },
+        {
+          "fn": "0xc81af0",
+          "pc": "0xc81fe9"
+        },
+        {
+          "fn": "0xcd0430",
+          "pc": "0xcd1ae9"
+        },
+        {
+          "fn": "0xcd0430",
+          "pc": "0xcd1b1c"
+        },
+        {
+          "fn": "0xcd3320",
+          "pc": "0xcd33bf"
+        },
+        {
+          "fn": "0xcd4290",
+          "pc": "0xcd4548"
+        },
+        {
+          "fn": "0xcd4290",
+          "pc": "0xcd48b0"
+        },
+        {
+          "fn": "0xcd5f70",
+          "pc": "0xcd627f"
+        },
+        {
+          "fn": "0xcd5f70",
+          "pc": "0xcd62f4"
+        },
+        {
+          "fn": "0xcd5f70",
+          "pc": "0xcd6888"
+        },
+        {
+          "fn": "0xce0860",
+          "pc": "0xce1697"
+        },
+        {
+          "fn": "0xce0860",
+          "pc": "0xce16d8"
+        },
+        {
+          "fn": "0xce0860",
+          "pc": "0xce17e7"
+        },
+        {
+          "fn": "0xce5870",
+          "pc": "0xce5e00"
+        },
+        {
+          "fn": "0xce5870",
+          "pc": "0xce5e39"
+        },
+        {
+          "fn": "0xce9e20",
+          "pc": "0xce9ebd"
+        },
+        {
+          "fn": "0xce9e20",
+          "pc": "0xce9f3c"
+        },
+        {
+          "fn": "0xcf06b1",
+          "pc": "0xcf072a"
+        },
+        {
+          "fn": "0xd09580",
+          "pc": "0xd095c8"
+        },
+        {
+          "fn": "0xd0fcb0",
+          "pc": "0xd0fd66"
+        },
+        {
+          "fn": "0xd10100",
+          "pc": "0xd1016b"
+        },
+        {
+          "fn": "0xd11360",
+          "pc": "0xd113ae"
+        },
+        {
+          "fn": "0xd11900",
+          "pc": "0xd11939"
+        },
+        {
+          "fn": "0xd16000",
+          "pc": "0xd160a6"
+        },
+        {
+          "fn": "0xd16000",
+          "pc": "0xd16d1d"
+        },
+        {
+          "fn": "0xd17d80",
+          "pc": "0xd17dd2"
+        },
+        {
+          "fn": "0xd619b0",
+          "pc": "0xd61d8f"
+        },
+        {
+          "fn": "0xd619b0",
+          "pc": "0xd61fd2"
+        },
+        {
+          "fn": "0xd619b0",
+          "pc": "0xd620e5"
+        },
+        {
+          "fn": "0xd619b0",
+          "pc": "0xd6222f"
+        },
+        {
+          "fn": "0xed8100",
+          "pc": "0xed8167"
+        },
+        {
+          "fn": "0xed8100",
+          "pc": "0xed81a5"
+        },
+        {
+          "fn": "0xed8100",
+          "pc": "0xed81fb"
+        },
+        {
+          "fn": "0xeda46a",
+          "pc": "0xeda51a"
+        },
+        {
+          "fn": "0xeda46a",
+          "pc": "0xeda54e"
+        },
+        {
+          "fn": "0xeda46a",
+          "pc": "0xeda583"
+        },
+        {
+          "fn": "0xf03360",
+          "pc": "0xf03487"
+        },
+        {
+          "fn": "0xf461db",
+          "pc": "0xf46295"
+        },
+        {
+          "fn": "0xf52148",
+          "pc": "0xf52213"
+        },
+        {
+          "fn": "0xff5cb0",
+          "pc": "0xff61e0"
+        },
+        {
+          "fn": "0xff5cb0",
+          "pc": "0xff6304"
+        },
+        {
+          "fn": "0xff5cb0",
+          "pc": "0xff6336"
+        },
+        {
+          "fn": "0xff6c60",
+          "pc": "0xff7110"
+        },
+        {
+          "fn": "0xff6c60",
+          "pc": "0xff715b"
+        },
+        {
+          "fn": "0xff6c60",
+          "pc": "0xff7195"
+        },
+        {
+          "fn": "0x101c350",
+          "pc": "0x101c4c2"
+        },
+        {
+          "fn": "0x101c830",
+          "pc": "0x101c925"
+        },
+        {
+          "fn": "0x101cc40",
+          "pc": "0x101ce11"
+        },
+        {
+          "fn": "0x101cf20",
+          "pc": "0x101d03e"
+        },
+        {
+          "fn": "0x101d130",
+          "pc": "0x101dc86"
+        },
+        {
+          "fn": "0x101e220",
+          "pc": "0x101e276"
+        },
+        {
+          "fn": "0x1025100",
+          "pc": "0x1025453"
+        },
+        {
+          "fn": "0x1265650",
+          "pc": "0x1265cac"
+        },
+        {
+          "fn": "0x1265650",
+          "pc": "0x1265cd7"
+        },
+        {
+          "fn": "0x1265650",
+          "pc": "0x1265d02"
+        },
+        {
+          "fn": "0x12b6ef0",
+          "pc": "0x12b710e"
+        },
+        {
+          "fn": "0x12b6ef0",
+          "pc": "0x12b71b6"
+        },
+        {
+          "fn": "0x12bdbe2",
+          "pc": "0x12bdc3c"
+        },
+        {
+          "fn": "0x12bdbe2",
+          "pc": "0x12bdc6c"
+        },
+        {
+          "fn": "0x12bdcbb",
+          "pc": "0x12bdcde"
+        },
+        {
+          "fn": "0x1341a80",
+          "pc": "0x1341ecf"
+        },
+        {
+          "fn": "0x1345c70",
+          "pc": "0x1345fbe"
+        },
+        {
+          "fn": "0x1345c70",
+          "pc": "0x13460bf"
+        },
+        {
+          "fn": "0x1346470",
+          "pc": "0x1347f17"
+        },
+        {
+          "fn": "0x1346470",
+          "pc": "0x1347fea"
+        },
+        {
+          "fn": "0x148f50a",
+          "pc": "0x148f563"
+        },
+        {
+          "fn": "0x148f50a",
+          "pc": "0x148f5ac"
+        },
+        {
+          "fn": "0x148f50a",
+          "pc": "0x148f5df"
+        },
+        {
+          "fn": "0x148f50a",
+          "pc": "0x148f6c4"
+        },
+        {
+          "fn": "0x1601f40",
+          "pc": "0x1602323"
+        },
+        {
+          "fn": "0x16baa50",
+          "pc": "0x16baca2"
+        },
+        {
+          "fn": "0x16d93c0",
+          "pc": "0x16d9910"
+        },
+        {
+          "fn": "0x16d93c0",
+          "pc": "0x16d9a18"
+        },
+        {
+          "fn": "0x1a9f1c0",
+          "pc": "0x1a9f6b9"
+        },
+        {
+          "fn": "0x1a9fb50",
+          "pc": "0x1a9fcb7"
+        }
+      ]
+    },
+    {
+      "fn": "0xa27230",
+      "calls": [
+        {
+          "pc": "0xa272b1",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "DWORD PTR [rsi+0xfc]"
+        }
+      ],
+      "strings": [
+        "VALUE",
+        "STATE_RESOURCE_COST"
+      ],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0xa1e730",
+          "pc": "0xa1e92a"
+        },
+        {
+          "fn": "0xa27530",
+          "pc": "0xa275f0"
+        },
+        {
+          "fn": "0xd0fb40",
+          "pc": "0xd0fc51"
+        },
+        {
+          "fn": "0x172d497",
+          "pc": "0x172d4fc"
+        },
+        {
+          "fn": "0x1961bb0",
+          "pc": "0x1961d13"
+        },
+        {
+          "fn": "0x1e4e110",
+          "pc": "0x1e4e346"
+        }
+      ]
+    },
+    {
+      "fn": "0xa28250",
+      "calls": [
+        {
+          "pc": "0xa28300",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "DWORD PTR [rsi+0xf8]"
+        }
+      ],
+      "strings": [],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0xd0fb40",
+          "pc": "0xd0fbb2"
+        },
+        {
+          "fn": "0xd16000",
+          "pc": "0xd16faa"
+        }
+      ]
+    },
+    {
+      "fn": "0xb26fa0",
+      "calls": [
+        {
+          "pc": "0xb27070",
+          "to": "0x5a2e60",
+          "op": "call",
+          "id_operand": "ebx"
+        },
+        {
+          "pc": "0xb27218",
+          "to": "0x5a2e60",
+          "op": "call",
+          "id_operand": "0x247"
+        }
+      ],
+      "strings": [
+        "special_forces_doctrine_folder"
+      ],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0xf60e10",
+          "pc": "0xf60ef5"
+        },
+        {
+          "fn": "0xf60e10",
+          "pc": "0xf612d5"
+        }
+      ]
+    },
+    {
+      "fn": "0xbfedb0",
+      "calls": [
+        {
+          "pc": "0xbfee45",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x22a"
+        }
+      ],
+      "strings": [],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0x1058a60",
+          "pc": "0x1058b33"
+        },
+        {
+          "fn": "0x105e2f0",
+          "pc": "0x105e45e"
+        },
+        {
+          "fn": "0x1336360",
+          "pc": "0x1336673"
+        },
+        {
+          "fn": "0x1339830",
+          "pc": "0x1339abc"
+        },
+        {
+          "fn": "0x133a560",
+          "pc": "0x133a58e"
+        },
+        {
+          "fn": "0x1cdfad0",
+          "pc": "0x1cdfc8b"
+        }
+      ]
+    },
+    {
+      "fn": "0xc00560",
+      "calls": [
+        {
+          "pc": "0xc00704",
+          "to": "0x5a2e60",
+          "op": "call",
+          "id_operand": "0x26"
+        },
+        {
+          "pc": "0xc0170f",
+          "to": "0x5a2e60",
+          "op": "call",
+          "id_operand": "0x25"
+        },
+        {
+          "pc": "0xc01782",
+          "to": "0x5a2e60",
+          "op": "call",
+          "id_operand": "0x27"
+        }
+      ],
+      "strings": [
+        "POLITICAL_POWER_DESC",
+        "FREQUENCY_DAILY",
+        "NAME",
+        "TARGET",
+        "COST",
+        "FREQUENCY",
+        "POLITICS_TIMED_ACTIVITY_MAINTAIN_COST",
+        "RELATION",
+        "COUNTRY",
+        "VALUE",
+        "DIPLOMACY_MESSAGE_MAINTAIN_COST",
+        "TOTAL",
+        "DIPLOMACY_NAVAL_BLOCKADE_DAILY_COST",
+        "POLITICAL_POWER",
+        "KEY",
+        "HEADER",
+        "POLITICS_POLITICAL_POWER_INCREASE",
+        "BASE_VALUE2"
+      ],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0x40d7a0",
+          "pc": "0x40d7c6"
+        },
+        {
+          "fn": "0x40d7e0",
+          "pc": "0x40d827"
+        },
+        {
+          "fn": "0xbff440",
+          "pc": "0xbff6ed"
+        },
+        {
+          "fn": "0x11a8520",
+          "pc": "0x11a85ad"
+        },
+        {
+          "fn": "0x192d900",
+          "pc": "0x192f231"
+        }
+      ]
+    },
+    {
+      "fn": "0xc2e650",
+      "calls": [
+        {
+          "pc": "0xc2e96b",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x1d7"
+        },
+        {
+          "pc": "0xc2ea36",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x1d8"
+        },
+        {
+          "pc": "0xc2eb09",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x1d9"
+        },
+        {
+          "pc": "0xc2ebbb",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x1da"
+        },
+        {
+          "pc": "0xc2ec59",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "eax"
+        }
+      ],
+      "strings": [
+        "DISCOUNT",
+        "ADD_DESIGN_TEMPLATE_BONUS_DESC"
+      ],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0x1532a70",
+          "pc": "0x1532afe"
+        },
+        {
+          "fn": "0x15360d0",
+          "pc": "0x15361c4"
+        }
+      ]
+    },
+    {
+      "fn": "0xc6eb20",
+      "calls": [
+        {
+          "pc": "0xc6ed0d",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "lea r8d,[rbx+0x249]"
+        }
+      ],
+      "strings": [
+        "UNIT_LEADER_ASSIGNMENT_COST_HEADER",
+        "   - "
+      ],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0xc6f030",
+          "pc": "0xc6f634"
+        },
+        {
+          "fn": "0x17720b0",
+          "pc": "0x17722ed"
+        },
+        {
+          "fn": "0x18e35a0",
+          "pc": "0x18e36cb"
+        },
+        {
+          "fn": "0x1b672b0",
+          "pc": "0x1b672db"
+        }
+      ]
+    },
+    {
+      "fn": "0xc8cca0",
+      "calls": [
+        {
+          "pc": "0xc8cd1e",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "esi"
+        }
+      ],
+      "strings": [],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0xc92bf0",
+          "pc": "0xc92c57"
+        },
+        {
+          "fn": "0xc92bf0",
+          "pc": "0xc92ca8"
+        },
+        {
+          "fn": "0xc92bf0",
+          "pc": "0xc92cca"
+        },
+        {
+          "fn": "0xc92bf0",
+          "pc": "0xc92cf8"
+        },
+        {
+          "fn": "0xc92bf0",
+          "pc": "0xc92d70"
+        },
+        {
+          "fn": "0xc92bf0",
+          "pc": "0xc92e9f"
+        },
+        {
+          "fn": "0xc92bf0",
+          "pc": "0xc92f15"
+        },
+        {
+          "fn": "0xc92bf0",
+          "pc": "0xc92f3b"
+        },
+        {
+          "fn": "0xc92bf0",
+          "pc": "0xc92f73"
+        },
+        {
+          "fn": "0xc92bf0",
+          "pc": "0xc92fac"
+        }
+      ]
+    },
+    {
+      "fn": "0xc92bf0",
+      "calls": [
+        {
+          "pc": "0xc93100",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "r14d"
+        }
+      ],
+      "strings": [],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0xc8ae90",
+          "pc": "0xc8af3d"
+        },
+        {
+          "fn": "0xc8da20",
+          "pc": "0xc8dae0"
+        },
+        {
+          "fn": "0xc8ef00",
+          "pc": "0xc8efc0"
+        },
+        {
+          "fn": "0xc8ef00",
+          "pc": "0xc8efe3"
+        },
+        {
+          "fn": "0xc8ef00",
+          "pc": "0xc8f02a"
+        },
+        {
+          "fn": "0xc8ef00",
+          "pc": "0xc8f08b"
+        },
+        {
+          "fn": "0xc8ef00",
+          "pc": "0xc8f0e2"
+        },
+        {
+          "fn": "0xc8ef00",
+          "pc": "0xc8f24c"
+        },
+        {
+          "fn": "0xc8ef00",
+          "pc": "0xc8f2b8"
+        },
+        {
+          "fn": "0xc913f0",
+          "pc": "0xc91438"
+        },
+        {
+          "fn": "0xc91496",
+          "pc": "0xc9152c"
+        },
+        {
+          "fn": "0xc91ffe",
+          "pc": "0xc9202d"
+        },
+        {
+          "fn": "0xc91ffe",
+          "pc": "0xc92052"
+        },
+        {
+          "fn": "0xc92160",
+          "pc": "0xc921c0"
+        },
+        {
+          "fn": "0xc92300",
+          "pc": "0xc92335"
+        },
+        {
+          "fn": "0xc92300",
+          "pc": "0xc92355"
+        },
+        {
+          "fn": "0xc92300",
+          "pc": "0xc92378"
+        },
+        {
+          "fn": "0xc923d0",
+          "pc": "0xc9267b"
+        },
+        {
+          "fn": "0xc923d0",
+          "pc": "0xc9269d"
+        },
+        {
+          "fn": "0xc923d0",
+          "pc": "0xc926bf"
+        },
+        {
+          "fn": "0xc92bf0",
+          "pc": "0xc92fe8"
+        },
+        {
+          "fn": "0xc93a30",
+          "pc": "0xc93bb3"
+        },
+        {
+          "fn": "0xc93a30",
+          "pc": "0xc93ed0"
+        },
+        {
+          "fn": "0xc94080",
+          "pc": "0xc940c8"
+        },
+        {
+          "fn": "0xc941f0",
+          "pc": "0xc9423b"
+        },
+        {
+          "fn": "0xc94900",
+          "pc": "0xc9493c"
+        },
+        {
+          "fn": "0xc94900",
+          "pc": "0xc9495c"
+        },
+        {
+          "fn": "0xc94aa0",
+          "pc": "0xc94ae5"
+        },
+        {
+          "fn": "0xc94aa0",
+          "pc": "0xc94b05"
+        },
+        {
+          "fn": "0xc94bd0",
+          "pc": "0xc94c18"
+        },
+        {
+          "fn": "0xc94df0",
+          "pc": "0xc94e2c"
+        },
+        {
+          "fn": "0xc94df0",
+          "pc": "0xc94e4f"
+        },
+        {
+          "fn": "0xc94ec0",
+          "pc": "0xc94ef6"
+        },
+        {
+          "fn": "0xc94f80",
+          "pc": "0xc94fbc"
+        },
+        {
+          "fn": "0xc95020",
+          "pc": "0xc95056"
+        },
+        {
+          "fn": "0xc97570",
+          "pc": "0xc97a1f"
+        },
+        {
+          "fn": "0xc97570",
+          "pc": "0xc97a3e"
+        },
+        {
+          "fn": "0xc97570",
+          "pc": "0xc97a60"
+        },
+        {
+          "fn": "0xc985c0",
+          "pc": "0xc98802"
+        },
+        {
+          "fn": "0xc989a0",
+          "pc": "0xc989c6"
+        },
+        {
+          "fn": "0xde38f0",
+          "pc": "0xde3bed"
+        },
+        {
+          "fn": "0x1a0d2f0",
+          "pc": "0x1a0d369"
+        },
+        {
+          "fn": "0x1a0d7f0",
+          "pc": "0x1a0d889"
+        },
+        {
+          "fn": "0x1a0d8e0",
+          "pc": "0x1a0d933"
+        },
+        {
+          "fn": "0x1a185cd",
+          "pc": "0x1a18673"
+        }
+      ]
+    },
+    {
+      "fn": "0xcaebb0",
+      "calls": [
+        {
+          "pc": "0xcaf2c3",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x64"
+        },
+        {
+          "pc": "0xcaf77d",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x65"
+        }
+      ],
+      "strings": [
+        "RANDOM_AIR_ACCIDENT_CHANCE_HEADER",
+        "RANDOM_AIR_ACCIDENT_CHANCE_BASE",
+        "TOTAL",
+        "RANDOM_AIR_ACCIDENT_CHANCE_RELIABILITY",
+        "  - ",
+        "CAR",
+        "RANDOM_AIR_ACCIDENT_CHANCE_CARRIER",
+        "VALUE",
+        "RANDOM_AIR_ACCIDENT_CHANCE_TRAINING",
+        "AIR_WING_EXPERIENCE_VALUE_MODIFIER",
+        "TOT",
+        "RANDOM_AIR_ACCIDENT_CHANCE_TOTAL"
+      ],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0xfebf3f",
+          "pc": "0xfebfeb"
+        }
+      ]
+    },
+    {
+      "fn": "0xccee20",
+      "calls": [
+        {
+          "pc": "0xcceed9",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x2b"
+        },
+        {
+          "pc": "0xccefda",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x1e9"
+        }
+      ],
+      "strings": [],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0xce0860",
+          "pc": "0xce194f"
+        },
+        {
+          "fn": "0xce0860",
+          "pc": "0xce1a66"
+        }
+      ]
+    },
+    {
+      "fn": "0xccf050",
+      "calls": [
+        {
+          "pc": "0xccf104",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x61"
+        }
+      ],
+      "strings": [],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0xcd0430",
+          "pc": "0xcd11e8"
+        },
+        {
+          "fn": "0xcd0430",
+          "pc": "0xcd1347"
+        }
+      ]
+    },
+    {
+      "fn": "0xcd0430",
+      "calls": [
+        {
+          "pc": "0xcd0562",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x78"
+        },
+        {
+          "pc": "0xcd062e",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x78"
+        },
+        {
+          "pc": "0xcd0701",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x77"
+        },
+        {
+          "pc": "0xcd07cf",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x77"
+        },
+        {
+          "pc": "0xcd08b8",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x77"
+        },
+        {
+          "pc": "0xcd0c5e",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x44"
+        },
+        {
+          "pc": "0xcd0d2a",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x45"
+        },
+        {
+          "pc": "0xcd0df2",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x44"
+        },
+        {
+          "pc": "0xcd0e70",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x45"
+        },
+        {
+          "pc": "0xcd0f0f",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "DWORD PTR [r15+0x5e4]"
+        },
+        {
+          "pc": "0xcd0fb8",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "DWORD PTR [r15+0x64]"
+        },
+        {
+          "pc": "0xcd139c",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x236"
+        },
+        {
+          "pc": "0xcd13fa",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x61"
+        },
+        {
+          "pc": "0xcd1458",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x61"
+        },
+        {
+          "pc": "0xcd14fb",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x61"
+        },
+        {
+          "pc": "0xcd1671",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0xe6"
+        },
+        {
+          "pc": "0xcd16d1",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0xe6"
+        },
+        {
+          "pc": "0xcd187f",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0xe7"
+        },
+        {
+          "pc": "0xcd1909",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0xe7"
+        },
+        {
+          "pc": "0xcd19ac",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0xe7"
+        },
+        {
+          "pc": "0xcd1bb0",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x188"
+        },
+        {
+          "pc": "0xcd1c18",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x188"
+        },
+        {
+          "pc": "0xcd1cad",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x188"
+        },
+        {
+          "pc": "0xcd1f8d",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x19b"
+        },
+        {
+          "pc": "0xcd1ff0",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x19b"
+        },
+        {
+          "pc": "0xcd2061",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x19b"
+        },
+        {
+          "pc": "0xcd2144",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x19c"
+        },
+        {
+          "pc": "0xcd21a7",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x19c"
+        },
+        {
+          "pc": "0xcd2218",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x19c"
+        },
+        {
+          "pc": "0xcd22a9",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x62"
+        },
+        {
+          "pc": "0xcd2330",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x62"
+        },
+        {
+          "pc": "0xcd23ae",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x167"
+        },
+        {
+          "pc": "0xcd244d",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x62"
+        },
+        {
+          "pc": "0xcd24f5",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x167"
+        },
+        {
+          "pc": "0xcd2586",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x1e"
+        },
+        {
+          "pc": "0xcd260e",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x1e"
+        },
+        {
+          "pc": "0xcd26b1",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x1e"
+        },
+        {
+          "pc": "0xcd2742",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x1dd"
+        },
+        {
+          "pc": "0xcd27ca",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x1dd"
+        },
+        {
+          "pc": "0xcd286d",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x1dd"
+        },
+        {
+          "pc": "0xcd28f5",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x299"
+        },
+        {
+          "pc": "0xcd297d",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x299"
+        },
+        {
+          "pc": "0xcd2a20",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x299"
+        },
+        {
+          "pc": "0xcd2abb",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "r15d"
+        },
+        {
+          "pc": "0xcd2b3b",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "r15d"
+        },
+        {
+          "pc": "0xcd2bd8",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "r15d"
+        },
+        {
+          "pc": "0xcd2c69",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x82"
+        },
+        {
+          "pc": "0xcd2cf1",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x82"
+        },
+        {
+          "pc": "0xcd2d94",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x82"
+        },
+        {
+          "pc": "0xcd2e29",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0xad"
+        },
+        {
+          "pc": "0xcd2ebe",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0xad"
+        },
+        {
+          "pc": "0xcd2f53",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0xae"
+        },
+        {
+          "pc": "0xcd2fdc",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x101"
+        },
+        {
+          "pc": "0xcd3065",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x102"
+        }
+      ],
+      "strings": [
+        "RIGHT",
+        "out_of_supply_factor_tt",
+        "VAL",
+        "PARADROP_MORALE_PENALTY",
+        "VALUE",
+        "BASE_VALUE",
+        "DIG_IN_MOD_MULTI_DESC"
+      ],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0xce7880",
+          "pc": "0xce7c31"
+        },
+        {
+          "fn": "0xcee170",
+          "pc": "0xcee2ec"
+        }
+      ]
+    },
+    {
+      "fn": "0xcd4290",
+      "calls": [
+        {
+          "pc": "0xcd43b0",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x101"
+        },
+        {
+          "pc": "0xcd44ac",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x101"
+        },
+        {
+          "pc": "0xcd4710",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x102"
+        },
+        {
+          "pc": "0xcd480f",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x102"
+        },
+        {
+          "pc": "0xcd4a90",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x102"
+        }
+      ],
+      "strings": [
+        "VALUE",
+        "DIG_IN_DIVISION_MOD_DESC",
+        "DIG_IN_MOD_MULTI_DESC"
+      ],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0xcee170",
+          "pc": "0xcee649"
+        },
+        {
+          "fn": "0x174cfa0",
+          "pc": "0x174f88a"
+        }
+      ]
+    },
+    {
+      "fn": "0xcd4e70",
+      "calls": [
+        {
+          "pc": "0xcd4f47",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x83"
+        },
+        {
+          "pc": "0xcd503b",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x83"
+        },
+        {
+          "pc": "0xcd50dd",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x84"
+        },
+        {
+          "pc": "0xcd5335",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x84"
+        },
+        {
+          "pc": "0xcd53d8",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x84"
+        }
+      ],
+      "strings": [],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0xcd9570",
+          "pc": "0xcd97b3"
+        },
+        {
+          "fn": "0x174cfa0",
+          "pc": "0x174f8b6"
+        }
+      ]
+    },
+    {
+      "fn": "0xcd5490",
+      "calls": [
+        {
+          "pc": "0xcd5725",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x251"
+        },
+        {
+          "pc": "0xcd5844",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x251"
+        }
+      ],
+      "strings": [
+        "VALUE",
+        "NAVAL_INVASION_PLANNING_BONUS_MALUS"
+      ],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0xce61a0",
+          "pc": "0xce6232"
+        }
+      ]
+    },
+    {
+      "fn": "0xcd5f70",
+      "calls": [
+        {
+          "pc": "0xcd65c2",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x54"
+        },
+        {
+          "pc": "0xcd6b80",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x4f"
+        },
+        {
+          "pc": "0xcd6d91",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x52"
+        },
+        {
+          "pc": "0xcd6e29",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x53"
+        },
+        {
+          "pc": "0xcd6e8d",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x53"
+        },
+        {
+          "pc": "0xcd6fd0",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x51"
+        },
+        {
+          "pc": "0xcd7068",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x50"
+        },
+        {
+          "pc": "0xcd70d1",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x50"
+        },
+        {
+          "pc": "0xcd7503",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x4f"
+        }
+      ],
+      "strings": [
+        "TERR",
+        "ATT",
+        "ATTRITION_TERRAIN",
+        "ATTRITION_EQUIPMENT",
+        "ATTRITION_STATE",
+        "ATTRITION_SUPPLY",
+        "ATTRITION_UPKEEP_MODIFIERS",
+        "ATTRITION_STATE_MODIFIERS",
+        "ATTRITION_WEATHER_MODIFIERS",
+        " - ",
+        "VALUE",
+        "TRAINING_ATTRITION",
+        "BORDER_WAR_HEADER",
+        "VAL",
+        "BORDER_WAR_ATTRITION",
+        "MOD",
+        "WHY",
+        "ATTRITION_MULMOD_BY",
+        "TOT",
+        "ATTRITION_TOTAL",
+        "ATTRITION_LOOSE_EQ_CHANCE",
+        "ATTRITION_LOOSE_EQ_ENTRY"
+      ],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0xce9861",
+          "pc": "0xce9878"
+        },
+        {
+          "fn": "0x174cfa0",
+          "pc": "0x174e51e"
+        },
+        {
+          "fn": "0x1750600",
+          "pc": "0x1750a8c"
+        },
+        {
+          "fn": "0x17669f0",
+          "pc": "0x176722e"
+        },
+        {
+          "fn": "0x1966bc0",
+          "pc": "0x1967588"
+        }
+      ]
+    },
+    {
+      "fn": "0xcdd7f0",
+      "calls": [
+        {
+          "pc": "0xcddcbc",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0xfb"
+        },
+        {
+          "pc": "0xcde21b",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0xfb"
+        }
+      ],
+      "strings": [
+        "COMREIC_NOT_FIGHT",
+        "COMREIC_TOO_MUCH_WIDTH",
+        "VALUE",
+        "MODIFIER_BASE_VALUE_PERCENTAGE",
+        "VAL",
+        "SPEED_REINFORCEMENT_BONUS"
+      ],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0x1343100",
+          "pc": "0x1343ac8"
+        },
+        {
+          "fn": "0x134a8a0",
+          "pc": "0x134aa83"
+        },
+        {
+          "fn": "0x134a8a0",
+          "pc": "0x134ad05"
+        },
+        {
+          "fn": "0x1676bf0",
+          "pc": "0x1676cee"
+        }
+      ]
+    },
+    {
+      "fn": "0xcde440",
+      "calls": [
+        {
+          "pc": "0xcdea0a",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x10f"
+        },
+        {
+          "pc": "0xcdeb23",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x10f"
+        }
+      ],
+      "strings": [
+        "VAL",
+        "STAT_SUBUNIT_COUNT",
+        "VALUE",
+        "COMBAT_WIDTH_DIFF",
+        "FINAL_STAT_TOTAL"
+      ],
+      "slots": [
+        {
+          "type": ".?AVCArmy@@",
+          "slot": 46,
+          "table": "0x29e33c8"
+        }
+      ],
+      "address_refs": [],
+      "direct_parents": []
+    },
+    {
+      "fn": "0xce0860",
+      "calls": [
+        {
+          "pc": "0xce14d0",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x2b"
+        },
+        {
+          "pc": "0xce1586",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x2b"
+        },
+        {
+          "pc": "0xce1622",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x1e9"
+        },
+        {
+          "pc": "0xce1b34",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x2c"
+        },
+        {
+          "pc": "0xce1bbe",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x2c"
+        },
+        {
+          "pc": "0xce1c54",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "DWORD PTR [rsi+0x5e0]"
+        },
+        {
+          "pc": "0xce1d04",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "DWORD PTR [r14+0x60]"
+        },
+        {
+          "pc": "0xce24ef",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x286"
+        }
+      ],
+      "strings": [
+        "VALUE",
+        "COMBAT_SPEED_MODIFIER",
+        "NAME",
+        "TERRAIN_SPEED_MODIFIER",
+        "FORT_SPEED_MODIFIER",
+        "SNOW_SPEED_MODIFIER",
+        "RIVER_MODIFIER",
+        "LARGE_RIVER_MODIFIER",
+        "MODIFIER_RIVER_CROSSING_PENALTY_FACTOR_DESC",
+        "AIR_SUPERIORITY_SPEED_MODIFIER",
+        "SUPPLY_SPEED_MODIFIER",
+        "NON_CORE_SUPPLY_AIR_SPEED_MODIFIER",
+        "NON_CORE_SUPPLY_SPEED_MODIFIER",
+        "INFRASTRUCTURE_SPEED_MODIFIER",
+        "WITHDRAW_SPEED_MODIFIER",
+        "MOVEMENT_SPEED_MODIFIER_SECTION",
+        "MOVEMENT_ATTACK_SPEED_MODIFIER_SECTION"
+      ],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0xcdfbf0",
+          "pc": "0xcdfe50"
+        },
+        {
+          "fn": "0xce7190",
+          "pc": "0xce72f9"
+        },
+        {
+          "fn": "0xce7850",
+          "pc": "0xce7870"
+        }
+      ]
+    },
+    {
+      "fn": "0xce3830",
+      "calls": [
+        {
+          "pc": "0xce491b",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x80"
+        },
+        {
+          "pc": "0xce497c",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x80"
+        },
+        {
+          "pc": "0xce4a96",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x81"
+        }
+      ],
+      "strings": [
+        "NO_ORG_GAIN_IN_COMBAT",
+        "NO_ORG_GAIN_IN_NAVAL_INVASION",
+        "VAL",
+        "FROM_TEMPLATE_MOD2",
+        "ORG_REGAIN_INFRA2",
+        "OOS_MOD2",
+        "CAP",
+        "LOSS",
+        "ORG_OVER_SUPPLY_SOFT_CAP",
+        "RELIABILITY_ORG_IMPACT",
+        "ORG_HIT_WHEN_ADVANCING",
+        "WEATHER_ORG_IMPACT",
+        "RELIABILITY_WEATHER_ORG_IMPACT",
+        "VALUE",
+        "UNIT_ORG",
+        "LOW_ORG_REGAIN",
+        "HIGH_ORG_REGAIN"
+      ],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0xccfe80",
+          "pc": "0xccfe94"
+        },
+        {
+          "fn": "0xce2970",
+          "pc": "0xce2d9c"
+        },
+        {
+          "fn": "0xe1dda0",
+          "pc": "0xe20474"
+        },
+        {
+          "fn": "0xe21090",
+          "pc": "0xe22b06"
+        },
+        {
+          "fn": "0x1116370",
+          "pc": "0x1117fb6"
+        }
+      ]
+    },
+    {
+      "fn": "0xce5440",
+      "calls": [
+        {
+          "pc": "0xce5712",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x287"
+        },
+        {
+          "pc": "0xce57b9",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x287"
+        }
+      ],
+      "strings": [
+        "VALUE",
+        "PREPARATION_BASE_DAILY_DECAY_MANUAL_ORDER",
+        "PREPARATION_BASE_DAILY_DECAY"
+      ],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0x174cfa0",
+          "pc": "0x174dcce"
+        }
+      ]
+    },
+    {
+      "fn": "0xce5870",
+      "calls": [
+        {
+          "pc": "0xce5b29",
+          "to": "0x5a2e60",
+          "op": "call",
+          "id_operand": "0xff"
+        },
+        {
+          "pc": "0xce5bc5",
+          "to": "0x5a2e60",
+          "op": "call",
+          "id_operand": "0x100"
+        },
+        {
+          "pc": "0xce5cc3",
+          "to": "0x5a2e60",
+          "op": "call",
+          "id_operand": "0xff"
+        },
+        {
+          "pc": "0xce5d5f",
+          "to": "0x5a2e60",
+          "op": "call",
+          "id_operand": "0x100"
+        }
+      ],
+      "strings": [
+        "VALUE",
+        "PREPERATION_BASE_MAX",
+        "PLAN_PREPARATION_FACTOR"
+      ],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0x493896",
+          "pc": "0x4938d8"
+        },
+        {
+          "fn": "0x493de1",
+          "pc": "0x493e2e"
+        },
+        {
+          "fn": "0xc45f50",
+          "pc": "0xc4736c"
+        },
+        {
+          "fn": "0xc45f50",
+          "pc": "0xc47744"
+        },
+        {
+          "fn": "0xc67a20",
+          "pc": "0xc67a3b"
+        },
+        {
+          "fn": "0xc67a4e",
+          "pc": "0xc67a62"
+        },
+        {
+          "fn": "0xcd34f0",
+          "pc": "0xcd3508"
+        },
+        {
+          "fn": "0xcf0920",
+          "pc": "0xcf095d"
+        },
+        {
+          "fn": "0x10f8978",
+          "pc": "0x10f89e2"
+        },
+        {
+          "fn": "0x1551610",
+          "pc": "0x155218a"
+        },
+        {
+          "fn": "0x1551610",
+          "pc": "0x15521c3"
+        },
+        {
+          "fn": "0x174cfa0",
+          "pc": "0x174db63"
+        },
+        {
+          "fn": "0x174cfa0",
+          "pc": "0x174f7a1"
+        },
+        {
+          "fn": "0x175d570",
+          "pc": "0x175d59d"
+        },
+        {
+          "fn": "0x175d570",
+          "pc": "0x175d5c9"
+        },
+        {
+          "fn": "0x1760740",
+          "pc": "0x176099c"
+        },
+        {
+          "fn": "0x1b85ee0",
+          "pc": "0x1b85f86"
+        }
+      ]
+    },
+    {
+      "fn": "0xce61a0",
+      "calls": [
+        {
+          "pc": "0xce6709",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0xfe"
+        },
+        {
+          "pc": "0xce6827",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0xfe"
+        }
+      ],
+      "strings": [
+        "VALUE",
+        "PREPERATION_BASE_DAILY_GAIN",
+        "FACTOR",
+        "PLANNING_SPEED_FROM_LOCAL_INTEL_NETWORK",
+        "PLANNING_SPEED_FROM_RELATION_MODIFIER",
+        "PLANNING_SPEED_COHESION_IMMOBILE_FACTOR",
+        "STAT_ARMY_INITIATIVE_DIFF",
+        "STAT_ARMY_INITIATIVE"
+      ],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0xcf0920",
+          "pc": "0xcf0943"
+        },
+        {
+          "fn": "0x174cfa0",
+          "pc": "0x174dc8e"
+        }
+      ]
+    },
+    {
+      "fn": "0xd0f5c0",
+      "calls": [
+        {
+          "pc": "0xd0f747",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x3a"
+        }
+      ],
+      "strings": [],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0xd15400",
+          "pc": "0xd154ed"
+        }
+      ]
+    },
+    {
+      "fn": "0xd0f880",
+      "calls": [
+        {
+          "pc": "0xd0fa0f",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "DWORD PTR [rsi+0x108]"
+        }
+      ],
+      "strings": [],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0xd15400",
+          "pc": "0xd1550c"
+        }
+      ]
+    },
+    {
+      "fn": "0xd15400",
+      "calls": [
+        {
+          "pc": "0xd1557f",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "DWORD PTR [r14+0x100]"
+        },
+        {
+          "pc": "0xd15612",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "DWORD PTR [r14+0x104]"
+        }
+      ],
+      "strings": [
+        "RES",
+        "TOT",
+        "TRADEVIEW_RES_PRODUCED_DETAILS"
+      ],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0x1d556c0",
+          "pc": "0x1d55800"
+        }
+      ]
+    },
+    {
+      "fn": "0xd4cb40",
+      "calls": [
+        {
+          "pc": "0xd4cf99",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x110"
+        }
+      ],
+      "strings": [
+        "DEPLOYMENT_NOT_ALLOWED_REASON_EQUIPMENT",
+        "DEPLOYMENT_NOT_ALLOWED_REASON_MANPOWER",
+        "DEPLOYMENT_NOT_ALLOWED_REASON_SPECIAL_FORCES",
+        "DEPLOYMENT_NOT_ALLOWED_REASON_EXCEED_DIVISION_CAP",
+        "VALUE",
+        "CURRENT",
+        "DEPLOYMENT_NOT_ALLOWED_REASON_TRAINING"
+      ],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0xd4d040",
+          "pc": "0xd4d05d"
+        }
+      ]
+    },
+    {
+      "fn": "0xd61490",
+      "calls": [
+        {
+          "pc": "0xd616d6",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x48"
+        }
+      ],
+      "strings": [
+        "VALUE",
+        "MONTHLY_BASE_GROWTH"
+      ],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0xd619b0",
+          "pc": "0xd627e7"
+        },
+        {
+          "fn": "0x148f9e0",
+          "pc": "0x148fa19"
+        }
+      ]
+    },
+    {
+      "fn": "0xd619b0",
+      "calls": [
+        {
+          "pc": "0xd61dee",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x3d"
+        },
+        {
+          "pc": "0xd62016",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x49"
+        },
+        {
+          "pc": "0xd62411",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x4a"
+        }
+      ],
+      "strings": [
+        "AVAIL",
+        "MAXAVAIL",
+        "LOCKED",
+        "MAXLOCKED",
+        "STATE_POPULATION",
+        "VAL",
+        "LOCAL_MANPOWER_ACCESSIBLE_NON_CORE_FACTOR",
+        "LOCAL_MANPOWER_ACCESSIBLE_NON_CORE_TOTAL",
+        "VALUE",
+        "ADDITIONAL_RECRUITABLE_POPULATION_ENTRY",
+        "RECRUITABLE_POPULATION_ENTRY",
+        "CONSCRIPTION_TOTAL_FACTOR_EXTRA_DESC",
+        "STATE_POPULATION_GROWTH",
+        "TOFACTION",
+        "MANPOWER_GROWTH_TO_FACTION"
+      ],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0x17e6910",
+          "pc": "0x17e93cd"
+        }
+      ]
+    },
+    {
+      "fn": "0xd63680",
+      "calls": [
+        {
+          "pc": "0xd64259",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x49"
+        },
+        {
+          "pc": "0xd643c8",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x4a"
+        }
+      ],
+      "strings": [
+        "GARRISON",
+        "NAVAL_TRAINING",
+        "NAVAL_FIELD",
+        "NAVAL",
+        "AIR",
+        "TRAINING",
+        "FIELD",
+        "ARMY",
+        "EXILE",
+        "FREE",
+        "MANPOWER_USAGE",
+        "MANPOWER_USAGE_FOREIGN_GARRISON",
+        "MANPOWER_CURRENT_MOBILIZATION",
+        "MANPOWER_CURRENT",
+        "TOTAL",
+        "PERC",
+        "MOB",
+        "ELIGIBLE",
+        "NC_PERC",
+        "NC_ELIGIBLE",
+        "MANPOWER_NON_CORE",
+        "VAL",
+        "CONSCRIPTION_TOTAL_FACTOR_EXTRA_DESC",
+        "TOFACTION",
+        "MANPOWER_GROWTH_TO_FACTION",
+        "CIVILIAN",
+        "RECRUITABLE",
+        "MANPOWER_GROWTH",
+        "MANPOWER",
+        "KEY",
+        "HEADER",
+        "USAGE",
+        "CURRENT",
+        "GROWTH",
+        "MANPOWER_VALUE",
+        "VALUE",
+        "WEEKLY_FROM_OTHER_SOURCES"
+      ],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0x192d900",
+          "pc": "0x192f2ad"
+        }
+      ]
+    },
+    {
+      "fn": "0xd80e40",
+      "calls": [
+        {
+          "pc": "0xd81171",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0xfc"
+        }
+      ],
+      "strings": [
+        "POLITICS_PAUSED_NO_POLITICAL_POWER",
+        "VALUE",
+        "BASE_VALUE2",
+        "VAL",
+        "DRIFT_DIM_RETURN"
+      ],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0xbfe8b0",
+          "pc": "0xbfeab8"
+        },
+        {
+          "fn": "0xc05e50",
+          "pc": "0xc05f40"
+        },
+        {
+          "fn": "0x11ac770",
+          "pc": "0x11ac7b7"
+        },
+        {
+          "fn": "0x1d1adb0",
+          "pc": "0x1d1af3b"
+        }
+      ]
+    },
+    {
+      "fn": "0xd89e80",
+      "calls": [
+        {
+          "pc": "0xd8a086",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x9e"
+        },
+        {
+          "pc": "0xd8a2ab",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x9e"
+        }
+      ],
+      "strings": [
+        "DIPLOMACY_RELATION_IMPROVEMENT_INVALID"
+      ],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0xd8a480",
+          "pc": "0xd8a497"
+        },
+        {
+          "fn": "0x11a85c2",
+          "pc": "0x11a867b"
+        },
+        {
+          "fn": "0x11b5e20",
+          "pc": "0x11b6179"
+        }
+      ]
+    },
+    {
+      "fn": "0xd9f620",
+      "calls": [
+        {
+          "pc": "0xd9f6fa",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x1af"
+        },
+        {
+          "pc": "0xd9f82c",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x1fa"
+        },
+        {
+          "pc": "0xd9fcc8",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x1b0"
+        },
+        {
+          "pc": "0xd9feca",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x1fa"
+        }
+      ],
+      "strings": [
+        "TAG",
+        "COUNTRY",
+        "EFFECT_CONTEXT_COUNTRY",
+        "VALUE",
+        "GIE_LEGITIMACY_DAILY_LIBERATED",
+        "FACTORED_BY",
+        "GIE_LEGITIMACY_DAILY_TOTAL"
+      ],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0xda4700",
+          "pc": "0xda4c47"
+        },
+        {
+          "fn": "0x1cf0cb0",
+          "pc": "0x1cf0ee2"
+        }
+      ]
+    },
+    {
+      "fn": "0xdd09d0",
+      "calls": [
+        {
+          "pc": "0xdd0ce3",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x1d4"
+        }
+      ],
+      "strings": [
+        "VAL",
+        "ORG_HIT_NON_RATIO_WHEN_ADVANCING"
+      ],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0xc923d0",
+          "pc": "0xc926f3"
+        },
+        {
+          "fn": "0xddd010",
+          "pc": "0xddd089"
+        }
+      ]
+    },
+    {
+      "fn": "0xdd2000",
+      "calls": [
+        {
+          "pc": "0xdd210b",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x1c4"
+        }
+      ],
+      "strings": [
+        "   ",
+        "VAL",
+        "NAVY_SUPPLY_USAGE_DESC_SUPPLY_HUB_REDUCTION"
+      ],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0xdd1b50",
+          "pc": "0xdd1b67"
+        },
+        {
+          "fn": "0x1eb3880",
+          "pc": "0x1eb5ed9"
+        }
+      ]
+    },
+    {
+      "fn": "0xddb320",
+      "calls": [
+        {
+          "pc": "0xddb46f",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "r15d"
+        }
+      ],
+      "strings": [],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0xc92bf0",
+          "pc": "0xc92d20"
+        },
+        {
+          "fn": "0xde38f0",
+          "pc": "0xde3956"
+        }
+      ]
+    },
+    {
+      "fn": "0xdefbd0",
+      "calls": [
+        {
+          "pc": "0xdf069f",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0xcf"
+        }
+      ],
+      "strings": [
+        "KEY",
+        "HEADER",
+        "AND",
+        "LIST",
+        "TECH_SHARNG_GROUP_CATEGORIE_LIMIT",
+        "VALUE",
+        "TECH_SHARNG_FACTOR_PER_COUNTRY",
+        "TECH_SHARNG_FACTOR_BASE",
+        "TECH_SHARNG_COUNTRY_BONUS",
+        "TECH_SHARNG_FACTOR_EXTRA_DESC",
+        "TAG",
+        "COUNTRY",
+        "TECH_SHARNG_COUNTRY_RESEARCH_OPPORTUNITY",
+        "TECH_SHARNG_RESEARCH_OPPORTUNITIES",
+        "TECH_SHARNG_DESCRIPTION_DELAYED"
+      ],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0x1513b90",
+          "pc": "0x1513da0"
+        },
+        {
+          "fn": "0x1513b90",
+          "pc": "0x1513dc2"
+        },
+        {
+          "fn": "0x169a064",
+          "pc": "0x169a0d8"
+        }
+      ]
+    },
+    {
+      "fn": "0xe2c830",
+      "calls": [
+        {
+          "pc": "0xe2c9c9",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "DWORD PTR [rbp+0x10]"
+        },
+        {
+          "pc": "0xe2cb92",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "DWORD PTR [rbp+0x10]"
+        },
+        {
+          "pc": "0xe2cd0d",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "DWORD PTR [rbp+0x10]"
+        }
+      ],
+      "strings": [],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0xe280b0",
+          "pc": "0xe2816f"
+        },
+        {
+          "fn": "0xe280b0",
+          "pc": "0xe2830c"
+        },
+        {
+          "fn": "0xe28840",
+          "pc": "0xe28895"
+        },
+        {
+          "fn": "0xe28b30",
+          "pc": "0xe28ba5"
+        },
+        {
+          "fn": "0xe28bd0",
+          "pc": "0xe28c45"
+        },
+        {
+          "fn": "0xe2aec0",
+          "pc": "0xe2aeeb"
+        },
+        {
+          "fn": "0xe2af30",
+          "pc": "0xe2af5b"
+        },
+        {
+          "fn": "0xe2af70",
+          "pc": "0xe2af9b"
+        },
+        {
+          "fn": "0xe2afe0",
+          "pc": "0xe2b00b"
+        },
+        {
+          "fn": "0xe2b900",
+          "pc": "0xe2b929"
+        },
+        {
+          "fn": "0xe2b940",
+          "pc": "0xe2b9dd"
+        },
+        {
+          "fn": "0xe2c5a0",
+          "pc": "0xe2c5c9"
+        },
+        {
+          "fn": "0xe2c670",
+          "pc": "0xe2c6a0"
+        },
+        {
+          "fn": "0xe2d640",
+          "pc": "0xe2d689"
+        },
+        {
+          "fn": "0xe2eca0",
+          "pc": "0xe2ecf7"
+        }
+      ]
+    },
+    {
+      "fn": "0xecaee0",
+      "calls": [
+        {
+          "pc": "0xecaf52",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x98"
+        },
+        {
+          "pc": "0xecb048",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x99"
+        }
+      ],
+      "strings": [],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0x1b2b320",
+          "pc": "0x1b2cde9"
+        }
+      ]
+    },
+    {
+      "fn": "0xed8100",
+      "calls": [
+        {
+          "pc": "0xed83e6",
+          "to": "0x5a2f90",
+          "op": "call",
+          "id_operand": "0x18d"
+        },
+        {
+          "pc": "0xed84ca",
+          "to": "0x5a2f90",
+          "op": "call",
+          "id_operand": "0x291"
+        }
+      ],
+      "strings": [
+        "VALUE",
+        "PRODUCTION_STATE_ENERGY_EFFICIENCY",
+        "PRODUCTION_STATE_ENERGY_USAGE_FACTORIES",
+        "PRODUCTION_STATE_ENERGY_USAGE_MILITARY_FACTORIES",
+        "PRODUCTION_STATE_ENERGY_USAGE_NAVAL_DOCKYARDS",
+        "PRODUCTION_STATE_ENERGY_USAGE_CIVILIAN_FACTORIES"
+      ],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0x17e6910",
+          "pc": "0x17e935b"
+        },
+        {
+          "fn": "0x17ed270",
+          "pc": "0x17ed6b1"
+        }
+      ]
+    },
+    {
+      "fn": "0xed8ef0",
+      "calls": [
+        {
+          "pc": "0xed98d1",
+          "to": "0x5a2e60",
+          "op": "call",
+          "id_operand": "0x67"
+        },
+        {
+          "pc": "0xed9a18",
+          "to": "0x5a2e60",
+          "op": "call",
+          "id_operand": "0x66"
+        }
+      ],
+      "strings": [
+        "PRODUCTION_CONSUMER_GOODS_LABEL",
+        "PERCENTAGE",
+        "TOTAL_FACTORIES",
+        "GENERAL_FACTORIES",
+        "OPERATIONAL",
+        "TRADE_USABLE",
+        "PRODUCTION_CONSUMER_GOODS_DESC",
+        "KEY",
+        "PRODUCTION_CIV_AND_MIL_FACTORIES",
+        "PRODUCTION_REQ_CONSUMER_GOODS_FACTORIES",
+        "PRODUCTION_CONSUMER_GOODS_FACTORIES_BASE_EXPECTATION",
+        "PRODUCTION_CONSUMER_GOODS_FACTORIES_FACTOR",
+        "PRODUCTION_CONSUMER_GOODS_FACTORIES_FACTORS_MULTIPLIED"
+      ],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0x723f00",
+          "pc": "0x724946"
+        },
+        {
+          "fn": "0x17b69a0",
+          "pc": "0x17b6ccd"
+        },
+        {
+          "fn": "0x17bb9f0",
+          "pc": "0x17bbbc8"
+        },
+        {
+          "fn": "0x1a988e0",
+          "pc": "0x1a98948"
+        }
+      ]
+    },
+    {
+      "fn": "0xed9c20",
+      "calls": [
+        {
+          "pc": "0xed9c82",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x68"
+        }
+      ],
+      "strings": [
+        "CONSTRUCTION_FACTORIES_PROJECTS_DESC"
+      ],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0x17b69a0",
+          "pc": "0x17b7887"
+        },
+        {
+          "fn": "0x17bc3c0",
+          "pc": "0x17bc642"
+        },
+        {
+          "fn": "0x1a98a70",
+          "pc": "0x1a98ad8"
+        }
+      ]
+    },
+    {
+      "fn": "0xedf320",
+      "calls": [
+        {
+          "pc": "0xedf46e",
+          "to": "0x5a2e60",
+          "op": "call",
+          "id_operand": "0x18e"
+        }
+      ],
+      "strings": [
+        "MODIFIER_FACTORY_ENERGY_CONSUMPTION"
+      ],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0xd0b500",
+          "pc": "0xd0bda3"
+        },
+        {
+          "fn": "0xed8100",
+          "pc": "0xed8440"
+        }
+      ]
+    },
+    {
+      "fn": "0xf5f5a0",
+      "calls": [
+        {
+          "pc": "0xf5f8a6",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0xcd"
+        }
+      ],
+      "strings": [
+        "   ",
+        "DESIGN_TEAM_RESEARCH_BONUS_GOOD",
+        "DESIGN_TEAM_RESEARCH_BONUS_BAD",
+        "NAME",
+        "VALUE",
+        "FACTOR",
+        "IDEA",
+        "RESEARCH_IDEA_BONUS_ENTRY",
+        "RESEARCH_IDEA_PENALTY_ENTRY",
+        "VAL",
+        "RESEARCH_GLOBAL_BONUS"
+      ],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0xf58ae0",
+          "pc": "0xf58d69"
+        }
+      ]
+    },
+    {
+      "fn": "0xf60e10",
+      "calls": [
+        {
+          "pc": "0xf613b1",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "eax"
+        }
+      ],
+      "strings": [
+        "COST",
+        "VALUE",
+        "BASE",
+        "RESEARCH_TIME_TOOLTIP_WITH_XP_COST_FACTOR",
+        "NAME",
+        "RESEARCH_BONUS_COST_REDUCTION"
+      ],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0xf59880",
+          "pc": "0xf59910"
+        },
+        {
+          "fn": "0xf5ce60",
+          "pc": "0xf5d442"
+        },
+        {
+          "fn": "0xf60c10",
+          "pc": "0xf60d74"
+        },
+        {
+          "fn": "0xf66df0",
+          "pc": "0xf66e98"
+        },
+        {
+          "fn": "0x1157c40",
+          "pc": "0x1157e2e"
+        },
+        {
+          "fn": "0x11fb8e0",
+          "pc": "0x11fb957"
+        },
+        {
+          "fn": "0x1c7db10",
+          "pc": "0x1c7e059"
+        }
+      ]
+    },
+    {
+      "fn": "0xfe9270",
+      "calls": [
+        {
+          "pc": "0xfe95af",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x63"
+        },
+        {
+          "pc": "0xfe965a",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x63"
+        }
+      ],
+      "strings": [
+        "VAL",
+        "LACK_OF_FUEL"
+      ],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0xfe52f0",
+          "pc": "0xfe5333"
+        },
+        {
+          "fn": "0xfe75f7",
+          "pc": "0xfe7642"
+        },
+        {
+          "fn": "0x2046430",
+          "pc": "0x2047f09"
+        }
+      ]
+    },
+    {
+      "fn": "0xff4d60",
+      "calls": [
+        {
+          "pc": "0xff56a4",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x9f"
+        },
+        {
+          "pc": "0xff5751",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0xa0"
+        }
+      ],
+      "strings": [
+        "VALUE",
+        "COST",
+        "PROGRESS",
+        "BUILDING",
+        "INDUSTRIAL_PROGRESS",
+        "INDUSTRIAL_CAPACITY_FACTOR",
+        "SPEED",
+        "CONSTRUCTION_SPEED",
+        "VAL",
+        "INFRASTRUCTURE_COST_EFFECT",
+        "CIC_BOOST_COST_EFFECT",
+        "CONVERSION_SPEED_MODIFIERS"
+      ],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0xff4d60",
+          "pc": "0xff4e0e"
+        },
+        {
+          "fn": "0x1de6960",
+          "pc": "0x1de6b42"
+        }
+      ]
+    },
+    {
+      "fn": "0xff5cb0",
+      "calls": [
+        {
+          "pc": "0xff615e",
+          "to": "0x5a2e60",
+          "op": "call",
+          "id_operand": "DWORD PTR [rdi+0x380]"
+        },
+        {
+          "pc": "0xff62b6",
+          "to": "0x5a2e60",
+          "op": "call",
+          "id_operand": "0x276"
+        }
+      ],
+      "strings": [
+        "FACTORIES",
+        "VALUE",
+        "INDUSTRIAL_BASE_SPEED",
+        "BUILDING_SPEED_FACTOR",
+        "CONSTRUCTION_SPEED_MODIFIERS"
+      ],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0xff4d60",
+          "pc": "0xff532c"
+        },
+        {
+          "fn": "0xff4d60",
+          "pc": "0xff5371"
+        },
+        {
+          "fn": "0x1a9d020",
+          "pc": "0x1a9d5e5"
+        }
+      ]
+    },
+    {
+      "fn": "0xff6c60",
+      "calls": [
+        {
+          "pc": "0xff6fb5",
+          "to": "0x5a2e60",
+          "op": "call",
+          "id_operand": "esi"
+        }
+      ],
+      "strings": [],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0xff4380",
+          "pc": "0xff43ea"
+        },
+        {
+          "fn": "0xff7430",
+          "pc": "0xff7c70"
+        }
+      ]
+    },
+    {
+      "fn": "0x10025b0",
+      "calls": [
+        {
+          "pc": "0x100344d",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x11"
+        },
+        {
+          "pc": "0x10034ca",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x11"
+        }
+      ],
+      "strings": [
+        "DEBUG: Locked to: ",
+        "PERC",
+        "AIRBASE_DISTANCE_PENALTY_DETAIL",
+        "AIRBASE_CAPACITY_PENALTY_DETAIL",
+        "AIRBASE_SUPPLY_PENALTY_DETAIL",
+        "REGAIN",
+        "AIRWING_RECENTLY_ASSIGNED_NEW_REGION",
+        "AIRWING_RECENTLY_ASSIGNED_WARNING",
+        "AIRBASE_LACKS_FUEL_PENALTY_DETAIL"
+      ],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0xc08180",
+          "pc": "0xc08757"
+        },
+        {
+          "fn": "0xc08180",
+          "pc": "0xc08a95"
+        },
+        {
+          "fn": "0x1002560",
+          "pc": "0x1002582"
+        },
+        {
+          "fn": "0x1003ab0",
+          "pc": "0x1003c90"
+        },
+        {
+          "fn": "0x1003cc0",
+          "pc": "0x1003e94"
+        },
+        {
+          "fn": "0x100df90",
+          "pc": "0x100e03b"
+        },
+        {
+          "fn": "0x1010390",
+          "pc": "0x10105b5"
+        },
+        {
+          "fn": "0x109eb30",
+          "pc": "0x109eb77"
+        },
+        {
+          "fn": "0x1911dc9",
+          "pc": "0x1911e46"
+        },
+        {
+          "fn": "0x1912070",
+          "pc": "0x1912203"
+        },
+        {
+          "fn": "0x1952b00",
+          "pc": "0x19533c7"
+        },
+        {
+          "fn": "0x2046430",
+          "pc": "0x2046f05"
+        },
+        {
+          "fn": "0x2049ea0",
+          "pc": "0x204a3b4"
+        }
+      ]
+    },
+    {
+      "fn": "0x1017460",
+      "calls": [
+        {
+          "pc": "0x10178ac",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "edi"
+        }
+      ],
+      "strings": [
+        "Invalid enum value",
+        "VAL",
+        "LICENSED_EQUIPMENT_UPGRADE_XP_COST_MODIFIER"
+      ],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0x1017ca0",
+          "pc": "0x1017dc6"
+        }
+      ]
+    },
+    {
+      "fn": "0x101c350",
+      "calls": [
+        {
+          "pc": "0x101c417",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "r12d"
+        },
+        {
+          "pc": "0x101c67f",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "r12d"
+        },
+        {
+          "pc": "0x101c795",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "r15d"
+        }
+      ],
+      "strings": [],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0x101d130",
+          "pc": "0x101d83c"
+        },
+        {
+          "fn": "0x101d130",
+          "pc": "0x101dbc0"
+        },
+        {
+          "fn": "0x101e7b0",
+          "pc": "0x101ecf5"
+        },
+        {
+          "fn": "0x101e7b0",
+          "pc": "0x101f3c9"
+        },
+        {
+          "fn": "0x101fad0",
+          "pc": "0x1020784"
+        }
+      ]
+    },
+    {
+      "fn": "0x1058a60",
+      "calls": [
+        {
+          "pc": "0x1059440",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "DWORD PTR [rax+0x68]"
+        },
+        {
+          "pc": "0x1059635",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "DWORD PTR [rdx+0x80]"
+        }
+      ],
+      "strings": [
+        "CANT_TAKE_IDEAS",
+        "IDEA_COST_",
+        "VALUE"
+      ],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0x1ce14f0",
+          "pc": "0x1ce27e9"
+        }
+      ]
+    },
+    {
+      "fn": "0x1062e90",
+      "calls": [
+        {
+          "pc": "0x106300a",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x209"
+        }
+      ],
+      "strings": [
+        "NUM",
+        "SLOTS_FROM_AGENCY_UPGRADES",
+        "SLOTS_FROM_FACTION_MEMBERS",
+        "FACTION_INTEL_HEAD_OF_",
+        "HEADOF",
+        "FACTION_INTEL_SPY_GAIN",
+        "SLOTS",
+        "AVAILABLE_SLOTS",
+        "MAX"
+      ],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0xfb3d60",
+          "pc": "0xfb4a57"
+        },
+        {
+          "fn": "0x106abe0",
+          "pc": "0x106ac01"
+        },
+        {
+          "fn": "0x1cc17f0",
+          "pc": "0x1cc2162"
+        }
+      ]
+    },
+    {
+      "fn": "0x1067b00",
+      "calls": [
+        {
+          "pc": "0x1067d5c",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x22b"
+        }
+      ],
+      "strings": [
+        "VALUE",
+        "BASE_VALUE"
+      ],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0xfb5a40",
+          "pc": "0xfb5e49"
+        },
+        {
+          "fn": "0xfb5a40",
+          "pc": "0xfb60bf"
+        },
+        {
+          "fn": "0x1aafc60",
+          "pc": "0x1aafe04"
+        },
+        {
+          "fn": "0x1ab0460",
+          "pc": "0x1ab04c6"
+        },
+        {
+          "fn": "0x1ab2740",
+          "pc": "0x1ab2777"
+        }
+      ]
+    },
+    {
+      "fn": "0x10b8270",
+      "calls": [
+        {
+          "pc": "0x10b8353",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x182"
+        }
+      ],
+      "strings": [],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0xfceb40",
+          "pc": "0xfd1704"
+        },
+        {
+          "fn": "0x10b9600",
+          "pc": "0x10b9b3d"
+        }
+      ]
+    },
+    {
+      "fn": "0x1180980",
+      "calls": [
+        {
+          "pc": "0x1183633",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x196"
+        },
+        {
+          "pc": "0x1183699",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x195"
+        }
+      ],
+      "strings": [
+        "FUEL_TITLE",
+        "NUM",
+        "CURRENT_FUEL",
+        "FUEL_DAILY_GAIN",
+        "FUEL_DAILY_GAIN_BASE",
+        "FUEL_DAILY_GAIN_FROM_STATES",
+        "OIL",
+        "FUEL_DAILY_GAIN_FROM_OIL",
+        "FUEL_DAILY_GAIN_FROM_LEND_LEASE",
+        "FUEL_DAILY_GAIN_FROM_OTHER",
+        "FUEL_CAPACITY",
+        "FUEL_DAILY_REQUIRED_COMBINED",
+        "FUEL_DAILY_REQUIRED_FROM_MILITARY",
+        "FUEL_DAILY_REQUIRED_FROM_LEND_LEASE",
+        "FUEL_DAILY_REQUIRED_FROM_OTHER",
+        "FUEL_DAILY_REQUIRED_COMBINED_MAX",
+        "TOPBAR_ARMY",
+        "FUEL_DAILY_REQUIRED",
+        "FUEL_DAILY_REQUIRED_MAX",
+        "TOPBAR_AIR",
+        "TOPBAR_NAVY",
+        "RECEIVED",
+        "REQUIRED",
+        "FUEL_DAILY_REQUIRED_AND_RECEIVED",
+        "NUM2",
+        "FUEL_TOTAL_REQUIRED_WITH_RECEIVED_PERC",
+        "FUEL_STOCKPILE_HEADER",
+        "BASE_FUEL_CAPACITY",
+        "FUEL_CAPACITY_FROM_STATES"
+      ],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0x17cfcb0",
+          "pc": "0x17d179f"
+        },
+        {
+          "fn": "0x192d900",
+          "pc": "0x1933055"
+        }
+      ]
+    },
+    {
+      "fn": "0x11b5770",
+      "calls": [
+        {
+          "pc": "0x11b5c06",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0xf1"
+        }
+      ],
+      "strings": [
+        "NAME",
+        "COUNT",
+        "COST",
+        "GUARANTEEE_COST2"
+      ],
+      "slots": [
+        {
+          "type": ".?AVCGuaranteeAction@@",
+          "slot": 42,
+          "table": "0x2a14728"
+        }
+      ],
+      "address_refs": [],
+      "direct_parents": []
+    },
+    {
+      "fn": "0x11b7450",
+      "calls": [
+        {
+          "pc": "0x11b7db5",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0xf6"
+        },
+        {
+          "pc": "0x11b7e16",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x6e"
+        },
+        {
+          "pc": "0x11b7e7c",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0xf7"
+        },
+        {
+          "pc": "0x11b807f",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0xf8"
+        },
+        {
+          "pc": "0x11b80f0",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x6d"
+        }
+      ],
+      "strings": [
+        "VALUE",
+        "COUNTRY",
+        "WARGOAL_COST_VOLUNTEERS_VALUE",
+        "WARGOAL_COST_AT_WAR_WITH_MAJOR",
+        "WARGOAL_COST_OUR_MODIFIER",
+        "DIPLOMACY_ACTIVITIES_WARGOAL_MODIFIER",
+        "WARGOAL_COST_THEIR_MODIFIER",
+        "WARGOAL_COST_ASSISTING_ENEMY",
+        "WORLD_TENSION_NAME"
+      ],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0x1d2a6a0",
+          "pc": "0x1d2a8f5"
+        }
+      ]
+    },
+    {
+      "fn": "0x11bf270",
+      "calls": [
+        {
+          "pc": "0x11bf71e",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x127"
+        }
+      ],
+      "strings": [
+        "DIPLOMACY_CALL_ALLY_PUPPET_MASTER",
+        "DIPLOMACY_CALL_ALLY_OTHER_PUPPETS",
+        "DIPLOMACY_CALL_ALLY_NO_LEADING_WAR",
+        "MIN",
+        "CURRENT",
+        "MODIFIER",
+        "CIVIL_WAR_TENSION_DESC",
+        "DIPLOMACY_CALL_ALLY_NO_FACTION",
+        "COUNTRY",
+        "DIPLOMACY_CALL_ALLY_NOT_ALLY",
+        "COUNTRY_ALREADY_AT_OUR_WARS"
+      ],
+      "slots": [
+        {
+          "type": ".?AVCCallAllyAction@@",
+          "slot": 39,
+          "table": "0x2a14dd0"
+        }
+      ],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0x118a350",
+          "pc": "0x118a909"
+        },
+        {
+          "fn": "0x1381210",
+          "pc": "0x1381498"
+        },
+        {
+          "fn": "0x1940110",
+          "pc": "0x194047b"
+        },
+        {
+          "fn": "0x1940680",
+          "pc": "0x194081f"
+        }
+      ]
+    },
+    {
+      "fn": "0x11c2fd0",
+      "calls": [
+        {
+          "pc": "0x11c390e",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x127"
+        }
+      ],
+      "strings": [
+        "DIPLOMACY_JOIN_ALLY_NO_FACTION",
+        "COUNTRY",
+        "DIPLOMACY_JOIN_ALLY_NOT_ALLY",
+        "MASTER",
+        "DIPLOMACY_JOIN_ALLY_PUPPET_MASTER",
+        "DIPLOMACY_JOIN_ALLY_OTHER_PUPPETS",
+        "WE_ALREADY_AT_COUNTRYS_WARS",
+        "DIPLOMACY_JOIN_ALLY_NO_LEADING_WAR",
+        "MIN",
+        "CURRENT",
+        "MODIFIER",
+        "CIVIL_WAR_TENSION_DESC"
+      ],
+      "slots": [
+        {
+          "type": ".?AVCJoinAllyAction@@",
+          "slot": 39,
+          "table": "0x2a15008"
+        }
+      ],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0x1381210",
+          "pc": "0x1381977"
+        }
+      ]
+    },
+    {
+      "fn": "0x11cab20",
+      "calls": [
+        {
+          "pc": "0x11cafb0",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "DWORD PTR [rbp+0x350]"
+        }
+      ],
+      "strings": [
+        "DIPLOMACY_TOO_LOW_TENSION",
+        "DIPLOMACY_TOO_LOW_TENSION_REVERSED",
+        "TENSION",
+        "LIMIT",
+        "DIPLOMACY_TOO_LOW_TENSION_REASON",
+        "DIPLOMACY_TOO_LOW_TENSION_REVERSED_REASON",
+        "REASON",
+        "VALUE",
+        "TRIGGER_HAS_DEFENSIVE_WAR",
+        "AT_WAR",
+        "AMOUNT",
+        "DIPLOMACY_TENSION_REDUCTION_AT_WAR"
+      ],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0x11c1f30",
+          "pc": "0x11c2697"
+        },
+        {
+          "fn": "0x11c5ef0",
+          "pc": "0x11c6a52"
+        },
+        {
+          "fn": "0x11cb530",
+          "pc": "0x11cb648"
+        },
+        {
+          "fn": "0x11cb530",
+          "pc": "0x11cb682"
+        },
+        {
+          "fn": "0x15a6470",
+          "pc": "0x15a68d9"
+        }
+      ]
+    },
+    {
+      "fn": "0x11cb700",
+      "calls": [
+        {
+          "pc": "0x11cba2f",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "DWORD PTR [rbp+0x100]"
+        },
+        {
+          "pc": "0x11cbacd",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "DWORD PTR [rbp+0x118]"
+        }
+      ],
+      "strings": [
+        "DIPLOMACY_TOO_LOW_TENSION",
+        "DIPLOMACY_TOO_LOW_TENSION_REVERSED",
+        "TENSION",
+        "LIMIT",
+        "DIPLOMACY_TOO_LOW_TENSION_REASON",
+        "DIPLOMACY_TOO_LOW_TENSION_REVERSED_REASON",
+        "REASON",
+        "TRIGGER_HAS_DEFENSIVE_WAR",
+        "AT_WAR",
+        "AMOUNT",
+        "DIPLOMACY_TENSION_REDUCTION_AT_WAR"
+      ],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0x11c1270",
+          "pc": "0x11c193a"
+        }
+      ]
+    },
+    {
+      "fn": "0x1208d10",
+      "calls": [
+        {
+          "pc": "0x120939b",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0xd8"
+        },
+        {
+          "pc": "0x120947f",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0xd9"
+        }
+      ],
+      "strings": [
+        "TOT_INDUSTRY",
+        "TOT",
+        "AIR_DEFENSE_IN_STATE",
+        "STATE_BUILDING_AIR_UNKNOWN_ANTI_AIR_TECH",
+        "STATE_BUILDING_AIR_UNKNOWN_ANTI_AIR"
+      ],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0x116a220",
+          "pc": "0x116a267"
+        },
+        {
+          "fn": "0x1209740",
+          "pc": "0x120a81b"
+        }
+      ]
+    },
+    {
+      "fn": "0x120afa0",
+      "calls": [
+        {
+          "pc": "0x120bcbd",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "DWORD PTR [r15+0x398]"
+        },
+        {
+          "pc": "0x120bd36",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "eax"
+        },
+        {
+          "pc": "0x120bdb0",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "DWORD PTR [r15+0x394]"
+        },
+        {
+          "pc": "0x120be2d",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "eax"
+        }
+      ],
+      "strings": [
+        "BUILDING",
+        "MAXLEVEL",
+        "BUILDING_CURRENT_MAX_LEVEL",
+        "TERRAIN",
+        "BUILDING_TERRAIN_MAX_LEVEL",
+        "BUILDING_TERRAIN_BASE_MAX_LEVEL",
+        "CATEGORY",
+        "BUILDING_STATE_CATEGORY_MAX_LEVEL"
+      ],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0x11313f0",
+          "pc": "0x1131489"
+        },
+        {
+          "fn": "0x116a450",
+          "pc": "0x116a617"
+        },
+        {
+          "fn": "0x1206ea0",
+          "pc": "0x1206ecc"
+        },
+        {
+          "fn": "0x1208690",
+          "pc": "0x1208736"
+        },
+        {
+          "fn": "0x1209740",
+          "pc": "0x120981c"
+        },
+        {
+          "fn": "0x120c330",
+          "pc": "0x120c38a"
+        },
+        {
+          "fn": "0x135cf60",
+          "pc": "0x135d1f4"
+        },
+        {
+          "fn": "0x135e1f0",
+          "pc": "0x135e494"
+        },
+        {
+          "fn": "0x17219f0",
+          "pc": "0x1721e82"
+        },
+        {
+          "fn": "0x1e50000",
+          "pc": "0x1e5024f"
+        }
+      ]
+    },
+    {
+      "fn": "0x121d0e0",
+      "calls": [
+        {
+          "pc": "0x121d310",
+          "to": "0x5a2e60",
+          "op": "call",
+          "id_operand": "eax"
+        }
+      ],
+      "strings": [
+        "NAME",
+        "VAL",
+        "FACTION_INFLUENCE_TOOLTIP_HEADER",
+        "MOD",
+        "TOTAL_INFLUENCE"
+      ],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0x15120c0",
+          "pc": "0x1512531"
+        },
+        {
+          "fn": "0x1b76c50",
+          "pc": "0x1b76f8f"
+        },
+        {
+          "fn": "0x1cb6a20",
+          "pc": "0x1cb6b8a"
+        }
+      ]
+    },
+    {
+      "fn": "0x12328f0",
+      "calls": [
+        {
+          "pc": "0x1232b77",
+          "to": "0x5a2e60",
+          "op": "call",
+          "id_operand": "0x28f"
+        }
+      ],
+      "strings": [
+        "DAYS",
+        "OPERATION_VIEW_BASE_DURATION",
+        "VALUE",
+        "OPERATION_VIEW_DURATION_MALUS_REPETITION",
+        "OPERATION_VIEW_DURATION_MALUS_DEFENSE"
+      ],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0x14a47c0",
+          "pc": "0x14a48c3"
+        },
+        {
+          "fn": "0x18c3c30",
+          "pc": "0x18c4bc6"
+        },
+        {
+          "fn": "0x18c89b0",
+          "pc": "0x18c8d8e"
+        },
+        {
+          "fn": "0x1ab50f0",
+          "pc": "0x1ab5343"
+        },
+        {
+          "fn": "0x1ab6700",
+          "pc": "0x1ab72b7"
+        },
+        {
+          "fn": "0x1f093d0",
+          "pc": "0x1f095c5"
+        }
+      ]
+    },
+    {
+      "fn": "0x1336360",
+      "calls": [
+        {
+          "pc": "0x1337255",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "DWORD PTR [r14+0x278]"
+        }
+      ],
+      "strings": [
+        "CANT_TAKE_IDEAS",
+        "VALUE",
+        "POLITICS_ADVISOR_COST",
+        "COMMAND_POWER_ADVISOR_COST",
+        "COMMAND_POWER_ALLOCATION_ADVISOR_COST"
+      ],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0x1db0be0",
+          "pc": "0x1db1037"
+        }
+      ]
+    },
+    {
+      "fn": "0x1337770",
+      "calls": [
+        {
+          "pc": "0x1337816",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x14"
+        },
+        {
+          "pc": "0x13378b6",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x1d"
+        },
+        {
+          "pc": "0x1337956",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x151"
+        }
+      ],
+      "strings": [],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0x1336360",
+          "pc": "0x133737e"
+        }
+      ]
+    },
+    {
+      "fn": "0x133e0f0",
+      "calls": [
+        {
+          "pc": "0x133e2fb",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "r13d"
+        },
+        {
+          "pc": "0x133ea63",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "DWORD PTR [rbp+0x118]"
+        }
+      ],
+      "strings": [
+        "VALUE",
+        "EXPERIENCE_DAILY_GAIN_TOPBAR",
+        "AIR",
+        "NAVY",
+        "_EXPERIENCE_GAIN_",
+        "TRAINING",
+        "COMBAT",
+        "MISSIONS"
+      ],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0x133d570",
+          "pc": "0x133d888"
+        },
+        {
+          "fn": "0x133d940",
+          "pc": "0x133dc20"
+        },
+        {
+          "fn": "0x133dcd0",
+          "pc": "0x133e03c"
+        }
+      ]
+    },
+    {
+      "fn": "0x146e620",
+      "calls": [
+        {
+          "pc": "0x146e6e1",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "edi"
+        }
+      ],
+      "strings": [
+        "VALUE",
+        "NAME",
+        "USES",
+        "DOCTRINE_TEMPORARY_COST_REDUCTION"
+      ],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0x146e250",
+          "pc": "0x146e282"
+        },
+        {
+          "fn": "0x146eac0",
+          "pc": "0x146eae6"
+        },
+        {
+          "fn": "0x146ed10",
+          "pc": "0x146ed42"
+        }
+      ]
+    },
+    {
+      "fn": "0x149c2b0",
+      "calls": [
+        {
+          "pc": "0x149c57a",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x230"
+        },
+        {
+          "pc": "0x149c5de",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x20f"
+        },
+        {
+          "pc": "0x149c768",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x20f"
+        }
+      ],
+      "strings": [
+        "CRYPTO_NO_DECRYPTION",
+        "POWER",
+        "CRYPTO_DECRYPTION_SPEED_DESC",
+        "VALUE",
+        "DECRYPTION_TOTAL_BASE",
+        "FACTORED_BY"
+      ],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0x149b840",
+          "pc": "0x149b94a"
+        },
+        {
+          "fn": "0x149bfd0",
+          "pc": "0x149bfea"
+        },
+        {
+          "fn": "0x159b990",
+          "pc": "0x159b9c4"
+        },
+        {
+          "fn": "0x1abac30",
+          "pc": "0x1abad87"
+        },
+        {
+          "fn": "0x1abce60",
+          "pc": "0x1abcfd5"
+        }
+      ]
+    },
+    {
+      "fn": "0x14db690",
+      "calls": [
+        {
+          "pc": "0x14dbbe3",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x128"
+        },
+        {
+          "pc": "0x14dbc76",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x128"
+        },
+        {
+          "pc": "0x14dbd19",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x120"
+        },
+        {
+          "pc": "0x14dbdac",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x120"
+        },
+        {
+          "pc": "0x14dbe57",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x120"
+        },
+        {
+          "pc": "0x14dbeea",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x120"
+        },
+        {
+          "pc": "0x14dbf98",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x129"
+        },
+        {
+          "pc": "0x14dc02b",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x129"
+        },
+        {
+          "pc": "0x14dc0d1",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x12a"
+        },
+        {
+          "pc": "0x14dc164",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x12a"
+        },
+        {
+          "pc": "0x14dc20a",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x12b"
+        },
+        {
+          "pc": "0x14dc29d",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x12b"
+        },
+        {
+          "pc": "0x14dc319",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x12c"
+        },
+        {
+          "pc": "0x14dc37a",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x12c"
+        },
+        {
+          "pc": "0x14dc3f1",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x139"
+        },
+        {
+          "pc": "0x14dc452",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x139"
+        },
+        {
+          "pc": "0x14dc4ba",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x137"
+        },
+        {
+          "pc": "0x14dc51b",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x137"
+        },
+        {
+          "pc": "0x14dc583",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x138"
+        },
+        {
+          "pc": "0x14dc5d6",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x138"
+        },
+        {
+          "pc": "0x14dc630",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x13a"
+        },
+        {
+          "pc": "0x14dc683",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x13a"
+        }
+      ],
+      "strings": [
+        "AMOUNT",
+        "LICENSED_PURCHASE_CIC_COST"
+      ],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0x118c567",
+          "pc": "0x118c5a7"
+        },
+        {
+          "fn": "0x118c76f",
+          "pc": "0x118c7b7"
+        },
+        {
+          "fn": "0x14dee30",
+          "pc": "0x14dee81"
+        },
+        {
+          "fn": "0x14df644",
+          "pc": "0x14df667"
+        },
+        {
+          "fn": "0x14df8f6",
+          "pc": "0x14df937"
+        }
+      ]
+    },
+    {
+      "fn": "0x14dc710",
+      "calls": [
+        {
+          "pc": "0x14dcf8a",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x12d"
+        },
+        {
+          "pc": "0x14dcff5",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x12d"
+        },
+        {
+          "pc": "0x14dd1d4",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x12e"
+        },
+        {
+          "pc": "0x14dd237",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x12e"
+        },
+        {
+          "pc": "0x14dd2bd",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x131"
+        },
+        {
+          "pc": "0x14dd320",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x131"
+        },
+        {
+          "pc": "0x14dd383",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x135"
+        },
+        {
+          "pc": "0x14dd3e6",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x135"
+        },
+        {
+          "pc": "0x14dd44f",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x12f"
+        },
+        {
+          "pc": "0x14dd4b2",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x12f"
+        },
+        {
+          "pc": "0x14dd515",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x133"
+        },
+        {
+          "pc": "0x14dd578",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x133"
+        },
+        {
+          "pc": "0x14dd5e1",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x130"
+        },
+        {
+          "pc": "0x14dd644",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x130"
+        },
+        {
+          "pc": "0x14dd6a7",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x134"
+        },
+        {
+          "pc": "0x14dd70a",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x134"
+        },
+        {
+          "pc": "0x14dd773",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x132"
+        },
+        {
+          "pc": "0x14dd7d6",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x132"
+        },
+        {
+          "pc": "0x14dd839",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x136"
+        },
+        {
+          "pc": "0x14dd89c",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x136"
+        }
+      ],
+      "strings": [
+        "VALUE",
+        "LICENSED_EQUIPMENT_PRODUCTION_SPEED_TOTAL",
+        "TOTAL",
+        "BASE",
+        "LICENSED_EQUIPMENT_TECH_SPEED_REDUCTION",
+        "LICENSED_EQUIPMENT_PRODUCTION_SPEED_MODIFIER",
+        "LICENSED_EQUIPMENT_PRODUCTION_SPEED_NOT_FACTION",
+        "LICENSED_EQUIPMENT_PRODUCTION_SPEED_NO_LICENSE",
+        "LICENSED_EQUIPMENT_PRODUCTION_SPEED_TOTAL_SIMPLE"
+      ],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0xc2f3d0",
+          "pc": "0xc2f3f7"
+        }
+      ]
+    },
+    {
+      "fn": "0x14eb790",
+      "calls": [
+        {
+          "pc": "0x14ebc01",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x25d"
+        }
+      ],
+      "strings": [
+        "VALUE",
+        "MEDAL_COST_TOTAL",
+        "MEDAL_COST_BASE",
+        "MEDAL_COST_ADDITIONAL_PER_MEDAL",
+        "FURTHER_MULT_DIVC"
+      ],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0x14eb6b0",
+          "pc": "0x14eb774"
+        }
+      ]
+    },
+    {
+      "fn": "0x14fe130",
+      "calls": [
+        {
+          "pc": "0x14fe892",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x270"
+        },
+        {
+          "pc": "0x14fea47",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x271"
+        }
+      ],
+      "strings": [
+        "VAL",
+        "CIC_MAX_CONSTRUCTION_BOOST",
+        "CIC_MAX_CONSTRUCTION_BOOST_MODIFIER",
+        "CIC_MAX_CONSTRUCTION_BOOST_BASE",
+        "CIC_MAX_CONSTRUCTION_BOOST_FACTOR_MODIFIER"
+      ],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0x166c6e0",
+          "pc": "0x166cac1"
+        }
+      ]
+    },
+    {
+      "fn": "0x1546d00",
+      "calls": [
+        {
+          "pc": "0x1546d8f",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "r14d"
+        }
+      ],
+      "strings": [
+        "text",
+        "_DESC"
+      ],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0x17f92e0",
+          "pc": "0x17f9627"
+        }
+      ]
+    },
+    {
+      "fn": "0x155aa20",
+      "calls": [
+        {
+          "pc": "0x155baf6",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x195"
+        }
+      ],
+      "strings": [
+        "_desc",
+        "AND",
+        "VALUE",
+        "synthetic_refinery_amount",
+        "FRAME",
+        "synthetic_refinery_resource",
+        "MAXNUM",
+        "CURRNUM",
+        "FACTOR",
+        "FUEL_GAIN_BY_STATES_FACTOR_TOOLTIP",
+        "RESOURCE_GAIN_BY_STATES_TOOLTIP",
+        "TOTAL",
+        "MAX_FUEL_BY_STATES_FACTOR_TOOLTIP",
+        "CAN_BE_BUILT_IN_ALLIED_TERRITORY"
+      ],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0x120a960",
+          "pc": "0x120a9fb"
+        },
+        {
+          "fn": "0x17b5850",
+          "pc": "0x17b5e16"
+        },
+        {
+          "fn": "0x17e95f0",
+          "pc": "0x17e9b96"
+        },
+        {
+          "fn": "0x1953b10",
+          "pc": "0x1953f9d"
+        },
+        {
+          "fn": "0x1f82d00",
+          "pc": "0x1f82ee7"
+        }
+      ]
+    },
+    {
+      "fn": "0x155beb0",
+      "calls": [
+        {
+          "pc": "0x155c359",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "DWORD PTR [rsi+0x390]"
+        },
+        {
+          "pc": "0x155c73b",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "DWORD PTR [rsi+0x390]"
+        }
+      ],
+      "strings": [
+        "civ_factory_output",
+        "STAT_COMMON_BUILD_COST_IC_T",
+        "VALUE",
+        "EXTRA",
+        "BUILDING",
+        "STAT_COMMON_BUILD_COST_IC_VALUE_EXTRA",
+        "BASE",
+        "STAT_COMMON_BUILD_COST_IC_VALUE_EXTRA_PER_BUILDING",
+        "STAT_COMMON_BUILD_COST_IC_VALUE"
+      ],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0xff4d60",
+          "pc": "0xff5aa5"
+        },
+        {
+          "fn": "0x155aa00",
+          "pc": "0x155aa11"
+        },
+        {
+          "fn": "0x17b5850",
+          "pc": "0x17b5eab"
+        }
+      ]
+    },
+    {
+      "fn": "0x15a6470",
+      "calls": [
+        {
+          "pc": "0x15a6940",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0xec"
+        },
+        {
+          "pc": "0x15a6a5a",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0xed"
+        },
+        {
+          "pc": "0x15a6b87",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0xed"
+        },
+        {
+          "pc": "0x15a6c37",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0xec"
+        },
+        {
+          "pc": "0x15a6d5e",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0xed"
+        },
+        {
+          "pc": "0x15a6e91",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0xed"
+        }
+      ],
+      "strings": [
+        "_pPtr"
+      ],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0x15a606d",
+          "pc": "0x15a60c5"
+        }
+      ]
+    },
+    {
+      "fn": "0x166b430",
+      "calls": [
+        {
+          "pc": "0x166b4bc",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "ebp"
+        },
+        {
+          "pc": "0x166b6b6",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "ebp"
+        },
+        {
+          "pc": "0x166b789",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "ebp"
+        },
+        {
+          "pc": "0x166b85d",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "ebp"
+        }
+      ],
+      "strings": [],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0x16bd790",
+          "pc": "0x16bd97c"
+        },
+        {
+          "fn": "0x16bd790",
+          "pc": "0x16bd9e6"
+        },
+        {
+          "fn": "0x16beb80",
+          "pc": "0x16becec"
+        },
+        {
+          "fn": "0x16beb80",
+          "pc": "0x16bf07a"
+        },
+        {
+          "fn": "0x1a0d2f0",
+          "pc": "0x1a0d3b6"
+        }
+      ]
+    },
+    {
+      "fn": "0x166df70",
+      "calls": [
+        {
+          "pc": "0x166e017",
+          "to": "0x5a2e60",
+          "op": "call",
+          "id_operand": "r15d"
+        }
+      ],
+      "strings": [
+        "VAL",
+        "LACK_OF_POWER_DESC"
+      ],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0x166de30",
+          "pc": "0x166de4c"
+        },
+        {
+          "fn": "0x166e2a0",
+          "pc": "0x166e2bc"
+        },
+        {
+          "fn": "0x166e450",
+          "pc": "0x166e46c"
+        }
+      ]
+    },
+    {
+      "fn": "0x1698a70",
+      "calls": [
+        {
+          "pc": "0x1699aba",
+          "to": "0x5a2f90",
+          "op": "call",
+          "id_operand": "0xcd"
+        }
+      ],
+      "strings": [
+        "focus_bonuses",
+        "COUNT",
+        "NAME",
+        "VALUE",
+        "RESEARCH_BONUS_SPEED_DESC",
+        "RESEARCH_BONUS_AHEAD_DESC",
+        "VALUE1",
+        "VALUE2",
+        "RESEARCH_BONUS_SPEED_AHEAD_DESC",
+        "RESEARCH_BONUSES_TOOLTIP",
+        "RESEARCH_BONUSES_EMPTY_TOOLTIP",
+        "research_speed_value",
+        "research_speed_icon",
+        "MODIFIER_RESEARCH_SPEED_FACTOR",
+        "MODIFIER_RESEARCH_SPEED_FACTOR_DESC"
+      ],
+      "slots": [
+        {
+          "type": ".?AVCCountryTechnologyView@@",
+          "slot": 0,
+          "table": "0x2a68268"
+        }
+      ],
+      "address_refs": [],
+      "direct_parents": []
+    },
+    {
+      "fn": "0x16c4bb0",
+      "calls": [
+        {
+          "pc": "0x16c4cff",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "r12d"
+        },
+        {
+          "pc": "0x16c4d9f",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "r12d"
+        },
+        {
+          "pc": "0x16c4e92",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "r12d"
+        },
+        {
+          "pc": "0x16c4f88",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "r12d"
+        }
+      ],
+      "strings": [],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0xc92bf0",
+          "pc": "0xc931d2"
+        },
+        {
+          "fn": "0xc93280",
+          "pc": "0xc93532"
+        },
+        {
+          "fn": "0xc93630",
+          "pc": "0xc936b8"
+        },
+        {
+          "fn": "0xc93770",
+          "pc": "0xc937fa"
+        }
+      ]
+    },
+    {
+      "fn": "0x17b3f70",
+      "calls": [
+        {
+          "pc": "0x17b4c46",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x124"
+        }
+      ],
+      "strings": [
+        "PRODUCTION_CIVILIAN_FACTORIES_HEADER",
+        "VALUE",
+        "PRODUCTION_CIVILIAN_FACTORIES_AVAILABLE",
+        "PRODUCTION_CIVILIAN_FACTORIES_TOTAL",
+        "VAL",
+        "PRODUCTION_CIVILIAN_FACTORIES_OWNED",
+        "PRODUCTION_CIVILIAN_FACTORIES_FROM_SUBJECTS",
+        "PRODUCTION_CIVILIAN_FACTORIES_FROM_OTHERS",
+        "PRODUCTION_CIVILIAN_FACTORIES_FROM_LICENSES",
+        "PRODUCTION_CIVILIAN_FACTORIES_FROM_TRADE",
+        "PRODUCTION_CIVILIAN_FACTORIES_FROM_OCCUPATION",
+        "PRODUCTION_CIVILIAN_FACTORIES_DAMAGED",
+        "PRODUCTION_CIVILIAN_FACTORIES_CURRENTLY",
+        "PRODUCTION_CIVILIAN_FACTORIES_SENT_TO_MASTER",
+        "PRODUCTION_CIVILIAN_FACTORIES_SENT_TO_OTHERS",
+        "CONSTRUCTION_FACTORIES_CONSUMER_GOODS",
+        "CONSTRUCTION_FACTORIES_CONTRACT_PAYMENTS",
+        "CONSTRUCTION_FACTORIES_PROJECTS",
+        "PRODUCTION_CIVILIAN_FACTORIES_SENT_TO_LICENSES",
+        "PRODUCTION_CIVILIAN_FACTORIES_SENT_TO_TRADE",
+        "CONSTRUCTION_FACTORIES_CONSTRUCTIONS"
+      ],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0x17b69a0",
+          "pc": "0x17b794a"
+        }
+      ]
+    },
+    {
+      "fn": "0x17b69a0",
+      "calls": [
+        {
+          "pc": "0x17b711d",
+          "to": "0x5a2e60",
+          "op": "call",
+          "id_operand": "0xa6"
+        }
+      ],
+      "strings": [
+        "close_button",
+        "CLOSE",
+        "open_market_view_btn",
+        "CONSTRUCTION_GO_TO_MARKET_BUTTON_DESC",
+        "construction_speed_value",
+        "construction_speed_icon",
+        "MODIFIER_PRODUCTION_SPEED_BUILDINGS_FACTOR",
+        "MODIFIER_PRODUCTION_SPEED_BUILDINGS_FACTOR_DESC",
+        "VAL",
+        "LACK_OF_POWER_DESC",
+        "cic_bank_value",
+        "cic_bank_icon",
+        "RESOURCE_TRADE_LINE_PLURAL",
+        "RESOURCE_TRADE_LINE",
+        "RESOURCE",
+        "NUM",
+        "FACTORIES",
+        "PARTNER",
+        "CONSTRUCTION_FACTORIES_TRADE_TITLE",
+        "VALUE",
+        "CONSTRUCTION_FACTORIES_TRADE_DESC",
+        "CONSTRUCTION_FACTORIES_PROJECTS_TITLE",
+        "available_factories",
+        "available_factories_value",
+        "priority",
+        "CONSTRUCTION_PRIORITY_LABEL",
+        "CONSTRUCTION_PRIORITY_DESC",
+        "factories_amount",
+        "CONSTRUCTION_FACTORIES_AMOUNT",
+        "CONSTRUCTION_FACTORIES_DESC",
+        "task",
+        "CONSTRUCTION_TASK_LABEL",
+        "CONSTRUCTION_TASK_DESC",
+        "location",
+        "CONSTRUCTION_LOCATION_LABEL",
+        "CONSTRUCTION_LOCATION_DESC",
+        "state_constructions",
+        "STATE_BUILDINGS",
+        "STATE_BUILDINGS_DESC",
+        "shared_constructions",
+        "SHARED_BUILDINGS",
+        "SHARED_BUILDINGS_DESC",
+        "province_constructions",
+        "PROVINCE_BUILDINGS",
+        "PROVINCE_BUILDINGS_DESC"
+      ],
+      "slots": [
+        {
+          "type": ".?AVCCountryConstructionsView@@",
+          "slot": 0,
+          "table": "0x2a7b3c0"
+        }
+      ],
+      "address_refs": [],
+      "direct_parents": []
+    },
+    {
+      "fn": "0x17dc670",
+      "calls": [
+        {
+          "pc": "0x17dcef4",
+          "to": "0x5a2e60",
+          "op": "call",
+          "id_operand": "0xa9"
+        },
+        {
+          "pc": "0x17dd342",
+          "to": "0x5a2e60",
+          "op": "call",
+          "id_operand": "0xaa"
+        },
+        {
+          "pc": "0x17dd624",
+          "to": "0x5a2e60",
+          "op": "call",
+          "id_operand": "0xa5"
+        },
+        {
+          "pc": "0x17dd8d6",
+          "to": "0x5a2e60",
+          "op": "call",
+          "id_operand": "0xd9"
+        },
+        {
+          "pc": "0x17de10d",
+          "to": "0x5a2e60",
+          "op": "call",
+          "id_operand": "0x125"
+        },
+        {
+          "pc": "0x17de262",
+          "to": "0x5a2e60",
+          "op": "call",
+          "id_operand": "0x126"
+        }
+      ],
+      "strings": [
+        "CLOSE",
+        "NAVAL_REPAIR_BUTTON_INFO",
+        "efficiency_cap_icon",
+        "efficiency_cap_value",
+        "MODIFIER_PRODUCTION_FACTORY_MAX_EFFICIENCY_FACTOR",
+        "VALUE",
+        "PRODUCTION_MAX_EFFICIENCY_BASE",
+        "MODIFIER_PRODUCTION_FACTORY_MAX_EFFICIENCY_FACTOR_DESC",
+        "efficiency_growth_icon",
+        "efficiency_growth_value",
+        "MODIFIER_PRODUCTION_FACTORY_EFFICIENCY_GAIN_FACTOR",
+        "MODIFIER_PRODUCTION_FACTORY_EFFICIENCY_GAIN_FACTOR_DESC",
+        "production_efficiency_loss_icon",
+        "production_efficiency_loss_value",
+        "MODIFIER_LINE_CHANGE_PRODUCTION_EFFICIENCY_FACTOR",
+        "MODIFIER_LINE_CHANGE_PRODUCTION_EFFICIENCY_FACTOR_DESC",
+        "factory_bombing_defence_icon",
+        "factory_bombing_defence_value",
+        "MODIFIER_INDUSTRY_AIR_DAMAGE_FACTOR",
+        "MODIFIER_INDUSTRY_AIR_DAMAGE_FACTOR_DESC",
+        "production_output_icon",
+        "production_output_value",
+        "MODIFIER_INDUSTRIAL_CAPACITY_FACTOR",
+        "MODIFIER_INDUSTRIAL_CAPACITY_FACTOR_DESC",
+        "docyards_output_icon",
+        "docyards_output_value",
+        "MODIFIER_INDUSTRIAL_CAPACITY_DOCKYARD_FACTOR",
+        "MODIFIER_INDUSTRIAL_CAPACITY_DOCKYARD_FACTOR_DESC",
+        "operational_factories_value",
+        "PRODUCTION_WORKING_FACTORIES",
+        "SEPARATION_LINE",
+        "AMOUNT",
+        "LEFT",
+        "PRODICTION_MIC_SENT_TO_OVERLORD",
+        "PRODICTION_MIC_RECEIVED_FROM_SUBJECT",
+        "operational_naval_factories_value",
+        "PRODUCTION_WORKING_DOCKYARDS",
+        "operational_naval_factories_repair_value",
+        "PRODUCTION_WORKING_DOCKYARDS_FOR_REPAIRS",
+        "PRODUCTION_EQUIPMENT_FILTER",
+        "PRODUCTION_ARMOR_FILTER",
+        "PRODUCTION_AIR_FILTER",
+        "PRODUCTION_CAPITAL_SHIPS_FILTER",
+        "PRODUCTION_SCREEN_SHIPS_FILTER",
+        "PRODUCTION_OTHER_SHIPS_FILTER",
+        "PRODUCTION_LACKING_RESOURCES_FILTER",
+        "PRODUCTION_STOCKPILING_FILTER",
+        "PRODUCTION_REINFORCING_FILTER",
+        "PRODUCTION_UPGRADING_FILTER",
+        "PRODUCTION_OUTDATED_FILTER",
+        "PRODUCTION_REFITTING_FILTER"
+      ],
+      "slots": [
+        {
+          "type": ".?AVCCountryProductionLineView@@",
+          "slot": 0,
+          "table": "0x2a7e110"
+        }
+      ],
+      "address_refs": [],
+      "direct_parents": []
+    },
+    {
+      "fn": "0x181d460",
+      "calls": [
+        {
+          "pc": "0x181f2af",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "DWORD PTR [rdx+0x5c0]"
+        }
+      ],
+      "strings": [
+        "EQUIPMENT_DESIGNER_UPDATE_COSMETIC_DESC",
+        "XPCOST",
+        "XPICON",
+        "EQUIPMENT_DESIGNER_UPDATE_DESC",
+        "EQUIPMENT_DESIGNER_SAVE_DESC",
+        "EQUIPMENT_DESIGNER_SAVE_DESC_NO_CHANGE_TO_PARENT",
+        "EQUIPMENT_DESIGNER_UPDATE_DESC_NEW_ROLE",
+        "EQUIPMENT_DESIGNER_UPDATE_DESC_OBSOLETE_PARENT",
+        "EQUIPMENT_DESIGNER_NOT_ENOUGH_XP",
+        "EQUIPMENT_DESIGNER_NO_XP",
+        "EQUIPMENT_DESIGNER_EMPTY_NAME",
+        "EQUIPMENT_DESIGNER_NO_CHANGES",
+        "EQUIPMENT_DESIGNER_AUTO_UPGRADE_BUTTON_DESC",
+        "EQUIPMENT_DESIGNER_AUTO_UPGRADE_BUTTON_DESC_DELAYED",
+        "EQUIPMENT_DESIGNER_RESET_DESC",
+        "EQUIPMENT_DESIGNER_AUTO_BUTTON_DESC",
+        "EQUIPMENT_DESIGNER_AUTO_BUTTON_DESC_DELAYED",
+        "EQUIPMENT_DESIGNER_AUTO_BUTTON_ACTION_TO_ADJUST",
+        "EQUIPMENT_DESIGNER_AUTO_BUTTON_ACTION_TO_REPLACE",
+        "No matching AI design.",
+        "Matching AI designs:",
+        "Same as parent",
+        "Valid",
+        "Invalid",
+        "Untested",
+        "EQUIPMENT_DESIGNER_PRODUCTION_RESOURCE_DESC",
+        "EQUIPMENT_DESIGNER_PRODUCTION_COST_DESC",
+        "MAX",
+        "COST_RESTRICTED_DESIGN",
+        "KEY",
+        "HEADER",
+        "NAVAL_ROLE_SELECT_DESC",
+        "EQUIPMENT_DESIGNER_IS_CAPITAL_SHIP_TOOLTIP",
+        "EQUIPMENT_DESIGNER_IS_CAPITAL_SHIP_EFFECTS_TOOLTIP",
+        "EQUIPMENT_DESIGNER_IS_SCREEN_SHIP_TOOLTIP",
+        "EQUIPMENT_DESIGNER_IS_SCREEN_SHIP_EFFECTS_TOOLTIP",
+        "EQUIPMENT_DESIGNER_IS_NOT_CAPITAL_SHIP_TOOLTIP",
+        "EQUIPMENT_DESIGNER_VARIABLE_CATEGORY_TOOLTIP",
+        "EQUIPMENT_DESIGNER_FOREIGN_FILTER",
+        "EQUIPMENT_DESIGNER_OWN_FILTER",
+        "EQUIPMENT_DESIGNER_OBSOLETE_FILTER",
+        "NAVAL_DOMINANCE_EXPLANATION",
+        "EQUIPMENT_DESIGNER_NAVAL_DOMINANCE_BREAKDOWN",
+        "VALUE",
+        "NAME",
+        "HULL_NAME",
+        "DOMINANCE_SPEED_FACTOR",
+        "DOMINANCE_RANGE_FACTOR",
+        "DOMINANCE_HG_FACTOR",
+        "DOMINANCE_CARRIER_SIZE_FACTOR"
+      ],
+      "slots": [
+        {
+          "type": ".?AVCEquipmentDesignerView@@",
+          "slot": 0,
+          "table": "0x2a83b20"
+        }
+      ],
+      "address_refs": [],
+      "direct_parents": []
+    },
+    {
+      "fn": "0x18c3c30",
+      "calls": [
+        {
+          "pc": "0x18c4336",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "DWORD PTR [rax+0x530]"
+        },
+        {
+          "pc": "0x18c43b9",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "DWORD PTR [rbx]"
+        },
+        {
+          "pc": "0x18c49d6",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "DWORD PTR [rax+0x52c]"
+        },
+        {
+          "pc": "0x18c4a98",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "DWORD PTR [rbx]"
+        }
+      ],
+      "strings": [
+        "OPERATION_VIEW_AUTO_COMPLETE",
+        "OPERATION_VIEW_LAUNCH_PREPARE",
+        "OPERATION_VIEW_LAUNCH_COLLECTING",
+        "COMMENCE",
+        "OPERATION_VIEW_LAUNCH_LAUNCH_DELAYED",
+        "OPERATION_VIEW_LOCATION",
+        "OPERATION_VIEW_LOCATION_MORE",
+        "OPERATION_VIEW_REFUND_GENERAL",
+        "OPERATION_VIEW_REFUND",
+        "OPERATION_VIEW_REFUND_NOT",
+        "VAL",
+        "OPERATION_RISK_HEADER",
+        "OPERATION_BASE",
+        "OPERATION_OUTCOME_HEADER",
+        "OPERATION_OUTLOOK_DESC"
+      ],
+      "slots": [
+        {
+          "type": ".?AVCOperationOverviewWindow@@",
+          "slot": 0,
+          "table": "0x2a8ff90"
+        }
+      ],
+      "address_refs": [],
+      "direct_parents": []
+    },
+    {
+      "fn": "0x1916ad0",
+      "calls": [
+        {
+          "pc": "0x1917442",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x11"
+        }
+      ],
+      "strings": [
+        "COUNTRIES",
+        "DECRPYPTION_BONUSES_AIR_TOOLTIP",
+        "VAL",
+        "AIR_VIEW_AVERAGE_MISSION_EFFICIENCY_ENEMY",
+        "VAL_MID",
+        "VAL_HIGH",
+        "AIR_VIEW_AVERAGE_MISSION_EFFICIENCY_FRIEND",
+        "AIR_VIEW_AVERAGE_COVERAGE_CAPACITY_SUPPLY",
+        "PERC",
+        "AIR_SUPERIORITY_BAR_TOOLTIP",
+        "OUR",
+        "AIR_SUPERIORITY_BAR_OUR",
+        "ENEMY",
+        "AIR_SUPERIORITY_BAR_ENEMY",
+        "AIR_SUPERIORITY_BAR_EXPLANATION",
+        "WE_COVERAGE",
+        "AIR_SUPERIORITY_BAR",
+        "AIR_SUPERIORITY_BAR_DISABLED",
+        "AIR_SUPERIORITY_BAR_DISABLED_NO_WINGS",
+        "AIR_VIEW_DETECTION_HEADER_ENEMY",
+        "AIR_VIEW_DETECTION_DESC",
+        "AIR_VIEW_DETECTION_HEADER_OUR",
+        "WEA",
+        "WEATHER_MODIFIERS",
+        "  - ",
+        "AIR_SUPERIORITY_ENEMY_TYPE_",
+        "AIR_SUPERIORITY_TYPE_"
+      ],
+      "slots": [
+        {
+          "type": ".?AVCStrategicAirView@@",
+          "slot": 0,
+          "table": "0x2a96760"
+        }
+      ],
+      "address_refs": [],
+      "direct_parents": []
+    },
+    {
+      "fn": "0x198dcb0",
+      "calls": [
+        {
+          "pc": "0x198e27d",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x10e"
+        }
+      ],
+      "strings": [
+        "CONVOY_ESCORT_EFFICIENCY_NO_CONVOY_IN_FLEETS_AOO",
+        "VALUE",
+        "CONVOY_ESCORT_EFFICIENCY_CONVOYS_IN_AREA_OF_OPERATION",
+        "MODIFIED_BY"
+      ],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0x198e420",
+          "pc": "0x198e493"
+        },
+        {
+          "fn": "0x198e420",
+          "pc": "0x198ec69"
+        },
+        {
+          "fn": "0x1993160",
+          "pc": "0x19938e1"
+        }
+      ]
+    },
+    {
+      "fn": "0x19c71a0",
+      "calls": [
+        {
+          "pc": "0x19c741a",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0xdc"
+        }
+      ],
+      "strings": [
+        "VAL",
+        "PRODUCTION_LINE_CONVERT_SPEED_BASE"
+      ],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0xc2dc60",
+          "pc": "0xc2e041"
+        },
+        {
+          "fn": "0x18199b0",
+          "pc": "0x1819f8f"
+        },
+        {
+          "fn": "0x19c85c0",
+          "pc": "0x19c88f8"
+        },
+        {
+          "fn": "0x19cb240",
+          "pc": "0x19cb80e"
+        }
+      ]
+    },
+    {
+      "fn": "0x19c75c0",
+      "calls": [
+        {
+          "pc": "0x19c79a8",
+          "to": "0x5a2e60",
+          "op": "call",
+          "id_operand": "0xaa"
+        }
+      ],
+      "strings": [
+        "VAL",
+        "PRODUCTION_EFFICIENCY_GAIN_BASE",
+        "FROM_MIO",
+        "PRODUCTION_RESOURCE_FACTOR_WITH_MIO",
+        "PRODUCTION_RESOURCE_FACTOR"
+      ],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0x1de8bc0",
+          "pc": "0x1de8da5"
+        }
+      ]
+    },
+    {
+      "fn": "0x19c85c0",
+      "calls": [
+        {
+          "pc": "0x19c87d9",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x1d5"
+        }
+      ],
+      "strings": [],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0x19c8c30",
+          "pc": "0x19c8cfb"
+        },
+        {
+          "fn": "0x19c9260",
+          "pc": "0x19c948c"
+        }
+      ]
+    },
+    {
+      "fn": "0x19ca580",
+      "calls": [
+        {
+          "pc": "0x19ca63f",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x1d5"
+        }
+      ],
+      "strings": [],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0x1de26b0",
+          "pc": "0x1de38eb"
+        }
+      ]
+    },
+    {
+      "fn": "0x19fe900",
+      "calls": [
+        {
+          "pc": "0x19fe9ac",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x29"
+        },
+        {
+          "pc": "0x19feaeb",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x29"
+        }
+      ],
+      "strings": [],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0xce0860",
+          "pc": "0xce09f6"
+        },
+        {
+          "fn": "0xf028ed",
+          "pc": "0xf02a11"
+        },
+        {
+          "fn": "0x19fe580",
+          "pc": "0x19fe5e3"
+        }
+      ]
+    },
+    {
+      "fn": "0x1a9f1c0",
+      "calls": [
+        {
+          "pc": "0x1a9f4a1",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x278"
+        }
+      ],
+      "strings": [
+        "RATIO",
+        "SPECIAL_PROJECT_SUPPLY_UTILIZATION",
+        "SUPPLY",
+        "SPECIAL_PROJECT_SUPPLY_UTILIZATION_FULL_SPEED_TT",
+        "NEED",
+        "CURRENT",
+        "SPECIAL_PROJECT_SUPPLY_UTILIZATION_REDUCED_SPEED_TT",
+        "SPECIAL_PROJECT_SUPPLY_UTILIZATION_DELAYED"
+      ],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": []
+    },
+    {
+      "fn": "0x1ace470",
+      "calls": [
+        {
+          "pc": "0x1ace500",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "edi"
+        }
+      ],
+      "strings": [],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0x1ace410",
+          "pc": "0x1ace425"
+        },
+        {
+          "fn": "0x1ace440",
+          "pc": "0x1ace455"
+        },
+        {
+          "fn": "0x1acecc0",
+          "pc": "0x1acecd5"
+        }
+      ]
+    },
+    {
+      "fn": "0x1dc1050",
+      "calls": [
+        {
+          "pc": "0x1dc1698",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "DWORD PTR [r15+0x10]"
+        },
+        {
+          "pc": "0x1dc16f2",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x84"
+        },
+        {
+          "pc": "0x1dc1a5a",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "DWORD PTR [r15+0x10]"
+        },
+        {
+          "pc": "0x1dc1ab4",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x102"
+        },
+        {
+          "pc": "0x1dc1db7",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "DWORD PTR [r15+0x10]"
+        }
+      ],
+      "strings": [
+        "KEY",
+        "HEADER",
+        "_DESC",
+        "VALUE",
+        "MODIFIER_BASE_VALUE",
+        "MODIFIER_BASE_VALUE_PERCENTAGE",
+        "MODIFIER_NOT_SUPPORTED"
+      ],
+      "slots": [
+        {
+          "type": ".?AVCModifierEntry@@",
+          "slot": 0,
+          "table": "0x2af11e0"
+        }
+      ],
+      "address_refs": [],
+      "direct_parents": []
+    },
+    {
+      "fn": "0x1de26b0",
+      "calls": [
+        {
+          "pc": "0x1de369d",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x1d6"
+        }
+      ],
+      "strings": [
+        "IsNaval",
+        "COUNT",
+        "PRODUCTION_SHIP_REFIT_TOTAL_COSTS",
+        "Conversions: ",
+        "Conversions mod: ",
+        "Additions: ",
+        "Additions mod: ",
+        "Dismantles: ",
+        "Dismantles mod: ",
+        "Unchanged components: ",
+        "Unchanged components mod: ",
+        "REFITTING_COST_MODIFIERS",
+        "DAYS",
+        "PRODUCTION_SHIP_REFIT_QUICKEST_TIME",
+        "NUM_UNITS_PER_TIME_PERIOD",
+        "PRODUCTION_TANK_REFIT_QUICKEST_TIME",
+        "REFITTING_SPEED_MODIFIERS",
+        "DEBUG_TOOLTIP_HINT"
+      ],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0x18199b0",
+          "pc": "0x181a310"
+        },
+        {
+          "fn": "0x1defea0",
+          "pc": "0x1df07ed"
+        }
+      ]
+    },
+    {
+      "fn": "0x1de8bc0",
+      "calls": [
+        {
+          "pc": "0x1de92db",
+          "to": "0x5a2e60",
+          "op": "call",
+          "id_operand": "0xa9"
+        }
+      ],
+      "strings": [
+        "efficiency_progressbar",
+        "efficiency_progressbar_to_max",
+        "efficiency_progressbar_frame",
+        "AMOUNT",
+        "GAIN",
+        "PRODUCTION_EFFICIENCY_WITH_GAIN",
+        "PRODUCTION_EFFICIENCY",
+        "VALUE",
+        "PRODUCTION_MAX_EFFICIENCY_TOT",
+        "PRODUCTION_MAX_EFFICIENCY_BASE",
+        "PRODUCTION_EFF_GAIN_HINT",
+        "PRODUCTION_MAX_EFFICIENCY_HINT",
+        "creator_flag",
+        "equipment_button",
+        "KEY",
+        "HEADER",
+        "PRODUCTION_EQUIPMENT_DAILY_BALANCE",
+        "PRODUCTION_EQUIPMENT_FILL_ESTIMATION",
+        "PRODUCTION_EQUIPMENT_FILLED",
+        "PRODUCTION_EQUIPMENT_LOSSES",
+        "PRODUCTION_LINE_CHANGE_NAVAL",
+        "PRODUCTION_LINE_CHANGE",
+        "AI VIEW",
+        "speed",
+        "close_production_line",
+        "PRODUCTION_LINE_CANCEL",
+        "need_state_icon",
+        "total_need",
+        "PROD_LINE_PLANE_DEST_REINFORCEMENT",
+        "PROD_LINE_PLANE_DEST_UPGRADING",
+        "PROD_LINE_PLANE_DEST_RESERVES_DUE_TO_MANPOWER",
+        "PROD_LINE_PLANE_DEST_RESERVES",
+        "PROD_LINE_LAND_DEST_REINFORCEMENT",
+        "PROD_LINE_LAND_DEST_UPGRADING",
+        "PROD_LINE_LAND_DEST_RESERVES"
+      ],
+      "slots": [
+        {
+          "type": ".?AVCProductionLineMilitaryItem@@",
+          "slot": 0,
+          "table": "0x2af2f90"
+        }
+      ],
+      "address_refs": [],
+      "direct_parents": []
+    },
+    {
+      "fn": "0x1f206b0",
+      "calls": [
+        {
+          "pc": "0x1f2238f",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "0x225"
+        },
+        {
+          "pc": "0x1f2242d",
+          "to": "0x5a2180",
+          "op": "call",
+          "id_operand": "esi"
+        }
+      ],
+      "strings": [
+        "INTEL_DIRECT_DATA_TOOLTIP",
+        "TOTAL_INTEL_",
+        "AMOUNT",
+        "INTEL_CAP_INFO",
+        "INTEL_STATIC_SOURCE_",
+        "INTEL_STATIC_INFO",
+        "INTEL_DYNAMIC_SOURCE_",
+        "VALUE",
+        "CHANGE",
+        "INTEL_YESTERDAY_INFO",
+        "INTEL_FROM_DECRYPTION_TECH",
+        "INTEL_FROM_ALLIES",
+        "TARGET_MODIFIER_INTEL_FACTOR",
+        "LIMIT",
+        "INTEL_THRESHOLD_UNLOCKED_LIMIT",
+        "INTEL_THRESHOLD_LOCKED_LIMIT",
+        "UNLOCK",
+        "INTEL_THRESHOLD_ENTRY"
+      ],
+      "slots": [],
+      "address_refs": [],
+      "direct_parents": [
+        {
+          "fn": "0x1a73b74",
+          "pc": "0x1a73be6"
+        }
+      ]
+    }
+  ]
+}

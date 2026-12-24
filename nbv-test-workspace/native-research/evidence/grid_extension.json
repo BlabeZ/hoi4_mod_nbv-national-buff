@@ -1,0 +1,247 @@
+{
+  "executable_sha256": "7c0be4eabf7dff4b9f0196850587325668f383180ae27a6d50623ce307683ecf",
+  "vanilla": {
+    "common/modifier_definitions/modifier_definitions.txt": {
+      "sha256": "99b7095380fc9ee3f156e2da86f1a35a23e908c57b10215aca9d03edd38f627b",
+      "lines": {
+        "modifier@modifier_token": [
+          2,
+          3,
+          24
+        ],
+        "category = army": [
+          29
+        ]
+      }
+    },
+    "common/modifiers/00_static_modifiers.txt": {
+      "sha256": "c828b86fbc467666701f4dc3cfb525e16d043d454655a46416ac0a8c39826cba",
+      "lines": {
+        "applied from certain game-features": [
+          1
+        ]
+      }
+    },
+    "interface/countryoccupationview.gui": {
+      "sha256": "3080603eaa4f0a3e4789aab322e00b6d57331812b1c237950ef039ca229d2c9f",
+      "lines": {
+        "\"select_law_entry_container\"": [
+          989
+        ],
+        "\"modifier_resistance_target\"": [
+          1021
+        ]
+      }
+    },
+    "interface/operationoverview.gui": {
+      "sha256": "8205aa3edcbcabff93de754de8babba02b6f7b6db30aebef3521017d299eaa71",
+      "lines": {
+        "\"operation_outlook_text\"": [
+          237
+        ]
+      }
+    },
+    "interface/countryintelligenceagencyview.gui": {
+      "sha256": "e054c3f7498a54211cb0dab874a39dd989b659eca213b227a9cf248525ab2808",
+      "lines": {
+        "\"show_unavailable_operations\"": [
+          511
+        ],
+        "\"operation_view_entry\"": [
+          1150
+        ]
+      }
+    },
+    "common/operations/_documentation.md": {
+      "sha256": "41e6dd4fd05a2de0de362f80617f68a0edfcbfaf6c7a62435b8f8d909561d309",
+      "lines": {
+        "outcome_modifiers =": [
+          226
+        ],
+        "operation_target is defined": [
+          126
+        ]
+      }
+    },
+    "common/operations/LaR_FRA_operations.txt": {
+      "sha256": "3d9da1875c4934e5c5f4207049f4e46953b2eca5cffcf9f5e489c7e7c0bdf9f7",
+      "lines": {
+        "risk_modifiers = { operation_risk }": [
+          44,
+          187,
+          314,
+          438,
+          577,
+          685,
+          819,
+          946,
+          1107,
+          1203
+        ],
+        "outcome_modifiers = { operation_outcome }": [
+          42,
+          185,
+          312,
+          436,
+          575,
+          683,
+          817,
+          944,
+          1105,
+          1201
+        ]
+      }
+    }
+  },
+  "routes": {
+    "risk_modifiers": {
+      "token": "0x4be4",
+      "handler": "0xad4a84",
+      "header": "OPERATION_RISK_HEADER",
+      "field": "0x568",
+      "instructions": {
+        "0xad4a8b": "lea rdx,[rbx+0x568]",
+        "0xad4a9c": "jmp 0x140ad3f30",
+        "0x18c4360": "mov rbx,QWORD PTR [rax+0x568]",
+        "0x18c4367": "movsxd rax,DWORD PTR [rax+0x574]",
+        "0x18c43aa": "mov r8d,DWORD PTR [rbx]",
+        "0x18c43b2": "lea rcx,[rbp+0x110]",
+        "0x18c43b9": "call 0x1405a2180"
+      }
+    },
+    "outcome_modifiers": {
+      "token": "0x4be7",
+      "handler": "0xad4a67",
+      "header": "OPERATION_OUTCOME_HEADER",
+      "field": "0x550",
+      "instructions": {
+        "0xad4a6e": "lea rdx,[rbx+0x550]",
+        "0xad4a7f": "jmp 0x140ad3f30",
+        "0x18c4a40": "mov rbx,QWORD PTR [rax+0x550]",
+        "0x18c4a47": "movsxd rax,DWORD PTR [rax+0x55c]",
+        "0x18c4a8a": "mov r8d,DWORD PTR [rbx]",
+        "0x18c4a91": "lea rcx,[rbp+0x110]",
+        "0x18c4a98": "call 0x1405a2180"
+      }
+    }
+  },
+  "checks": {
+    "registered_id": {
+      "0xad463c": "cmp r8d,0x4b66",
+      "0xad4643": "jg 0x140ad4905",
+      "0xad4918": "lea eax,[r8-0x4b96]",
+      "0xad4931": "movzx eax,BYTE PTR [rdx+rax*1+0xad4c30]",
+      "0xad4939": "mov ecx,DWORD PTR [rdx+rax*4+0xad4c00]",
+      "0xad4943": "jmp rcx",
+      "0xad4058": "and r8,QWORD PTR [rip+0x263ab71] # 0x14310ebd0",
+      "0xad4062": "mov rdx,QWORD PTR [rip+0x263ab4f] # 0x14310ebb8",
+      "0xad406e": "mov r9,QWORD PTR [rip+0x263ab33] # 0x14310eba8",
+      "0xad40a5": "mov ebx,DWORD PTR [rax+0x14]",
+      "0xad40a8": "test ebx,ebx",
+      "0xad40aa": "jne 0x140ad41f9",
+      "0xad4203": "jne 0x140ad4286",
+      "0xad423c": "mov DWORD PTR [rdi+rax*4],ebx",
+      "0xad428c": "mov DWORD PTR [rax+rcx*4],ebx",
+      "0x1599656": "mov rdx,QWORD PTR [rip+0x1b7554b] # 0x14310eba8",
+      "0x1599668": "and rcx,QWORD PTR [rip+0x1b75561] # 0x14310ebd0",
+      "0x1599673": "add rcx,QWORD PTR [rip+0x1b7553e] # 0x14310ebb8",
+      "0x15996b7": "mov edi,DWORD PTR [rcx+0x14]",
+      "0x15996c2": "call 0x140c0b990",
+      "0x15996cd": "lea rcx,[rax+0x5b8]",
+      "0x15996d4": "call 0x1405a68b0"
+    },
+    "hover": {
+      "0x18c74cb": "mov QWORD PTR [rsi+0x17b0],rax",
+      "0x18c3c8c": "lea rcx,[rsi-0x28]",
+      "0x18c4086": "cmp QWORD PTR [rsi+0x1788],r15",
+      "0x18c408d": "jne 0x1418c4b86",
+      "0x18c4093": "lea rdx,[rbp+0x100]",
+      "0x18c409a": "call 0x1418c32c0",
+      "0x18c40a0": "lea r8,[rbp+0x100]",
+      "0x18c40b5": "call 0x140ad1250",
+      "0x18c4438": "call 0x140ad11b0",
+      "0x18c4394": "mov DWORD PTR [rsp+0x28],0xffffffff",
+      "0x18c43d3": "call 0x14012b5e0",
+      "0x18c4416": "add rbx,0x4",
+      "0x18c441d": "jne 0x1418c4380",
+      "0x18c4a74": "mov DWORD PTR [rsp+0x28],0xffffffff",
+      "0x18c4ab2": "call 0x14012b5e0",
+      "0x18c4af3": "add rbx,0x4",
+      "0x18c4afa": "jne 0x1418c4a60"
+    },
+    "country_and_assigned_operatives": {
+      "0x18c33e8": "call 0x140c0b990",
+      "0x18c33fb": "lea rcx,[rdi+0x10]",
+      "0x18c33ff": "call 0x14059e430",
+      "0x18c341e": "lea rdx,[rbx+0x5a8]",
+      "0x18c343a": "lea rcx,[rdi+0x10]",
+      "0x18c343e": "call 0x14059fd70",
+      "0x18c3443": "mov rbx,QWORD PTR [r14+0x18c0]",
+      "0x18c345c": "je 0x1418c34a6",
+      "0x18c346e": "call 0x14228e760",
+      "0x18c347c": "lea rdx,[rax+0x288]",
+      "0x18c3498": "call 0x14059fd70",
+      "0x18c34a4": "jne 0x1418c3460",
+      "0x5a223c": "mov r14d,DWORD PTR [rbp+0x5f]",
+      "0x5a2247": "test r14d,r14d",
+      "0x5a237b": "lea edx,[r14-0x1]",
+      "0x5a2398": "add rcx,0x10",
+      "0x5a23b5": "mov DWORD PTR [rsp+0x28],edx",
+      "0x5a23cb": "call 0x1405a2180"
+    },
+    "list_visibility_and_preview": {
+      "0xfb2177": "mov edi,0x1",
+      "0xfb21c0": "call 0x140fb4b00",
+      "0xfb2240": "call 0x140fb4b00",
+      "0xfb4b41": "call 0x140ad39f0",
+      "0xfb4b48": "je 0x140fb4c41",
+      "0xad4443": "cmp r8d,0x2d2a",
+      "0xad444a": "je 0x140ad448e",
+      "0xad448e": "add rcx,0x410",
+      "0xad3a27": "cmp DWORD PTR [rcx+0x424],esi",
+      "0xad3a2d": "jne 0x140ad3dbe",
+      "0xad3a52": "call 0x14128f430",
+      "0xad3df7": "lea rcx,[rbx+0x410]",
+      "0xfb4b5a": "call 0x140ad3690",
+      "0xad36b6": "call 0x140ad4c90",
+      "0xad4d4b": "call 0x140c87130",
+      "0xc8714b": "cmp DWORD PTR [r8],0x0",
+      "0xc8714f": "jle 0x140c87292",
+      "0xad3721": "call 0x141233550",
+      "0xfb4b7f": "call 0x140ad2a30",
+      "0xad44ea": "sub ecx,0x2fe8",
+      "0xad4552": "lea rcx,[rbx+0xd8]",
+      "0xad34b0": "lea rbx,[rdi+0xd8]",
+      "0xfb4c1d": "test r13b,r13b",
+      "0xfb4c28": "jne 0x140fb4c32",
+      "0xfb4c32": "call 0x140faba40",
+      "0xfb8e52": "cmp BYTE PTR [r15+0x3f9c],0x0",
+      "0xfb8e5a": "je 0x140fb8f92",
+      "0x1ab4d56": "lea rax,[rip+0x12b3] # 0x141ab6010",
+      "0x1ab60b3": "call 0x141233550",
+      "0x1ab60ba": "je 0x141ab61b7",
+      "0x1ab616e": "call 0x1418c4e90"
+    },
+    "occupation_law_only": {
+      "0x160c6bd": "lea r15,[r13+0xb68]",
+      "0x160c808": "lea rax,[rip+0x13c2829] # 0x1429cf038",
+      "0x160c833": "mov r8d,0x9",
+      "0x160c933": "mov r12d,DWORD PTR [rax+0x14]",
+      "0x160c998": "mov DWORD PTR [rbx+0x20],r12d",
+      "0x1610bba": "mov rdi,QWORD PTR [rbx+0xb68]",
+      "0x1610bd9": "lea r12,[r14+0x140]",
+      "0x1610bec": "call 0x1405a68b0",
+      "0x1610c4c": "add rcx,0x140",
+      "0x1610c5b": "call 0x1405a68b0",
+      "0x1610c65": "sub rdx,QWORD PTR [rbp-0x40]",
+      "0x1610cff": "call 0x142351cb0"
+    }
+  },
+  "limits": [
+    "仅核对指定版本的静态调用路径。是否能在游戏内看到预期来源要单独实测。",
+    "行动模板可将已注册修正编号传给原版行动展望提示。编号来自定义文件，未发现任意运行时参数，明细文本没有回传给脚本。",
+    "行动展望合并发起国和已派特工的修正。风险和额外结果还含行动基础值及专属修正，不能直接当作国家合计。新增行动可能影响玩法或与其他模组冲突。",
+    "非空 visible 脚本跳过此处的默认显示判断。仍有有效目标、行动阶段和机构相关条件，可见、可预览和可启动须分开验证。",
+    "占领法条目可按 modifier_ 前缀解析编号，但已追到的两个读取点只取法律修正值或差值。未证实能借此展开任意国家来源。"
+  ]
+}

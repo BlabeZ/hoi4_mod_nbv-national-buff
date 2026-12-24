@@ -1,0 +1,75 @@
+{
+  "gameDataPath": "%USER_DOCUMENTS%/Paradox Interactive/Hearts of Iron IV",
+  "files_checked": 88,
+  "changed": 0,
+  "launcher_equal": true,
+  "isolated_launcher_equal": true,
+  "playset_equal": true,
+  "mods": 84,
+  "unmatched_files": 0,
+  "non_workshop_names": 0,
+  "remote_ids": 83,
+  "duplicate_ids": 0,
+  "active_processes": 0,
+  "runs": [
+    {
+      "name": "probe-a",
+      "pid": 20364,
+      "completed": true,
+      "stopped": true,
+      "launcher_restored": true,
+      "playset_unchanged": true
+    },
+    {
+      "name": "probe-b",
+      "pid": 21192,
+      "completed": true,
+      "stopped": true,
+      "launcher_restored": true,
+      "playset_unchanged": true
+    },
+    {
+      "name": "probe-final",
+      "pid": 6104,
+      "completed": true,
+      "stopped": true,
+      "launcher_restored": true,
+      "playset_unchanged": true
+    },
+    {
+      "name": "probe-tip",
+      "pid": 20844,
+      "completed": true,
+      "stopped": true,
+      "launcher_restored": true,
+      "playset_unchanged": true
+    },
+    {
+      "name": "probe-ui",
+      "pid": 8696,
+      "completed": true,
+      "stopped": true,
+      "launcher_restored": true,
+      "playset_unchanged": true
+    },
+    {
+      "name": "probe-ui2",
+      "pid": 14112,
+      "completed": true,
+      "stopped": true,
+      "launcher_restored": true,
+      "playset_unchanged": true
+    },
+    {
+      "name": "probe-ui3",
+      "pid": 20392,
+      "completed": true,
+      "stopped": true,
+      "launcher_restored": true,
+      "playset_unchanged": true
+    }
+  ],
+  "workshop_path_fallback_count": 1,
+  "unique_workshop_ids_including_path_fallback": 84,
+  "test_date_local": "2026-12-13"
+}

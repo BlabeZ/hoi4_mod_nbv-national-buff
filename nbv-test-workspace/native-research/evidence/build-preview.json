@@ -1,0 +1,16 @@
+{
+  "mode": "native_preview",
+  "metrics": 528,
+  "pages": {
+    "政治": 86,
+    "工业": 99,
+    "陆军": 160,
+    "海军": 89,
+    "空军": 48,
+    "情报": 46
+  },
+  "files": 357,
+  "unpacked_bytes": 1147842,
+  "zip_bytes": 381466,
+  "zip_sha256": "b43b90b53fb5f1422841e571ddf2bcaad33ce5abb6c4bd1f0ed6a7201a4d691d"
+}
