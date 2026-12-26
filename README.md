@@ -6,7 +6,15 @@
 
 `main` 维护工坊条目 `3826858105`。合计由游戏提供，明细使用模组自带的来源表。订阅后在启动器中启用即可，无需扫描播放集。
 
-要根据当前启用的模组生成来源，请使用同一仓库的 [`codex/dynamic-playset` 动态适配版](https://github.com/BlabeZ/hoi4_mod_nbv-national-buff/tree/codex/dynamic-playset)。两条分支分别维护，通用修复可单独移植和验证。
+## 三个版本
+
+| 版本 | 用途 | 本机目录 |
+| --- | --- | --- |
+| [工坊预设版 0.1.18](https://github.com/BlabeZ/hoi4_mod_nbv-national-buff/tree/main) | 直接使用预设来源表，维护 Steam 工坊条目 | `workshop/` |
+| [动态适配版](https://github.com/BlabeZ/hoi4_mod_nbv-national-buff/tree/codex/dynamic-playset) | 扫描当前播放集，生成对应的修正来源 | `dynamic/` |
+| [原生读取实验版 0.8.9](https://github.com/BlabeZ/hoi4_mod_nbv-national-buff/tree/codex/native) | 查看原生读取的开发源码和实测记录，含游戏程序的整包仅保留在本机 | `native/` |
+
+三个版本分别维护。要在同一台电脑上同时开发，请查看[项目结构和工作区还原步骤](https://github.com/BlabeZ/hoi4_mod_nbv-national-buff/tree/local/workspaces)。
 
 ### 在本机更新已有工坊条目
 
@@ -14,7 +22,7 @@
 
 在独立窗口打开“Mod 库 → 上传 MOD”，选择“国家BUFF统计 UI”和“Steam 创意工坊”。确认 Mod ID 为 `3826858105`，核对工坊说明后提交。等上传结束，再关闭启动器，让命令窗口自行退出并清理副本。平时照常从 Steam 启动游戏，日常播放集继续使用订阅版。
 
-Git 管理范围是整个工作区根目录，本机位置为 `D:\projects\hoi4_mod\1`。仓库包括 `nbv-national-buff/` 模组源码、`hoi4-modding-guide/` 研究资料、`outputs/` 排序文档、`nbv-test-workspace/` 测试脚本和证据、`dist/` 发布包及根目录图片。依赖缓存、隔离游戏运行目录和本机启动器数据库由 `.gitignore` 排除，保留在本机。
+工坊版工作区的本机位置为 `D:\projects\hoi4_mod\1\workshop`。仓库包括 `nbv-national-buff/` 模组源码、`hoi4-modding-guide/` 研究资料、`outputs/` 排序文档、`nbv-test-workspace/` 测试脚本和证据、`dist/` 发布包及根目录图片。依赖缓存、隔离游戏运行目录和本机启动器数据库由 `.gitignore` 排除，保留在本机。
 
 大型研究 JSON 与 `dist/` 中的 ZIP 使用 Git LFS。完整获取工作区时，在安装 Git LFS 后执行：
 
