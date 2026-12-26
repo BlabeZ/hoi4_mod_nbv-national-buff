@@ -11,6 +11,28 @@ from validate_mod import parse_script
 
 
 class TraceBuildTest(unittest.TestCase):
+    def test_cross_file_balance_duplicates_rejected_even_without_a_matching_modifier(self):
+        original = "balance = { range = { id = tier min = 0 max = 1 modifier = { stability_factor = 0.1 } } }"
+        self.put(self.game / "common/bop/base.txt", original)
+        for i, other in enumerate(("", "balance = { }", "other = { range = { id = tier } }")):
+            with self.subTest(other=other):
+                self.put(self.source / "common/bop/more.txt", other)
+                dest = self.root / f"balance-{i}"
+                result = builder.build(*self.args, dest)
+                rows = [r for r in result["rows"] if r["source_type"] == "power_balance"]
+                self.assertEqual([r["source_id"] for r in rows], [] if other else ["tier"])
+                self.assertEqual((dest / "common/bop/base.txt").exists(), not other)
+                self.assertEqual(result, builder.verify(*self.args, dest))
+
+    def test_additional_metrics_use_separate_ids_units_and_pages(self):
+        registry = builder.catalog({}, [])
+        keys = ("naval_morale_factor", "experience_gain_air", "unit_artillery_brigade_design_cost_factor")
+        self.assertEqual([registry[k]["fmt"] for k in keys], ["+=%1", "+=2", "-=%2"])
+        self.assertEqual(len({r["id"] for r in registry.values()}), len(registry))
+        layout = builder.viewer_layout([], registry, [registry[k] for k in keys])
+        self.assertEqual({r["category"] for r in layout}, {"海军", "空军", "陆军"})
+        self.assertTrue(all(r["grid_columns"] == 4 for r in layout))
+
     def test_priority_is_rank_only_and_part_of_the_input_receipt(self):
         self.put(self.source / 'common/ideas/more.txt',
                  'ideas={country={ unprefixed={ modifier={ stability_factor=0.1 } } } }')

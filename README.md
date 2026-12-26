@@ -10,9 +10,9 @@
 
 ### 维护动态版
 
-便携工具见 [NBV-Playset-Preview-Windows.zip](dist/NBV-Playset-Preview-Windows.zip)。每个玩家在本机生成的补丁可能包含其他模组的文件，请保留在本机。两条分支共用一份历史，修复通用问题时只移植需要的提交，分别验证。
+便携工具见 [NBV-Playset-Preview-Windows.zip](dist/NBV-Playset-Preview-Windows.zip)。每个玩家在本机生成的补丁可能包含其他模组的文件，请保留在本机。工坊版、动态版和[原生读取实验版](https://github.com/BlabeZ/hoi4_mod_nbv-national-buff/tree/codex/native)分别维护，修复通用问题时只移植需要的提交，分别验证。参见[项目结构和工作区还原步骤](https://github.com/BlabeZ/hoi4_mod_nbv-national-buff/tree/local/workspaces)。
 
-Git 管理范围是整个工作区根目录，本机位置为 `D:\projects\hoi4_mod\1`。仓库包括 `nbv-national-buff/` 模组源码、`hoi4-modding-guide/` 研究资料、`outputs/` 排序文档、`nbv-test-workspace/` 测试脚本和证据、`dist/` 发布包及根目录图片。依赖缓存、隔离游戏运行目录和本机启动器数据库由 `.gitignore` 排除，保留在本机。
+Git 管理范围是整个工作区根目录，本机位置为 `D:\projects\hoi4_mod\1\dynamic`。仓库包括 `nbv-national-buff/` 模组源码、`hoi4-modding-guide/` 研究资料、`outputs/` 排序文档、`nbv-test-workspace/` 测试脚本和证据、`dist/` 发布包及根目录图片。依赖缓存、隔离游戏运行目录和本机启动器数据库由 `.gitignore` 排除，保留在本机。
 
 大型研究 JSON 与 `dist/` 中的 ZIP 使用 Git LFS。完整获取工作区时，在安装 Git LFS 后执行：
 
@@ -23,7 +23,7 @@ cd hoi4_mod_nbv-national-buff
 git lfs pull
 ```
 
-从仓库根目录核对便携包与动态版源码是否一致。
+在动态版工作区核对便携包与当前源码是否一致。若已有本地开发改动，历史包可能与源码不同。可用 `--output` 生成新的候选包，保留旧包供对照。
 
 ```powershell
 python .\nbv-test-workspace\trace-probe\portable.py --verify .\dist\NBV-Playset-Preview-Windows.zip

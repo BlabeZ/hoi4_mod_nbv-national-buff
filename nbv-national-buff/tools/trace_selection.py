@@ -83,6 +83,28 @@ def choose_metrics(base, registry, candidates, rules, keys=(), focus=(), all_met
             dropped[key] = "rare"
             continue
         keep[key] = reason
+    # A large tracked dynamic modifier may use a variable for a rare metric.
+    # Use the same diversity threshold as the normal source filter. Only
+    # reconsider rarity, never an explicit exclusion or a small fixed bonus.
+    groups = defaultdict(set)
+    variable_keys = defaultdict(set)
+    for row in candidates:
+        if row["source_type"] != "dynamic":
+            continue
+        source = row["source_id"].lower()
+        key = row["key"]
+        groups[source].add(key)
+        if dropped.get(key) == "rare" and not row["value"].startswith("@"):
+            try:
+                float(row["value"])
+            except ValueError:
+                variable_keys[source].add(key)
+    tracked = set(keep)
+    for source, keys_seen in groups.items():
+        if len(keys_seen) >= rules["other_min_sources"] and keys_seen & tracked:
+            for key in sorted(variable_keys[source]):
+                keep[key] = "dynamic_group"
+                dropped.pop(key, None)
     return dict(included=keep, omitted=dropped, reasons=dict(Counter(dropped.values())),
                 rules=rules, unknown_preferences=sorted((pins | muted) - registry.keys()))
 

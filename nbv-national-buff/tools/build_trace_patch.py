@@ -23,9 +23,9 @@ from validate_mod import parse_script, ParseError
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "tools/data"
 MANIFEST = "nbv-trace-manifest.json"
-SCHEMA = 8  # Include native faction manifest ratio_progress.scale contributions.
+SCHEMA = 9  # Rebuild cached patches for range contributions and new metric selection.
 DEFAULT_LIMIT = 80000  # Verified with capacity.py, not an engine hard limit.
-SOURCE_DIRS = ("common/ideas/", "common/country_leader/", "common/decisions/",
+SOURCE_DIRS = ("common/bop/", "common/ideas/", "common/country_leader/", "common/decisions/",
                "common/dynamic_modifiers/", "common/modifiers/", "common/buildings/", "common/factions/goals/")
 TOKEN_NAME = re.compile(r"[A-Za-z_][A-Za-z_0-9]*")
 ZERO_LITERAL = re.compile(r"[+-]?(?:0+(?:\.0*)?|\.0+)(?:[eE][+-]?\d+)?")
@@ -46,6 +46,10 @@ def catalog(files, diagnostics, owners=None):
     builtin = {r["key"]: dict(key=r["key"], name=r["name"], fmt=formats[r["key"]], custom=False,
                               id=r["id"], category=r["category"])
                for r in read_json(DATA / "metric-index.json")["records"]}
+    # Additional country token verified in the enhanced viewer only.
+    key = "unit_artillery_brigade_design_cost_factor"
+    builtin[key] = dict(key=key, name="炮兵单位编成花费", fmt="-=%2", custom=False,
+                        id=max(item["id"] for item in builtin.values()) + 1, category="陆军")
     extra = {}
     seen = set()
     known = {key.lower() for key in builtin}
@@ -95,6 +99,32 @@ _LABEL_START = re.compile(
     rb'(?m)^(?:\xef\xbb\xbf)?[ \t]*(?:l_([a-z_]+):[ \t]*(?:#[^\n]*)?\r?$|([a-zA-Z_0-9.-]+):\d*[ \t]*")')
 _LABEL_END = re.compile(rb'([^"\r\n]*)"[ \t]*(?:#[^\n]*)?\r?\n?\Z')
 _LABEL_ALIAS = re.compile(rb'\$([a-zA-Z_0-9.-]+)\$\Z')
+
+
+# Audited 1.20.2.0 text functions in AAT_Nordics_scripted_loc and GOE_IRQ_scripted_loc.
+_NATIVE_LABEL_SHA = "c9ef16dd03673e5cc4178d80c0ef2c4340fd10fbe85e9fabe8e4f5f193a65c3e"
+_NATIVE_TITLE = re.compile(r"\[(?:NORDIC_get_(?:adjective|alliance_name)|IRQ_navy_modifier_key)\][ A-Za-z\u3400-\u9fff]{0,30}")
+
+
+def _native_labels(game, inputs):
+    """Pin the entire native script and translation set, including potential overrides."""
+    if inputs["mods"] or inputs["game_version"] != "1.20.2.0":
+        return False
+    stamps = {rel: item["sha256"] for rel, item in inputs["effective_files"].items()
+              if rel.startswith("localisation/")}
+    stamps.update({f.relative_to(game).as_posix(): digest(f.read_bytes())
+                   for f in (game / "common/scripted_localisation").rglob("*.txt")})
+    return digest(json.dumps(stamps, sort_keys=True).encode()) == _NATIVE_LABEL_SHA
+
+
+def _compound(value):
+    # Distinct whole keys with consistent spacing only. No mixed text or nested joins.
+    if not (value.startswith(b"$") and value.endswith(b"$") and 4 <= value.count(b"$") <= 8):
+        return ()
+    parts = value[1:-1].split(b"$ $" if b" " in value else b"$$")
+    if len(set(parts)) != len(parts) or not all(re.fullmatch(rb"[a-zA-Z_0-9.-]+", part) for part in parts):
+        return ()
+    return parts
 
 
 def _label_index(files, owners):
@@ -163,12 +193,14 @@ def _label_values(index, ties, starts, documents, wanted):
                     alias = _LABEL_ALIAS.fullmatch(value)
                     if alias:
                         pending.add(alias[1])
+                    else:
+                        pending.update(_compound(value))
     return values
 
 
-def _static_label(values, key):
+def _static_label(values, key, *, native=False, depth=_LABEL_DEPTH, join=True):
     seen = set()
-    for _ in range(_LABEL_DEPTH + 1):
+    for step in range(depth + 1):
         if key in seen:
             return ""
         seen.add(key)
@@ -177,9 +209,19 @@ def _static_label(values, key):
         if alias:
             key = alias[1]
             continue
+        parts = join and _compound(value)
+        if parts:
+            items = [_static_label(values, part, depth=depth-step-1, join=False) for part in parts]
+            label = (" " if b" " in value else "").join(items)
+            return label if all(items) and len(label) <= 100 else ""
         # Reject interpolation before stripping colour, so formatting cannot
         # transform mixed or dynamic text into an accepted alias.
         text = value.decode("utf-8", errors="replace")
+        if native and step == 0 and _NATIVE_TITLE.fullmatch(text):
+            return text
+        # A rank on the second line is part of the title. Never append descriptions.
+        if re.fullmatch(r"[^\\\r\n]{1,70}\\n(?:（(?:专家|奇才|大师)）|\((?:Expert|Specialist|Genius)\))", text):
+            text = text.replace(r"\n", "" if "（" in text else " ")
         if re.search(r'[\[\]$\\@\x00-\x1f\ufffd]', text):
             return ""
         # A static icon can end in an explicit £ or at a word boundary.
@@ -192,13 +234,13 @@ def _static_label(values, key):
     return ""
 
 
-def labels_for(files, owners, wanted):
+def labels_for(files, owners, wanted, *, native=False):
     sites, duplicates, starts, documents = _label_index(files, owners)
     keys = {name.encode("utf-8"): name for name in wanted}
     labels = {}
     for lang in LANGS:
         values = _label_values(sites[lang], duplicates[lang], starts, documents, keys)
-        labels[lang] = {name: _static_label(values, token)
+        labels[lang] = {name: _static_label(values, token, native=native and token not in duplicates[lang])
                         for token, name in keys.items() if token in values}
     return labels
 
@@ -251,7 +293,9 @@ def collect(files, owners, keys, limit, focus, diagnostics, *, registry, base, r
     mirrors = Counter(r["mirror"] for r in candidates)
     safe = []
     for row in candidates:
-        if counts[identity(row)] != 1:
+        if (counts[identity(row)] != 1 or
+                (row.get("power_balance_id") and
+                 counts["power_balance_container", row["power_balance_id"].lower()] != 1)):
             diagnostics.append(dict(row, reason="duplicate_definition"))
         elif mirrors[row["mirror"]] > 1:
             diagnostics.append(dict(row, reason="duplicate_mirror"))
@@ -325,7 +369,8 @@ def verify(game, user, playset, output):
     if manifest.get("schema") != SCHEMA:
         raise ValueError("旧版试玩目录需要重建，重新生成后使用六页统计面板。")
     _, _, actual = scan_playset(game, user, playset, country=manifest["country"])
-    if manifest["inputs"]["sha256"] != actual["sha256"]:
+    if (manifest["inputs"]["sha256"] != actual["sha256"]
+            or manifest.get("native_labels", False) != _native_labels(game, actual)):
         raise ValueError("播放集顺序、游戏版本、来源或翻译已变动，补丁需要重建。")
     if manifest["files"] != fingerprint(output):
         raise ValueError("补丁文件已变更，请重新生成。")
@@ -347,6 +392,7 @@ def build(game, user, playset, output, keys=(), limit=DEFAULT_LIMIT, focus=(), *
     rules = read_rules()
     selected = (set(keys) if keys else
                 {r["key"] for r in base_layout} | {k for k, v in registry.items() if v["custom"]}
+                | {"unit_artillery_brigade_design_cost_factor", "naval_morale_factor", "experience_gain_air"}
                 | (registry.keys() & rules["always_include"]))
     unknown = selected.difference(registry)
     if unknown:
@@ -360,7 +406,8 @@ def build(game, user, playset, output, keys=(), limit=DEFAULT_LIMIT, focus=(), *
     selection["fully_traced"] = sum(by_key[k] == available[k] for k in by_key)
     metrics = [dict(registry[key], candidates=available[key]) for key in sorted(by_key, key=lambda k: (-by_key[k], k))]
     wanted = {r["name_loc_key"] for r in rows} | set(kept)
-    labels = labels_for(files, owners, wanted)
+    native_labels = _native_labels(game, inputs)
+    labels = labels_for(files, owners, wanted, native=native_labels)
     overrides = len(payload)
     repairs = repair_overlay(game, files, owners, payload)
     layout = viewer_layout(base_layout, registry, [registry[k] for k in kept])
@@ -383,13 +430,14 @@ def build(game, user, playset, output, keys=(), limit=DEFAULT_LIMIT, focus=(), *
     for rel in payload:
         if not (output / rel).resolve().is_relative_to(output):
             raise ValueError("补丁路径越界")
-    manifest = dict(schema=SCHEMA, refresh="open_or_manual", repairs=repairs,
+    manifest = dict(schema=SCHEMA, native_labels=native_labels, refresh="open_or_manual", repairs=repairs,
                     inputs=inputs, keys=sorted(keys), limit=limit, focus=list(focus), country=country,
                     layout=layout, all_metrics=all_metrics, selection=selection,
                     rows=rows, metrics=metrics, candidate_counts=dict(available), overrides=overrides,
                     diagnostics=diagnostics, skipped=dict(Counter(d["reason"] for d in diagnostics)),
                     coverage="partial", files={rel: digest(data) for rel, data in payload.items()})
-    if scan_playset(game, user, playset, country=country)[2]["sha256"] != inputs["sha256"]:
+    current = scan_playset(game, user, playset, country=country)[2]
+    if current["sha256"] != inputs["sha256"] or _native_labels(game, current) != native_labels:
         raise ValueError("生成过程中输入变动，已停止。请用最新播放集重试。")
     output.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=output.parent, prefix=".nbv-stage-") as stage:

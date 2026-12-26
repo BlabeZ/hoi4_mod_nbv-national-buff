@@ -19,7 +19,7 @@ from validate_mod import parse_script
 
 
 SOURCE_DIRS = ('ideas', 'idea_tags', 'characters', 'country_leader', 'modifiers', 'technologies', 'buildings',
-               'dynamic_modifiers', 'decisions', 'modifier_definitions', 'factions')
+               'dynamic_modifiers', 'decisions', 'modifier_definitions', 'factions', 'bop')
 LANGUAGE = re.compile(rb'(?m)^\s*l_(english|simp_chinese)\s*:')
 NBV_ID = '3826858105'
 
@@ -140,6 +140,8 @@ def _source_files(root, country=""):
             if prefix.casefold() == 'common/' and name not in SOURCE_DIRS:
                 continue
             if prefix.casefold() == 'common/factions/' and name != 'goals':
+                continue
+            if prefix.casefold() == 'common/bop/' and (name == '_test.txt' or entry.is_dir(follow_symlinks=False)):
                 continue
             rel = prefix + entry.name
             if entry.is_dir(follow_symlinks=False):

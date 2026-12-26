@@ -9,7 +9,7 @@
 3. 将下面一整行填入「启动选项」。这是本机项目位置，移动项目后要同步更新引号里的脚本路径。末尾的 `%command%` 原样保留，无需再加引号。不要拼接其他参数。
 
 ```text
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File "D:\projects\hoi4_mod\1\nbv-national-buff\steam-playset.ps1" %command%
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "D:\projects\hoi4_mod\1\dynamic\nbv-national-buff\steam-playset.ps1" %command%
 ```
 
 这行命令只对本次启动的 PowerShell 放宽脚本执行限制，请使用自己信任的项目副本。脚本不会替你改 Steam 设置、快捷方式或注册表。要恢复通常的启动流程，删掉这行并放回原来的启动选项。

@@ -62,6 +62,22 @@ class TraceSelectionTests(unittest.TestCase):
         self.assertEqual(s["omitted"], {"extra3": "rare", "frequent": "no_direct_source"})
         self.assertIn("extra3", self.select(entries, all_metrics=True)["included"])
 
+    def test_large_dynamic_recovers_only_variable_metrics_of_an_already_visible_source(self):
+        self.rules.update(other_min_sources=3)
+        rare = row("rare", 1, "global.amount", kind="dynamic")
+        fixed = row("frequent", 1, "0.08", kind="dynamic")
+        active = row("primary", 1, kind="dynamic")
+        rows = [rare, fixed, active]
+        chosen = self.select(rows)
+        self.assertEqual(chosen["included"], {"primary": "common", "rare": "dynamic_group"})
+        self.assertEqual(chosen["omitted"], {"frequent": "rare"})
+        self.assertEqual(chosen["reasons"], {"rare": 1})
+        self.assertNotIn("rare", self.select([active, rare, rare])["included"])
+        self.assertNotIn("rare", self.select([rare, fixed, dict(active, source_id="s2")])["included"])
+        self.assertNotIn("rare", self.select([active, fixed, dict(rare, value="@small")])["included"])
+        self.rules.update(always_exclude=["rare"])
+        self.assertEqual(self.select(rows)["omitted"]["rare"], "excluded")
+
     def test_preferences_and_explicit_pick(self):
         self.rules.update(always_include=["rare", "other_mod"], always_exclude=["primary"])
         s = self.select([])

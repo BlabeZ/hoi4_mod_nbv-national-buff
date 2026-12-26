@@ -12,10 +12,10 @@ import re
 
 from build_dynamic_source_bindings import DECISION_TARGET_FIELDS
 from build_source_bindings import NUMERIC, TOKEN_ID, VERIFIED_OUTER_IDEAS_EOF, parse_idea_file
-from validate_mod import ParseError, TOKEN, parse_script
+from validate_mod import Entry, ParseError, TOKEN, parse_script
 
 
-_KINDS = {"ideas": "idea", "country_leader": "trait", "modifiers": "status", "buildings": "building",
+_KINDS = {"ideas": "idea", "country_leader": "trait", "modifiers": "status", "buildings": "building", "bop": "power_balance",
           "dynamic_modifiers": "dynamic", "decisions": "decision", "factions/goals": "faction_manifest"}
 # The static database also contains weather, terrain and bilateral modifiers.
 # Restrict this path to native country contexts. Copy the effective playset's
@@ -107,6 +107,29 @@ def _key(node):
 
 def _blocks(entries):
     return (node for node in entries if isinstance(node.value, list))
+
+
+def _balance_ranges(tree, parents, definitions):
+    """Use the id inside range, never the repeated keys 'range' or 'side'."""
+    balances = list(_blocks(tree))
+    counts = Counter(map(_key, balances))
+    for balance in balances:
+        if not TOKEN_ID.fullmatch(balance.key or "") or balance.op != "=":
+            continue
+        if definitions is not None:
+            definitions.append(dict(source_type="power_balance_container", source_id=balance.key))
+        if counts[_key(balance)] != 1:
+            continue
+        for owner in _blocks(balance.value):
+            # Insertions must follow file order, including neutral ranges after a side.
+            candidates = _blocks(owner.value) if _key(owner) == "side" and owner.op == "=" else (owner,)
+            for block in candidates:
+                if _key(block) != "range" or block.op != "=":
+                    continue
+                ident = next((n.value for n in block.value if _key(n) == "id" and isinstance(n.value, str)), None)
+                source = Entry(ident, block.op, block.value, block.line)
+                parents[id(source)] = balance.key
+                yield source
 
 
 def _sources(tree, kind):
@@ -271,11 +294,22 @@ def _source_fields(source, kind):
     if kind == "faction_manifest":
         return _manifest_fields(source, name)
     direct = source.value
-    if kind in {"idea", "decision"}:
+    if kind == "power_balance":
+        # Do not infer active sides, ranges or boundary rounding. The original
+        # engine-owned modifier gives the contribution, never on_activate.
+        if (any(fields[k] != 1 for k in ("id", "min", "max", "modifier"))
+                or fields.keys() - {"id", "min", "max", "modifier", "on_activate", "on_deactivate"}
+                or any(n.op != "=" for n in source.value)
+                or any(not isinstance(n.value, str) or not NUMERIC.fullmatch(n.value)
+                       for n in source.value if _key(n) in ("min", "max"))):
+            return None, None, "ambiguous_power_balance_range"
+    if kind in {"idea", "decision", "power_balance"}:
         blocks = [n for n in source.value if _key(n) == "modifier"]
         if len(blocks) != 1 or not isinstance(blocks[0].value, list):
             return None, None, "ambiguous_modifier_block"
         direct = blocks[0].value
+        if kind == "power_balance" and any(isinstance(n.value, list) and _key(n) != "hidden_modifier" for n in direct):
+            return None, None, "conditional_or_malformed_modifier"
         if any(not n.key or _key(n) in _CONDITIONAL for n in direct):
             return None, None, "conditional_or_malformed_modifier"
     return direct, name, None
@@ -310,6 +344,8 @@ def plan_file(relative: str, text: str, keys: set[str], *,
     if (parts[0] != "common" or folder not in _KINDS or not parts[-1].endswith(".txt")):
         return None, [], [dict(file=relative, reason="unsupported_path")]
     kind = _KINDS[folder]
+    if kind == "power_balance" and parts[-1] == "_test.txt":
+        return None, [], [dict(file=relative, reason="unsupported_path")]
     selected = {key.lower(): key for key in sorted(keys)}
     if (len(selected) != len(keys) or
             any(not TOKEN_ID.fullmatch(k) or k.lower().startswith("nbv_trace_") for k in keys)):
@@ -323,7 +359,8 @@ def plan_file(relative: str, text: str, keys: set[str], *,
     bom = int(text.startswith("\ufeff"))
     try:
         tree, recovery = _parse_source(text, relative, bom)
-        sources = list(_sources(tree, kind))
+        parents = {}
+        sources = list(_balance_ranges(tree, parents, definitions) if kind == "power_balance" else _sources(tree, kind))
         if definitions is not None:
             definitions.extend(dict(source_type=kind, source_id=obj.key) for obj in sources if obj.key)
         if not may_match:
@@ -387,6 +424,8 @@ def plan_file(relative: str, text: str, keys: set[str], *,
                        key=key, mirror=mirror, name_loc_key=name, value=raw)
             if recovery:
                 row["source_recovery"] = recovery["reason"]
+            if kind == "power_balance":
+                row["power_balance_id"] = parents[id(source)]
             if id(source) in laws:
                 row["law"] = True
             reason = None
