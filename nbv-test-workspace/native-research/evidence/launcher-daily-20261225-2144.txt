@@ -1,0 +1,66 @@
+2026-12-25  日常播放集，用户启动。用于对照，非本地 0.8.0 验收。
+工坊 3826858105 登记版本 0.1.18。完整名单与本机 44 个独立 DLC 逐名匹配，缺项、额外项和重复项均为 0。
+
+launcher-2026-12-25.log  L364  UTC
+2026-12-25T13:43:45.917Z (pid:17240) info [LaunchExecutable]: Starting game: ./hoi4.exe
+
+system.log  L156–202, L210–212  UTC+8
+[21:44:35][no_game_date]: Version: Operation Postern v1.20.2.1.0f3f (d3b0) build time: Dec 14 2026 16:42:19
+[21:44:35][no_game_date]: Active DLC Count: 44
+[21:44:35][no_game_date]: Active Mod Count: 12
+[21:44:35][no_game_date]: Active DLC: Allied Armor Pack
+[21:44:35][no_game_date]: Active DLC: Allied Radio Music Pack
+[21:44:35][no_game_date]: Active DLC: Allied Speeches Pack
+[21:44:35][no_game_date]: Active DLC: Anniversary Pack
+[21:44:35][no_game_date]: Active DLC: Arms Against Tyranny
+[21:44:35][no_game_date]: Active DLC: Arms Against Tyranny Preorder Bonus
+[21:44:35][no_game_date]: Active DLC: Axis Armor Pack
+[21:44:35][no_game_date]: Active DLC: Battle for the Bosporus
+[21:44:35][no_game_date]: Active DLC: British Tanks Unit Pack
+[21:44:35][no_game_date]: Active DLC: By Blood Alone
+[21:44:35][no_game_date]: Active DLC: By Blood Alone Preorder Bonus
+[21:44:35][no_game_date]: Active DLC: Content Creator Pack - Soviet Union 2D Art
+[21:44:35][no_game_date]: Active DLC: Eastern Front Planes Pack
+[21:44:35][no_game_date]: Active DLC: Expansion Pass 1: Ride of the Valkyries
+[21:44:35][no_game_date]: Active DLC: Expansion Pass 1: Supporter Pack
+[21:44:35][no_game_date]: Active DLC: Expansion Pass 2: Seaplane Tenders
+[21:44:35][no_game_date]: Active DLC: Expansion Pass 3: Songs of Liberty
+[21:44:35][no_game_date]: Active DLC: French Tanks Unit Pack
+[21:44:35][no_game_date]: Active DLC: German March Order Music Pack
+[21:44:35][no_game_date]: Active DLC: German Tanks Unit Pack
+[21:44:35][no_game_date]: Active DLC: Gotterdammerung
+[21:44:35][no_game_date]: Active DLC: Graveyard of Empires
+[21:44:35][no_game_date]: Active DLC: Heavy Cruisers Unit Pack
+[21:44:35][no_game_date]: Active DLC: Historical German Portraits
+[21:44:35][no_game_date]: Active DLC: La Resistance
+[21:44:35][no_game_date]: Active DLC: La Resistance Preorder Bonus
+[21:44:35][no_game_date]: Active DLC: No Compromise, No Surrender
+[21:44:35][no_game_date]: Active DLC: No Step Back
+[21:44:35][no_game_date]: Active DLC: No Step Back Preorder Bonus
+[21:44:35][no_game_date]: Active DLC: Peace For Our Time
+[21:44:35][no_game_date]: Active DLC: Poland: United and Ready
+[21:44:35][no_game_date]: Active DLC: Prototype Vehicles
+[21:44:35][no_game_date]: Active DLC: Radio Pack
+[21:44:35][no_game_date]: Active DLC: Rocket Launcher Unit Pack
+[21:44:35][no_game_date]: Active DLC: Sabaton Soundtrack
+[21:44:35][no_game_date]: Active DLC: Sabaton Soundtrack Vol.2
+[21:44:35][no_game_date]: Active DLC: Songs of the Eastern Front
+[21:44:35][no_game_date]: Active DLC: Soviet Tanks Unit Pack
+[21:44:35][no_game_date]: Active DLC: Thunder at Our Gates
+[21:44:35][no_game_date]: Active DLC: To The Bitter End
+[21:44:35][no_game_date]: Active DLC: Trial of Allegiance
+[21:44:35][no_game_date]: Active DLC: Trial of Allegiance Preorder Bonus
+[21:44:35][no_game_date]: Active DLC: US Tanks Unit Pack
+[21:44:35][no_game_date]: Active DLC: Warships of the Pacific
+[21:44:35][no_game_date]: Active Mod: 国家BUFF统计 UI
+[21:44:35][no_game_date]: Active Mod: 成就mod
+[21:44:35][no_game_date]: Active Mod: 成就解除限制 | Achievement Enabler
+
+game.log  L6–9  UTC+8
+[21:45:18][1936.01.01.12]:
+
+		[[ Launching SINGLEPLAYER-game ]]
+	Start-date: 1936.1.1.12
+
+error.log  L1  UTC+8
+[21:43:49][no_game_date]: incorrect checksum for DLC

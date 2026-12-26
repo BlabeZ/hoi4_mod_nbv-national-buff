@@ -1,6 +1,6 @@
 """Recover vanilla overview slots from a local, build-checked game and its documentation.
 
-From native-research: python -B grid_keys.py runs/game > evidence/grid_keys.json
+From native-research: python -B grid_keys.py <game> --image <verified-original>
 The result is an offline UI navigation aid, not a table of active modifier sources.
 """
 import argparse
@@ -11,7 +11,8 @@ from pathlib import Path
 import re
 import struct
 
-from engine import BUILD, Image, require
+from engine import Image, require
+from release_target import RETAIL
 
 
 def _rel(im, displacement):
@@ -23,7 +24,7 @@ def _code(im, fn):
     return im.text[fn - im.code:im.funcs[fn] - im.code]
 
 
-def _names(im):
+def _names(im, *, register=0x2551AA0):
     # mov edx,[token] / construct / lea r8,[key] / mov edx,[rax] / register
     fn = 0x839B0
     pattern = (rb"\x8b\x15....\x48\x8b\x8c\x24....\xe8...."
@@ -31,7 +32,7 @@ def _names(im):
     names = defaultdict(set)
     for m in re.finditer(pattern, _code(im, fn), re.S):
         a = fn + m.start()
-        if _rel(im, a + 15) == 0x153A00 and _rel(im, a + 36) == 0x2551AA0:
+        if _rel(im, a + 15) == 0x153A00 and _rel(im, a + 36) == register:
             names[im.u32(_rel(im, a + 2))].add(im.string(_rel(im, a + 22)))
     return names
 
@@ -57,11 +58,20 @@ def _registrations(im, wanted):
         loc = im.string(_rel(im, p - 124))
         records[mid].append((token, loc, site))
 
-    names = _names(im)
+    names = _names(im, register=0x2551BB0)
     result = {}
     for mid in wanted:
         entries = records[mid]
         pairs = {(token, loc) for token, loc, _ in entries}
+        if mid == 352:
+            # Two synonymous tokens for one army-group size modifier.
+            aliases = {"max_commander_army_group_size", "max_army_group_size"}
+            require(len(pairs) == 2 and {next(iter(names[t])) for t, _ in pairs} == aliases and
+                    len({loc for _, loc in pairs}) == 1 and
+                    all(sum(tok == t for tok, _, _ in entries) == 4 for t, _ in pairs),
+                    "Army group alias changed")
+            entries = [r for r in entries if names[r[0]] == {"max_commander_army_group_size"}]
+            pairs = {(token, loc) for token, loc, _ in entries}
         require(len(entries) == 4 and len(pairs) == 1, f"inconsistent registration of {mid}")
         token, loc = pairs.pop()
         require(len(names[token]) == 1, f"ambiguous script token {token:#x}")
@@ -73,11 +83,11 @@ def _registrations(im, wanted):
 def _related(im):
     # Two branches in CModifierEntry request the original ID and a second
     # modifier when building the tooltip. Recover both via the switch tables.
-    tooltip = dict(im.disasm(0x1DC1050))
+    tooltip = dict(im.disasm(0x1DC1120))
     extra = {}
     for first, count, offsets, targets, branch, end in [
-        (4, 248, 0x1DC1FFC, 0x1DC1FD0, 0x1DC1612, 0x1DC1715),
-        (255, 241, 0x1DC2118, 0x1DC20F4, 0x1DC19D4, 0x1DC1AD7),
+        (4, 248, 0x1DC20CC, 0x1DC20A0, 0x1DC16E2, 0x1DC17E5),
+        (255, 241, 0x1DC21E8, 0x1DC21C4, 0x1DC1AA4, 0x1DC1BA7),
     ]:
         primary, = [first + i for i in range(count)
                     if im.u32(targets + 4 * im.b[im.offset(offsets+i)]) == branch]
@@ -97,18 +107,18 @@ def _related(im):
 
 def grids(im, game):
     """Return one record per primary or secondary modifier, in visible slot order."""
-    require(hashlib.sha256(im.b).hexdigest() == BUILD, "Unsupported build for grid mapping")
+    require(hashlib.sha256(im.b).hexdigest() == RETAIL, "Unsupported build for grid mapping")
     docs = (Path(game) / "documentation/modifiers_documentation.md").read_text(encoding="utf-8-sig")
     documented = set(re.findall(r"^## (\w+)$", docs, re.M))
     builders = {im.owner(site) for site in im.xrefs("modifiers_grid")}
-    officer = dict(im.disasm(0x17A1E90))
+    officer = dict(im.disasm(0x17A1F10))
     related = _related(im)
     rows = []
     for group, site, size, header in [
-        ("army", 0x17A218A, 14, "ARMY_ARMY_LABEL"),
-        ("navy", 0x17A219D, 10, "ARMY_NAVY_LABEL"),
-        ("air", 0x17A21B0, 14, "ARMY_AIR_LABEL"),
-        ("special", 0x17A21C3, 9, None),
+        ("army", 0x17A220A, 14, "ARMY_ARMY_LABEL"),
+        ("navy", 0x17A221D, 10, "ARMY_NAVY_LABEL"),
+        ("air", 0x17A2230, 14, "ARMY_AIR_LABEL"),
+        ("special", 0x17A2243, 9, None),
     ]:
         fn = _rel(im, site + 1)
         require(fn in builders and re.fullmatch(rf"call\s+{im.base + fn:#x}", officer[site]),
@@ -126,7 +136,7 @@ def grids(im, game):
             if m:
                 require(pending is None, f"unpaired entry argument for {group}")
                 pending = int(m[1], 16)
-            if re.fullmatch(rf"call\s+{im.base + 0x17A38A0:#x}", op):
+            if re.fullmatch(rf"call\s+{im.base + 0x17A3920:#x}", op):
                 require(pending is not None, f"missing entry argument for {group}")
                 index += 1
                 item = dict(group=group, index=index, builder=hex(fn), entry_call=hex(pc))
@@ -151,5 +161,6 @@ def grids(im, game):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("game", type=Path)
+    parser.add_argument("--image", type=Path)
     args = parser.parse_args()
-    print(json.dumps(grids(Image(args.game / "hoi4.exe"), args.game), indent=2))
+    print(json.dumps(grids(Image(args.image or args.game / "hoi4.exe"), args.game), indent=2))

@@ -1,0 +1,35 @@
+2026-12-25  Steam → Paradox Launcher → HOI4 1.20.2.1  |  NBV 0.8.0 AE
+仅启动核对，未进战局。使用原厂运行库及隔离播放集，未单独查询 Steam 接口。
+hoi4.exe SHA256 774F80AD3837B30E3D73E434315089540858E8B3FA4F19FD16445B82B436714A
+
+Steam gameprocess_log.txt  UTC+8  |  仅摘录时间、进程号和程序名
+L11988  [2026-12-25 21:29:14]  12812  dowser.exe
+L11990  [2026-12-25 21:29:14]  10728  bootstrapper-v2.exe
+L11992  [2026-12-25 21:29:14]  13096  Paradox Launcher.exe
+L12000  [2026-12-25 21:35:42]  10080  hoi4.exe
+
+Paradox launcher-2026-12-25.log  L1619  UTC
+2026-12-25T13:35:41.983Z (pid:13096) info [LaunchExecutable]: Starting game: ./hoi4.exe
+
+profile/dlc_load.json
+{
+  "enabled_mods": [
+    "mod/nbv-vanilla-achievements.mod",
+    "mod/nbv-native.mod"
+  ],
+  "disabled_dlcs": []
+}
+
+profile/logs/system.log  L156–164  UTC+8
+[21:36:35][no_game_date]: Version: Operation Postern v1.20.2.1.0f3f (8b0c) build time: Dec 14 2026 16:42:19
+[21:36:35][no_game_date]: Active DLC Count: 4
+[21:36:35][no_game_date]: Active Mod Count: 2
+[21:36:35][no_game_date]: Active DLC: Anniversary Pack
+[21:36:35][no_game_date]: Active DLC: Historical German Portraits
+[21:36:35][no_game_date]: Active DLC: Poland: United and Ready
+[21:36:35][no_game_date]: Active DLC: Rocket Launcher Unit Pack
+[21:36:35][no_game_date]: Active Mod: 国家修正统计 · 原版成就（仅单人）
+[21:36:35][no_game_date]: Active Mod: 国家修正统计 · 实时来源（本地测试）
+
+profile/logs/error.log  L1  UTC+8
+[21:35:45][no_game_date]: incorrect checksum for DLC

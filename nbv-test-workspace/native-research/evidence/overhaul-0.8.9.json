@@ -1,0 +1,218 @@
+{
+  "release": "0.8.9",
+  "scope": "Steam 库 → Paradox，1600 × 900，DX11，非铁人单人新局。整合版程序，停用独立原版成就规则层。核对辅助仅在测试播放集中启用。单次开局检查，未覆盖全流程和大型模组自有成就。仅在 44 个独立 DLC 逐名匹配后入局，保留 DLC 校验警告。",
+  "fields": "missing 为 528 项固定表中当前模组未注册的条目，游戏里以问号显示。rows 为扩展列表实际条数，blank、raw、unresolved 和 markup 分别为缺名、原始标识、未替换变量和格式问题。errors 是整个组合的日志行数，project_errors 仅统计本项目命名匹配。",
+  "cases": [
+    {
+      "country": "TUS",
+      "version": "1.2.7",
+      "date": "1922.01.01.01",
+      "language": "english",
+      "notes": "非铁人、Breakdown。统计图标提示 National modifiers。政治点数列表 −21.55%，明细 −21.559% = −10% +15% −15% −5% −6.559%。每日 +0.38，稳定度 −33.50%。政治顾问与经济法案花费等本局未注册项显示 ? 和不可用提示。扩展页第 4、5 行图标与格式正常，前 10 页从第 1 页循环到第 49 页。",
+      "issues": "除 DLC 校验，还出现 2 条 cw_superevents_stations_entry 播放器报错。",
+      "launch": {
+        "kind": "cw",
+        "exe": "221b995be2ba5129c3417e2a5256cb6084a1e48fc521bcb95a07dfd02f591940",
+        "mods": [
+          "Collapsing World: Rise of Radicalism",
+          "NBV catalogue audit only",
+          "国家修正统计 · 实时来源（本地测试）"
+        ],
+        "dlc": 44,
+        "ui": "0.8.9",
+        "layout": "cw",
+        "warning": "DLC verification warning, loaded 44/44 independent DLC",
+        "errors": 3,
+        "system_hash": "410b265188c4547a64e5d36b8ff0ade256368d8960e347d141dfc8543236d8b8",
+        "game_hash": "4520c4ba11a5ec128aa2338d9fec05e3025e83c662bd180fe8ea63068965625e",
+        "project_errors": 0,
+        "colour": 0,
+        "icon": 0,
+        "version": "Operation Postern v1.20.2.1.0f3f (7192)",
+        "session": true,
+        "clock": 0,
+        "pid": 10304,
+        "start": "2026-12-26T10:30:12.481709+08:00"
+      },
+      "catalogue": {
+        "fixed": 528,
+        "missing": [
+          "political_advisor_cost_factor",
+          "economy_cost_factor",
+          "democratic_acceptance",
+          "communism_acceptance",
+          "fascism_acceptance",
+          "neutrality_acceptance"
+        ],
+        "rows": 575,
+        "pages": 58,
+        "wrap": 52,
+        "blank": [],
+        "raw": [],
+        "unresolved": [],
+        "markup": []
+      },
+      "cleanup": {
+        "restored": true,
+        "cleaned_files": 2114,
+        "cleaned_bytes": 1093955591,
+        "daily": 539,
+        "launcher": 1286,
+        "changed": 0,
+        "remaining": 0,
+        "registration": {
+          "total": 87,
+          "workshop": 85,
+          "duplicates": 0
+        }
+      }
+    },
+    {
+      "country": "USA",
+      "version": "1.10.0c + CN",
+      "date": "1962.01.01.01",
+      "language": "simp_chinese",
+      "notes": "非铁人、三级战备。图表键、展开的音乐面板和地名键分别可见，未更改地名。政治点数 +31.50%，每日 +0.30，稳定度 +18.22%。全列表 1 → 11 → 12，第 11 页三条医师相关名称正常，12 页有粮食图标。工业与经济第 2/6 页的 GDP 转化生产单位比率 +68% = 基础 +65% + 工业管理 I、II 各 +1.5%。",
+      "issues": "主菜单 188 行，到战局 190 行。新增两行为 opening_button_next_page.dds 和 opening_button_prev_page.dds 贴图层级警告。初次核对遇测试脚本和汉化次序不符，在主菜单退出。修正只用于核对的脚本顺序和中英文名称比对后重开。",
+      "launch": {
+        "kind": "tno",
+        "exe": "221b995be2ba5129c3417e2a5256cb6084a1e48fc521bcb95a07dfd02f591940",
+        "mods": [
+          "NBV catalogue audit only",
+          "The New Order: Last Days of Europe",
+          "The New Order: Last Days of Europe(CN.Ver)",
+          "国家修正统计 · 实时来源（本地测试）"
+        ],
+        "dlc": 44,
+        "ui": "0.8.9",
+        "layout": "tno",
+        "listed_dlc004": false,
+        "warning": "DLC verification warning, loaded 44/44 independent DLC",
+        "errors": 190,
+        "system_hash": "04e7c9e9555c962d66611577722d34fad90567498012c31b92e4735513aeb208",
+        "cw_station_errors": [],
+        "game_hash": "078fad850f341d6c8f4453ff0bf7f5ad03d61158811e0ab6e46f969622ed3af2",
+        "project_errors": 0,
+        "colour": 0,
+        "icon": 0,
+        "version": "Operation Postern v1.20.2.1.0f3f (592f)",
+        "session": true,
+        "clock": 0,
+        "pid": 2680,
+        "start": "2026-12-26T11:35:10.407572+08:00"
+      },
+      "catalogue": {
+        "fixed": 528,
+        "missing": [
+          "democratic_acceptance",
+          "communism_acceptance",
+          "neutrality_acceptance",
+          "local_resources_coal_factor",
+          "production_speed_air_facility_factor",
+          "production_speed_energy_infrastructure_factor",
+          "production_speed_industrial_infrastructure_factor",
+          "production_speed_land_facility_factor",
+          "production_speed_naval_facility_factor",
+          "production_speed_naval_headquarters_factor",
+          "production_speed_nuclear_facility_factor",
+          "specialization_nuclear_speed_factor",
+          "modifier_army_sub_unit_armored_car_attack_factor",
+          "modifier_army_sub_unit_armored_car_max_org_factor",
+          "modifier_army_sub_unit_armored_car_recon_attack_factor",
+          "modifier_army_sub_unit_armored_car_recon_max_org_factor",
+          "modifier_army_sub_unit_blackshirt_assault_battalion_defence_factor",
+          "modifier_army_sub_unit_blackshirt_assault_battalion_max_org_factor",
+          "modifier_army_sub_unit_category_special_forces_max_org_factor",
+          "modifier_army_sub_unit_irregular_infantry_max_org_factor",
+          "modifier_army_sub_unit_long_range_patrol_support_attack_factor",
+          "modifier_army_sub_unit_long_range_patrol_support_defence_factor",
+          "modifier_army_sub_unit_marine_attack_factor",
+          "modifier_army_sub_unit_marine_defence_factor",
+          "modifier_army_sub_unit_marine_max_org_factor",
+          "modifier_army_sub_unit_military_police_defence_factor",
+          "modifier_army_sub_unit_military_police_max_org_factor",
+          "modifier_army_sub_unit_militia_attack_factor",
+          "modifier_army_sub_unit_militia_defence_factor",
+          "modifier_army_sub_unit_militia_max_org_factor",
+          "modifier_army_sub_unit_militia_org_recovery_cap_factor",
+          "modifier_army_sub_unit_militia_speed_factor",
+          "modifier_army_sub_unit_mountaineers_attack_factor",
+          "modifier_army_sub_unit_mountaineers_defence_factor",
+          "modifier_army_sub_unit_mountaineers_max_org_factor",
+          "modifier_army_sub_unit_mountaineers_speed_factor",
+          "modifier_army_sub_unit_paratrooper_attack_factor",
+          "modifier_army_sub_unit_paratrooper_max_org_factor",
+          "unit_mechanized_design_cost_factor",
+          "naval_general_support_factor",
+          "naval_general_support_value_factor",
+          "naval_repair_support_factor",
+          "naval_repair_support_value_factor",
+          "operation_coordinated_strike_outcome"
+        ],
+        "rows": 928,
+        "pages": 93,
+        "wrap": 17,
+        "blank": [],
+        "raw": [],
+        "unresolved": [],
+        "markup": []
+      },
+      "cleanup": {
+        "restored": true,
+        "cleaned_files": 2392,
+        "cleaned_bytes": 1112135276,
+        "daily": 539,
+        "launcher": 1286,
+        "changed": 1,
+        "preserved_steam_counters": [
+          "UpdateResult",
+          "BytesToDownload",
+          "BytesDownloaded",
+          "BytesToStage",
+          "BytesStaged",
+          "ScheduledAutoUpdate"
+        ],
+        "preserved_steam_time": null,
+        "remaining": 0,
+        "registration": {
+          "total": 87,
+          "workshop": 85,
+          "duplicates": 0
+        },
+        "manual_recovery": "自动还原时检测到 Steam 的下载状态变化并停止。与本轮 PID 和退出秒数核对，仅还原本轮 LastPlayed。其余六个字段保留。用户批准后把两个目录移入回收站，2,392 个文件的两份内容清单与移动前相同。未清空回收站。",
+        "recycle": [
+          {
+            "recycled": true,
+            "files": 1090,
+            "size": 118237374,
+            "sha": "4f03bb5f680b2f69e575b99fa42fc95fb92da50886d08dfe4b66beef8f4b755c"
+          },
+          {
+            "recycled": true,
+            "files": 1302,
+            "size": 993897902,
+            "sha": "d4a58f529d87e2bb674d8c08131170384261b94078cb2e377ae5d9e5c9f7fa6a"
+          }
+        ]
+      }
+    }
+  ],
+  "tno_first_pass": {
+    "stopped_at_menu": true,
+    "reason": "实际加载顺序与测试脚本预期不符，未进战局",
+    "cleanup": {
+      "restored": true,
+      "cleaned_files": 2392,
+      "cleaned_bytes": 1122816888,
+      "daily": 539,
+      "launcher": 1286,
+      "changed": 0,
+      "remaining": 0,
+      "registration": {
+        "total": 87,
+        "workshop": 85,
+        "duplicates": 0
+      }
+    }
+  }
+}

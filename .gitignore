@@ -30,6 +30,10 @@ Desktop.ini
 shadercache/
 
 # Local deployment copies, launcher settings and playset registrations
+# Private developer build contains the locally supplied game executable.
+/dist/local-only/
+**/hoi4.exe
+**/hoi4.exe.*
 /dist/workshop-draft-*/
 /dist/NBV-Soviet-Preview-Local.zip
 /nbv-test-workspace/before-*/

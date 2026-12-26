@@ -1,0 +1,238 @@
+{
+  "release": "0.8.9",
+  "game": "1.20.2.1",
+  "build": 27391996,
+  "scope": "Steam 经 Paradox，英语，1600 × 900，DX11，各自隔离的非铁人新局。前两局使用整合程序并停用原版成就规则，另有一次性目录检查脚本。两个对照局用原版程序，仅加载一个工坊项目。主菜单均有归属提示。功能抽查不包含长期跑日或账号解锁。",
+  "cases": [
+    {
+      "version": "1.7.2",
+      "country": "GER",
+      "date": "1936.01.01.01",
+      "notes": "关闭不支持的史实 AI，保留自带成就选项。政治点数 −70.00%，明细 −75%、−5%、+10%。日志含 SOV、旧触发器和占领法查询错误，未核实这些报错的来源。",
+      "launch": {
+        "kind": "kr",
+        "exe": "221b995be2ba5129c3417e2a5256cb6084a1e48fc521bcb95a07dfd02f591940",
+        "mods": [
+          "Kaiserreich",
+          "NBV catalogue audit only",
+          "国家修正统计 · 实时来源（本地测试）"
+        ],
+        "dlc": 44,
+        "ui": "0.8.9",
+        "layout": "kr",
+        "listed_dlc004": false,
+        "warning": "DLC verification warning, loaded 44/44 independent DLC",
+        "errors": 14,
+        "system_hash": "c42beb8d495b46d513e5f26613c10fd649f74e9bf6de7e3cf979d05b3da34e7a",
+        "cw_station_errors": [],
+        "game_hash": "097e6de7f8e762100d03e812f3a0b7d20028ef1afda57fe8ca8dd2be07fb7fa9",
+        "project_errors": 0,
+        "colour": 0,
+        "icon": 0,
+        "version": "Operation Postern v1.20.2.1.0f3f (67ec)",
+        "session": true,
+        "clock": 0,
+        "pid": 11208,
+        "start": "2026-12-26T17:27:43.660833+08:00"
+      },
+      "catalogue": {
+        "fixed": 528,
+        "missing": [
+          "democratic_acceptance",
+          "communism_acceptance",
+          "fascism_acceptance",
+          "neutrality_acceptance",
+          "modifier_army_sub_unit_blackshirt_assault_battalion_defence_factor",
+          "modifier_army_sub_unit_blackshirt_assault_battalion_max_org_factor"
+        ],
+        "rows": 565,
+        "pages": 57,
+        "wrap": 53,
+        "blank": [],
+        "raw": [],
+        "unresolved": [],
+        "markup": []
+      },
+      "cleanup": {
+        "restored": true,
+        "cleaned_files": 2109,
+        "cleaned_bytes": 1090748116,
+        "daily": 539,
+        "launcher": 1286,
+        "changed": 0,
+        "preserved_steam_time": null,
+        "preserved_steam_counters": [],
+        "remaining": 0,
+        "registration": {
+          "total": 87,
+          "workshop": 85,
+          "duplicates": 0
+        }
+      }
+    },
+    {
+      "version": "2.6.4.2",
+      "country": "EQS",
+      "date": "1007.01.01.12",
+      "notes": "整包自带界面。已研科技 70，动员速度 −55.00% 由 Stagnation of Harmony −5% 和 War Support −50% 组成。查看原日志，secret_songs.txt 第 10、19 行未定义电台，_stations_entry 缺少界面组件两行，空字体名 7 行。",
+      "launch": {
+        "kind": "eaw",
+        "exe": "221b995be2ba5129c3417e2a5256cb6084a1e48fc521bcb95a07dfd02f591940",
+        "mods": [
+          "Equestria at War",
+          "NBV catalogue audit only",
+          "国家修正统计 · 实时来源（本地测试）"
+        ],
+        "dlc": 44,
+        "ui": "0.8.9",
+        "layout": "base",
+        "listed_dlc004": false,
+        "warning": "DLC verification warning, loaded 44/44 independent DLC",
+        "errors": 40,
+        "system_hash": "b269064077a16add3cb9b025dff191b24dd5de11b3579e92b9288985c8eb2c25",
+        "cw_station_errors": [],
+        "game_hash": "3dfe084cb8cfbe31b7f8f07be872d0a771cd045b8e10db85a3bdb20983b279bf",
+        "project_errors": 0,
+        "colour": 0,
+        "icon": 0,
+        "version": "Operation Postern v1.20.2.1.0f3f (257d)",
+        "session": true,
+        "clock": 0,
+        "pid": 9060,
+        "start": "2026-12-26T17:38:24.650168+08:00"
+      },
+      "catalogue": {
+        "fixed": 528,
+        "missing": [
+          "modifier_army_sub_unit_cavalry_speed_factor",
+          "unit_cavalry_design_cost_factor"
+        ],
+        "rows": 924,
+        "pages": 93,
+        "wrap": 17,
+        "blank": [],
+        "raw": [],
+        "unresolved": [],
+        "markup": []
+      },
+      "cleanup": {
+        "restored": true,
+        "cleaned_files": 2181,
+        "cleaned_bytes": 1088776081,
+        "daily": 539,
+        "launcher": 1286,
+        "changed": 0,
+        "preserved_steam_time": null,
+        "preserved_steam_counters": [],
+        "remaining": 0,
+        "registration": {
+          "total": 87,
+          "workshop": 85,
+          "duplicates": 0
+        }
+      }
+    },
+    {
+      "version": "1.2.7",
+      "country": "TUS",
+      "date": "1922.01.01.01",
+      "notes": "Breakdown。仅加载 CW，进局仍出现此前 cw_superevents_stations_entry 的两条报错。",
+      "launch": {
+        "kind": "cw-control",
+        "exe": "d4584fdaf6593ca08696715c8fb773a87bde28727c92b6b7f796c9b01aab16fe",
+        "mods": [
+          "Collapsing World: Rise of Radicalism"
+        ],
+        "dlc": 44,
+        "ui": null,
+        "layout": null,
+        "listed_dlc004": false,
+        "warning": "DLC verification warning, loaded 44/44 independent DLC",
+        "errors": 3,
+        "system_hash": "8d81f39b0d887895bdf465b4ee785c9ffc19b276b32aeafef312e7b0fe666425",
+        "cw_station_errors": [
+          "Undefined GUI_TYPE: cw_superevents_stations_entry - This will most likely crash the game",
+          "Missing music_station_entry GUI component containerWindowType with name: cw_superevents_stations_entry"
+        ],
+        "game_hash": "e1ed1d0dfd19701f28446f86fae67f4bb313f19e930443e99d18eee149d65efe",
+        "project_errors": 0,
+        "colour": 0,
+        "icon": 0,
+        "version": "Operation Postern v1.20.2.1.0f3f (a6f3)",
+        "session": true,
+        "clock": 0,
+        "pid": 12492,
+        "start": "2026-12-26T17:20:26.080461+08:00"
+      },
+      "cleanup": {
+        "restored": true,
+        "cleaned_files": 1746,
+        "cleaned_bytes": 1090752198,
+        "daily": 539,
+        "launcher": 1286,
+        "changed": 0,
+        "preserved_steam_time": null,
+        "preserved_steam_counters": [],
+        "remaining": 0,
+        "registration": {
+          "total": 87,
+          "workshop": 85,
+          "duplicates": 0
+        }
+      }
+    },
+    {
+      "version": "2.6.4.2",
+      "country": "EQS",
+      "date": "1007.01.01.12",
+      "notes": "仅加载 EAW，仍出现同样的 4 条播放器和 7 条字体报错。比对限于这些条目，其余日志没有逐行比较。",
+      "launch": {
+        "kind": "eaw-control",
+        "exe": "d4584fdaf6593ca08696715c8fb773a87bde28727c92b6b7f796c9b01aab16fe",
+        "mods": [
+          "Equestria at War"
+        ],
+        "dlc": 44,
+        "ui": null,
+        "layout": null,
+        "listed_dlc004": false,
+        "warning": "DLC verification warning, loaded 44/44 independent DLC",
+        "errors": 40,
+        "system_hash": "6ec10abac2b3522675aafdf858e80d0bd109b55b6ab6c6f8a269a2d610474c39",
+        "cw_station_errors": [],
+        "eaw_warnings": {
+          "Error no music_station defined for songs in [file] music/secret_songs.txt [location]  file: music/secret_songs.txt line: 10": 1,
+          "Error no music_station defined for songs in [file] music/secret_songs.txt [location]  file: music/secret_songs.txt line: 19": 1,
+          "No font with name": 7,
+          "Undefined GUI_TYPE: _stations_entry - This will most likely crash the game": 1,
+          "Missing music_station_entry GUI component containerWindowType with name: _stations_entry": 1
+        },
+        "game_hash": "b99a775c53b5c9a229c831a88eb3ae5e8862fbf17e3c8b701f3ab58077a272b8",
+        "project_errors": 0,
+        "colour": 0,
+        "icon": 0,
+        "version": "Operation Postern v1.20.2.1.0f3f (5d27)",
+        "session": true,
+        "clock": 0,
+        "pid": 23012,
+        "start": "2026-12-26T17:50:57.247625+08:00"
+      },
+      "cleanup": {
+        "restored": true,
+        "cleaned_files": 1812,
+        "cleaned_bytes": 1086504168,
+        "daily": 539,
+        "launcher": 1286,
+        "changed": 0,
+        "preserved_steam_time": null,
+        "preserved_steam_counters": [],
+        "remaining": 0,
+        "registration": {
+          "total": 87,
+          "workshop": 85,
+          "duplicates": 0
+        }
+      }
+    }
+  ]
+}

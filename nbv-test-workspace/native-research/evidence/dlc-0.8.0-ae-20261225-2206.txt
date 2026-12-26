@@ -1,0 +1,79 @@
+2026-12-25  Steam → Paradox Launcher → HOI4 1.20.2.1  |  NBV 0.8.0 AE
+本地隔离资料，中文，1600×900。仅临时切换游戏程序和资料目录。保留现有运行库和 DLC 配置，未单独查询 Steam 接口。
+hoi4.exe SHA256 774F80AD3837B30E3D73E434315089540858E8B3FA4F19FD16445B82B436714A
+实际载入的 44 个独立 DLC 均逐名匹配，缺项、额外项和重复项均为 0。包含 12 个标记为影响校验或兼容性的包。
+本机另核对 4 组整合资料和 76 个战舰资源，未将它们重复计为独立 DLC。
+主菜单画面左侧 12 个图标带勾，右下角仍显示无法核实部分项目归属。此记录不代表校验通过或全部功能均可用。
+
+Steam gameprocess_log.txt  UTC+8  |  仅摘录时间、进程号和程序名
+L12061  [2026-12-25 21:58:15]  10464  dowser.exe
+L12063  [2026-12-25 21:58:15]  15388  bootstrapper-v2.exe
+L12065  [2026-12-25 21:58:15]  7504  Paradox Launcher.exe
+L12073  [2026-12-25 22:05:36]  9572  hoi4.exe
+
+Paradox launcher-2026-12-25.log  L2487  UTC
+2026-12-25T14:05:36.472Z (pid:7504) info [LaunchExecutable]: Starting game: ./hoi4.exe
+
+profile/dlc_load.json
+{
+  "enabled_mods": [
+    "mod/nbv-vanilla-achievements.mod",
+    "mod/nbv-native.mod"
+  ],
+  "disabled_dlcs": []
+}
+
+profile/logs/system.log  L156–204  UTC+8
+[22:06:31][no_game_date]: Version: Operation Postern v1.20.2.1.0f3f (8b0c) build time: Dec 14 2026 16:42:19
+[22:06:31][no_game_date]: Active DLC Count: 44
+[22:06:31][no_game_date]: Active Mod Count: 2
+[22:06:31][no_game_date]: Active DLC: Allied Armor Pack
+[22:06:31][no_game_date]: Active DLC: Allied Radio Music Pack
+[22:06:31][no_game_date]: Active DLC: Allied Speeches Pack
+[22:06:31][no_game_date]: Active DLC: Anniversary Pack
+[22:06:31][no_game_date]: Active DLC: Arms Against Tyranny
+[22:06:31][no_game_date]: Active DLC: Arms Against Tyranny Preorder Bonus
+[22:06:31][no_game_date]: Active DLC: Axis Armor Pack
+[22:06:31][no_game_date]: Active DLC: Battle for the Bosporus
+[22:06:31][no_game_date]: Active DLC: British Tanks Unit Pack
+[22:06:31][no_game_date]: Active DLC: By Blood Alone
+[22:06:31][no_game_date]: Active DLC: By Blood Alone Preorder Bonus
+[22:06:31][no_game_date]: Active DLC: Content Creator Pack - Soviet Union 2D Art
+[22:06:31][no_game_date]: Active DLC: Eastern Front Planes Pack
+[22:06:31][no_game_date]: Active DLC: Expansion Pass 1: Ride of the Valkyries
+[22:06:31][no_game_date]: Active DLC: Expansion Pass 1: Supporter Pack
+[22:06:31][no_game_date]: Active DLC: Expansion Pass 2: Seaplane Tenders
+[22:06:31][no_game_date]: Active DLC: Expansion Pass 3: Songs of Liberty
+[22:06:31][no_game_date]: Active DLC: French Tanks Unit Pack
+[22:06:31][no_game_date]: Active DLC: German March Order Music Pack
+[22:06:31][no_game_date]: Active DLC: German Tanks Unit Pack
+[22:06:31][no_game_date]: Active DLC: Gotterdammerung
+[22:06:31][no_game_date]: Active DLC: Graveyard of Empires
+[22:06:31][no_game_date]: Active DLC: Heavy Cruisers Unit Pack
+[22:06:31][no_game_date]: Active DLC: Historical German Portraits
+[22:06:31][no_game_date]: Active DLC: La Resistance
+[22:06:31][no_game_date]: Active DLC: La Resistance Preorder Bonus
+[22:06:31][no_game_date]: Active DLC: No Compromise, No Surrender
+[22:06:31][no_game_date]: Active DLC: No Step Back
+[22:06:31][no_game_date]: Active DLC: No Step Back Preorder Bonus
+[22:06:31][no_game_date]: Active DLC: Peace For Our Time
+[22:06:31][no_game_date]: Active DLC: Poland: United and Ready
+[22:06:31][no_game_date]: Active DLC: Prototype Vehicles
+[22:06:31][no_game_date]: Active DLC: Radio Pack
+[22:06:31][no_game_date]: Active DLC: Rocket Launcher Unit Pack
+[22:06:31][no_game_date]: Active DLC: Sabaton Soundtrack
+[22:06:31][no_game_date]: Active DLC: Sabaton Soundtrack Vol.2
+[22:06:31][no_game_date]: Active DLC: Songs of the Eastern Front
+[22:06:31][no_game_date]: Active DLC: Soviet Tanks Unit Pack
+[22:06:31][no_game_date]: Active DLC: Thunder at Our Gates
+[22:06:31][no_game_date]: Active DLC: To The Bitter End
+[22:06:31][no_game_date]: Active DLC: Trial of Allegiance
+[22:06:31][no_game_date]: Active DLC: Trial of Allegiance Preorder Bonus
+[22:06:31][no_game_date]: Active DLC: US Tanks Unit Pack
+[22:06:31][no_game_date]: Active DLC: Warships of the Pacific
+[22:06:31][no_game_date]: Active Mod: 国家修正统计 · 原版成就（仅单人）
+[22:06:31][no_game_date]: Active Mod: 国家修正统计 · 实时来源（本地测试）
+
+profile/logs/error.log  L1  UTC+8
+[22:05:39][no_game_date]: incorrect checksum for DLC
+进入主菜单时其余 19 条是已停用的工坊登记的版本或缩略图字段警告。

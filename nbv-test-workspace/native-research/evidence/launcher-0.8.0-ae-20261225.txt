@@ -1,0 +1,28 @@
+2026-12-25  NBV 0.8.0 AE  Windows  1.20.2.1
+hoi4.exe SHA256 774F80AD3837B30E3D73E434315089540858E8B3FA4F19FD16445B82B436714A
+
+launcher-2026-12-25.log  L2013  UTC
+2026-12-25T13:05:56.069Z (pid:6416) info [LaunchExecutable]: Starting game: ./hoi4.exe
+
+profile/dlc_load.json
+{
+  "enabled_mods": [
+    "mod/nbv-vanilla-achievements.mod",
+    "mod/nbv-native.mod"
+  ],
+  "disabled_dlcs": []
+}
+
+profile/logs/system.log  L156–164  UTC+8
+[21:06:41][no_game_date]: Version: Operation Postern v1.20.2.1.0f3f (8b0c) build time: Dec 14 2026 16:42:19
+[21:06:41][no_game_date]: Active DLC Count: 4
+[21:06:41][no_game_date]: Active Mod Count: 2
+[21:06:41][no_game_date]: Active DLC: Anniversary Pack
+[21:06:41][no_game_date]: Active DLC: Historical German Portraits
+[21:06:41][no_game_date]: Active DLC: Poland: United and Ready
+[21:06:41][no_game_date]: Active DLC: Rocket Launcher Unit Pack
+[21:06:41][no_game_date]: Active Mod: 国家修正统计 · 原版成就（仅单人）
+[21:06:41][no_game_date]: Active Mod: 国家修正统计 · 实时来源（本地测试）
+
+profile/logs/error.log  L1  UTC+8
+[21:05:57][no_game_date]: incorrect checksum for DLC

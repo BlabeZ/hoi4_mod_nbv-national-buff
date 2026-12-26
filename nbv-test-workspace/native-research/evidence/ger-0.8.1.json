@@ -1,0 +1,146 @@
+{
+  "release": "0.8.1",
+  "build": 27391996,
+  "manifests": [
+    "0f87905966b5f8e33628c9567a762f055f318c50cbebbd8fbe9739b5094b0cec",
+    "300b20ddfcb7b407895b9cbf5cce39493daadb8b3344530341b3efaa9828d538"
+  ],
+  "ordered_dlc_list_checked_as_multiset": true,
+  "store_ownership_verified": false,
+  "steam_api_queried_separately": false,
+  "strict_activation": "warning",
+  "zh": {
+    "exe": "30c90c88ede8cc4db73b7a651142758ee0d747c51d151f494a488bfcf4c9a259",
+    "run": [
+      {
+        "started": "2026-12-26T00:24:37.4134616+08:00",
+        "log": "00:25:06",
+        "version": "Operation Postern v1.20.2.1.0f3f (1f0c)",
+        "dlc": 44,
+        "mods": [
+          "NBV test only",
+          "国家修正统计 · 实时来源（本地测试）"
+        ],
+        "errors": 1,
+        "dlc_warning": true,
+        "specific": 0,
+        "singleplayer": true,
+        "system_hash": "684dfb82883b046147844f6edb19bed4debbf39e3025f5677b10e203afaf7040",
+        "game_hash": "4dc6e8cddeb1550b533bf8a7ad67d2cca9a06c35df3218d6e3f7acf3c18e5282"
+      }
+    ],
+    "cleaned_files": 2151,
+    "cleaned_bytes": 1091407096,
+    "marker": "NBL_DONE_3411fe66ad7e400cb47c7c84ddd7ac6a",
+    "registry": {
+      "rows": 528,
+      "categories": {
+        "1": 86,
+        "2": 99,
+        "3": 160,
+        "4": 89,
+        "5": 48,
+        "6": 46
+      },
+      "natural_nonempty": 49,
+      "natural_totals_checked": 528,
+      "natural_cancellations": {
+        "civilian_intel_to_others": [
+          "有限出口: +10%",
+          "法西斯主义: +15%",
+          "梅福券: -25%"
+        ]
+      },
+      "pairs_with_zero_total": 480,
+      "matched_signed_pairs": 528,
+      "checked_totals_and_snapshots": 1056,
+      "viewed_unchanged": 528,
+      "restored": 528
+    },
+    "pages": {
+      "rows": 12,
+      "pages": 3,
+      "positions_checked": 9,
+      "short_after_long": true
+    },
+    "catalogue": {
+      "registered": 13,
+      "pages": 14,
+      "paired": 13
+    },
+    "rows": 597,
+    "untranslated": 0,
+    "custom": {
+      "rate": "NBV-Extra: +0.001%",
+      "flat": "NBV-Extra: -0.00017"
+    }
+  },
+  "vanilla_ae": {
+    "exe": "9645ddc6462b0b9ec1cce8ead124b7f42cc6b6e4612ca9ad941abd29554d8aaa",
+    "run": [
+      {
+        "started": "2026-12-26T00:31:08.3228944+08:00",
+        "log": "00:31:40",
+        "version": "Operation Postern v1.20.2.1.0f3f (44fe)",
+        "dlc": 44,
+        "mods": [
+          "国家修正统计 · 原版成就（仅单人）",
+          "国家修正统计 · 实时来源（本地测试）"
+        ],
+        "errors": 1,
+        "dlc_warning": true,
+        "specific": 0,
+        "singleplayer": true,
+        "system_hash": "be8633f635d61a4446ea44fee69bba4e0fb034c659608823b41a82ed5c6e72e1",
+        "game_hash": "a73275a708d41139bf1f7daea80110f2c97ebbd7efe8ae8e7f06c4245f379960"
+      },
+      {
+        "started": "2026-12-26T00:42:29.0987172+08:00",
+        "log": "00:42:52",
+        "version": "Operation Postern v1.20.2.1.0f3f (44fe)",
+        "dlc": 44,
+        "mods": [
+          "国家修正统计 · 原版成就（仅单人）",
+          "国家修正统计 · 实时来源（本地测试）"
+        ],
+        "errors": 20,
+        "dlc_warning": true,
+        "specific": 0,
+        "singleplayer": true,
+        "system_hash": "eb49f0df30843f3f126ccd275074b4640018f2fa83d6d8479392433a505cb7ef",
+        "game_hash": "d0e5dcd9abfb635ae3c0524da88b986d695d0db20d51cc0bd82a5843893dbee9"
+      }
+    ],
+    "cleaned_files": 2379,
+    "cleaned_bytes": 1157027352,
+    "exe_replacements": 1,
+    "unchanged_after_reload": {
+      "Save": "GER_1936_01_01_12.hoi4",
+      "size": 37813884,
+      "digest": "7D8648BB4DAAC5E19385E332AC632BC63E99FD870DBC2698D33C6B2E0CF3AEAC",
+      "epoch": "2026-12-25T16:38:59.6637608Z",
+      "exe": "9645DDC6462B0B9EC1CCE8EAD124B7F42CC6B6E4612CA9AD941ABD29554D8AAA",
+      "written": "2026-12-25T16:22:46.6005736Z"
+    },
+    "tag": "GER",
+    "ironman": false,
+    "clock": "1936.01.01.12",
+    "first_lobby": "能够获得成就！",
+    "first_game": "能够获得成就！",
+    "sample": "By Beer Alone 可完成，波希米亚、伦斯特、青岛三个条件均未达成",
+    "after_reload": "能够获得成就！",
+    "catalogue": "2/60 → 2/60",
+    "achievement_awarded_tested": false,
+    "image": "ae-0.8.1-reload.jpg",
+    "image_sha256": "06ab7d397293d23d904a7a393b291c7005290b12fbb6d97ac1bb237df642d086"
+  },
+  "restored": {
+    "original_targets": 5,
+    "game_files": 154,
+    "launcher_files": 1286,
+    "workshop": 85,
+    "unchanged_local": 2,
+    "duplicates": 0,
+    "test_processes": 0
+  }
+}

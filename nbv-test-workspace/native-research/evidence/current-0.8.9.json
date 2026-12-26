@@ -1,0 +1,95 @@
+{
+  "release": "0.8.9",
+  "runtime": "0.8.7",
+  "version": "1.20.2.1",
+  "build": 27391996,
+  "packages": {
+    "stats": {
+      "folder": "NBV-Native-0.8.9-dev",
+      "executable": "55e827fa6cc98df304e80b2fd5c9255cf657093a8241e670d326c8c9ed59cd09",
+      "files": 368,
+      "mod_bytes": 1504129,
+      "manifest": "9253c0075865fb86bc8e0d3c8173885d5dd1a3668220308849e8e8570024c6eb",
+      "bytes": 58153432,
+      "external": {
+        "files": 365,
+        "bytes": 1504419
+      }
+    },
+    "ae": {
+      "folder": "NBV-Native-0.8.9-AE-dev",
+      "executable": "221b995be2ba5129c3417e2a5256cb6084a1e48fc521bcb95a07dfd02f591940",
+      "files": 371,
+      "mod_bytes": 1504129,
+      "manifest": "a233269997e5bbbc62d1c7152770a7ff948931311564d4a4818026c150898cc5",
+      "bytes": 58279696,
+      "external": {
+        "files": 368,
+        "bytes": 1629901
+      }
+    }
+  },
+  "layouts": {
+    "base": {
+      "name": "NBV-Topbar-0.8.9-base",
+      "files": 365,
+      "bytes": 1504419,
+      "sha256": "addc1f99332bc7e1e3aaf35e70583699e41b4941b8854ccf138915789f910e33",
+      "changes_from_0_8_8": [
+        "mod/nbv-native.mod",
+        "mod/nbv-native/descriptor.mod",
+        "mod/nbv-native/interface/alerts.gui"
+      ]
+    },
+    "kr": {
+      "name": "NBV-Topbar-0.8.9-kr",
+      "files": 365,
+      "bytes": 1506455,
+      "sha256": "9f60002b8852ba6b570e6ded3de829af9a904267832eda9f08f123bc9a7656c5",
+      "changes_from_0_8_8": [
+        "mod/nbv-native.mod",
+        "mod/nbv-native/descriptor.mod",
+        "mod/nbv-native/interface/alerts.gui"
+      ]
+    },
+    "cw": {
+      "name": "NBV-Topbar-0.8.9-cw",
+      "files": 365,
+      "bytes": 1505929,
+      "sha256": "00cff8c76455b51e2192cbb58e9a957c8829b4053cc0d94d08182147edda97d2",
+      "changes_from_0_8_8": [
+        "mod/nbv-native.mod",
+        "mod/nbv-native/descriptor.mod",
+        "mod/nbv-native/interface/alerts.gui"
+      ]
+    },
+    "tno": {
+      "name": "NBV-Topbar-0.8.9-tno",
+      "files": 364,
+      "bytes": 1506590,
+      "sha256": "ff00d49987ab80d006abf71378dafa174342d9dd4f6811ea74df2a1504c1e21f",
+      "changes_from_0_8_8": [
+        "mod/nbv-native.mod",
+        "mod/nbv-native/descriptor.mod"
+      ]
+    }
+  },
+  "rules": {
+    "achievements": 298,
+    "unchanged_happened": 298,
+    "removed_start_checks": 1192,
+    "date_gated": 296,
+    "dlc_gated": 20,
+    "empty_possible": 1
+  },
+  "bytes_each": 56593920,
+  "program_byte_differences": 13,
+  "eaw_matches_base": true,
+  "shared_art": {
+    "mod/nbv-native/gfx/interface/nbv/overview.dds": "c48743dfe6a784f41aeeda3e695738540ac1d5a22455f8b4137a3d924277e06e",
+    "mod/nbv-native/gfx/interface/nbv/overview_selected.dds": "fe83bf8fdfd877082bf64cc5b311455f9517c240ee323bab5662d57affa819a7",
+    "mod/nbv-native/gfx/interface/nbv/overview_socket.dds": "498bdf9e6d5be719d4c076e1d78411fb114d921934b4f928d526ffde15111ae5"
+  },
+  "runtime_fixed_rows": 528,
+  "scope": "两份整包、四套界面及 EAW 共用布局的本机文件核对。shared_art 为普通、选中和底框三张贴图。program_byte_differences 指两版程序间的不同字节数。changes_from_0_8_8 限于模组及登记内容。mod_bytes 只计 nbv-native 目录，external 含登记及各自附带规则。无游戏启动、账号解锁或帧率结论。"
+}

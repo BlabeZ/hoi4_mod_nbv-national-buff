@@ -1,0 +1,571 @@
+{
+  "note": "历史定位记录。隔离新局均全量比对 44 个独立包，仍有 DLC 校验警告。关闭独立原版成就规则。specific 统计命中本模组标识的日志行数，不代表整个模组组合无报错。按轮还原并复核日常环境后清理。",
+  "early": {
+    "kr_mount": [
+      {
+        "exe": "30c90c88ede8cc4db73b7a651142758ee0d747c51d151f494a488bfcf4c9a259",
+        "run": [
+          {
+            "started": "2026-12-26T01:04:57.2070329+08:00",
+            "log": "01:05:58",
+            "version": "Operation Postern v1.20.2.1.0f3f (4a25)",
+            "dlc": 44,
+            "mods": [
+              "Kaiserreich",
+              "国家修正统计 · 实时来源（本地测试）"
+            ],
+            "errors": 14,
+            "dlc_warning": true,
+            "specific": 0,
+            "singleplayer": true,
+            "system_hash": "b4e6b859e2043d7066b1192f51cb120e24cfc04cbadc42a4fe2149e428b83ea4",
+            "game_hash": "15e1462ca2cdd3db62c5f67350ae5f18d941d87a95cc6587260e327b631527a1"
+          }
+        ],
+        "cleaned_files": 2100,
+        "cleaned_bytes": 1089896691,
+        "entry": false
+      },
+      {
+        "exe": "30c90c88ede8cc4db73b7a651142758ee0d747c51d151f494a488bfcf4c9a259",
+        "run": [
+          {
+            "started": "2026-12-26T01:16:55.6807717+08:00",
+            "log": "01:17:25",
+            "version": "Operation Postern v1.20.2.1.0f3f (4a25)",
+            "dlc": 44,
+            "mods": [
+              "Kaiserreich",
+              "国家修正统计 · 实时来源（本地测试）"
+            ],
+            "errors": 14,
+            "dlc_warning": true,
+            "specific": 0,
+            "singleplayer": true,
+            "system_hash": "c133fba9dfcf18f27967ca369ade16497a1f5d90463f3677bb6ad0db88ddd8af",
+            "game_hash": "b508e5bc92c98f1d7666eb7f0ad590cdc050649f73cb973a2f4405f6dfdd3bdb"
+          }
+        ],
+        "cleaned_files": 2100,
+        "cleaned_bytes": 1090205864,
+        "entry": false
+      },
+      {
+        "exe": "30c90c88ede8cc4db73b7a651142758ee0d747c51d151f494a488bfcf4c9a259",
+        "run": [
+          {
+            "started": "2026-12-26T01:24:26.2553597+08:00",
+            "log": "01:24:56",
+            "version": "Operation Postern v1.20.2.1.0f3f (721d)",
+            "dlc": 44,
+            "mods": [
+              "Kaiserreich",
+              "国家修正统计 · 实时来源（本地测试）"
+            ],
+            "errors": 14,
+            "dlc_warning": true,
+            "specific": 0,
+            "singleplayer": true,
+            "system_hash": "06f41377cea9b357af9bdd7e5e4a49067703410fc35b92367da670db6fe2bfe5",
+            "game_hash": "fc528cea1168b6a25d1a692e18169c3fdce0c09e3c9b60271410ccaf5e797d72"
+          }
+        ],
+        "cleaned_files": 2100,
+        "cleaned_bytes": 1090298683,
+        "entry": true,
+        "prototype": "explicit dependencies, button above eagle",
+        "stability": [
+          15,
+          5
+        ],
+        "page_count": 57
+      }
+    ],
+    "EAW_082": {
+      "exe": "9645ddc6462b0b9ec1cce8ead124b7f42cc6b6e4612ca9ad941abd29554d8aaa",
+      "run": [
+        {
+          "started": "2026-12-26T01:39:31.5963452+08:00",
+          "log": "01:41:23",
+          "startup_ms": 123749,
+          "version": "Operation Postern v1.20.2.1.0f3f (94a3)",
+          "dlc": 44,
+          "mods": [
+            "Equestria at War",
+            "国家修正统计 · 实时来源（本地测试）"
+          ],
+          "errors": 40,
+          "dlc_warning": true,
+          "specific": 0,
+          "singleplayer": true,
+          "system_hash": "55512faf5c668f51eb3532062d56b05dd7d121a70aaff13bab6849e9df7b6486",
+          "game_hash": "fcff75d964fced13d87ffd4ab8d9ab1a61bd15f1d58cf30e78d8fbf92a7c7068"
+        }
+      ],
+      "cleaned_files": 2172,
+      "cleaned_bytes": 1089946390,
+      "stability_pct": 50,
+      "contributions": 7,
+      "raw": "weather_magic_daily_gain"
+    },
+    "TNO_083": {
+      "exe": "9645ddc6462b0b9ec1cce8ead124b7f42cc6b6e4612ca9ad941abd29554d8aaa",
+      "run": [
+        {
+          "started": "2026-12-26T02:05:15.9385899+08:00",
+          "log": "02:14:24",
+          "startup_ms": 577442,
+          "version": "Operation Postern v1.20.2.1.0f3f (2a46)",
+          "dlc": 44,
+          "mods": [
+            "The New Order: Last Days of Europe",
+            "The New Order: Last Days of Europe(CN.Ver)",
+            "国家修正统计 · 实时来源（本地测试）"
+          ],
+          "errors": 1346,
+          "dlc_warning": true,
+          "specific": 0,
+          "singleplayer": true,
+          "system_hash": "ad3d354d95ac0f406268d73df79878896173d0ef491c81c8392e6b51025ac724",
+          "game_hash": "33761bd7b46164588615502c6d86432539208c22ec20b9369dd62467010d0481"
+        }
+      ],
+      "cleaned_files": 2389,
+      "cleaned_bytes": 1114404928,
+      "playset": [
+        "2438003901 1.10.0c",
+        "2243912940 1.10.0cCN",
+        "nbv-native 0.8.3"
+      ],
+      "lang": "simp_chinese",
+      "paused": "USA 1962.01.01.01",
+      "entry": "clear of USA eagle",
+      "power": {
+        "percentage": 31.5,
+        "daily": 0.3
+      },
+      "stability": {
+        "pages": [
+          [
+            -25,
+            -10,
+            5,
+            10,
+            5
+          ],
+          [
+            10,
+            -16.329,
+            5,
+            12.5,
+            6.25
+          ],
+          [
+            12.5,
+            -7.8,
+            1.009,
+            19.73,
+            3.9
+          ],
+          [
+            3.05,
+            2.125,
+            4,
+            -3.15,
+            -13.394
+          ],
+          [
+            -0.074,
+            3.695,
+            3.938,
+            0.091,
+            5.683
+          ],
+          [
+            -12,
+            -7.5
+          ]
+        ],
+        "sum_pct": 18.224,
+        "topbar_base": 76,
+        "topbar_party": 4.18,
+        "topbar_integer": 98,
+        "order_matches_tooltip": true,
+        "proof": "tno-083-usa.jpg"
+      },
+      "catalogue": {
+        "all_pages": 93,
+        "economy_pages": 6,
+        "kind": "production_units_to_GDP_ratio_modifier",
+        "page": 2,
+        "slot": 9,
+        "percent": [
+          65,
+          1.5,
+          1.5
+        ],
+        "sum": 68,
+        "hover_and_detail": true,
+        "returned_to_page": true
+      },
+      "special_forces": {
+        "tno_notice": true,
+        "rows_visible": 9,
+        "training_time_pct": -15,
+        "source": "职业军队"
+      },
+      "error_examples": [
+        "TNO_PostApoc_l_simp_chinese.yml",
+        "radio_tno_music_l_simp_chinese.yml",
+        "opening_button_next_page.dds"
+      ]
+    },
+    "CW_083": {
+      "exe": "9645ddc6462b0b9ec1cce8ead124b7f42cc6b6e4612ca9ad941abd29554d8aaa",
+      "run": [
+        {
+          "started": "2026-12-26T02:29:03.8017392+08:00",
+          "log": "02:30:19",
+          "startup_ms": 88682,
+          "version": "Operation Postern v1.20.2.1.0f3f (c327)",
+          "dlc": 44,
+          "mods": [
+            "Collapsing World: Rise of Radicalism",
+            "国家修正统计 · 实时来源（本地测试）"
+          ],
+          "errors": 3,
+          "dlc_warning": true,
+          "specific": 0,
+          "singleplayer": true,
+          "system_hash": "11d53b974a3f2fda159678971a130b8f5a60c610e2e2820903fc6ea24023d500",
+          "game_hash": "1a6336573aaf92c77dc58429a5fa715d3e0648eeaa189d44115f13b9e0d795ce"
+        }
+      ],
+      "cleaned_files": 2106,
+      "cleaned_bytes": 1102391573,
+      "playset": [
+        "3297046215 1.2.7",
+        "nbv-native 0.8.3"
+      ],
+      "lang": "english",
+      "paused": "Legionary State of Italy 1922.01.01.01",
+      "power": {
+        "percentage": -21.55,
+        "daily": 0.38
+      },
+      "stability": {
+        "topbar_rows": [
+          -8,
+          -10,
+          5,
+          2.5,
+          10,
+          -10,
+          2,
+          -5,
+          -5,
+          -5,
+          -5,
+          -5
+        ],
+        "sum_pct": -33.5,
+        "topbar_base": 65,
+        "topbar_party": 2.1,
+        "topbar_integer": 33,
+        "first_page_matches": true,
+        "detail_pages": 3
+      },
+      "catalogue": {
+        "all_pages": 58,
+        "missing_label_rows": [
+          4,
+          5
+        ],
+        "correct_details": [
+          "cannot_call_allies_or_join_wars",
+          "cannot_receive_volunteers"
+        ]
+      },
+      "unsupported": [
+        "political_advisor_cost_factor",
+        "economy_cost_factor"
+      ]
+    }
+  },
+  "scan_084": {
+    "KR": {
+      "exe": "248db89a1d6a0b6fd66d7cf323522053e121ab61b40feec4b259bb99809804ea",
+      "run": [
+        {
+          "started": "2026-12-26T03:18:26.8679616+08:00",
+          "log": "03:19:36",
+          "startup_ms": 81304,
+          "version": "Operation Postern v1.20.2.1.0f3f (4ab0)",
+          "dlc": 44,
+          "mods": [
+            "Kaiserreich",
+            "NBV catalogue audit only",
+            "国家修正统计 · 实时来源（本地测试）"
+          ],
+          "errors": 14,
+          "dlc_warning": true,
+          "specific": 0,
+          "singleplayer": true,
+          "system_hash": "ae64e3fdcf62dee1900a33b8ae5e32214d8a1f794ed08be6699dd75ad1e15f75",
+          "game_hash": "154786b81b4490e6683f551e02031e60858d7b9761614365506bbba2fffc885f"
+        }
+      ],
+      "cleaned_files": 2107,
+      "cleaned_bytes": 1100502274,
+      "profile": {
+        "lang": "english",
+        "exe": "ae",
+        "release": "0.8.4",
+        "kind": "overhaul",
+        "mods": [
+          "1521695605"
+        ],
+        "scan": true
+      },
+      "rows": 565,
+      "pages": 57,
+      "wrap": 53,
+      "fixed": 528,
+      "unavailable": [
+        "democratic_acceptance",
+        "communism_acceptance",
+        "fascism_acceptance",
+        "neutrality_acceptance",
+        "modifier_army_sub_unit_blackshirt_assault_battalion_defence_factor",
+        "modifier_army_sub_unit_blackshirt_assault_battalion_max_org_factor"
+      ],
+      "empty": 0,
+      "literal_ids": 16,
+      "unresolved_refs": 0,
+      "ui": {
+        "start_custom_achievements": true,
+        "eagle_visible": true,
+        "stability": [
+          15,
+          5
+        ],
+        "names": [
+          "Wilhelm II",
+          "Herbert von Dirksen"
+        ],
+        "sum": 20
+      }
+    },
+    "CW": {
+      "exe": "248db89a1d6a0b6fd66d7cf323522053e121ab61b40feec4b259bb99809804ea",
+      "run": [
+        {
+          "started": "2026-12-26T03:00:37.3416915+08:00",
+          "log": "03:01:18",
+          "startup_ms": 52708,
+          "version": "Operation Postern v1.20.2.1.0f3f (cecb)",
+          "dlc": 44,
+          "mods": [
+            "Collapsing World: Rise of Radicalism",
+            "NBV catalogue audit only",
+            "国家修正统计 · 实时来源（本地测试）"
+          ],
+          "errors": 3,
+          "dlc_warning": true,
+          "specific": 0,
+          "singleplayer": true,
+          "system_hash": "caefad4df7fdbacd660b425f06c13bee5820e437c1e9631feb43a78ac4d3ef7a",
+          "game_hash": "5e9478c1c7f3a040c379d6367f355230921b3d382bc4a826397f05c7cabce827"
+        }
+      ],
+      "cleaned_files": 2113,
+      "cleaned_bytes": 1096085308,
+      "profile": {
+        "lang": "english",
+        "exe": "ae",
+        "release": "0.8.4",
+        "kind": "overhaul",
+        "mods": [
+          "3297046215"
+        ],
+        "scan": true
+      },
+      "rows": 575,
+      "pages": 58,
+      "wrap": 52,
+      "fixed": 528,
+      "unavailable": [
+        "political_advisor_cost_factor",
+        "economy_cost_factor",
+        "democratic_acceptance",
+        "communism_acceptance",
+        "fascism_acceptance",
+        "neutrality_acceptance"
+      ],
+      "empty": 0,
+      "literal_ids": 16,
+      "unresolved_refs": 0,
+      "ui": {
+        "name4": "Cannot call or join allies",
+        "name5": "Cannot receive volunteers",
+        "color5": "red",
+        "detail4": [
+          "cannot_call_allies_or_join_wars",
+          "No"
+        ],
+        "advisor_cost": "?",
+        "status_legend": true
+      }
+    },
+    "EAW": {
+      "exe": "248db89a1d6a0b6fd66d7cf323522053e121ab61b40feec4b259bb99809804ea",
+      "run": [
+        {
+          "started": "2026-12-26T03:09:09.2011356+08:00",
+          "log": "03:10:55",
+          "startup_ms": 118984,
+          "version": "Operation Postern v1.20.2.1.0f3f (7c3a)",
+          "dlc": 44,
+          "mods": [
+            "Equestria at War",
+            "NBV catalogue audit only",
+            "国家修正统计 · 实时来源（本地测试）"
+          ],
+          "errors": 40,
+          "dlc_warning": true,
+          "specific": 0,
+          "singleplayer": true,
+          "system_hash": "4d632773d60e6317c439797ba22aaf175a18fd719963dcd2692751870a1793ee",
+          "game_hash": "698efaf074c816f009fd82791166c34461408e7f963a4323815f1bc6ca2313b6"
+        }
+      ],
+      "cleaned_files": 2179,
+      "cleaned_bytes": 1094086765,
+      "profile": {
+        "lang": "english",
+        "exe": "ae",
+        "release": "0.8.4",
+        "kind": "overhaul",
+        "mods": [
+          "1826643372"
+        ],
+        "scan": true
+      },
+      "rows": 924,
+      "pages": 93,
+      "wrap": 17,
+      "fixed": 528,
+      "unavailable": [
+        "modifier_army_sub_unit_cavalry_speed_factor",
+        "unit_cavalry_design_cost_factor"
+      ],
+      "empty": 0,
+      "literal_ids": 230,
+      "unresolved_refs": 0,
+      "ui": {
+        "page": 1,
+        "row5": "Daily weather magic gain",
+        "value": 0,
+        "techs": 70,
+        "stability_pct": 50
+      }
+    },
+    "TNO": {
+      "exe": "248db89a1d6a0b6fd66d7cf323522053e121ab61b40feec4b259bb99809804ea",
+      "run": [
+        {
+          "started": "2026-12-26T03:27:06.7110539+08:00",
+          "log": "03:36:07",
+          "startup_ms": 568965,
+          "version": "Operation Postern v1.20.2.1.0f3f (acac)",
+          "dlc": 44,
+          "mods": [
+            "NBV catalogue audit only",
+            "The New Order: Last Days of Europe",
+            "The New Order: Last Days of Europe(CN.Ver)",
+            "国家修正统计 · 实时来源（本地测试）"
+          ],
+          "errors": 2143,
+          "dlc_warning": true,
+          "specific": 0,
+          "singleplayer": true,
+          "system_hash": "ff8f22c716d60f4023a538402db22be5d279e10802d82680b082650faa587c07",
+          "game_hash": "09b83910efadb6e1c35046d4da07f32e7cac7511e1b3b3b7427ce7eff7a91ee4"
+        }
+      ],
+      "cleaned_files": 2396,
+      "cleaned_bytes": 1124822764,
+      "profile": {
+        "lang": "simp_chinese",
+        "exe": "ae",
+        "release": "0.8.4",
+        "kind": "overhaul",
+        "mods": [
+          "2438003901",
+          "2243912940"
+        ],
+        "scan": true
+      },
+      "rows": 928,
+      "pages": 93,
+      "wrap": 17,
+      "fixed": 528,
+      "unavailable": [
+        "democratic_acceptance",
+        "communism_acceptance",
+        "neutrality_acceptance",
+        "local_resources_coal_factor",
+        "production_speed_air_facility_factor",
+        "production_speed_energy_infrastructure_factor",
+        "production_speed_industrial_infrastructure_factor",
+        "production_speed_land_facility_factor",
+        "production_speed_naval_facility_factor",
+        "production_speed_naval_headquarters_factor",
+        "production_speed_nuclear_facility_factor",
+        "specialization_nuclear_speed_factor",
+        "modifier_army_sub_unit_armored_car_attack_factor",
+        "modifier_army_sub_unit_armored_car_max_org_factor",
+        "modifier_army_sub_unit_armored_car_recon_attack_factor",
+        "modifier_army_sub_unit_armored_car_recon_max_org_factor",
+        "modifier_army_sub_unit_blackshirt_assault_battalion_defence_factor",
+        "modifier_army_sub_unit_blackshirt_assault_battalion_max_org_factor",
+        "modifier_army_sub_unit_category_special_forces_max_org_factor",
+        "modifier_army_sub_unit_irregular_infantry_max_org_factor",
+        "modifier_army_sub_unit_long_range_patrol_support_attack_factor",
+        "modifier_army_sub_unit_long_range_patrol_support_defence_factor",
+        "modifier_army_sub_unit_marine_attack_factor",
+        "modifier_army_sub_unit_marine_defence_factor",
+        "modifier_army_sub_unit_marine_max_org_factor",
+        "modifier_army_sub_unit_military_police_defence_factor",
+        "modifier_army_sub_unit_military_police_max_org_factor",
+        "modifier_army_sub_unit_militia_attack_factor",
+        "modifier_army_sub_unit_militia_defence_factor",
+        "modifier_army_sub_unit_militia_max_org_factor",
+        "modifier_army_sub_unit_militia_org_recovery_cap_factor",
+        "modifier_army_sub_unit_militia_speed_factor",
+        "modifier_army_sub_unit_mountaineers_attack_factor",
+        "modifier_army_sub_unit_mountaineers_defence_factor",
+        "modifier_army_sub_unit_mountaineers_max_org_factor",
+        "modifier_army_sub_unit_mountaineers_speed_factor",
+        "modifier_army_sub_unit_paratrooper_attack_factor",
+        "modifier_army_sub_unit_paratrooper_max_org_factor",
+        "unit_mechanized_design_cost_factor",
+        "naval_general_support_factor",
+        "naval_general_support_value_factor",
+        "naval_repair_support_factor",
+        "naval_repair_support_value_factor",
+        "operation_coordinated_strike_outcome"
+      ],
+      "empty": 0,
+      "literal_ids": 294,
+      "unresolved_refs": 0,
+      "ui": {
+        "tag": "USA",
+        "advisors": 11,
+        "techs": 230,
+        "stability_pct": 18.22,
+        "log_script_expressions": 27
+      }
+    }
+  }
+}

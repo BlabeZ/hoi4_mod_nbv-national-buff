@@ -1,0 +1,205 @@
+{
+  "release": "0.8.9",
+  "scope": "Steam → Paradox。纯统计版与隔离核对脚本。两次新开德国 1936 年 1 月 1 日 12 时，正规军、史实、非铁人，停在开局。主菜单均提示归属无法确认。未进行跑日测试。",
+  "screen": "中英文面板均显示政治点数 +16.20%、稳定度 +5.00%、动员速度 −15.00%。",
+  "cases": [
+    {
+      "launch": {
+        "kind": "english",
+        "exe": "55e827fa6cc98df304e80b2fd5c9255cf657093a8241e670d326c8c9ed59cd09",
+        "mods": [
+          "NBV test only",
+          "国家修正统计 · 实时来源（本地测试）"
+        ],
+        "dlc": 44,
+        "ui": "0.8.9",
+        "layout": "base",
+        "listed_dlc004": false,
+        "warning": "DLC verification warning, loaded 44/44 independent DLC",
+        "errors": 1,
+        "system_hash": "3c2270c9698bdbd1530db0b5ca7314bfe2feadb73c303511a073c285c8ddc516",
+        "cw_station_errors": [],
+        "game_hash": "7c49a4376d455a9f040e96240c292951b16f82de2c186dfe557372bc896232c4",
+        "project_errors": 0,
+        "colour": 0,
+        "icon": 0,
+        "version": "Operation Postern v1.20.2.1.0f3f (81ed)",
+        "session": true,
+        "clock": 0,
+        "pid": 11316,
+        "start": "2026-12-26T17:06:20.495510+08:00"
+      },
+      "verified": {
+        "language": "english",
+        "country": "GER",
+        "custom": {
+          "rate": "NBV-Extra: +0.001%",
+          "flat": "NBV-Extra: -0.00017"
+        },
+        "registry": {
+          "rows": 528,
+          "categories": {
+            "1": 86,
+            "2": 99,
+            "3": 160,
+            "4": 89,
+            "5": 48,
+            "6": 46
+          },
+          "natural_nonempty": 49,
+          "natural_totals_checked": 528,
+          "natural_cancellations": {
+            "civilian_intel_to_others": [
+              "Limited Exports: +10%",
+              "Fascist: +15%",
+              "MEFO Bills: -25%"
+            ]
+          },
+          "pairs_with_zero_total": 480,
+          "matched_signed_pairs": 528,
+          "checked_totals_and_snapshots": 1056,
+          "viewed_unchanged": 528,
+          "restored": 528
+        },
+        "pages": {
+          "rows": 12,
+          "pages": 3,
+          "positions_checked": 9,
+          "short_after_long": true
+        },
+        "catalogue": {
+          "registered": 13,
+          "pages": 14,
+          "paired": 13
+        },
+        "inventory": {
+          "rows": 597,
+          "samples": 15,
+          "pages": 62,
+          "wrap": 2,
+          "untranslated": 0
+        },
+        "titles": {
+          "fixed": 528,
+          "stock": 597,
+          "stock_aliases": 365
+        }
+      },
+      "cleanup": {
+        "restored": true,
+        "cleaned_files": 2154,
+        "cleaned_bytes": 1092469258,
+        "daily": 539,
+        "launcher": 1286,
+        "changed": 0,
+        "preserved_steam_time": null,
+        "preserved_steam_counters": [],
+        "remaining": 0,
+        "registration": {
+          "total": 87,
+          "workshop": 85,
+          "duplicates": 0
+        }
+      }
+    },
+    {
+      "launch": {
+        "kind": "chinese",
+        "exe": "55e827fa6cc98df304e80b2fd5c9255cf657093a8241e670d326c8c9ed59cd09",
+        "mods": [
+          "NBV test only",
+          "国家修正统计 · 实时来源（本地测试）"
+        ],
+        "dlc": 44,
+        "ui": "0.8.9",
+        "layout": "base",
+        "listed_dlc004": false,
+        "warning": "DLC verification warning, loaded 44/44 independent DLC",
+        "errors": 1,
+        "system_hash": "fed39d7b39a20c6230391516e7e6c69191fc77a8470c091532682d4eb72d4e38",
+        "cw_station_errors": [],
+        "game_hash": "47fe5a08688cfd98495f5efbf8e2c2b934b8a66d2daf79e0155622cd3da08c62",
+        "project_errors": 0,
+        "colour": 0,
+        "icon": 0,
+        "version": "Operation Postern v1.20.2.1.0f3f (7d60)",
+        "session": true,
+        "clock": 0,
+        "pid": 17628,
+        "start": "2026-12-26T17:13:10.478765+08:00"
+      },
+      "verified": {
+        "language": "simp_chinese",
+        "country": "GER",
+        "custom": {
+          "rate": "NBV-Extra: +0.001%",
+          "flat": "NBV-Extra: -0.00017"
+        },
+        "registry": {
+          "rows": 528,
+          "categories": {
+            "1": 86,
+            "2": 99,
+            "3": 160,
+            "4": 89,
+            "5": 48,
+            "6": 46
+          },
+          "natural_nonempty": 49,
+          "natural_totals_checked": 528,
+          "natural_cancellations": {
+            "civilian_intel_to_others": [
+              "有限出口: +10%",
+              "法西斯主义: +15%",
+              "梅福券: -25%"
+            ]
+          },
+          "pairs_with_zero_total": 480,
+          "matched_signed_pairs": 528,
+          "checked_totals_and_snapshots": 1056,
+          "viewed_unchanged": 528,
+          "restored": 528
+        },
+        "pages": {
+          "rows": 12,
+          "pages": 3,
+          "positions_checked": 9,
+          "short_after_long": true
+        },
+        "catalogue": {
+          "registered": 13,
+          "pages": 14,
+          "paired": 13
+        },
+        "inventory": {
+          "rows": 597,
+          "samples": 15,
+          "pages": 62,
+          "wrap": 2,
+          "untranslated": 0
+        },
+        "titles": {
+          "fixed": 528,
+          "stock": 597,
+          "stock_aliases": 365
+        }
+      },
+      "cleanup": {
+        "restored": true,
+        "cleaned_files": 2154,
+        "cleaned_bytes": 1091465527,
+        "daily": 539,
+        "launcher": 1286,
+        "changed": 0,
+        "preserved_steam_time": null,
+        "preserved_steam_counters": [],
+        "remaining": 0,
+        "registration": {
+          "total": 87,
+          "workshop": 85,
+          "duplicates": 0
+        }
+      }
+    }
+  ]
+}

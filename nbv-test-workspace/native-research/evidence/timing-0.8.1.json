@@ -1,0 +1,148 @@
+{
+  "setup": "Steam → Paradox. GER, 1936, regular, historical AI, non-Ironman, default camera, DX11 1600×900, speed 5, panel closed. Each playset adds only the same on_daily_GER timer to the stated build. One run per build. Active DLC names checked against 44-file inventory. Local DLC checksum warning remains.",
+  "method": "Each pair of consecutive midnight logs counted as one day. First 180 consecutive intervals. Stopwatch via external log reader (24 ms polling). CPU = process CPU / elapsed / 16, percent. Private and working set in MiB. Optional 10 s/5 s paused samples use end memory, not averages. No FPS or late-war measurement.",
+  "retail": {
+    "exe": "d4584fdaf6593ca08696715c8fb773a87bde28727c92b6b7f796c9b01aab16fe",
+    "run": [
+      {
+        "started": "2026-12-25T23:50:46.0305436+08:00",
+        "log": "23:51:14",
+        "version": "Operation Postern v1.20.2.1.0f3f (d6e2)",
+        "dlc": 44,
+        "mods": [
+          "NBV timing only"
+        ],
+        "errors": 22,
+        "dlc_warning": true,
+        "specific": 0,
+        "singleplayer": true,
+        "system_hash": "44e6a62399055723965fb300e4933821ff13ad597707e54f22c429197c646439",
+        "game_hash": "3e238e7a38ab227925b78b524a8a71c52529efa3885e6fc8c17a67c7a832a949"
+      }
+    ],
+    "cleaned_files": 1996,
+    "cleaned_bytes": 1119281144,
+    "rows": 213,
+    "raw_sha256": "58c861609c498c73bb12a2592176e19ec1d5764e6bed2ce9f28c373471fd8b58",
+    "initial_paused": {
+      "pid": 20588,
+      "duration": 10.029,
+      "cpu": 9.465,
+      "private": 8581.52,
+      "workingSet": 4796.59
+    },
+    "first_180": {
+      "days": 180,
+      "begin": "1936.01.01.24",
+      "last": "1936.06.30.24",
+      "secs": 126.54,
+      "dps": 1.422,
+      "maxGap": 0.815,
+      "minGap": 0.634,
+      "medianGap": 0.698,
+      "cpu": 36,
+      "private": 8637.84,
+      "maxPrivate": 8668.49,
+      "ws": 3291.14
+    },
+    "secs_per_30d": [
+      21.073,
+      21.139,
+      21.081,
+      21.189,
+      20.966,
+      21.091
+    ]
+  },
+  "stats": {
+    "exe": "30c90c88ede8cc4db73b7a651142758ee0d747c51d151f494a488bfcf4c9a259",
+    "run": [
+      {
+        "started": "2026-12-26T00:50:11.7953398+08:00",
+        "log": "00:50:40",
+        "version": "Operation Postern v1.20.2.1.0f3f (81d5)",
+        "dlc": 44,
+        "mods": [
+          "NBV timing only",
+          "国家修正统计 · 实时来源（本地测试）"
+        ],
+        "errors": 1,
+        "dlc_warning": true,
+        "specific": 0,
+        "singleplayer": true,
+        "system_hash": "091ba497768ca4cbba9ce41fb5f9ff2de7b2ab0def272839baf37132548d608f",
+        "game_hash": "87dbf76bdee926b723b0e3de21f55b39a58ffbdf68337b893c82232f4afe5489"
+      }
+    ],
+    "cleaned_files": 2103,
+    "cleaned_bytes": 1089523998,
+    "rows": 225,
+    "raw_sha256": "6889eb6ff74b4e1e35e572e2915ba216385c68b1099d58ed41a132cd75e123c8",
+    "initial_paused": {
+      "pid": 22176,
+      "duration": 10.03,
+      "cpu": 8.929,
+      "private": 8579.85,
+      "workingSet": 2627.8
+    },
+    "first_180": {
+      "days": 180,
+      "begin": "1936.01.01.24",
+      "last": "1936.06.30.24",
+      "secs": 125.827,
+      "dps": 1.431,
+      "maxGap": 0.821,
+      "minGap": 0.627,
+      "medianGap": 0.694,
+      "cpu": 35.87,
+      "private": 8639.24,
+      "maxPrivate": 8662.74,
+      "ws": 2821.72
+    },
+    "secs_per_30d": [
+      20.999,
+      20.38,
+      21.112,
+      21.053,
+      21.031,
+      21.252
+    ]
+  },
+  "paused_aug_14_stats": {
+    "before": {
+      "pid": 22176,
+      "duration": 10.036,
+      "cpu": 8.407,
+      "private": 8624.98,
+      "workingSet": 2827.04
+    },
+    "open": {
+      "pid": 22176,
+      "duration": 10.038,
+      "cpu": 8.551,
+      "private": 8647.16,
+      "workingSet": 2846.27
+    },
+    "after": {
+      "pid": 22176,
+      "duration": 10.037,
+      "cpu": 8.348,
+      "private": 8647.68,
+      "workingSet": 2846.76
+    },
+    "open2": {
+      "pid": 22176,
+      "duration": 5.037,
+      "cpu": 7.232,
+      "private": 8647.8,
+      "workingSet": 2847.12
+    },
+    "after2": {
+      "pid": 22176,
+      "duration": 5.032,
+      "cpu": 9.781,
+      "private": 8650.6,
+      "workingSet": 2850.05
+    }
+  }
+}

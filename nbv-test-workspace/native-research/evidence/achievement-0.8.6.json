@@ -1,0 +1,100 @@
+{
+  "release": "0.8.6",
+  "build": {
+    "folder": "NBV-Native-0.8.6-AE-dev",
+    "executable": "221b995be2ba5129c3417e2a5256cb6084a1e48fc521bcb95a07dfd02f591940",
+    "files": 366,
+    "mod_bytes": 1462540,
+    "manifest": "2ba554d84dad40912b8dc95f3e8a7fd7ac1d83b1bce344e69c983ce62f5640e1",
+    "rules": {
+      "achievements": 298,
+      "unchanged_happened": 298,
+      "removed_start_checks": 1192,
+      "date_gated": 296,
+      "dlc_gated": 20,
+      "empty_possible": 1
+    },
+    "rules_bytes": 125202
+  },
+  "route": "Steam → Paradox Launcher 2026.14 → 开始游戏，独立资料，未单独调用 Steam 接口。两次正常退出，未重新替换程序。",
+  "exe": "221b995be2ba5129c3417e2a5256cb6084a1e48fc521bcb95a07dfd02f591940",
+  "run": [
+    {
+      "started": "2026-12-26T05:03:22.6582978+08:00",
+      "log": "05:04:25",
+      "startup_ms": 74378,
+      "version": "Operation Postern v1.20.2.1.0f3f (20f5)",
+      "dlc": 44,
+      "mods": [
+        "国家修正统计 · 原版成就（仅单人）",
+        "国家修正统计 · 实时来源（本地测试）"
+      ],
+      "errors": 1,
+      "texticon_warnings": 0,
+      "colour_warnings": 0,
+      "doctor_icon_warnings": 0,
+      "dlc_warning": true,
+      "specific": 0,
+      "singleplayer": true,
+      "system_hash": "e4ea2f326db8f7296e8eaf69b7c2340a0c052c3064fcf7f916a2f5d19cf7ac40",
+      "game_hash": "86dd85e26f78b026ad1fa466bc42c92fb28df867407fe79162b3cc1f95485327"
+    },
+    {
+      "started": "2026-12-26T05:10:38.6424922+08:00",
+      "log": "05:11:02",
+      "startup_ms": 29854,
+      "version": "Operation Postern v1.20.2.1.0f3f (20f5)",
+      "dlc": 44,
+      "mods": [
+        "国家修正统计 · 原版成就（仅单人）",
+        "国家修正统计 · 实时来源（本地测试）"
+      ],
+      "errors": 20,
+      "texticon_warnings": 0,
+      "colour_warnings": 0,
+      "doctor_icon_warnings": 0,
+      "dlc_warning": true,
+      "specific": 0,
+      "singleplayer": true,
+      "system_hash": "e64867db833f0527b6072b5edce82a3b87c05cdfa28c7853c0ce0509b8f81c3d",
+      "game_hash": "572c630888ab757065a609d9916f70d4b630f4317894c08c7793fb2fb4cc575e"
+    }
+  ],
+  "cleaned_files": 2380,
+  "cleaned_bytes": 1171529708,
+  "profile": "GER, 1936-01-01 12:00, paused, regular, historical, non-Ironman, single player, simp_chinese",
+  "save": {
+    "bytes": 37814751,
+    "sha256": "ce58bd2652360a0a4df4c0c98659c1228ac1335e017602ccb061a34303c6d07c",
+    "same_before_and_after_reload": true,
+    "exe_last_write_utc_ticks_both": "639338279965712633",
+    "local_only": true,
+    "deleted_after_verification": true
+  },
+  "observed": {
+    "green_lobby": [
+      true,
+      true
+    ],
+    "eligible_in_game": [
+      true,
+      true
+    ],
+    "eligibility_label": "能够获得成就！",
+    "by_beer_alone_after_reload": "可完成，波希米亚、伦斯特、青岛三地条件均未满足。",
+    "statistics": "两次政治点数 +16.2%，领袖 +10%，稳定度 +6.2%。明细开启状态随档恢复。关闭明细后可看完整成就列表。",
+    "account_unlock_tested": false,
+    "screenshots": [
+      "ae086-loaded.jpg",
+      "ae086-reload.jpg"
+    ]
+  },
+  "limits": "两次都有 DLC 校验和主菜单归属警告。第二次另有 19 行未启用的工坊登记解析提示，均为 ugc_*.mod。游戏日志未列出其他活动模组。",
+  "restored": {
+    "game_files": 154,
+    "launcher_files": 1286,
+    "changed": 0,
+    "duplicate_workshop_ids": 0,
+    "remaining_test_paths": 0
+  }
+}

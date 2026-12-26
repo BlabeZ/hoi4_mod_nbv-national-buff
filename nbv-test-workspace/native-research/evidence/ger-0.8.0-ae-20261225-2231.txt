@@ -1,0 +1,113 @@
+2026-12-25  Steam → Paradox Launcher → HOI4 1.20.2.1  |  NBV 0.8.0 AE
+本地隔离资料，中文，1600×900。使用独立资料和启动器副本，临时替换游戏程序和资料路径。保留现有运行库和 DLC 配置，未单独查询 Steam 接口。
+hoi4.exe SHA256 774F80AD3837B30E3D73E434315089540858E8B3FA4F19FD16445B82B436714A
+实际载入的 44 个独立 DLC 均逐名匹配，缺项、额外项和重复项均为 0。包含 12 个标记为影响校验或兼容性的包。
+本机另核对 4 组整合资料和 76 个战舰资源，未将它们重复计为独立 DLC。
+主菜单画面左侧 12 个图标带勾，右下角仍显示无法核实部分项目归属。此记录不代表校验通过或全部功能均可用。
+
+Steam gameprocess_log.txt  UTC+8  |  仅摘录时间、进程号和程序名
+L12086  [2026-12-25 22:18:35]  10340  dowser.exe
+L12088  [2026-12-25 22:18:35]  10208  bootstrapper-v2.exe
+L12090  [2026-12-25 22:18:36]  8016  Paradox Launcher.exe
+L12098  [2026-12-25 22:30:47]  4764  hoi4.exe
+
+Paradox launcher-2026-12-25.log  L2698  UTC
+2026-12-25T14:30:47.165Z (pid:8016) info [LaunchExecutable]: Starting game: ./hoi4.exe
+
+profile/dlc_load.json
+{
+  "enabled_mods": [
+    "mod/nbv-vanilla-achievements.mod",
+    "mod/nbv-native.mod"
+  ],
+  "disabled_dlcs": []
+}
+
+profile/logs/system.log  L156–204  UTC+8
+[22:31:15][no_game_date]: Version: Operation Postern v1.20.2.1.0f3f (8b0c) build time: Dec 14 2026 16:42:19
+[22:31:15][no_game_date]: Active DLC Count: 44
+[22:31:15][no_game_date]: Active Mod Count: 2
+[22:31:15][no_game_date]: Active DLC: Allied Armor Pack
+[22:31:15][no_game_date]: Active DLC: Allied Radio Music Pack
+[22:31:15][no_game_date]: Active DLC: Allied Speeches Pack
+[22:31:15][no_game_date]: Active DLC: Anniversary Pack
+[22:31:15][no_game_date]: Active DLC: Arms Against Tyranny
+[22:31:15][no_game_date]: Active DLC: Arms Against Tyranny Preorder Bonus
+[22:31:15][no_game_date]: Active DLC: Axis Armor Pack
+[22:31:15][no_game_date]: Active DLC: Battle for the Bosporus
+[22:31:15][no_game_date]: Active DLC: British Tanks Unit Pack
+[22:31:15][no_game_date]: Active DLC: By Blood Alone
+[22:31:15][no_game_date]: Active DLC: By Blood Alone Preorder Bonus
+[22:31:15][no_game_date]: Active DLC: Content Creator Pack - Soviet Union 2D Art
+[22:31:15][no_game_date]: Active DLC: Eastern Front Planes Pack
+[22:31:15][no_game_date]: Active DLC: Expansion Pass 1: Ride of the Valkyries
+[22:31:15][no_game_date]: Active DLC: Expansion Pass 1: Supporter Pack
+[22:31:15][no_game_date]: Active DLC: Expansion Pass 2: Seaplane Tenders
+[22:31:15][no_game_date]: Active DLC: Expansion Pass 3: Songs of Liberty
+[22:31:15][no_game_date]: Active DLC: French Tanks Unit Pack
+[22:31:15][no_game_date]: Active DLC: German March Order Music Pack
+[22:31:15][no_game_date]: Active DLC: German Tanks Unit Pack
+[22:31:15][no_game_date]: Active DLC: Gotterdammerung
+[22:31:15][no_game_date]: Active DLC: Graveyard of Empires
+[22:31:15][no_game_date]: Active DLC: Heavy Cruisers Unit Pack
+[22:31:15][no_game_date]: Active DLC: Historical German Portraits
+[22:31:15][no_game_date]: Active DLC: La Resistance
+[22:31:15][no_game_date]: Active DLC: La Resistance Preorder Bonus
+[22:31:15][no_game_date]: Active DLC: No Compromise, No Surrender
+[22:31:15][no_game_date]: Active DLC: No Step Back
+[22:31:15][no_game_date]: Active DLC: No Step Back Preorder Bonus
+[22:31:15][no_game_date]: Active DLC: Peace For Our Time
+[22:31:15][no_game_date]: Active DLC: Poland: United and Ready
+[22:31:15][no_game_date]: Active DLC: Prototype Vehicles
+[22:31:15][no_game_date]: Active DLC: Radio Pack
+[22:31:15][no_game_date]: Active DLC: Rocket Launcher Unit Pack
+[22:31:15][no_game_date]: Active DLC: Sabaton Soundtrack
+[22:31:15][no_game_date]: Active DLC: Sabaton Soundtrack Vol.2
+[22:31:15][no_game_date]: Active DLC: Songs of the Eastern Front
+[22:31:15][no_game_date]: Active DLC: Soviet Tanks Unit Pack
+[22:31:15][no_game_date]: Active DLC: Thunder at Our Gates
+[22:31:15][no_game_date]: Active DLC: To The Bitter End
+[22:31:15][no_game_date]: Active DLC: Trial of Allegiance
+[22:31:15][no_game_date]: Active DLC: Trial of Allegiance Preorder Bonus
+[22:31:15][no_game_date]: Active DLC: US Tanks Unit Pack
+[22:31:15][no_game_date]: Active DLC: Warships of the Pacific
+[22:31:15][no_game_date]: Active Mod: 国家修正统计 · 原版成就（仅单人）
+[22:31:15][no_game_date]: Active Mod: 国家修正统计 · 实时来源（本地测试）
+
+profile/logs/error.log  L1  UTC+8
+[22:30:50][no_game_date]: incorrect checksum for DLC
+进入主菜单时其余 19 条是已停用的工坊登记的版本或缩略图字段警告。
+
+profile/logs/game.log  L6–13  UTC+8
+[22:34:19][1936.01.01.12]:
+
+		[[ Launching SINGLEPLAYER-game ]]
+	Start-date: 1936.1.1.12
+
+[22:34:22][1936.01.01.12]: Start RestoreDeviceObjects
+[22:34:25][1936.01.01.12]: End RestoreDeviceObjects
+[22:34:25][1936.01.01.12]: Something went wrong with the Conflict Risk stuff
+
+日常工坊版 logs/game.log L13 同样有该提示，原因未明。
+[21:45:30][1936.01.01.12]: Something went wrong with the Conflict Risk stuff
+
+以下为画面观察，和上方的日志节选分开记录。
+德意志国 GER，风暴前夜，正规兵，史实国策开启，铁人关闭。进入单人新局后一直暂停在 1936-01-01 12:00。
+选国界面、局内奖杯均显示「能够获得成就！」。局内 By Beer Alone 标为「可完成」，三项地区条件均未满足。未主动触发成就，未验证账号解锁。
+情报机构页显示机构分支和特工条件。政治页坦克类军工机构列出五家，能打开保时捷特质树。勃兰登堡地面战设施显示两名候选科学家，实验设施可用项目为物理学 6、海军 19、空军 15、陆军 9。未选择项目或分配人员。
+地图右侧账本可反复开关、悬停、点开明细、返回和刷新。已研科技 55，原版对照入口标注 50，均未逐项遍历。
+政治点数 +16.2% = 领袖 +10% 和稳定度 +6.2%。原版显示基础 2、领袖 +10%、稳定度 +6% 和每日 +2.32，按明细计算为 2.324。
+工业的生活消费品工厂系数 −2.4% = 梅福券 +10% 和稳定度 −12.4%。原版梅福券确认 +10%。
+陆军计划速度 +45% = 机动作战 +20% 和德意志国防军 +25%。原版国家精神确认 +25%。
+海军防御 −10% 来自德国海军，空军密接支援任务效率 +20% 来自战场支援，破译能力修正 −50% 来自和平状态。
+情报页「仅看非零」4 项，刷新后相同。恢复「全部词条」后，泄露给他国的民政情报合计 0%，仍列出有限出口 +10%、法西斯主义 +15%、梅福券 −25%，三项逐一对照原版提示。军工机构列表与明细同时打开。
+扩展修正从 1/60 翻至 2/60，切换工业与经济后为 1/1，共 3 项。工业企业花费显示 0%，来源位置显示横线。部分名称显示内部键，包括 hidden_ideas_cost_factor、country_cost_factor 和 cat_production_cost_factor。
+
+暂停抽样，游戏进程 4764，16 个逻辑处理器。开为情报页全部词条，关为地图。每段约 10 秒，约每 2 秒读一次进程占用。CPU 为进程累计处理器时间增量除以实测秒数和逻辑处理器数。内存是段末值。
+时间范围           账本   实测秒数       CPU均值(%)    专用内存(MiB)  工作集(MiB)
+22:55:58–22:56:08   关*    10.172            9.77          8997.9         1232.1
+22:57:15–22:57:25   开     10.175            7.36          8998.8         1111.5
+22:58:34–22:58:44   关     10.123            8.46          8998.4         1112.1
+22:59:26–22:59:36   关     10.140            8.93          8997.3         1111.2
+23:00:14–23:00:25   开     10.106            7.72          8998.9         1112.9
+* 预采样前后地图位置变化，首段排除在同视角比较外。后四段开、关、关、开时视角与光标位置一致。仅描述短时进程读数，不推断整套模组的性能影响。未做无模组对照、帧率或跑日测试。

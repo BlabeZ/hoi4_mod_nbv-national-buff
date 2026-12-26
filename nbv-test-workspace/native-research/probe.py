@@ -17,7 +17,7 @@ def put(path, data, bom=False):
 
 
 def metrics(folder):
-    return re.findall(r"set_variable = \{ nbv_snapshot_total_(\d+) = ROOT.modifier@(\w+) \}",
+    return re.findall(r"set_variable\s*=\s*\{\s*nbv_snapshot_total_(\d+)\s*=\s*ROOT\.modifier@(\w+)\s*\}",
                       (folder / EFFECTS).read_text(encoding="utf-8-sig"))
 
 

@@ -1,0 +1,337 @@
+{
+  "version": "0.7.0",
+  "game": "Windows x64 Operation Postern v1.20.2.1.0f3f",
+  "build": {
+    "file": "NBV-Native-Live-0.7.0.zip",
+    "entries": 362,
+    "bytes": 485958,
+    "package_sha256": "792d19075b913779fb582d8c52cc4f9d0e9983ed910a7b68f0adacd587075b03",
+    "setup_sha256": "878be55f8c1bf396a6992a1d55965d8408e9a084be14c0fc5b5e5b1c7c1d1290",
+    "component_sha256": "d4edaffbc84175a4020bb31322ce79d745095fa6f687946dc39059ef629ab6bd",
+    "input_sha256": "5245fe84a08de146b5dfce40814d2b71d0a2d4ed15e30168730e22fb9645a751",
+    "output_sha256": "b4bb465d1991f3958219c81b53e7e8349b7487d1a55d1d2f25f2cb3ffb437dca"
+  },
+  "input_authenticode": "HashMismatch before installation, cause unknown",
+  "output_authenticode": "unsigned",
+  "installer": {
+    "checks": [
+      "missing",
+      "wrong size",
+      "wrong hash",
+      "wrong name",
+      "hard link",
+      "backup conflict",
+      "stage conflict",
+      "locked image",
+      "initial",
+      "install",
+      "installed",
+      "repeat installation",
+      "missing backup",
+      "wrong backup",
+      "external update",
+      "locked restore",
+      "restore",
+      "repeat restore"
+    ],
+    "original": "5245fe84a08de146b5dfce40814d2b71d0a2d4ed15e30168730e22fb9645a751",
+    "installed": "b4bb465d1991f3958219c81b53e7e8349b7487d1a55d1d2f25f2cb3ffb437dca",
+    "restored_identical": true,
+    "temporary_directory_removed": true
+  },
+  "debug_runs": [
+    {
+      "country": "GER",
+      "language": "simp_chinese",
+      "pid": 12292,
+      "started": "2026-12-24T15:10:14.8435030Z",
+      "game_log_sha256": "add16247700c45f52608d1b6d643c0b55ab77108a04858068eb60b3f7f377b88",
+      "warnings": [
+        "DLC checksum"
+      ],
+      "no_agency": true,
+      "sample": {
+        "before": {
+          "total": "0.00000",
+          "lines": [
+            "—"
+          ]
+        },
+        "pair": {
+          "total": "0.00000",
+          "lines": [
+            "暗线顾问: +5%",
+            "临时任命: -5%"
+          ]
+        },
+        "repeat": {
+          "total": "0.00000",
+          "lines": [
+            "暗线顾问: +5%",
+            "临时任命: -5%"
+          ]
+        },
+        "four": {
+          "total": "0.00000",
+          "lines": [
+            "公开顾问: +17%",
+            "暗线顾问: +5%",
+            "临时任命: -5%",
+            "轮岗津贴: -17%"
+          ]
+        },
+        "unsettled": {
+          "total": "0.00000",
+          "lines": [
+            "公开顾问: +17%",
+            "暗线顾问: +5%",
+            "临时任命: -5%",
+            "轮岗津贴: -17%"
+          ]
+        },
+        "settled": {
+          "total": "0.02000",
+          "lines": [
+            "公开顾问: +17%",
+            "暗线顾问: +5%",
+            "临时任命: -3%",
+            "轮岗津贴: -17%"
+          ]
+        },
+        "removed": {
+          "total": "0.00000",
+          "lines": [
+            "—"
+          ]
+        }
+      },
+      "custom_keys": {
+        "rate": "NBV-Extra: +0.001%",
+        "flat": "NBV-Extra: -0.00017"
+      },
+      "registry": {
+        "rows": 528,
+        "categories": {
+          "1": 86,
+          "2": 99,
+          "3": 160,
+          "4": 89,
+          "5": 48,
+          "6": 46
+        },
+        "natural_nonempty": 49,
+        "natural_totals_checked": 528,
+        "natural_cancellations": {
+          "civilian_intel_to_others": [
+            "有限出口: +10%",
+            "法西斯主义: +15%",
+            "梅福券: -25%"
+          ]
+        },
+        "pairs_with_zero_total": 480,
+        "matched_signed_pairs": 528,
+        "checked_totals_and_snapshots": 1056,
+        "viewed_unchanged": 528,
+        "restored": 528
+      },
+      "paging": {
+        "rows": 12,
+        "pages": 3,
+        "positions_checked": 9,
+        "short_after_long": true
+      },
+      "fixture_buttons": [
+        "clear",
+        "long",
+        "pair",
+        "clear"
+      ],
+      "launcher_restored": true,
+      "daily_playset_unchanged": true,
+      "stopped": true
+    },
+    {
+      "country": "ENG",
+      "language": "english",
+      "pid": 14484,
+      "started": "2026-12-24T15:04:25.0547593Z",
+      "game_log_sha256": "2775f260dbb2218065d000e8cd7ac78f8de06aa89fa32eb5b55094262b59cbfe",
+      "warnings": [
+        "DLC checksum",
+        "march_of_the_eagles (base game)"
+      ],
+      "no_agency": true,
+      "sample": {
+        "before": {
+          "total": "0.00000",
+          "lines": [
+            "—"
+          ]
+        },
+        "pair": {
+          "total": "0.00000",
+          "lines": [
+            "Hidden staff: +5%",
+            "Unmarked appointment: -5%"
+          ]
+        },
+        "repeat": {
+          "total": "0.00000",
+          "lines": [
+            "Hidden staff: +5%",
+            "Unmarked appointment: -5%"
+          ]
+        },
+        "four": {
+          "total": "0.00000",
+          "lines": [
+            "Visible staff: +17%",
+            "Hidden staff: +5%",
+            "Unmarked appointment: -5%",
+            "Rotation allowance: -17%"
+          ]
+        },
+        "unsettled": {
+          "total": "0.00000",
+          "lines": [
+            "Visible staff: +17%",
+            "Hidden staff: +5%",
+            "Unmarked appointment: -5%",
+            "Rotation allowance: -17%"
+          ]
+        },
+        "settled": {
+          "total": "0.02000",
+          "lines": [
+            "Visible staff: +17%",
+            "Hidden staff: +5%",
+            "Unmarked appointment: -3%",
+            "Rotation allowance: -17%"
+          ]
+        },
+        "removed": {
+          "total": "0.00000",
+          "lines": [
+            "—"
+          ]
+        }
+      },
+      "custom_keys": {
+        "rate": "NBV-Extra: +0.001%",
+        "flat": "NBV-Extra: -0.00017"
+      },
+      "registry": {
+        "rows": 528,
+        "categories": {
+          "1": 86,
+          "2": 99,
+          "3": 160,
+          "4": 89,
+          "5": 48,
+          "6": 46
+        },
+        "natural_nonempty": 51,
+        "natural_totals_checked": 528,
+        "natural_cancellations": {},
+        "pairs_with_zero_total": 477,
+        "matched_signed_pairs": 528,
+        "checked_totals_and_snapshots": 1056,
+        "viewed_unchanged": 528,
+        "restored": 528
+      },
+      "paging": {
+        "rows": 12,
+        "pages": 3,
+        "positions_checked": 9,
+        "short_after_long": true
+      },
+      "fixture_buttons": [],
+      "launcher_restored": true,
+      "daily_playset_unchanged": true,
+      "stopped": true
+    }
+  ],
+  "two_normal_starts": {
+    "program": "B4BB465D1991F3958219C81B53E7E8349B7487D1A55D1D2F25F2CB3FFB437DCA",
+    "playset": "5AB992DB23E10562FEC82B1EB428B4B4F394FCBC2A1570012B6350B1F761FF2C",
+    "arguments": [],
+    "mods": [
+      "mod/nbv-live.mod"
+    ],
+    "attempts": [
+      {
+        "attempt": 1,
+        "pid": 15768,
+        "start": "2026-12-24T15:15:22.0009028Z",
+        "exit_code": 0,
+        "end": "2026-12-24T15:19:09.4740090Z",
+        "profile_logs": true,
+        "unchanged": true,
+        "error_lines": [
+          "[23:15:23][no_game_date]: incorrect checksum for DLC"
+        ],
+        "stopped": true
+      },
+      {
+        "attempt": 2,
+        "pid": 5624,
+        "start": "2026-12-24T15:19:09.9944269Z",
+        "exit_code": 0,
+        "end": "2026-12-24T15:22:54.9791332Z",
+        "profile_logs": true,
+        "unchanged": true,
+        "error_lines": [
+          "[23:19:11][no_game_date]: incorrect checksum for DLC"
+        ],
+        "stopped": true
+      }
+    ],
+    "restored": true,
+    "daily_unchanged": true
+  },
+  "observed_in_both": {
+    "method": "Open the same isolated hoi4.exe directly, no arguments. Start single-player GER 1936, click ledger, select both entries, exit from the game menu without saving.",
+    "install": "Packaged NBV-Setup.exe --install once before the two launches, --restore after both. File picker observed, GUI confirmation not tested.",
+    "mobilization_speed": [
+      "战争支持度 -15%"
+    ],
+    "political_power_factor": [
+      "阿道夫·希特勒 +10%",
+      "稳定度 +6.2%"
+    ],
+    "menu": "24ba (S), ownership warning",
+    "unmodified_mod_payload": true
+  },
+  "screenshots_sha256": {
+    "live-pair.jpg": "c4af3f04ff5c4f23ca13abb72fcd3741797b994b998b0273156161653323d419",
+    "live-cleared.jpg": "f65c2d4e112ddd4e993dae050a136b366e47202a0eca03107c37365481f2d549",
+    "live-normal1.jpg": "da6f5d2fadd4c6d9e5f386e6aa263506be0409ba88237949452df1a568402155",
+    "live-normal2.jpg": "97eb8054b13cd4be8aff866122d1a8ea2e12df1fcad05eda8cef23029623fe14"
+  },
+  "environment": {
+    "daily_files_compared": 97,
+    "daily_files_changed": 0,
+    "daily_hashes": {
+      "launcher-settings.json": "bfc6dc4c3ffa10cef4db1ab36be866c8190918e44b7b2003e8b55f14b8361678",
+      "hoi4.exe": "5245fe84a08de146b5dfce40814d2b71d0a2d4ed15e30168730e22fb9645a751",
+      "dlc_load.json": "15d7548fbd81f9d29e40f8206b5118374a9ff06708d8ca7a4e88e2072cd32cfb",
+      "launcher-v2.sqlite": "5e9ce39c9cd73976e7ce531fc1e577b8026090164835404c957956069acfbc7d"
+    },
+    "registrations_unchanged": 87,
+    "declared_workshop_ids": 84,
+    "duplicate_declared_ids": 0,
+    "game_copy_program_and_launcher_restored": true,
+    "temporary_copy_cleanup": {
+      "run": "s07-1224",
+      "removed": true,
+      "remaining_bytes": 0,
+      "test_processes_remaining": 0,
+      "rechecked_after_cleanup": [
+        "hoi4.exe",
+        "launcher-settings.json",
+        "dlc_load.json",
+        "launcher-v2.sqlite"
+      ]
+    }
+  }
+}

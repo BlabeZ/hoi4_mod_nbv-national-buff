@@ -1,0 +1,125 @@
+{
+  "release": "0.8.9",
+  "via": "Steam Library → Paradox Launcher → Start, isolated, 1600 × 900 DX11",
+  "pilot": {
+    "reports": [
+      {
+        "kind": "vanilla",
+        "exe": "221b995be2ba5129c3417e2a5256cb6084a1e48fc521bcb95a07dfd02f591940",
+        "mods": [
+          "国家修正统计 · 原版成就（仅单人）",
+          "国家修正统计 · 实时来源（本地测试）"
+        ],
+        "dlc": 44,
+        "ui": "0.8.8",
+        "layout": "base",
+        "warning": "DLC verification warning, loaded 44/44 independent DLC",
+        "errors": 1,
+        "system_hash": "be434ea6cd786de56981045c89f40deb0593a722f379ede2f2b7507e44b6c0c1",
+        "game_hash": "3d4ad9c78ee3405d04eee61b509af555ec3c604698df6b856f510b29a186c9b6",
+        "project_errors": 0,
+        "colour": 0,
+        "icon": 0,
+        "version": "Operation Postern v1.20.2.1.0f3f (b7dc)",
+        "session": true,
+        "clock": 0,
+        "pid": 5528,
+        "start": "2026-12-26T09:45:16.254879+08:00"
+      }
+    ],
+    "restored": true,
+    "cleaned_files": 2106,
+    "cleaned_bytes": 1094208762,
+    "daily": 539,
+    "launcher": 1286,
+    "changed": 0,
+    "remaining": 0,
+    "registration": {
+      "total": 87,
+      "workshop": 85,
+      "duplicates": 0
+    }
+  },
+  "session": {
+    "reports": [
+      {
+        "kind": "vanilla",
+        "exe": "221b995be2ba5129c3417e2a5256cb6084a1e48fc521bcb95a07dfd02f591940",
+        "mods": [
+          "国家修正统计 · 原版成就（仅单人）",
+          "国家修正统计 · 实时来源（本地测试）"
+        ],
+        "dlc": 44,
+        "ui": "0.8.9",
+        "layout": "base",
+        "warning": "DLC verification warning, loaded 44/44 independent DLC",
+        "errors": 1,
+        "system_hash": "3c9059c5d4607291aa88efdccb0d34d3a24d57b4453c9f960d62b8179c5ce4ff",
+        "game_hash": "413dfcfc1da85a63c40e277dc16d12daf09b2252f6cf99f1205d1583cd4daa1a",
+        "project_errors": 0,
+        "colour": 0,
+        "icon": 0,
+        "version": "Operation Postern v1.20.2.1.0f3f (b7dc)",
+        "session": true,
+        "clock": 0,
+        "pid": 22940,
+        "start": "2026-12-26T09:58:22.109030+08:00"
+      },
+      {
+        "kind": "vanilla",
+        "exe": "221b995be2ba5129c3417e2a5256cb6084a1e48fc521bcb95a07dfd02f591940",
+        "mods": [
+          "国家修正统计 · 原版成就（仅单人）",
+          "国家修正统计 · 实时来源（本地测试）"
+        ],
+        "dlc": 44,
+        "ui": "0.8.9",
+        "layout": "base",
+        "warning": "DLC verification warning, loaded 44/44 independent DLC",
+        "errors": 20,
+        "system_hash": "0b84d99194f3b73cd9fb4caedbf05adc657bc98d312a63e7b1c7765196078d68",
+        "game_hash": "5f197c6e16d7b875d6dd26e64976bfa18070501191277d55bf3f2d2700404acb",
+        "project_errors": 0,
+        "colour": 0,
+        "icon": 0,
+        "version": "Operation Postern v1.20.2.1.0f3f (b7dc)",
+        "session": true,
+        "clock": 0,
+        "pid": 3000,
+        "start": "2026-12-26T10:14:32.908341+08:00"
+      }
+    ],
+    "restored": true,
+    "cleaned_files": 2385,
+    "cleaned_bytes": 1188491640,
+    "daily": 539,
+    "launcher": 1286,
+    "changed": 0,
+    "remaining": 0,
+    "registration": {
+      "total": 87,
+      "workshop": 85,
+      "duplicates": 0
+    }
+  },
+  "save": {
+    "sha256": "118e57ce823a13dae3336fe4f3c5dacd27135eb4e9d39b9c814bac6630ab8bf2",
+    "bytes": 37812742,
+    "sameFileAfterReload": true,
+    "sameExeTimestamp": true
+  },
+  "scenario": "GER, 1936.1.1 12:00, regular, historical, single player, ironman off, paused",
+  "observed": [
+    "绿色奖杯与“能够获得成就！”在新局和退出游戏后读档均可见。By Beer Alone 可完成，波希米亚、伦斯特、青岛三处要求未满足。未实测账号解锁。",
+    "政治点数 +16.2% 由 +10% 与 +6.2% 构成，读档一致。明细与成就列表同时打开有局部重叠，关闭明细后可读。",
+    "情报机构显示所需 5 座工厂与 30 天。实验设施的物理、海、空、陆可用项目数分别为 6、19、15、9。图标右侧陆军总览可点开，30 个师、315 个营。",
+    "0.8.8 的提醒覆盖了展开的播放器。0.8.9 首排 8 个提醒，次排 5 个，顶部新图标开关和播放器展开后均可见。",
+    "第二次启动器自动添加工坊项，预检拦下。仅在隔离播放集中禁用其他模组，游戏日志确认两次只加载成就规则和统计。第二次多出 17 行 supported_version、2 行缩略图记录。"
+  ],
+  "images": [
+    "ae089-start.jpg",
+    "ae089-reload.jpg",
+    "topbar-088-occluded.jpg",
+    "topbar-089-open.jpg"
+  ]
+}

@@ -1,0 +1,195 @@
+{
+  "release": "0.8.7",
+  "date": "2026-12-26",
+  "scope": "Steam → Paradox → 新开 1936 德国，正规军，史实，非铁人。测试辅助只用于战局抽查，不随交付安装。两个主菜单均有归属提示。",
+  "cases": [
+    {
+      "launch": {
+        "kind": "english",
+        "exe": "55e827fa6cc98df304e80b2fd5c9255cf657093a8241e670d326c8c9ed59cd09",
+        "mods": [
+          "NBV test only",
+          "国家修正统计 · 实时来源（本地测试）"
+        ],
+        "dlc": 44,
+        "warning": "DLC verification warning, loaded 44/44 independent DLC",
+        "errors": 1,
+        "system_hash": "0181d26b356bc2ee332fa2c2932c42132cfd14337445d5c7f033e105b3fd0ecf",
+        "game_hash": "a93264bfc6f659c8b8e186444b595c3fb6f9264ab508223abe86e0d58ffd9037",
+        "project_errors": 0,
+        "colour": 0,
+        "icon": 0,
+        "version": "Operation Postern v1.20.2.1.0f3f (3e64)",
+        "session": true,
+        "clock": 0
+      },
+      "verified": {
+        "language": "english",
+        "country": "GER",
+        "custom": {
+          "rate": "NBV-Extra: +0.001%",
+          "flat": "NBV-Extra: -0.00017"
+        },
+        "registry": {
+          "rows": 528,
+          "categories": {
+            "1": 86,
+            "2": 99,
+            "3": 160,
+            "4": 89,
+            "5": 48,
+            "6": 46
+          },
+          "natural_nonempty": 49,
+          "natural_totals_checked": 528,
+          "natural_cancellations": {
+            "civilian_intel_to_others": [
+              "Limited Exports: +10%",
+              "Fascist: +15%",
+              "MEFO Bills: -25%"
+            ]
+          },
+          "pairs_with_zero_total": 480,
+          "matched_signed_pairs": 528,
+          "checked_totals_and_snapshots": 1056,
+          "viewed_unchanged": 528,
+          "restored": 528
+        },
+        "pages": {
+          "rows": 12,
+          "pages": 3,
+          "positions_checked": 9,
+          "short_after_long": true
+        },
+        "catalogue": {
+          "registered": 13,
+          "pages": 14,
+          "paired": 13
+        },
+        "inventory": {
+          "rows": 597,
+          "samples": 15,
+          "pages": 62,
+          "wrap": 2,
+          "untranslated": 0
+        },
+        "titles": {
+          "fixed": 528,
+          "stock": 597,
+          "stock_aliases": 365
+        }
+      },
+      "manual": "政治点数 +16.2% 由 +10% 和 +6.2% 组成。非铁人开局成就红叉。",
+      "evidence": "使用运行时完整核对结果。早启动的监护脚本退出时仍按旧顺序检查，报 Unexpected active mods。已核对仅辅助脚本顺序提前，除 descriptor.mod 无重合文件，修正后的检查器对本轮新日志通过。",
+      "cleanup": {
+        "restored": true,
+        "cleaned_files": 2148,
+        "cleaned_bytes": 1095968102,
+        "daily": 539,
+        "launcher": 1286,
+        "changed": 0,
+        "remaining": 0,
+        "registration": {
+          "total": 87,
+          "workshop": 85,
+          "duplicates": 0
+        }
+      }
+    },
+    {
+      "launch": {
+        "kind": "chinese",
+        "exe": "55e827fa6cc98df304e80b2fd5c9255cf657093a8241e670d326c8c9ed59cd09",
+        "mods": [
+          "NBV test only",
+          "国家修正统计 · 实时来源（本地测试）"
+        ],
+        "dlc": 44,
+        "warning": "DLC verification warning, loaded 44/44 independent DLC",
+        "errors": 1,
+        "system_hash": "f3026684186606401b670db77b11b42311420fd9a84df9bee29e139c6e7d9164",
+        "game_hash": "a2992714a38c05da9b28c18be47981367fdc9a8b75b46448162f20d246ae6693",
+        "project_errors": 0,
+        "colour": 0,
+        "icon": 0,
+        "version": "Operation Postern v1.20.2.1.0f3f (3678)",
+        "session": true,
+        "clock": 0,
+        "pid": 12972,
+        "start": "2026-12-26T09:29:34.179574+08:00"
+      },
+      "verified": {
+        "language": "simp_chinese",
+        "country": "GER",
+        "custom": {
+          "rate": "NBV-Extra: +0.001%",
+          "flat": "NBV-Extra: -0.00017"
+        },
+        "registry": {
+          "rows": 528,
+          "categories": {
+            "1": 86,
+            "2": 99,
+            "3": 160,
+            "4": 89,
+            "5": 48,
+            "6": 46
+          },
+          "natural_nonempty": 49,
+          "natural_totals_checked": 528,
+          "natural_cancellations": {
+            "civilian_intel_to_others": [
+              "有限出口: +10%",
+              "法西斯主义: +15%",
+              "梅福券: -25%"
+            ]
+          },
+          "pairs_with_zero_total": 480,
+          "matched_signed_pairs": 528,
+          "checked_totals_and_snapshots": 1056,
+          "viewed_unchanged": 528,
+          "restored": 528
+        },
+        "pages": {
+          "rows": 12,
+          "pages": 3,
+          "positions_checked": 9,
+          "short_after_long": true
+        },
+        "catalogue": {
+          "registered": 13,
+          "pages": 14,
+          "paired": 13
+        },
+        "inventory": {
+          "rows": 597,
+          "samples": 15,
+          "pages": 62,
+          "wrap": 2,
+          "untranslated": 0
+        },
+        "titles": {
+          "fixed": 528,
+          "stock": 597,
+          "stock_aliases": 365
+        }
+      },
+      "manual": "非铁人开局成就红叉，民政情报明细可见三项，合计 0%。",
+      "evidence": "退出后复核与局内读数一致。",
+      "cleanup": {
+        "restored": true,
+        "cleaned_files": 2148,
+        "cleaned_bytes": 1094114306,
+        "daily": 539,
+        "launcher": 1286,
+        "changed": 0,
+        "remaining": 0,
+        "registration": {
+          "total": 87,
+          "workshop": 85,
+          "duplicates": 0
+        }
+      }
+    }
+  ]
+}

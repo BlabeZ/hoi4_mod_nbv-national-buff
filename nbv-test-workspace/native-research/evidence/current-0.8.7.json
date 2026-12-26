@@ -1,0 +1,104 @@
+{
+  "release": "0.8.7",
+  "game_version": "1.20.2.1",
+  "steam_build": 27391996,
+  "scope": "本机 Windows x64 单人开发版，仅限本地使用。只核对文件及规则。全 DLC 加载、存读档和性能另测，本记录不验证账号解锁。",
+  "python": "3.12.10",
+  "packages": {
+    "stats": {
+      "folder": "NBV-Native-0.8.7-dev",
+      "files": 363,
+      "bytes": 58104632,
+      "manifest_sha256": "b6056e51f9d3132bf5703cb88ddd7289d72e3c926c8203e0d71dc90847d94122",
+      "exe_sha256": "55e827fa6cc98df304e80b2fd5c9255cf657093a8241e670d326c8c9ed59cd09"
+    },
+    "stats_ae": {
+      "folder": "NBV-Native-0.8.7-AE-dev",
+      "files": 366,
+      "bytes": 58229818,
+      "manifest_sha256": "16324e827a00777618fd99ec3aa44a99ba23202f2e8962ffa905a03f633ff4b6",
+      "exe_sha256": "221b995be2ba5129c3417e2a5256cb6084a1e48fc521bcb95a07dfd02f591940"
+    }
+  },
+  "source_sha256": {
+    "stats_pinned": "d4584fdaf6593ca08696715c8fb773a87bde28727c92b6b7f796c9b01aab16fe",
+    "ae_workshop": "5245fe84a08de146b5dfce40814d2b71d0a2d4ed15e30168730e22fb9645a751"
+  },
+  "program": {
+    "bytes_each": 56593920,
+    "unsigned": true,
+    "differing_bytes": 13,
+    "identical_statistics_writes": 23,
+    "component_sha256": "d5182791676ee47177ecd65bd0dcc4ccbac502962ca862204a4db307a2616665",
+    "code_bytes": 4000,
+    "unwind_bytes": 84,
+    "exception_table_bytes": 96,
+    "verified_ae_bytes_in_memory": true
+  },
+  "shared_mod": {
+    "files_including_registration": 360,
+    "bytes_including_registration": 1454911,
+    "payload_bytes": 1454621,
+    "owns_achievement_rules": false
+  },
+  "comparison_0_8_6": {
+    "same_programs": true,
+    "same_achievement_script": true,
+    "previous_payload_bytes": 1462540,
+    "saved_bytes": 7919,
+    "eaw_titles_added_per_language": 30,
+    "hint_references_renamed_per_language": 528,
+    "other_changes": [
+      "version",
+      "README.txt",
+      "manifest.json"
+    ]
+  },
+  "achievement_enabler": {
+    "workshop": "3854830857",
+    "files": 3,
+    "bytes": 125482,
+    "script_bytes": 125202,
+    "script_sha256": "a487f76b6f69bd0692a86635d88d571eb3c1b0ea1b1f5c06909acd55c3182c4c",
+    "original_script_sha256": "6afec89646db3b4d7811f93d1a8135f4bac62a26e6348abadd80ee798f3eae2f",
+    "unique_ids": 298,
+    "unique_names": 298,
+    "hidden": 1,
+    "unchanged_order_ids_hidden": true,
+    "achievements": 298,
+    "unchanged_happened": 298,
+    "removed_start_checks": 1192,
+    "date_gated": 296,
+    "dlc_gated": 20,
+    "empty_possible": 1,
+    "vanilla_order": [
+      "nbv-vanilla-achievements",
+      "nbv-native"
+    ],
+    "limits": "关闭原版成就层只撤掉外置规则。要去掉成就程序改动，须同时换回纯统计版程序。"
+  },
+  "overhaul_placeholders": [
+    {
+      "workshop": 1521695605,
+      "name": "Kaiserreich",
+      "rules": 0
+    },
+    {
+      "workshop": 1826643372,
+      "name": "Equestria at War",
+      "rules": 0
+    },
+    {
+      "workshop": 2438003901,
+      "name": "The New Order: Last Days of Europe",
+      "rules": 0
+    },
+    {
+      "workshop": 3297046215,
+      "name": "Collapsing World: Rise of Radicalism",
+      "rules": 0
+    }
+  ],
+  "method": "按当前源码重新生成外置文件清单并比对交付内容。统计版原程序仅记录清单预设值。整合版用工坊输入和成品内统计组件在内存中核对，未运行程序。",
+  "overhaul_note": "四套工坊本体的名称均与统计层依赖一致，common/achievements.txt 均为零条规则。使用大型模组时关闭原版成就层，保留大型模组的自定义系统。"
+}
