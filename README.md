@@ -2,13 +2,15 @@
 
 ## 0.8.9 本地替换版已定型
 
-**[原版成就整合版](dist/local-only/NBV-Native-0.8.9-AE-dev/) · [纯统计版](dist/local-only/NBV-Native-0.8.9-dev/) · [实测、安装与还原](nbv-test-workspace/native-research/CURRENT.md)**
+**[开发源码](nbv-test-workspace/native-research/) · [实测、安装与还原](nbv-test-workspace/native-research/CURRENT.md) · [三个版本和项目结构](https://github.com/BlabeZ/hoi4_mod_nbv-national-buff/tree/local/workspaces)**
+
+GitHub 上提供 0.8.9 的源码和实测记录。原版成就整合版（`NBV-Native-0.8.9-AE-dev/`）和纯统计版（`NBV-Native-0.8.9-dev/`）含本机游戏程序，仅保存在本机的 `dist/local-only/` 下。
 
 只适配 Windows 正式版 1.20.2.1 和全 DLC。在隔离环境按包内 `README.txt` 安装外置模组，复制对应的 `game/hoi4.exe` 一次。统计接口在程序内，界面、分类和交互在模组中。含本机文件，未签名，仅供本机单人测试。没有常驻工具。原版成就整合版已合并 Achievement Enabler，不叠加工坊替换程序。
 
 点右上角音乐键和陆军之间的柱状图打开统计，图标变绿。再点一次关闭。点词条可以查看每一笔贡献，合计为零时也能看正负抵消的来源。原侧栏账本已移除。0.8.9 保留 0.8.8 的新图标，调整了通知换行位置，解决展开播放器后暂停和下一首被挡住的问题。[修复前](nbv-test-workspace/native-research/evidence/topbar-088-occluded.jpg) · [修复后](nbv-test-workspace/native-research/evidence/topbar-089-open.jpg)
 
-大型模组使用自己的成就系统，停用「原版成就（仅单人）」。只保留一个对应的统计界面，排在本体和汉化之后。切换时整套替换 `nbv-native` 和同名登记。[原版与 Equestria at War](dist/local-only/NBV-Topbar-0.8.9-base/) 使用整包自带布局，另有 [Kaiserreich](dist/local-only/NBV-Topbar-0.8.9-kr/)、[TNO](dist/local-only/NBV-Topbar-0.8.9-tno/) 和 [Collapsing World](dist/local-only/NBV-Topbar-0.8.9-cw/) 专用布局。TNO 的地名键移到原音乐位置。
+大型模组使用自己的成就系统，停用「原版成就（仅单人）」。只保留一个对应的统计界面，排在本体和汉化之后。切换时整套替换 `nbv-native` 和同名登记。原版与 Equestria at War 使用整包自带布局。本机 `dist/local-only/` 下的 `NBV-Topbar-0.8.9-base/`、`NBV-Topbar-0.8.9-kr/`、`NBV-Topbar-0.8.9-tno/` 和 `NBV-Topbar-0.8.9-cw/` 依次对应默认布局、Kaiserreich、TNO 和 Collapsing World。TNO 的地名键移到原音乐位置。
 
 德国 1936 年非铁人新局和重启读档都显示可以获得成就。两次各加载 44/44 个独立 DLC，仍有归属和校验提示。未实测账号解锁。[两次启动记录](nbv-test-workspace/native-research/evidence/achievement-0.8.9.json)
 
