@@ -1,12 +1,19 @@
 # 国家修正统计 · 原生读取实验版
 
-## 0.8.9 本地替换版已定型
+**0.9.1 只维护成就整合版，播放集里只开一个「国家修正统计」。** 目标为 Windows 最新正式版单人游戏和全 DLC。游戏读取当前启用的模组。普通科技扩展不会因数量变化停用成就。其他模组自带成就或覆盖成就规则时保留对方规则，统计仍可用。详见[判断条件、限制与实测](nbv-test-workspace/native-research/CURRENT.md)。
 
-**[开发源码](nbv-test-workspace/native-research/) · [实测、安装与还原](nbv-test-workspace/native-research/CURRENT.md) · [三个版本和项目结构](https://github.com/BlabeZ/hoi4_mod_nbv-national-buff/tree/local/workspaces)**
+[本机 0.9.1 完整包](dist/local-only/NBV-Native-0.9.1-AE-local/)同时提供两种安装方式，选一种即可。内含游戏程序，仅用于本机隔离测试。请从可信来源取得整包。文件指纹可发现错版、缺件和混装，不能核实发布者身份。
 
-GitHub 上提供 0.8.9 的源码和实测记录。原版成就整合版（`NBV-Native-0.8.9-AE-dev/`）和纯统计版（`NBV-Native-0.8.9-dev/`）含本机游戏程序，仅保存在本机的 `dist/local-only/` 下。
+- **手动维护**　先备份同版原件，按[安装与还原说明](nbv-test-workspace/native-research/CURRENT.md#手动安装与还原)复制 `game/hoi4.exe` 和一份配套模组。游戏更新后先在启动器关掉本模组。
+- **自动维护**　完全退出游戏、启动器和 Steam，双击包内 `NBVSetup.exe`。首次安装接受同构建的官方程序或已识别的第三方成就版，分别保存首次备份和官方备份。安装后保留整包路径。每次从 Steam 开游戏时静默核对一次，交给 Paradox 启动器后退出。只接受与游戏精确匹配的成品。缺包或版本不符时，保留核实过的官方程序，撤下工具管理的界面和成就规则。暂停更新、恢复同版原件、撤回 Steam 入口和卸载使用[独立恢复工具](nbv-test-workspace/native-research/preflight/README.md#关闭界面暂停更新和恢复原版)。
 
-只适配 Windows 正式版 1.20.2.1 和全 DLC。在隔离环境按包内 `README.txt` 安装外置模组，复制对应的 `game/hoi4.exe` 一次。统计接口在程序内，界面、分类和交互在模组中。含本机文件，未签名，仅供本机单人测试。没有常驻工具。原版成就整合版已合并 Achievement Enabler，不叠加工坊替换程序。
+**模组可以失效，但不能因为模组失效导致游戏无法启动。** 见[启动约束](AGENTS.md#核心原则与启动约束)和[验收要求](nbv-test-workspace/native-research/preflight/README.md#启动失败场景与验收要求)。本地整包含游戏文件，未发布，自动安装工具未装到日常环境。
+
+## 0.8.9 本地替换版记录
+
+**[开发源码](nbv-test-workspace/native-research/) · [实测、安装与还原](nbv-test-workspace/native-research/CURRENT.md) · [项目结构](https://github.com/BlabeZ/hoi4_mod_nbv-national-buff/tree/local/workspaces)**
+
+0.8.9 对应 Windows 正式版 1.20.2.1 和全 DLC。成就整合包已包含 Achievement Enabler 的改动，勿叠加工坊替换程序。旧的本机整包没有安装器，程序未签名，仅供本机单人隔离测试。下列记录描述当时的手动安装和实测结果。
 
 点右上角音乐键和陆军之间的柱状图打开统计，图标变绿。再点一次关闭。点词条可以查看每一笔贡献，合计为零时也能看正负抵消的来源。原侧栏账本已移除。0.8.9 保留 0.8.8 的新图标，调整了通知换行位置，解决展开播放器后暂停和下一首被挡住的问题。[修复前](nbv-test-workspace/native-research/evidence/topbar-088-occluded.jpg) · [修复后](nbv-test-workspace/native-research/evidence/topbar-089-open.jpg)
 

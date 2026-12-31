@@ -1,7 +1,6 @@
-"""Developer build of the private replacement EXE and its external mod.
+"""Shared build tools and read-only verification of the old statistics archive.
 
-All game bytes come from a local, separately verified Steam installation.
-No game search, installation, downloads, activation changes or public ZIP.
+Current single-player builds use build_achievement.py and build_integrated.py.
 """
 import argparse
 from hashlib import sha256
@@ -153,6 +152,7 @@ def stage_build(root, name, program, plan, check_sources):
     require(name not in ("", ".", "..") and Path(name).name == name, "Invalid build folder name")
     target = root / name
     files, manifest, hashes = plan
+    require(hashes["game/hoi4.exe"] != PROGRAM, "The historical stats package is read-only")
     require(sha256(program).hexdigest() == hashes["game/hoi4.exe"], "Unexpected build program")
     require(not any(f.is_symlink() or f.is_junction() for f in [root, *root.parents]),
             "Refusing redirected output path")
@@ -176,22 +176,20 @@ def stage_build(root, name, program, plan, check_sources):
 
 
 def build(source, root=OUTPUT):
-    require(source.is_file() and source.stat().st_size == image.ORIGINAL_SIZE, "Invalid input size")
-    program = replacement(source.read_bytes())
+    """Fail old build scripts before reading a game file or creating output."""
+    raise ValueError("The historical stats package is read-only. Use build_integrated.py for AE.")
 
-    def check_source():
-        require(digest(source) == RETAIL, "Input changed during build")
 
-    return stage_build(root, FOLDER, program, expected(), check_source)
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--verify", action="store_true", required=True,
+                        help="Verify the historical statistics runtime without game input")
+    parser.parse_args(argv)
+    try:
+        print(json.dumps(verify(OUTPUT / FOLDER), indent=2))
+    except (ValueError, OSError) as exc:
+        parser.error(str(exc))
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
-    args = parser.add_mutually_exclusive_group(required=True)
-    args.add_argument("--source", type=Path, help="Trusted original hoi4.exe. Read only.")
-    args.add_argument("--verify", action="store_true", help="Verify the private output without game input.")
-    options = parser.parse_args()
-    try:
-        print(json.dumps(verify(OUTPUT / FOLDER) if options.verify else build(options.source), indent=2))
-    except (ValueError, OSError, subprocess.CalledProcessError) as exc:
-        parser.error(str(exc))
+    main()

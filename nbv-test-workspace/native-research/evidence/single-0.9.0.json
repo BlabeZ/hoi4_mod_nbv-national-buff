@@ -1,0 +1,351 @@
+{
+  "release": "0.9.0",
+  "steam_build": 27391996,
+  "manual_manifest_sha256": "d2ec952a76a73b2956dc40e6938d5e8fd3e77ab66435e88c643027031617e448",
+  "entry": "Steam 游戏库 → Paradox 启动器 → 独立资料目录。无日常安装。",
+  "limits": "已进入战局的场景均按本轮日志逐包核对 44 个独立 DLC。日志仍有校验警告，部分主菜单仍有归属提示。未测试 Steam 成就实际授予、工坊在线分发或真实客户端自动设置启动选项。",
+  "sessions": [
+    {
+      "kind": "single",
+      "start": "2026-12-29T21:37:48.993674+08:00",
+      "version": "Operation Postern v1.20.2.1.0f3f (c80e)",
+      "exe": "221b995be2ba5129c3417e2a5256cb6084a1e48fc521bcb95a07dfd02f591940",
+      "mods": [
+        "国家修正统计"
+      ],
+      "dlc": 44,
+      "achievement_mode": [
+        "vanilla states=1081 ideologies=4 technologies=554"
+      ],
+      "session": true,
+      "errors": 20,
+      "project_errors": 0,
+      "observation": "德国 1936 非铁人。局内奖杯显示「能够获得成就」，多行显示「可完成」。统计面板政治点数 +16.20%。",
+      "system_hash": "f07cef0c74aa0d5a67c72e74d2347973ffe71a28bf6b887886e8441109064552",
+      "game_hash": "ef55f1b594061e6aad6c019921c58a982cd545be3821e1d41a49796e846e4540",
+      "restored": {
+        "daily": 540,
+        "launcher": 1287,
+        "changed": 0,
+        "remaining": 0,
+        "duplicate_registrations": 0
+      },
+      "case": "single"
+    },
+    {
+      "kind": "single-kr",
+      "start": "2026-12-29T21:16:31.318403+08:00",
+      "version": "Operation Postern v1.20.2.1.0f3f (2452)",
+      "exe": "221b995be2ba5129c3417e2a5256cb6084a1e48fc521bcb95a07dfd02f591940",
+      "mods": [
+        "Kaiserreich",
+        "国家修正统计"
+      ],
+      "dlc": 44,
+      "achievement_mode": [
+        "off states=1126 ideologies=10 technologies=489"
+      ],
+      "session": true,
+      "errors": 33,
+      "project_errors": 0,
+      "observation": "Kaiserreich 德国 1936。其自有成就选项可见，统计面板政治点数 -70%。本模组日志记录 off。",
+      "system_hash": "16478993f2560a36aa14e14ab8f1ab109a6f5a0187f1b02241f3b13a610d223a",
+      "game_hash": "6a86fa5ce9b451f4fac8c21aa3417576d25e9ff6bff68df4d5f3f8d3a481d69a",
+      "restored": {
+        "daily": 540,
+        "launcher": 1287,
+        "changed": 0,
+        "remaining": 0,
+        "duplicate_registrations": 0
+      },
+      "case": "kr"
+    },
+    {
+      "kind": "managed-off",
+      "start": "2026-12-29T21:47:17.185862+08:00",
+      "version": "Operation Postern v1.20.2.1.0f3f (cd8b)",
+      "exe": "d4584fdaf6593ca08696715c8fb773a87bde28727c92b6b7f796c9b01aab16fe",
+      "mods": [
+        "国家修正统计"
+      ],
+      "dlc": 44,
+      "achievement_mode": [],
+      "session": true,
+      "errors": 20,
+      "project_errors": 0,
+      "observation": "原版程序和仅含描述文件的一条登记，启动器仍勾选。进入德国 1936 非铁人局，统计入口消失，国际市场和科研面板可打开。测试的是撤下内容之后的状态。",
+      "system_hash": "46965186d1f7c1d5d84e7c5047052b5693c9b9b086b723fc40d7aa8a139bc09f",
+      "game_hash": "bae2f35d81cfdfc5ec4548adf6081b14359025e20e418fdffe513060ee7d8494",
+      "restored": {
+        "daily": 540,
+        "launcher": 1287,
+        "changed": 0,
+        "remaining": 0,
+        "duplicate_registrations": 0
+      },
+      "case": "managed-off"
+    },
+    {
+      "kind": "disabled",
+      "start": "2026-12-29T22:01:16.568030+08:00",
+      "version": "Operation Postern v1.20.2.1.0f3f (cd8b)",
+      "exe": "221b995be2ba5129c3417e2a5256cb6084a1e48fc521bcb95a07dfd02f591940",
+      "mods": [],
+      "dlc": 44,
+      "achievement_mode": [],
+      "session": true,
+      "errors": 20,
+      "project_errors": 0,
+      "observation": "保留整合程序。启动器将唯一开关打开再关闭，启用清单从 mod/nbv-native.mod 变为空。德国 1936 非铁人局无统计入口，无本模组脚本记录。奖杯总提示仍显示「能够获得成就」，列表首页只见已完成项。",
+      "system_hash": "03c6f37204f31493819e885a7c881948a6f23dc0a0f9ed23f04b6fecbe92ae04",
+      "game_hash": "7c07cb8f3e17c5e0f8f37df88d9cef0c918acfcb9563b473d995a58543b9e7a2",
+      "restored": {
+        "daily": 540,
+        "launcher": 1287,
+        "changed": 0,
+        "remaining": 0,
+        "duplicate_registrations": 0
+      },
+      "case": "disabled"
+    },
+    {
+      "kind": "single-eaw",
+      "start": "2026-12-29T22:51:00.734651+08:00",
+      "version": "Operation Postern v1.20.2.1.0f3f (4ba8)",
+      "exe": "221b995be2ba5129c3417e2a5256cb6084a1e48fc521bcb95a07dfd02f591940",
+      "mods": [
+        "Equestria at War",
+        "国家修正统计"
+      ],
+      "dlc": 44,
+      "achievement_mode": [
+        "off states=1209 ideologies=4 technologies=1885"
+      ],
+      "session": true,
+      "errors": 59,
+      "project_errors": 0,
+      "observation": "Equestria at War 1007 年开局。日志记录 off，统计面板政治点数 +10.00%。通用奖杯提示仍可见，首页只见已完成项。电台和字体警告与此前该模组单独运行的记录相符。",
+      "system_hash": "ae0f0a0d3f0fa16049696d0f0a81d44d44483a795b4055bf5bcb627043c5e21a",
+      "game_hash": "23683fe1890c6735799f7e86bd8a6bdc9127231f3414f0adc1e1bfe1004eb542",
+      "restored": {
+        "daily": 540,
+        "launcher": 1287,
+        "changed": 0,
+        "remaining": 0,
+        "duplicate_registrations": 0
+      },
+      "case": "eaw"
+    },
+    {
+      "kind": "single-cw",
+      "start": "2026-12-29T23:04:36.254003+08:00",
+      "version": "Operation Postern v1.20.2.1.0f3f (4e5e)",
+      "exe": "221b995be2ba5129c3417e2a5256cb6084a1e48fc521bcb95a07dfd02f591940",
+      "mods": [
+        "Collapsing World: Rise of Radicalism",
+        "国家修正统计"
+      ],
+      "dlc": 44,
+      "achievement_mode": [
+        "off states=1400 ideologies=11 technologies=544"
+      ],
+      "session": true,
+      "errors": 22,
+      "project_errors": 0,
+      "observation": "Collapsing World 1922 年意大利非铁人开局。日志记录 off。政治点数 −21.55%，明细 −21.559%，5 笔来源和两项未登记的费用问号与 0.8.9 同一开局一致。仍有电台组件警告。",
+      "system_hash": "af7f4d8e550c2bb7c06d40e2dfcd78830c1aaba9dd2ab886c91d22c0f6fc1a45",
+      "game_hash": "f92a49f03f705bd07dc1d85c32434113121508b2eb3fe1aad840bfa211f16de6",
+      "restored": {
+        "daily": 540,
+        "launcher": 1287,
+        "changed": 0,
+        "remaining": 0,
+        "duplicate_registrations": 0
+      },
+      "case": "cw"
+    },
+    {
+      "kind": "single-tno-en",
+      "start": "2026-12-29T23:11:50.344085+08:00",
+      "version": "Operation Postern v1.20.2.1.0f3f (267c)",
+      "exe": "221b995be2ba5129c3417e2a5256cb6084a1e48fc521bcb95a07dfd02f591940",
+      "mods": [
+        "The New Order: Last Days of Europe",
+        "国家修正统计"
+      ],
+      "dlc": 44,
+      "achievement_mode": [
+        "off states=2525 ideologies=38 technologies=898"
+      ],
+      "session": true,
+      "errors": 62,
+      "project_errors": 0,
+      "observation": "TNO 1.10.0c 英文，1962 年美国非铁人局。日志记录 off。政治点数 +31.50%，每日 +0.30，稳定度 +18.22%。独立资料首次加载时窗口曾无响应，图形缓存仍在生成，约 8 分 18 秒写出加载清单。未改渲染设置。",
+      "system_hash": "9674769148a2757f08e96c2f0fafc54635e645c21c3f6d31ef8266d5b5c88829",
+      "game_hash": "cb7d5383d34e53d071d8d42c911f03134ea5515a6f8891b33172c8b22c949778",
+      "restored": {
+        "daily": 540,
+        "launcher": 1287,
+        "changed": 0,
+        "remaining": 0,
+        "duplicate_registrations": 0
+      },
+      "case": "tno-en"
+    },
+    {
+      "kind": "managed-off",
+      "start": "2026-12-29T23:49:21.554471+08:00",
+      "version": "Operation Postern v1.20.2.1.0f3f (cd8b)",
+      "exe": "d4584fdaf6593ca08696715c8fb773a87bde28727c92b6b7f796c9b01aab16fe",
+      "mods": [
+        "国家修正统计"
+      ],
+      "dlc": 44,
+      "achievement_mode": [],
+      "session": true,
+      "errors": 20,
+      "project_errors": 0,
+      "observation": "真实 Steam 临时启动项指向完整包内的 Entry.exe。隔离资料中未放更新程序，已预先只留一项勾选的描述文件。启动器正常打开，入口已退出。恢复启动项后，进入原版德国 1936 非铁人局，无统计入口，能打开科研。操作时间控件从当日 12 点前进到 16 点后暂停。未实测从完整安装撤下内容的过程。",
+      "system_hash": "71f3e836e6bcb114b4b6c32ee33231f9e513c2fe1a5ef659d99604e05f72fefd",
+      "game_hash": "42fe28963bead129a4c77649df5db8a933d03f4c392f470d5a9c02158b0a3c5d",
+      "restored": {
+        "daily": 540,
+        "launcher": 1287,
+        "changed": 0,
+        "remaining": 0,
+        "duplicate_registrations": 0
+      },
+      "case": "steam-missing"
+    },
+    {
+      "kind": "single-tno",
+      "start": "2026-12-29T23:57:00.486490+08:00",
+      "version": "Operation Postern v1.20.2.1.0f3f (267c)",
+      "exe": "221b995be2ba5129c3417e2a5256cb6084a1e48fc521bcb95a07dfd02f591940",
+      "mods": [
+        "The New Order: Last Days of Europe",
+        "The New Order: Last Days of Europe(CN.Ver)",
+        "国家修正统计"
+      ],
+      "dlc": 44,
+      "achievement_mode": [
+        "off states=2525 ideologies=38 technologies=898"
+      ],
+      "session": true,
+      "errors": 206,
+      "project_errors": 0,
+      "observation": "TNO 1.10.0c 与 1.10.0cCN 汉化，1962 年美国非铁人局。本次首次加载约 10 分钟写出清单，窗口一度无响应，缓存仍在生成。日志记录 off，菜单未见单独归属弹窗，日志有 DLC 校验、字体与资源提示。政治点数 +31.50%，每日 +0.30，稳定度 +18.22%，与英文版一致。两页 6 笔政治点数来源（+10、−4.299、+4.435、+7.56、+4.35、+9.455）合计 +31.501%。",
+      "system_hash": "4664f666e0b511399192012067f2b05f60a1063c4ac065aeb29ed58c9a1f77fb",
+      "game_hash": "deef8547e3a2ec72f776da7d50698e4b07803e29c1e58b679779eefaaed5cc10",
+      "restored": {
+        "daily": 540,
+        "launcher": 1287,
+        "changed": 0,
+        "remaining": 0,
+        "duplicate_registrations": 0
+      },
+      "case": "tno-cn",
+      "political_power_percent": [
+        10,
+        -4.299,
+        4.435,
+        7.56,
+        4.35,
+        9.455
+      ]
+    }
+  ],
+  "incomplete": [
+    {
+      "kind": "single-tno",
+      "since_ns": "1798554201994622000",
+      "completed": false,
+      "stage": "LOADING_GUI",
+      "reason": "首次尝试在窗口无响应且尚未写出加载清单时提前结束。未进局，不能据此判定卡死或归因于模组。核对本轮进程后终止，随后核对恢复。",
+      "restored": true,
+      "remaining": 0,
+      "preserved_steam_counters": []
+    },
+    {
+      "kind": "tno-control",
+      "since_ns": "1798554853512297700",
+      "completed": false,
+      "stage": "LOADING_GUI",
+      "reason": "首次尝试在窗口无响应且尚未写出加载清单时提前结束。未进局，不能据此判定卡死或归因于模组。核对本轮进程后终止，随后核对恢复。",
+      "restored": true,
+      "remaining": 0,
+      "preserved_steam_counters": [
+        "BytesToDownload",
+        "BytesDownloaded",
+        "BytesToStage",
+        "BytesStaged"
+      ]
+    }
+  ],
+  "installation": {
+    "scope": "无密钥格式 5、隔离配置和模拟启动器。两次分别使用本地和仿工坊路径，逐文件核对单个登记，移走更新程序和更新包后核对仅剩描述文件，再验证卸载和原有设置。",
+    "file_requirements": 171,
+    "elapsed_seconds": {
+      "local": [
+        2.185,
+        1.71,
+        1.825
+      ],
+      "workshop_layout": [
+        2.074,
+        1.775,
+        1.724
+      ]
+    },
+    "pending_update": "合成数据复现目标构建有待更新时误拦原件。修正后保留已核实原件，不打补丁，撤下托管内容并转交。状态恢复正常后使用同版成品。"
+  },
+  "real_steam": {
+    "launcher": "Steam 库开始游戏 → Entry.exe → Paradox Launcher",
+    "install_method": "Steam 属性内临时手工填写启动参数，未对日常环境运行安装器",
+    "entry_sha256": "137dc36f7aee912ff6914de769c591b75076bc95528fc78d823bfacbb1c1aacc",
+    "origin": "本机安装包内资源",
+    "worker_present": false,
+    "status": "continued-original",
+    "code": "worker-unavailable",
+    "active_files": [
+      "nbv-native/descriptor.mod"
+    ],
+    "relay_exited_before_play": true,
+    "steam_launch_options_restored": true,
+    "steam_default_unchanged": true,
+    "after_exit_steam_options_match": true,
+    "setup_sha256": "185655c10fbb34043c92269973e55e7862c799948026146d44d56abc6def66d7",
+    "limit": "临时启动项测试使用修复 Steam 待更新状态判断之前的 0.9.0 入口。在正常状态下验证转交。修正后的入口使用隔离配置和模拟启动器复测。"
+  },
+  "bundle": {
+    "tools_sha256": {
+      "Entry.exe": "650fc508214c519cf2235e543e7590d02a604a552d4dd59e92d09a360749a13d",
+      "NBVRecovery.exe": "7a0bc2a8dca779863a60829d2f01f6cc4bb734c41568ebcd09ecc25a03def5fd",
+      "NBVSetup.exe": "b3d99030bed3e3584cdaf4110cb9e979b2775eaaadf7c682ef845bce4e03dd19",
+      "NBVUpdate.exe": "ded52cf74391d2c2497e4d85bf8437c2b29f1b108a61340e80bf1fe73567e105"
+    },
+    "manifest_sha256": "729a5e182e5660fcef27a7052743f5327042119f65c2771d85e9629a6f6b05c7",
+    "files": 373,
+    "listed": 369,
+    "sequence": 1,
+    "format": 5,
+    "source": "只在本机。首次安装器只读核对已知官方原件通过，拒绝日常已有第三方改动的程序。实际内嵌工具在隔离文件和已写入安装记录的条件下验证更新、重复启动不改写、暂停、恢复更新、移走更新包和其他程序后还原。",
+    "record_sha256": "861822a7f2994789f539a096f4c2574fb4196f717eec76fb76786be78ab70e24"
+  },
+  "cleanup": {
+    "daily_exe_matches_baseline": true,
+    "launcher_settings_match": true,
+    "playset_matches": true,
+    "steam_options_match": true,
+    "temporary_roots": 0,
+    "notice": "保留 Steam 客户端自行记录的游玩时长和下载计数变化。未持久安装到日常环境。"
+  },
+  "tests": {
+    "native": 206,
+    "preflight": 86,
+    "preflight_skipped_then_passed": 1,
+    "actual_official_identity_checks": 2,
+    "unique_total": 292,
+    "isolated_launch": "使用模拟启动器，未用安装器自动写入真实 Steam 配置。"
+  }
+}

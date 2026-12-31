@@ -52,8 +52,7 @@ def content_root(game, game_source):
 
 def check_stage(root, edition, *, topbar=False, game_source=None):
     game, profile = root / "game", root / "profile"
-    # --topbar is still accepted by earlier test commands. Both current packages
-    # always use the topbar, including when the flag is omitted.
+    # The old stats option is for read-only checks of archived runs.
     if topbar or game_source is not None:
         require(edition in ("stats", "ae"), "--topbar or --game-source requires stats or ae")
     require(game.resolve() == game and profile.resolve() == profile, "Redirected isolation path")
@@ -64,7 +63,7 @@ def check_stage(root, edition, *, topbar=False, game_source=None):
     require(settings["rawVersion"] == target.VERSION and Path(settings["gameDataPath"]) == profile
             and (content / "hoi4_rev.txt").read_text().strip() == target.REVISION, "Wrong version or profile")
     if edition == "ae":
-        program, order = ae.PROGRAM, [ae.RULE_MOD, base.MOD]
+        program, order = integrated.PROGRAM, [base.MOD]
         require(target.digest(content / ae.RULE_PATH) == ae.ORIGINAL_RULES, "Changed base rules")
     elif edition == "stats":
         program, order = base.PROGRAM, [base.MOD]
@@ -81,18 +80,13 @@ def check_stage(root, edition, *, topbar=False, game_source=None):
             if path.is_file():
                 actual[path.relative_to(profile).as_posix()] = path.read_bytes()
         prefix = f"mod/{item}/"
-        if item == base.MOD:
-            # Match the integrated builder's stock inputs. Regenerate the UI
-            # independently of the distribution folder and its manifest.
-            for path, expected in integrated.STOCK_GUI.items():
-                ae.checked_file(content / path, expected)
-            _, files = build_topbar.make_payload(content)
-            payload = {prefix + k: v for k, v in files.items()}
-        else:
-            # Paradox may reformat .mod paths. check_playset has already
-            # checked that registration against the in-folder descriptor.
-            rules = ae.checked_file(profile / ae.RULE_FILE, ae.RULES)
-            payload = {k: v for k, v in ae.plan(rules)[0].items() if k.startswith(prefix)}
+        for path, expected in integrated.STOCK_GUI.items():
+            ae.checked_file(content / path, expected)
+        _, files = build_topbar.make_payload(content)
+        payload = {prefix + k: v for k, v in files.items()}
+        if edition == "ae":
+            integrated.merge(payload, integrated.verified_rules(content))
+            payload.pop(f"mod/{base.MOD}.mod")
         require(actual == payload, f"Changed files in {item}")
     return target.inventory(content), mods
 
@@ -114,7 +108,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path, help="Isolation directory containing game/ and profile/")
     parser.add_argument("edition", choices=("retail", "stats", "ae"),
-                        help=f"Unmodified game, or {integrated.RELEASE} stats/ae with {base.RELEASE} program")
+                        help=f"Unmodified game, integrated {integrated.RELEASE}, or historical stats archive")
     parser.add_argument("--topbar", action="store_true",
                         help="Optional compatibility flag. stats and ae always verify the current topbar.")
     parser.add_argument("--game-source", type=Path,

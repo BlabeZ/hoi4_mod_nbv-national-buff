@@ -1,0 +1,139 @@
+{
+  "release": "0.9.1",
+  "steam_build": 27391996,
+  "sequence": 2,
+  "delivery_manifest_sha256": "84a577db771e912b38ec412ac87246aea571ddea65df17b87a79da13fade63fa",
+  "setup_sha256": "451d1e8284fa81448744ba2181c5b9b100dce2492a59b1a3d98947b6a8836807",
+  "entry": "Steam 游戏库 → Paradox 启动器 → 隔离资料。德国 1936 年正规兵非铁人单人新局。",
+  "limits": "三轮均按本轮日志逐包核对 44/44 个独立 DLC，加载齐全，仍有归属与校验警告。未验证账号授予、线上工坊分发、真实 Steam 自动配置与卸载，未用本版本重测大型模组实机。",
+  "sessions": [
+    {
+      "kind": "single",
+      "start": "2026-12-31T21:28:10.504693+08:00",
+      "version": "Operation Postern v1.20.2.1.0f3f (f0cd)",
+      "exe": "7d0cde9bb7bfc1fcedc8f94012ea0392fa61ebc3a1b606164e9d098f2ad59c20",
+      "mods": [
+        "国家修正统计"
+      ],
+      "dlc": 44,
+      "warning": "DLC verification warning, loaded 44/44 independent DLC",
+      "session": true,
+      "achievement_mode": [
+        "vanilla"
+      ],
+      "errors": 20,
+      "project_errors": 0,
+      "system_hash": "9937f939889fbd2270916267f3b060043023d906da45bc2b255c69bb41c0e48b",
+      "game_hash": "627b4b67d772357a8b389ebf433af7c8e79f1f9660b11ed754b2abf104006ebe",
+      "observation": "只开国家修正统计，非铁人局多项原版成就显示「可完成」。",
+      "restored": {
+        "restored": true,
+        "daily": 540,
+        "launcher": 1287,
+        "registration": {
+          "total": 88,
+          "workshop": 86,
+          "duplicates": 0
+        },
+        "changed": 0,
+        "remaining": 0,
+        "cleaned_files": 2265,
+        "cleaned_bytes": 1106536054
+      }
+    },
+    {
+      "kind": "gate-tech",
+      "start": "2026-12-31T21:35:23.704733+08:00",
+      "version": "Operation Postern v1.20.2.1.0f3f (724a)",
+      "exe": "7d0cde9bb7bfc1fcedc8f94012ea0392fa61ebc3a1b606164e9d098f2ad59c20",
+      "mods": [
+        "NBV Technology Check",
+        "国家修正统计"
+      ],
+      "dlc": 44,
+      "warning": "DLC verification warning, loaded 44/44 independent DLC",
+      "session": true,
+      "achievement_mode": [
+        "vanilla"
+      ],
+      "technology_check": [
+        "555"
+      ],
+      "errors": 20,
+      "project_errors": 0,
+      "system_hash": "4992d85084ad40da9c75456a68e0c09066baed688d67e1fb230e878402df1588",
+      "game_hash": "5e8ec021821242d7c6d6c576e591460dc7e7dcbcd029e4798b42e16f0e968a9e",
+      "observation": "测试模组新增一项科技，Bullseye、Dam It! 等显示「可完成」。",
+      "restored": {
+        "restored": true,
+        "daily": 540,
+        "launcher": 1287,
+        "registration": {
+          "total": 88,
+          "workshop": 86,
+          "duplicates": 0
+        },
+        "changed": 0,
+        "remaining": 0,
+        "cleaned_files": 2269,
+        "cleaned_bytes": 1105577115
+      }
+    },
+    {
+      "kind": "gate-custom",
+      "start": "2026-12-31T21:39:59.390829+08:00",
+      "version": "Operation Postern v1.20.2.1.0f3f (f643)",
+      "exe": "7d0cde9bb7bfc1fcedc8f94012ea0392fa61ebc3a1b606164e9d098f2ad59c20",
+      "mods": [
+        "NBV Technology Check",
+        "国家修正统计"
+      ],
+      "dlc": 44,
+      "warning": "DLC verification warning, loaded 44/44 independent DLC",
+      "session": true,
+      "achievement_mode": [
+        "off"
+      ],
+      "technology_check": [
+        "555"
+      ],
+      "errors": 20,
+      "project_errors": 0,
+      "system_hash": "f79b2bf0b1236cf5227d23a1075fe9c8054413cc1c8ec96c976e9809a161bc9c",
+      "game_hash": "f8ff0fb97000d110dc857858845eaee4fb7db3126fb5903652f41d4283c66362",
+      "observation": "在同一测试模组上只增加 common/achievements/nbv_check.txt。Dam It! 显示「无法完成」，奖杯总提示仍为「能够获得成就」。统计面板显示已研科技 55、政治点数 +16.20%。",
+      "restored": {
+        "restored": true,
+        "daily": 540,
+        "launcher": 1287,
+        "registration": {
+          "total": 88,
+          "workshop": 86,
+          "duplicates": 0
+        },
+        "changed": 0,
+        "remaining": 0,
+        "cleaned_files": 2270,
+        "cleaned_bytes": 1105546701
+      }
+    }
+  ],
+  "installer": {
+    "daily_read_only": "NBVSetup.exe --check / precheck=matched",
+    "local": "同版官方原件起装，隔离 Steam 配置与模拟启动器。",
+    "workshop": "隔离工坊结构，已知第三方成就版起装，先还原首次备份再恢复自动更新。",
+    "fallback": "两组均模拟官方程序重新到位、缺包且缺更新程序。核对独立备份、撤下配套内容、未改播放集，卸载后配置与原值一致。",
+    "required_files": 171,
+    "manifest_files": 369,
+    "local_handoff_seconds": [
+      2.444,
+      1.698,
+      1.733
+    ],
+    "workshop_handoff_seconds": [
+      1.904,
+      2.169,
+      1.966
+    ]
+  }
+}

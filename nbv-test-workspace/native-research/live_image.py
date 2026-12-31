@@ -26,6 +26,13 @@ SITES = ((0x1367F6C, bytes.fromhex("44 89 64 24 3c")),
          (0x1368BEF, bytes.fromhex("e8 ac 27 7c 00")))
 # No stack frames for the two precision selectors (leaf functions).
 DECIMALS = ((0x5A508D, 0x480), (0x5A510E, 0x4A0), (0x5A513D, 0x4A0))
+SIGN_SITE = 0x5A1A61
+
+
+def country_text_sites():
+    """The same retail expectations are used by the builder and read-only review."""
+    return (*SITES, *((pc, bytes.fromhex("44 0f 4c 45 6f")) for pc, _ in DECIMALS),
+            (SIGN_SITE, bytes.fromhex("c6 44 24 28 00")))
 
 
 def require(condition, detail):
@@ -118,7 +125,7 @@ def layout_parts(code, unwind, pdata, *, extra_space=0):
         redirect(site, begin)
     sign = 0x4E0 + extra_space
     require(code[sign:sign+7] == bytes.fromhex("81 7d 5f 05 56 42 4e"), "Unexpected sign helper")
-    redirect(0x5A1A61, sign)
+    redirect(SIGN_SITE, sign)
     blocks.sort()
     end = 0
     for offset, data in blocks:
@@ -148,9 +155,7 @@ def apply_layout(original, blocks):
     require(struct.unpack_from("<II", original, OPT+112+24) == (0x36A7000, EXTENT),
             "Unexpected exception directory")
     require(not any(original[PDATA+EXTENT:PDATA+((EXTENT+511) & ~511)]), "Exception directory is full")
-    sites = list(SITES) + [(pc, bytes.fromhex("44 0f 4c 45 6f")) for pc, _ in DECIMALS]
-    sites.append((0x5A1A61, bytes.fromhex("c6 44 24 28 00")))
-    for pc, old in sites:
+    for pc, old in country_text_sites():
         require(original[pc-0xC00:pc-0xC00+5] == old, "Unexpected localization code")
     result = bytearray(original[:END])
     for offset, data in blocks:

@@ -127,7 +127,7 @@ class LauncherUI(unittest.TestCase):
         self.args = dict(game_source=self.data if split else None)
         self.exe = self.game / "hoi4.exe"
         self.put(self.exe, edition.encode())
-        self.enterContext(patch.object(ae if edition == "ae" else base, "PROGRAM", target.digest(self.exe)))
+        self.enterContext(patch.object(integrated if edition == "ae" else base, "PROGRAM", target.digest(self.exe)))
         self.put(self.game / "launcher-settings.json",
                  json.dumps(dict(rawVersion=target.VERSION, gameDataPath=str(self.profile))).encode())
         if split:
@@ -151,11 +151,13 @@ class LauncherUI(unittest.TestCase):
         self.order = [base.MOD]
         player = build_topbar.plan(self.data, "base", None) if topbar else base.player_files()
         if edition == "ae":
-            self.order.insert(0, ae.RULE_MOD)
             self.put(self.data / ae.RULE_PATH, b"original")
             self.enterContext(patch.object(ae, "ORIGINAL_RULES", sha256(b"original").hexdigest()))
             self.enterContext(patch.object(ae, "RULES", sha256(b"rules").hexdigest()))
-            player.update({k: v for k, v in ae.plan(b"rules")[0].items() if k.startswith("mod/" + ae.RULE_MOD)})
+            self.enterContext(patch.object(integrated, "verified_rules", return_value=b"rules"))
+            self.enterContext(patch.object(integrated.gate, "guard", return_value=b"guarded"))
+            self.enterContext(patch.object(integrated.runtime, "RULE_BYTES", len(b"guarded")))
+            integrated.merge(player, b"rules")
         for name, content in player.items():
             if name.startswith("mod/"):
                 self.put(self.profile / name, content)
@@ -194,7 +196,8 @@ class LauncherUI(unittest.TestCase):
             with self.subTest(edition=edition):
                 self.stage(edition, split=False)
                 self.assertFalse(base.OUTPUT.exists())
-                files = integrated.plan(self.data, edition, rule_source=self.profile)[0]
+                files = (integrated.plan(self.data, rule_source=self.profile)[0] if edition == "ae"
+                         else build_topbar.plan(self.data, "base", None))
                 for name, data in files.items():
                     if name.startswith("mod/"):
                         self.assertEqual((self.profile / name).read_bytes(), data)
@@ -257,12 +260,13 @@ class LauncherUI(unittest.TestCase):
 
         self.assertEqual(check(), (self.names, self.mods))
         data = json.loads(self.playset.read_bytes())
-        data["enabled_mods"].reverse()
+        data["enabled_mods"].insert(0, f"mod/{ae.RULE_MOD}.mod")
         for path, bad, message in (
             (self.playset, json.dumps(data).encode(), "order"),
             (self.data / ae.RULE_PATH, b"rules", "base rules"),
-            (self.profile / ae.RULE_FILE, b"wrong", "Unexpected input"),
-            (self.profile / "mod" / ae.RULE_MOD / "descriptor.mod", b"wrong", "Wrong .* name"),
+            (self.profile / integrated.RULE_FILE, b"wrong", "Changed files"),
+            (self.mod / integrated.gate.TRIGGER_PATH, b"changed", "Changed files"),
+            (self.mod / "descriptor.mod", b"wrong", "Wrong .* name"),
         ):
             with self.subTest(path=path):
                 old = path.read_bytes()

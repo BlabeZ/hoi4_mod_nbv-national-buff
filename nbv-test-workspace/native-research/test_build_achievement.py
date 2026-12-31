@@ -66,9 +66,8 @@ class DataLayer(unittest.TestCase):
             self.assertEqual(layers[ae.RULE_PATH], overhaul[ae.RULE_PATH])
 
     @unittest.skipUnless(shutil.which("as.exe") and shutil.which("gcc.exe") and
-                         (ENABLED.parents[1] / "hoi4.exe").is_file() and
-                         any((base.OUTPUT / n).is_dir() for n in (base.FOLDER, integrated.FOLDER)),
-                         "Requires local images and MinGW")
+                         (ENABLED.parents[1] / "hoi4.exe").is_file(),
+                         "Requires the local AE image and MinGW")
     def test_exact_combination_and_tamper_detection(self):
         item = ENABLED.parents[1]
         source = (item / "hoi4.exe").read_bytes()
@@ -82,23 +81,13 @@ class DataLayer(unittest.TestCase):
             self.assertEqual(report["manifest"], ae.verify(dest)["manifest"])
             self.assertEqual(report, ae.build(BASE.parents[1], item, root))
             self.assertRaises(ValueError, base.verify, dest)
-            normal = base.OUTPUT / base.FOLDER
-            if normal.is_dir():
-                base.verify(normal)
-            else:
-                normal = base.OUTPUT / integrated.FOLDER
-                integrated.build(BASE.parents[1], "stats", verify_only=True)
-            self.assertRaises(ValueError, ae.verify, normal)
             binary = dest / "game/hoi4.exe"
             result = binary.read_bytes()
-            vanilla = (normal / "game/hoi4.exe").read_bytes()
-            self.assertEqual(len(result), len(vanilla))
             start = 0
             for offset, block in image.layout_parts(*base.assemble(), extra_space=base.EXTRA_SPACE):
                 self.assertEqual(result[start:offset], source[start:offset])
                 start = offset + len(block)
                 self.assertEqual(result[offset:start], block)
-                self.assertEqual(vanilla[offset:start], block)
             self.assertEqual(start, len(result))
             self.assertRaises(ValueError, ae.compose, result)
             self.assertEqual(digest(item / "hoi4.exe"), image.ORIGINAL)
@@ -112,3 +101,19 @@ class DataLayer(unittest.TestCase):
             (dest / "extra.dll").write_bytes(b"unexpected")
             self.assertRaises(ValueError, ae.build, BASE.parents[1], item, root)
             self.assertEqual((dest/"extra.dll").read_bytes(), b"unexpected")
+
+    @unittest.skipUnless(shutil.which("as.exe") and shutil.which("gcc.exe") and
+                         any((base.OUTPUT / n).is_dir() for n in (base.FOLDER, integrated.FOLDER)),
+                         "Optional comparison with an archived stats sample")
+    def test_historical_statistics_blocks(self):
+        normal = base.OUTPUT / base.FOLDER
+        if normal.is_dir():
+            base.verify(normal)
+        else:
+            normal = base.OUTPUT / integrated.FOLDER
+            integrated.build(BASE.parents[1], "stats", verify_only=True)
+        self.assertRaises(ValueError, ae.verify, normal)
+        vanilla = (normal / "game/hoi4.exe").read_bytes()
+        for offset, block in image.layout_parts(*base.assemble(), extra_space=base.EXTRA_SPACE):
+            self.assertEqual(vanilla[offset:offset + len(block)], block)
+        self.assertEqual(offset + len(block), len(vanilla))

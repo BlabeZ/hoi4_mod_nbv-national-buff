@@ -1,0 +1,107 @@
+{
+  "scope": "Windows Steam Library, isolated launcher and temporary game files. No player installation.",
+  "game": "1.20.2.1",
+  "build": 27391996,
+  "app": 394360,
+  "expectedIndependentDlc": 44,
+  "dlcChecks": "Exact log list including multiplicities checked by lab_session.verify_box. Launcher showed ownership warnings. DLC checksum warnings persisted.",
+  "launcherOnly": "With the worker present and package missing, Continue reached Paradox. Closed before play due to isolated Workshop registration errors. Seeded the missing descriptors in the private profile before the first campaign.",
+  "runs": [
+    {
+      "route": "Steam → Entry.exe without update worker or package → explicit Continue → Paradox, retail EXE",
+      "observed": "1936 Germany single player, non-Ironman, paused map, no statistics button",
+      "evidence": {
+        "kind": "fallback",
+        "exe": "d4584fdaf6593ca08696715c8fb773a87bde28727c92b6b7f796c9b01aab16fe",
+        "mods": [],
+        "dlc": 44,
+        "listed_dlc004": false,
+        "warning": "DLC verification warning, loaded 44/44 independent DLC",
+        "errors": 20,
+        "system_hash": "07a38c446c105dc55c73a7382da3409fb54cfa7a7b86c5c2d73ae1010f9ce9aa",
+        "game_hash": "4382195f8698bbc2e8e4fa0bbc0596215d41388eef8055378bc36e411cd84f87",
+        "project_errors": 0,
+        "version": "Operation Postern v1.20.2.1.0f3f (cd8b)",
+        "session": true,
+        "clock": 0,
+        "start": "2026-12-27T18:21:46.383604+08:00"
+      },
+      "cleanup": {
+        "restored": true,
+        "cleaned_files": 2281,
+        "cleaned_bytes": 1125339796,
+        "daily": 540,
+        "launcher": 1287,
+        "changed": 0,
+        "preserved_steam_time": null,
+        "preserved_steam_counters": [],
+        "remaining": 0,
+        "registration": {
+          "total": 88,
+          "workshop": 86,
+          "duplicates": 0
+        }
+      }
+    },
+    {
+      "route": "Steam default → Paradox, statistics UI turned on then off in launcher, statistics EXE retained",
+      "observed": "1936 Germany single player, non-Ironman, paused map, no statistics button",
+      "evidence": {
+        "kind": "disabled",
+        "exe": "55e827fa6cc98df304e80b2fd5c9255cf657093a8241e670d326c8c9ed59cd09",
+        "mods": [],
+        "dlc": 44,
+        "listed_dlc004": false,
+        "warning": "DLC verification warning, loaded 44/44 independent DLC",
+        "errors": 20,
+        "system_hash": "3ca24aaea5ec0772551f7cab7446cb1ba1798733153ba187908818cf5357b930",
+        "game_hash": "8811920ce501994bd80fcd1b3c1ffb1fcbaf6d39bd5ec9e2ce7f4a2ce7c9fcad",
+        "project_errors": 0,
+        "version": "Operation Postern v1.20.2.1.0f3f (cd8b)",
+        "session": true,
+        "clock": 0,
+        "start": "2026-12-27T18:30:45.582742+08:00"
+      },
+      "cleanup": {
+        "restored": true,
+        "cleaned_files": 2262,
+        "cleaned_bytes": 1108551271,
+        "daily": 540,
+        "launcher": 1287,
+        "changed": 0,
+        "preserved_steam_time": null,
+        "preserved_steam_counters": [],
+        "remaining": 0,
+        "registration": {
+          "total": 88,
+          "workshop": 86,
+          "duplicates": 0
+        }
+      }
+    }
+  ],
+  "steamLaunchOptions": {
+    "initial": "empty",
+    "temporary": "\"…\\Entry.exe\" %command%",
+    "restoredVia": "Steam client properties, before the second launch",
+    "final": "empty",
+    "testPathRemaining": false
+  },
+  "daily": {
+    "dlcLoadSHA256": "15d7548fbd81f9d29e40f8206b5118374a9ff06708d8ca7a4e88e2072cd32cfb",
+    "postLauncherWorkshopRegistrations": 86,
+    "duplicateIds": 0,
+    "preTestSteamSync": {
+      "at": "2026-12-27T18:11:22+08:00",
+      "preserved": ["BytesToDownload", "BytesDownloaded", "BytesToStage", "BytesStaged"],
+      "otherTrackedBytesMatchAfterLauncherClosed": true
+    },
+    "remainingTestDirectories": 0
+  },
+  "limits": [
+    "No actual new Steam version was installed. Small and major updates use inert synthetic files.",
+    "Automatic Steam option removal and uninstall tested only on disposable fixtures.",
+    "Local steam_api64.dll differs from reference and was preserved. No ownership or achievement claim.",
+    "Not tested for post-start crash, power loss, save reload or online play."
+  ]
+}

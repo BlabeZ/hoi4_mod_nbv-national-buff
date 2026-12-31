@@ -1,0 +1,27 @@
+{
+  "scope": "Steam Library Play to non-forwarding probe on Windows",
+  "game": "1.20.2.1",
+  "build": 27391996,
+  "app": 394360,
+  "utc": "2026-12-27T03:16:38.7261331Z",
+  "probe": {
+    "entry": "ok",
+    "launcherName": "dowser.exe",
+    "steamAppMatches": true,
+    "workingDirMatches": true,
+    "argumentsAfterEntry": 1,
+    "hasSeparator": true,
+    "exitCode": 0,
+    "steamExitLogMatched": true
+  },
+  "launcherStarted": false,
+  "gameStarted": false,
+  "restoredBeforeHandoff": {
+    "steamLaunchOptions": true,
+    "appManifestByteIdentical": true,
+    "dailyFilesChecked": 10,
+    "dailyFilesDifferent": 0,
+    "duplicateWorkshopIds": 0,
+    "temporaryProbeFilesRemaining": 0
+  }
+}

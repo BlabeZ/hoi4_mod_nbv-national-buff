@@ -94,8 +94,13 @@ def inspect(profile: Path, lang: str, *, topbar_source=None):
         rows, files = build_current.make_payload()
         release = build_current.RELEASE
     else:
+        import build_integrated
         import build_topbar
-        rows, files = build_topbar.make_payload(topbar_source)
+        rows, source = build_topbar.make_payload(topbar_source)
+        prefix = f"mod/{build_current.MOD}/"
+        payload = {prefix + k: v for k, v in source.items()}
+        build_integrated.merge(payload, build_integrated.verified_rules(topbar_source))
+        files = {k.removeprefix(prefix): v for k, v in payload.items() if k.startswith(prefix)}
         release = build_topbar.RELEASE
     require(files == {p.relative_to(player).as_posix(): p.read_bytes()
                       for p in player.rglob("*") if p.is_file()}, "Unexpected player payload")

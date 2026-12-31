@@ -1,0 +1,38 @@
+{
+  "case": "managed-off",
+  "start": "2026-12-28T22:45:56.577489+08:00",
+  "route": "Steam library > Paradox Launcher 2026.14 > singleplayer",
+  "scope": "Official game with both managed registrations enabled, descriptors only. No real Steam launch option change or running installer.",
+  "version": "Operation Postern v1.20.2.1.0f3f (cd8b)",
+  "build": 27391996,
+  "game_sha256": "d4584fdaf6593ca08696715c8fb773a87bde28727c92b6b7f796c9b01aab16fe",
+  "active_mods": [
+    "国家修正统计 · 原版成就（仅单人）",
+    "国家修正统计 · 实时来源（本地测试）"
+  ],
+  "active_dlc_unique": 44,
+  "ownership_warning": true,
+  "checksum_warning_count": 1,
+  "error_log_lines": 20,
+  "project_errors": 0,
+  "system_log_sha256": "f2705abdd7cbc21c3c60589626e03483645bfeac1de7cc7cde9e0da5058e95ad",
+  "game_log_sha256": "3029bcf0c84e4b51feb49e37ee54d6d7716d996722d1e809557d64c6d2971db3",
+  "singleplayer": true,
+  "observed": "1936 Germany, Regular, non-Ironman. Map and research panel open, no mod button, exited without saving.",
+  "cleanup": {
+    "restored": true,
+    "cleaned_files": 1901,
+    "cleaned_bytes": 1105430196,
+    "daily": 540,
+    "launcher": 1287,
+    "changed": 0,
+    "preserved_steam_time": null,
+    "preserved_steam_counters": [],
+    "remaining": 0,
+    "registration": {
+      "total": 88,
+      "workshop": 86,
+      "duplicates": 0
+    }
+  }
+}

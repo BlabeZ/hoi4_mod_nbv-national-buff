@@ -1,23 +1,33 @@
-"""Combine the current local topbar and a verified, unchanged private program.
+"""Build the local single-player achievement package with the current topbar.
 
-No installation, downloads, executable edits, or calls to the Steam interface.
+No installation, downloads, process access or calls to the Steam interface.
 The original application and GUI sources are read-only. Verification and
-rebuilding from a separate, fully checked release need no intermediate builds.
+rebuilding from a checked AE archive need no other package. The historical
+statistics-only archive is available for read-only comparison.
 """
 import argparse
 from hashlib import sha256
 import json
 from pathlib import Path
 
+import achievement_gate as gate
+import achievement_runtime as runtime
 import build_achievement as ae
 import build_current as base
 import build_topbar as ui
 from live_image import require
 import release_target as target
 
-RELEASE = ui.RELEASE
-FOLDER = f"NBV-Native-{RELEASE}-dev"
+RELEASE = "0.9.1"
+PROGRAM = runtime.PROGRAM
+TITLE = "国家修正统计"
+RULE_FILE = f"mod/{base.MOD}/{gate.RULE_PATH}"
+FOLDER = f"NBV-Native-{ui.RELEASE}-dev"
+LEGACY_AE = f"NBV-Native-{ui.RELEASE}-AE-dev"
 AE_FOLDER = f"NBV-Native-{RELEASE}-AE-dev"
+# These two archived inputs are read-only. Their manifests are not release authorities.
+ARCHIVE = {"stats": (FOLDER, "9253c0075865fb86bc8e0d3c8173885d5dd1a3668220308849e8e8570024c6eb"),
+           "ae": (LEGACY_AE, "a233269997e5bbbc62d1c7152770a7ff948931311564d4a4818026c150898cc5")}
 FOLDERS = {"stats": FOLDER, "ae": AE_FOLDER}
 SOURCES = {"stats": base, "ae": ae}
 EXE = "game/hoi4.exe"
@@ -28,40 +38,67 @@ STOCK_GUI = {
 }
 
 
-def _readme(edition):
-    label = "原版成就整合版" if edition == "ae" else "纯统计版"
-    playset = (
-        f"原版单人依次启用「国家修正统计 · 原版成就（仅单人）」和「国家修正统计 · 实时来源（本地测试）」。"
-        f"原版成就规则保留 {base.RELEASE} 版本号。不要叠加工坊成就模组或再次替换程序。"
-        "局内显示可获得成就时，仍须满足各项达成条件，账号是否解锁另行核实。"
-        if edition == "ae" else "原版单人只启用「国家修正统计 · 实时来源（本地测试）」。本版不含成就改动。"
-    )
-    text = f"""国家修正统计 {RELEASE} · {label}
-界面 {RELEASE}，程序沿用 {base.RELEASE}。程序未签名，含本机游戏文件，仅限本机单人隔离测试，请勿上传或分发。
-只适配 Windows 版《钢铁雄心 IV》正式版 {target.VERSION}（构建 {target.BUILD}）和全部已发布 DLC。更新后重新核对。
+def verify_archive(root, edition):
+    name, expected = ARCHIVE[edition]
+    raw = ae.checked_file(root / name / "manifest.json", expected)
+    hashes = json.loads(raw)["sha256"]
+    require(hashes[EXE] == SOURCES[edition].PROGRAM, "Changed historical program")
+    return base.verify_tree(root / name, ({}, raw, hashes))
 
-安装与调试
-1. 先退出游戏和启动器。按项目 AGENTS.md 保存日常程序、配置、播放集和登记，记录原资料路径和 dlc_load.json 校验值。使用隔离副本、全新资料目录和专用播放集。
-2. 将本包 mod 内的文件夹和 .mod 登记成套放进隔离资料目录的 mod 文件夹。先移出旧版，避免混装。{playset}
-3. 用本包 game/hoi4.exe 替换隔离游戏副本的同名文件一次。已经使用同版对应的 {base.RELEASE} 程序且校验值相同时，只需更新外置模组。
-4. 从 Steam 库进入 Paradox 启动器，核对播放集和 DLC 全开后点「开始游戏」。不直接运行 EXE，不单独调用 Steam 接口。先在主菜单用本次新日志逐项核对正式版、模组及顺序和全部 {len(target.APPIDS)} 个独立 DLC，另查并入本体的资源。缺项、重复、清单不符或日志过期就退出。加载齐全但有归属或校验警告时可继续功能调试，须记录警告，不能据此认定归属或无警告验收通过。
-5. 新开单人局，点击右上角音乐键与陆军之间的柱状图打开或关闭统计，点击词条看来源。要看完整成就列表，先关掉右侧来源明细。重启读档只用本轮隔离存档，每次核对新日志。
-6. 如果重启时提示已自动添加模组，先检查这个隔离播放集中的已启用项目。只启用上面所列的项目并核对顺序，再点「开始游戏」。无需重新复制程序。不要改动日常播放集。
+
+def _readme():
+    text = f"""国家修正统计 {RELEASE} · Windows 原版成就整合版
+只适配游戏 {target.VERSION}，构建 {target.BUILD}，全 DLC。程序 {RELEASE}，顶栏沿用 {ui.RELEASE}。
+包含本机游戏文件，仅限隔离测试。游戏程序未签名，勿上传和分发。
+
+手动安装
+1. 退出游戏和启动器，按 AGENTS.md 备份同版官方游戏程序和设置。不要与自动安装混用。
+2. 核对 manifest.json，只把 mod 内的 {base.MOD} 和 {base.MOD}.mod 成套放入隔离资料目录的 mod 文件夹。
+   先移出旧版登记及旧内容，避免重叠。把 game/hoi4.exe 复制到同版隔离游戏目录一次。
+3. 从 Steam 库打开 Paradox 启动器，只启用一个「{TITLE}」。原版单人统计和成就规则共用这一个开关。
+4. 先到主菜单查看本次日志。逐包核对 {len(target.APPIDS)} 个 DLC 和模组顺序。加载齐全仍有校验或归属警告时请记录。
+5. 进入单人局，点击右上角的柱状图查看统计和明细。开关只控制外置内容，不会还原程序。
 
 大型模组
-停用原版成就规则层，保留大型模组自带的成就系统。若要完全去除程序内的成就改动，请换回纯统计版程序。
-原版与 Equestria at War 共用本包布局。Kaiserreich、TNO、Collapsing World 分别用 NBV-Topbar-{RELEASE}-kr、-tno、-cw 的对应整套布局。切换时完整更换 {base.MOD} 文件夹和同名登记，勿叠加。统计排在大型模组本体及其汉化之后。
+游戏读取本次实际加载的文件。其他模组自带成就、覆盖原版成就文件或替换成就目录时，保留对方规则和统计。
+统计排在大型模组及其汉化后。无需切换文件或选择配置。游戏日志中的 NBV_ACHIEVEMENTS 可核对判断结果。
+单独增加科技、地区等内容不再关闭整套成就。原版各项成就自身的日期、国策等要求仍在。
 
-收尾
-结束、失败或中断时退出本轮进程，复核日志，恢复日常程序、配置、资料路径、播放集和登记。逐字节核对后清理本轮的临时副本、存档与备份。保留并报告外部并发改动。
+游戏更新后应先停用。只使用核对过的同版备份，切勿拿旧程序覆盖新版本。
 """
     return text.replace("\n", "\r\n").encode("utf-8-sig")
 
 
-def plan(game, edition, *, rule_source=None):
-    """Recreate the exact expected tree, including both version identities."""
-    require(edition in SOURCES, "Unknown edition")
-    require((base.RELEASE, RELEASE) == ("0.8.7", "0.8.9"), "Review package versions")
+def merge(files, rules):
+    """Merge the two approved inputs into one launcher identity."""
+    prefix = f"mod/{base.MOD}/"
+    key = prefix + "descriptor.mod"
+    desc = files[key].decode("utf-8-sig")
+    require(desc.count('name="') == 1 and desc.count(f'version="{ui.RELEASE}"') == 1
+            and desc.startswith('name="') and sha256(rules).hexdigest() == ae.RULES,
+            "Review the descriptor and rules")
+    desc = f'name="{TITLE}"\n' + desc.split("\n",1)[1]
+    desc = desc.replace(f'version="{ui.RELEASE}"',f'version="{RELEASE}"')
+    require('remote_file_id' not in desc and 'path=' not in desc, "Unexpected registration")
+    files[key] = desc.encode()
+    files[f"mod/{base.MOD}.mod"] = (desc + f'path="mod/{base.MOD}"\n').encode()
+    for overlay in STOCK_GUI:
+        del files[prefix + overlay]
+    # A separate child window keeps other mods' top bars and music drawers intact.
+    ui.style(files, prefix + ui.UI, lambda text: ui.once(text, "x=-323 y=44", "x=-322 y=88"))
+    files[RULE_FILE] = gate.guard(rules)
+    files[prefix + gate.TRIGGER_PATH] = gate.TRIGGER
+    files[prefix + gate.LOG_PATH] = gate.LOG
+
+
+def verified_rules(game):
+    return gate.from_game(ae.checked_file(game / ae.RULE_PATH, ae.ORIGINAL_RULES), ae.RULES)
+
+
+def plan(game, edition="ae", *, rule_source=None):
+    """Recompute the single playable mod from source and pinned rule bytes."""
+    require(edition == "ae", "Only integrated releases are writable")
+    require((base.RELEASE, ui.RELEASE) == ("0.8.7", "0.8.9"), "Review package versions")
     for path, expected in STOCK_GUI.items():
         ae.checked_file(game / path, expected)
     target.inventory(game)
@@ -72,61 +109,72 @@ def plan(game, edition, *, rule_source=None):
     require(all(key == f"mod/{base.MOD}.mod" or key.startswith(prefix) for key in files)
             and not any(key.endswith((".exe", ".dll")) for key in files)
             and prefix + ae.RULE_PATH not in files, "Unexpected topbar payload")
-    program = SOURCES[edition].PROGRAM
-    metadata = dict(release=RELEASE, runtime=base.RELEASE, layout="base", status="development",
-                    game_version=target.VERSION, steam_build=target.BUILD,
-                    edition="single-player-ae" if edition == "ae" else "stats",
-                    source_sha256=program, ui_manifest_sha256=sha256(ui_manifest).hexdigest(),
-                    vanilla_order=[base.MOD], verification="external")
-    if edition == "ae":
-        source = rule_source if rule_source is not None else base.OUTPUT / ae.FOLDER
-        rules = ae.checked_file(source / ae.RULE_FILE, ae.RULES)
-        original = ae.plan(rules)[0]
-        for key in (ae.RULE_FILE, f"mod/{ae.RULE_MOD}/descriptor.mod", f"mod/{ae.RULE_MOD}.mod"):
-            files[key] = ae.checked_file(source / key, sha256(original[key]).hexdigest())
-        metadata.update(workshop_id=ae.WORKSHOP_ID, rules_release=base.RELEASE,
-                        rules_sha256=ae.RULES, vanilla_order=[ae.RULE_MOD, base.MOD])
-    files["README.txt"] = _readme(edition)
+    program = PROGRAM
+    rules = verified_rules(game)
+    if rule_source is not None and rule_source.name in (ae.FOLDER, LEGACY_AE):
+        require(ae.checked_file(rule_source / ae.RULE_FILE, ae.RULES) == rules, "Wrong source rules")
+    merge(files, rules)
+    require(len(files[RULE_FILE]) == runtime.RULE_BYTES, "Incompatible selector rules")
+    rule_hash = sha256(files[RULE_FILE]).hexdigest()
+    if rule_source is not None and rule_source.name == AE_FOLDER:
+        ae.checked_file(rule_source / RULE_FILE, rule_hash)
+    metadata = dict(release=RELEASE, runtime=RELEASE, layout="shared", status="development",
+                    game_version=target.VERSION, steam_build=target.BUILD, ui=ui.RELEASE,
+                    edition="single-player-ae", source_sha256=program, rules_source_workshop_id=ae.WORKSHOP_ID,
+                    rules_release=RELEASE, rules_sha256=rule_hash, rules_source_sha256=ae.RULES,
+                    trigger_sha256=sha256(gate.TRIGGER).hexdigest(), mod=base.MOD,
+                    vanilla_order=[base.MOD], ui_manifest_sha256=sha256(ui_manifest).hexdigest(),
+                    verification="external")
+    files["README.txt"] = _readme()
     hashes = {k: sha256(v).hexdigest() for k, v in sorted(files.items())}
     hashes[EXE] = program
     manifest = (json.dumps(dict(**metadata, sha256=hashes), indent=2) + "\n").encode("ascii")
     return files, manifest, hashes
 
 
-def build(game, edition, *, root=base.OUTPUT, verify_only=False, from_packages=None):
-    """Validate all sources before publishing. Never modify an existing package."""
+def build(game, edition="ae", *, root=base.OUTPUT, verify_only=False, from_packages=None):
+    """Build only AE. Keep the old verification API for isolated replay tools."""
     require(edition in FOLDERS, "Unknown edition")
+    require(edition == "ae" or verify_only, "The historical stats package is read-only")
     require(not (verify_only and from_packages is not None), "Select verification or a source, not both")
     dest = root / FOLDERS[edition]
     require(not root.resolve().is_relative_to(game.resolve()), "Build outside the game directory")
-    for src in SOURCES.values():
-        require(not root.resolve().is_relative_to((base.OUTPUT / src.FOLDER).resolve()),
+    for name in (base.FOLDER, ae.FOLDER, LEGACY_AE, *FOLDERS.values()):
+        require(not root.resolve().is_relative_to((base.OUTPUT / name).resolve()),
                 "Build outside the source packages")
+    if edition == "stats":
+        return verify_archive(root, "stats")
     if verify_only:
         return base.verify_tree(dest, plan(game, edition, rule_source=dest))
-    source = SOURCES[edition]
     if from_packages is None:
-        folder = base.OUTPUT / source.FOLDER
+        folder = base.OUTPUT / ae.FOLDER
+        if not folder.is_dir():
+            folder = base.OUTPUT / LEGACY_AE
         require(folder.is_dir(), f"Missing {folder.name}. Use --verify or supply --from-packages.")
     else:
         folder = from_packages / dest.name
-        for name in FOLDERS.values():
+        if not folder.is_dir() and (from_packages / LEGACY_AE).is_dir():
+            folder = from_packages / LEGACY_AE
+        for name in (*FOLDERS.values(), LEGACY_AE):
             require(not root.resolve().is_relative_to((from_packages / name).resolve()),
                     "Build outside the source packages")
         require(folder.is_dir(), f"Missing source package: {folder.name}")
 
     def inspect_source():
-        if from_packages is None:
-            source.verify(folder)
+        if folder.name == LEGACY_AE:
+            verify_archive(folder.parent, "ae")
+        elif from_packages is None:
+            ae.verify(folder)
         # The existing package's manifest is never trusted. Recompute its
         # UI, descriptors, notes and manifest, and pin the program and rules.
-        expected = plan(game, edition, rule_source=folder)
-        if from_packages is not None:
+        expected = plan(game, rule_source=folder)
+        if from_packages is not None and folder.name != LEGACY_AE:
             base.verify_tree(folder, expected)
         return expected
 
     expected = inspect_source()
-    program = ae.checked_file(folder / EXE, source.PROGRAM)
+    program = (ae.checked_file(folder / EXE, PROGRAM) if folder.name == AE_FOLDER else
+               runtime.compose(ae.checked_file(folder / EXE, ae.PROGRAM)))
 
     def check_sources():
         require(inspect_source() == expected, "Input changed during build")
@@ -134,18 +182,23 @@ def build(game, edition, *, root=base.OUTPUT, verify_only=False, from_packages=N
     return base.stage_build(root, dest.name, program, expected, check_sources)
 
 
-if __name__ == "__main__":
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("game", type=Path, help="Read-only HOI4 game directory")
-    parser.add_argument("--edition", choices=(*FOLDERS, "both"), default="both")
     mode = parser.add_mutually_exclusive_group()
-    mode.add_argument("--verify", action="store_true", help="Read-only verification")
+    mode.add_argument("--verify", action="store_true", help="Check the existing AE package only")
+    mode.add_argument("--verify-stats", action="store_true", help="Check the historical stats archive only")
     mode.add_argument("--from-packages", type=Path, metavar="DIR",
-                      help=f"Use fully verified {RELEASE} package folders in DIR instead of {base.RELEASE} inputs")
-    args = parser.parse_args()
+                      help=f"Use the verified {RELEASE} AE folder in DIR instead of the {base.RELEASE} AE input")
+    args = parser.parse_args(argv)
     try:
-        chosen = FOLDERS if args.edition == "both" else [args.edition]
-        print(json.dumps({e: build(args.game, e, verify_only=args.verify, from_packages=args.from_packages)
-                          for e in chosen}, indent=2))
+        edition = "stats" if args.verify_stats else "ae"
+        result = build(args.game, edition, verify_only=args.verify or args.verify_stats,
+                       from_packages=args.from_packages)
+        print(json.dumps({edition: result}, indent=2))
     except (OSError, ValueError, KeyError) as exc:
         parser.error(str(exc))
+
+
+if __name__ == "__main__":
+    main()

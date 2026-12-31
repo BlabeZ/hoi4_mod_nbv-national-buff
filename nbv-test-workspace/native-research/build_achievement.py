@@ -1,7 +1,8 @@
 """Local single-player edition. Read the exact installed Workshop item as data.
 
-The ordinary build remains retail-only. No installer, process access, Steam call,
-signature generation, network access or changes to the game or Workshop tree.
+The verified result supplies the runtime and rules to build_integrated.py.
+No installer, process access, Steam call, signature generation, network access
+or changes to the game or Workshop tree.
 """
 import argparse
 from hashlib import sha256

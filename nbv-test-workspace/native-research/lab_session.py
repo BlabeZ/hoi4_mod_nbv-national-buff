@@ -7,6 +7,7 @@ The test policy about DLC warnings lives in the report, not in check_activation.
 """
 import argparse
 from collections import Counter
+from contextlib import closing
 import ctypes
 from ctypes import wintypes
 from datetime import datetime
@@ -17,6 +18,8 @@ from pathlib import Path
 import re
 import shutil
 import sqlite3
+import subprocess
+import sys
 import tempfile
 import time
 from uuid import uuid4
@@ -32,20 +35,33 @@ import probe_overhaul
 import release_target as target
 from live_image import require
 
-PROGRAM = {"stats": base.PROGRAM, "ae": ae.PROGRAM, "retail": target.RETAIL}
+PROGRAM = {"ae": integrated.PROGRAM, "retail": target.RETAIL}
 CASES = {
-    "english": ("stats", "english", []),
-    "chinese": ("stats", "simp_chinese", []),
+    "english": ("ae", "english", []),
+    "chinese": ("ae", "simp_chinese", []),
     "vanilla": ("ae", "simp_chinese", []),
+    "single": ("ae", "simp_chinese", []),
+    "gate-tech": ("ae", "simp_chinese", []),
+    "gate-custom": ("ae", "simp_chinese", []),
     "kr": ("ae", "english", [1521695605]),
     "eaw": ("ae", "english", [1826643372]),
     "tno": ("ae", "simp_chinese", [2438003901, 2243912940]),
     "cw": ("ae", "english", [3297046215]),
     "cw-control": ("retail", "english", [3297046215]),
     "eaw-control": ("retail", "english", [1826643372]),
+    "tno-control": ("retail", "simp_chinese", [2438003901, 2243912940]),
+    "single-tno-en": ("ae", "english", [2438003901]),
     "retail": ("retail", "simp_chinese", []),
-    "stats": ("stats", "simp_chinese", []),
+    "timing": ("ae", "simp_chinese", []),
+    "fallback": ("retail", "simp_chinese", []),
+    "managed-off": ("retail", "simp_chinese", []),
+    "disabled": ("ae", "simp_chinese", []),
 }
+for _kind in ("kr", "eaw", "cw", "tno"):
+    CASES["single-" + _kind] = CASES[_kind]
+# Keep the local registrations in the test playset so "off" cannot pass by
+# removing the mod. Neither case installs the optional timing script.
+OFF_CASES = dict.fromkeys(("fallback", "disabled"), (base.MOD,))
 GAME_PROGRAM = "5245fe84a08de146b5dfce40814d2b71d0a2d4ed15e30168730e22fb9645a751"
 GAME_SETTINGS = "bfc6dc4c3ffa10cef4db1ab36be866c8190918e44b7b2003e8b55f14b8361678"
 GAME = Path("E:/Steam/steamapps/common/Hearts of Iron IV")
@@ -184,17 +200,62 @@ def preflight(daily):
     return conf, names, registrations(daily)
 
 
+def workshop_index(con):
+    """Require a unique canonical registration, item and folder per installed row."""
+    rows = con.execute("""select steamId,gameRegistryId,dirPath from mods
+                          where source='steam' and status='ready_to_play'""").fetchall()
+    result = {}
+    for item, reg, path in rows:
+        item = str(item)
+        require(re.fullmatch(r"[1-9][0-9]*", item) and reg == f"mod/ugc_{item}.mod"
+                and reg not in result and Path(path) == WORKSHOP / item,
+                "Invalid or duplicate Workshop registration")
+        result[reg] = item
+    return result
+
+
+def seed_workshop(profile, daily, con):
+    # Missing .mod files make the launcher rediscover existing installed rows.
+    # Copy registrations only. Do not add Workshop items to the test playset.
+    index = workshop_index(con)
+    paths = {f"mod/{p.name}" for p in plain(daily / "mod").glob("ugc_*.mod")}
+    require(paths == set(index), "Unmatched Workshop registration")
+    for reg, item in index.items():
+        source, dest = plain(daily / reg), profile / reg
+        body = source.read_bytes()
+        text = body.decode("utf-8-sig")
+        folders = re.findall(r'(?m)^\s*path\s*=\s*"([^"]+)"', text)
+        remote = re.findall(r'(?m)^\s*remote_file_id\s*=\s*"?(\d+)', text)
+        require(len(folders) == 1 and Path(folders[0]) == WORKSHOP / item
+                and (remote == [item] or (not remote and item == topbar.layout.EAW)),
+                "Mismatched Workshop descriptor: " + reg)
+        with dest.open("xb") as stream:
+            stream.write(body)
+        shutil.copystat(source, dest)
+        require(digest(plain(dest)) == digest(source), "Workshop registration changed: " + reg)
+    require(registrations(profile)["workshop"] == len(index), "Incomplete Workshop registrations")
+    # One daily entry can still be marked new. Suppress the import prompt in
+    # the private database without changing the player's subscriptions.
+    con.execute("update mods set isNew=0 where source='steam'")
+
+
 def seed_database(profile, daily, selected, kind):
+    off = kind in OFF_CASES
+    if off:
+        require(tuple(selected) == OFF_CASES[kind], "Wrong disabled registrations")
     db = profile / "launcher-v2.sqlite"
     shutil.copy2(plain(daily / db.name), db)
     now = int(time.time() * 1000)
-    with sqlite3.connect(db) as con:
+    with closing(sqlite3.connect(db)) as con, con:
         con.execute("PRAGMA foreign_keys=ON")
         for table in ("playsets_mods", "playsets_dlcs", "playsets", "mods_dependencies"):
             con.execute(f"delete from {table}")
         con.execute("delete from mods where source<>'steam' or status<>'ready_to_play'")
         require(con.execute("select count(*) from mods").fetchone()[0] == registrations(daily)["workshop"],
                 "Unexpected workshop profile")
+        # Keep all existing rows and registrations paired even for a single-mod
+        # playset. Otherwise Steam metadata refresh races launcher rediscovery.
+        seed_workshop(profile, daily, con)
         playset = str(uuid4())
         con.execute("""insert into playsets (id,name,isActive,loadOrder,createdOn,updatedOn,
                      syncState,lastUsedAt,description) values (?,?,1,'custom',?,?,'NOT_ELIGIBLE',?,'')""",
@@ -207,76 +268,63 @@ def seed_database(profile, daily, selected, kind):
                                    (reg,)).fetchall()
                 require(len(rows) == 1 and Path(rows[0][2]) == WORKSHOP / item[4:], "Wrong Workshop path")
                 mid, name, _ = rows[0]
-                shutil.copy2(plain(daily / reg), profile / reg)
+                require(digest(profile / reg) == digest(plain(daily / reg)), "Changed Workshop registration")
             else:
-                folder = profile / "mod" / item
+                folder = profile / ("NBV/active" if kind == "managed-off" else "mod") / item
                 desc = (folder / "descriptor.mod").read_text("utf-8-sig")
                 name = re.findall(r'(?m)^name\s*=\s*"([^"]+)"', desc)[0]
                 ver = re.findall(r'(?m)^version\s*=\s*"([^"]+)"', desc)
                 supported = re.findall(r'(?m)^supported_version\s*=\s*"([^"]+)"', desc)[0]
                 mid = str(uuid4())
-                write(profile / reg, desc.rstrip() + f'\npath="{folder.as_posix()}"\n')
+                if kind == "managed-off":
+                    # Match the stable installer registrations, including after a failed update.
+                    initial = name.removesuffix("（本地测试）")
+                    write(profile / reg, f'name="{initial}"\r\npath="{folder.as_posix()}"\r\n')
+                else:
+                    write(profile / reg, desc.rstrip() + f'\npath="{folder.as_posix()}"\n')
                 con.execute("""insert into mods (id,gameRegistryId,displayName,version,requiredVersion,
                             dirPath,status,source,cause,createdDate,size) values
                             (?,?,?,?,?,?,'ready_to_play','local','',?,?)""",
                             (mid, reg, name, ver[0] if ver else None, supported, str(folder),
                              now // 1000, sum(p.stat().st_size for p in entries(folder))))
-            con.execute("insert into playsets_mods (playsetId,modId,enabled,position) values (?,?,1,?)",
-                        (playset, mid, pos))
-            names.append(name)
-            ids.append(reg)
+            con.execute("insert into playsets_mods (playsetId,modId,enabled,position) values (?,?,?,?)",
+                        (playset, mid, int(not off), pos))
+            if not off:
+                names.append(name)
+                ids.append(reg)
         require(not con.execute("pragma foreign_key_check").fetchall(), "Database integrity")
-    con.close()
     save(profile / "dlc_load.json", dict(enabled_mods=ids, disabled_dlcs=[]))
     return names, ids
 
 
 def retail_input():
-    # Restore only this lab's verified retail input from its earlier control pair.
-    # An exact match is required before anything can be run.
-    def checked_old(suffix, value):
-        path = base.OUTPUT / ("NBV-Native-0.8.0" + suffix + "-dev") / "game/hoi4.exe"
-        return ae.checked_file(plain(path), value)
-    current = bytearray(ae.checked_file(GAME / "hoi4.exe", GAME_PROGRAM))
-    a = checked_old("", "2687251b45501e731ba2fd2a7f6660609f0fc729cb145f1a826d5afc1c76ceb2")
-    b = checked_old("-AE", "774f80ad3837b30e3d73e434315089540858e8b3fa4f19fd16445b82b436714a")
-    require(len(a) == len(b) < len(current), "Unexpected control files")
-    for off in range(0, len(a), 4096):
-        if a[off:off+4096] != b[off:off+4096]:
-            for i in range(off, min(off + 4096, len(a))):
-                if a[i] != b[i]:
-                    require(current[i] == b[i], "Wrong control input")
-                    current[i] = a[i]
-    require(hashlib.sha256(current).hexdigest() == target.RETAIL, "Missing original program")
-    return current
+    # Local fixture only. The current delivery pair replaces the retired 0.8.0
+    # controls. Validate the whole result in memory before writing a test copy.
+    from preflight.lab import original_for_replay
+    current = ae.checked_file(GAME / "hoi4.exe", GAME_PROGRAM)
+    builds = [plain(base.OUTPUT / k / integrated.EXE)
+              for k in (integrated.FOLDER, integrated.LEGACY_AE)]
+    original = original_for_replay(current, *(p.read_bytes() for p in builds))
+    require(hashlib.sha256(original).hexdigest() == target.RETAIL, "Missing original program")
+    return original
 
 
 def layout_for(kind):
-    if CASES[kind][0] == "retail":
+    if CASES[kind][0] == "retail" or kind in OFF_CASES:
         return None
-    return kind if kind in ("kr", "tno", "cw") else "base"
+    return "shared"
 
 
 def stage_ui(mods, kind, package):
-    """Match the exact local UI files against a build from current GUI sources."""
-    layout = layout_for(kind)
-    files = topbar.plan(GAME, layout, WORKSHOP)
-    if layout == "base":
-        # Use the actual delivery. Both editions contain the same base UI.
-        source = package
-    else:
-        source = plain(base.OUTPUT / f"NBV-Topbar-{topbar.RELEASE}-{layout}")
-        topbar.verify(source, files)
-    if kind == "eaw":
-        # EAW shares the vanilla layout only while its upstream files still agree.
-        eaw = topbar.plan(GAME, "eaw", WORKSHOP)
-        require({k: v for k, v in eaw.items() if k.startswith("mod/")} ==
-                {k: v for k, v in files.items() if k.startswith("mod/")}, "Review EAW layout")
+    """Use exactly the same verified content for every playset."""
+    require(layout_for(kind) == "shared", "Expected an enabled test package")
     prefix = f"mod/{base.MOD}/"
-    expected = {k.removeprefix(prefix): hashlib.sha256(v).hexdigest() for k, v in files.items()
+    expected = {k.removeprefix(prefix): v for k, v in read(package / "manifest.json")["sha256"].items()
                 if k.startswith(prefix)}
-    shutil.copytree(source / "mod" / base.MOD, mods / base.MOD)
-    require(expected and filemap(mods / base.MOD) == expected, "Wrong topbar payload")
+    shutil.copytree(package / "mod" / base.MOD, mods / base.MOD)
+    require(expected and filemap(mods / base.MOD) == expected
+            and set((integrated.gate.RULE_PATH, integrated.gate.TRIGGER_PATH)) <= expected.keys(),
+            "Wrong integrated payload")
 
 
 def workshop_name(reg, directory, descriptor):
@@ -297,11 +345,20 @@ def workshop_name(reg, directory, descriptor):
     return wanted
 
 
+# Chinese labels observed in the Paradox launcher's displayName column after
+# a Workshop refresh. They are not the names in the game's system.log.
+WORKSHOP_LABELS = {
+    "mod/ugc_2438003901.mod": "新秩序：欧洲末日",
+    "mod/ugc_2243912940.mod": "新秩序：欧洲末日（中文版）",
+}
+
+
 def display_name(reg, display, original, directory, descriptor):
     """Steam can refresh a localized title to the name in descriptor.mod."""
     if reg.startswith("mod/ugc_"):
         canonical = workshop_name(reg, directory, descriptor)
-        require(display in (original, canonical), "Unexpected Workshop title")
+        require(display in (original, canonical, WORKSHOP_LABELS.get(reg, canonical)),
+                "Unexpected Workshop title")
         return canonical
     require(display == original, "Unexpected local title")
     return original
@@ -340,28 +397,30 @@ hints=no
     selected = [f"ugc_{i}" for i in extra]
     marker = None
     if exe == "retail":
+        retail = retail_input()
         with (game / "hoi4.exe").open("xb") as out:
-            out.write(retail_input())
-    else:
-        src = plain(base.OUTPUT / integrated.FOLDERS[exe])
-        integrated.build(GAME, exe, verify_only=True)
+            out.write(retail)
+    if kind == "managed-off":
+        integrated.build(GAME, verify_only=True)
+        src = plain(base.OUTPUT / integrated.AE_FOLDER)
+        mods = p / "NBV/active"
+        for item in (base.MOD,):
+            (mods / item).mkdir(parents=True)
+            shutil.copy2(plain(src / "mod" / item / "descriptor.mod"), mods / item)
+            selected.append(item)
+    if exe != "retail" or kind == "fallback":
+        # In the no-patch case use the package solely for its external files.
+        delivery = "ae" if kind == "fallback" else exe
+        src = plain(base.OUTPUT / integrated.FOLDERS[delivery])
+        integrated.build(GAME, delivery, verify_only=True)
         manifest = read(src / "manifest.json")
-        require(manifest["release"] == integrated.RELEASE and manifest["runtime"] == base.RELEASE
-                and manifest["game_version"] == target.VERSION and manifest["source_sha256"] == PROGRAM[exe],
+        require(manifest["release"] == integrated.RELEASE and manifest["runtime"] == integrated.RELEASE
+                and manifest["game_version"] == target.VERSION and manifest["source_sha256"] == PROGRAM[delivery],
                 "Wrong release")
-        shutil.copy2(plain(src / "game/hoi4.exe"), game / "hoi4.exe")
-        stage_ui(mods, kind, src)
-        if kind == "vanilla":
-            item = ae.RULE_MOD
-            root = src / "mod" / item
-            recorded = {k.removeprefix(f"mod/{item}/"): v for k, v in manifest["sha256"].items()
-                        if k.startswith(f"mod/{item}/")}
-            require(recorded and filemap(root) == recorded, "Mod file mismatch")
-            shutil.copytree(root, mods / item)
-            require(filemap(mods / item) == recorded, "Mod copy mismatch")
-            require(digest(p / ae.RULE_FILE) == ae.RULES, "Wrong achievement layer")
-            selected.append(ae.RULE_MOD)
-        if extra:
+        if exe != "retail":
+            shutil.copy2(plain(src / "game/hoi4.exe"), game / "hoi4.exe")
+        stage_ui(mods, "vanilla" if kind in OFF_CASES else kind, src)
+        if extra and not kind.startswith("single-"):
             # Keep TNO and its translation adjacent. The game otherwise moves
             # this isolated test script in front of both at dependency sort.
             first = kind == "tno"
@@ -371,10 +430,27 @@ hints=no
     require(digest(game / "hoi4.exe") == PROGRAM[exe], "Wrong program")
     if kind in ("english", "chinese"):
         marker = probe_live.prepare(box / "probe", mods / base.MOD, lang, "GER",
-                                    version=topbar.RELEASE, catalogue=probe_current.catalogue)
+                                    version=integrated.RELEASE, catalogue=probe_current.catalogue)
         shutil.copytree(box / "probe/fixture", mods / "nbv-audit")
         selected.append("nbv-audit")
-    if kind in ("stats", "retail"):
+    if kind in ("gate-tech", "gate-custom"):
+        # Same isolated extension for both runs. The only difference is an
+        # unattainable custom achievement. Neither touches the stock file.
+        fixture = mods / "nbv-check"
+        write(fixture / "descriptor.mod",
+              f'name="NBV Technology Check"\nversion="1.0"\nsupported_version="{target.VERSION}"\n')
+        write(fixture / "common/technologies/nbv_check.txt",
+              'technologies = { nbv_lab_tech = { research_cost = 1 start_year = 1940 '
+              'allow = { always = no } categories = { electronics } } }\n')
+        write(fixture / "common/on_actions/nbv_check.txt",
+              'on_actions = { on_startup = { effect = { '
+              'log = "NBV_CHECK technologies=[?global.technology^num|0]" } } }\n')
+        if kind == "gate-custom":
+            write(fixture / "common/achievements/nbv_check.txt",
+                  'unique_id = nbv_check\nnbv_never = { possible = { always = no } '
+                  'happened = { always = no } }\n')
+        selected.append("nbv-check")
+    if kind in ("timing", "retail"):
         fixture = mods / "nbv-time"
         write(fixture / "descriptor.mod",
               'name="NBV timing only"\nversion="1.0"\nsupported_version="1.20.2.*"\n')
@@ -383,9 +459,11 @@ hints=no
         selected.append("nbv-time")
     names, ids = seed_database(p, daily, selected, kind)
     plan = dict(kind=kind, language=lang, program=PROGRAM[exe], release=integrated.RELEASE,
-                ui=topbar.RELEASE if exe != "retail" else None, layout=layout_for(kind),
+                ui=topbar.RELEASE if layout_for(kind) else None, layout=layout_for(kind),
                 names=names, enabled=ids, marker=marker, files={item: filemap(mods / item)
                 for item in selected if not item.startswith("ugc_")})
+    if kind in OFF_CASES:
+        plan["workshop_count"] = registrations(p)["workshop"]
     save(box / "expected.json", plan)
     return plan
 
@@ -396,27 +474,46 @@ def validate_playset(box, plan):
     enabled = selection["enabled_mods"]
     require(selection.get("disabled_dlcs") == [], "Unexpected DLC exclusions")
     names = plan["names"]
-    if plan["kind"] in ("english", "chinese", "stats") and enabled == plan["enabled"][::-1]:
+    if plan["kind"] in ("english", "chinese", "timing") and enabled == plan["enabled"][::-1]:
         names = names[::-1]
     else:
         require(enabled == plan["enabled"], "Different playset or load order")
-    conn = sqlite3.connect((p / "launcher-v2.sqlite").as_uri() + "?mode=ro", uri=True)
+    off = OFF_CASES.get(plan["kind"])
+    conn = sqlite3.connect(plain(p / "launcher-v2.sqlite").as_uri() + "?mode=ro", uri=True)
     try:
-        rows = conn.execute("""select m.gameRegistryId,m.displayName,m.status,m.dirPath,m.version
+        query = """select m.gameRegistryId,m.displayName,m.status,m.dirPath,m.version
                  from mods m join playsets_mods pm on m.id=pm.modId
-                 join playsets ps on ps.id=pm.playsetId where ps.isActive=1 and pm.enabled=1
-                 order by pm.position""").fetchall()
+                 join playsets ps on ps.id=pm.playsetId where ps.isActive=1"""
+        rows = conn.execute(query + " and pm.enabled=1 order by pm.position").fetchall()
+        require([r[0] for r in rows] == enabled and len(rows) == len(names), "Playset mismatch")
+        if off:
+            require(enabled == names == [] and set(plan["files"]) == set(off),
+                    "Expected an empty active playset")
+            if "workshop_count" in plan:
+                index = workshop_index(conn)
+                require({f"mod/{f.name}" for f in (p / "mod").glob("ugc_*.mod")} == set(index)
+                        and registrations(p)["workshop"] == len(index) == plan["workshop_count"],
+                        "Unexpected Workshop registrations")
+            rows = conn.execute(query + " and pm.enabled=0 and m.source='local'").fetchall()
+            require(sorted(r[0] for r in rows) == sorted(f"mod/{item}.mod" for item in off),
+                    "Missing disabled registrations")
+            names = [re.findall(r'(?m)^name\s*=\s*"([^"]+)"',
+                                plain(p / "mod" / Path(row[0]).stem / "descriptor.mod")
+                                .read_text("utf-8-sig"))[0] for row in rows]
     finally:
         conn.close()
-    require([r[0] for r in rows] == enabled and len(rows) == len(names), "Playset mismatch")
     game_names = []
     for (reg, name, status, root, version), original in zip(rows, names, strict=True):
         folder = Path(reg).stem
         expected = WORKSHOP / folder[4:] if folder.startswith("ugc_") else p / "mod" / folder
+        if plan["kind"] == "managed-off":
+            require(enabled == [f"mod/{x}.mod" for x in (base.MOD,)]
+                    and set(plan["files"][folder]) == {"descriptor.mod"}, "Unsafe managed fallback")
+            expected = p / "NBV/active" / folder
         require(Path(root) == expected and status == "ready_to_play", "Mod not ready: " + reg)
         game_names.append(display_name(reg, name, original, expected, p / reg))
-        if folder in (ae.RULE_MOD, base.MOD):
-            require(version == (base.RELEASE if folder == ae.RULE_MOD else topbar.RELEASE),
+        if folder == base.MOD:
+            require(version == integrated.RELEASE,
                     "Wrong local release")
         if folder in plan["files"]:
             require(filemap(expected) == plan["files"][folder], "Changed local payload: " + folder)
@@ -424,7 +521,7 @@ def validate_playset(box, plan):
             require(re.findall(r'(?m)^\s*path\s*=\s*"([^"]+)"', desc) == [expected.as_posix()]
                     and not re.search(r"(?m)^\s*(?:remote_file_id|archive|replace_path)\s*=", desc),
                     "Wrong local registration")
-    return game_names
+    return [] if off else game_names
 
 
 def verify_box(box, live=False, logs=None, since=0):
@@ -450,9 +547,10 @@ def verify_box(box, live=False, logs=None, since=0):
     for filename in ("system.log", "game.log", "error.log"):
         require((logs / filename).stat().st_mtime_ns >= since > 0, "Old logs")
     actual = re.findall(r"(?m)Active Mod:[ \t]*([^\n]+?)[ \t]*$", system)
+    require("Active Mod Count:" in system, "Unexpected active mods: loading inventory not written")
     # The game may place a test-only script before the statistics package.
     # Do not permit reordering in shipped playsets or with an overhaul.
-    if plan["kind"] in ("english", "chinese", "stats") and actual == names[::-1]:
+    if plan["kind"] in ("english", "chinese", "timing", "gate-tech", "gate-custom") and actual == names[::-1]:
         ordinary, helper = plan["files"].values()
         require(set(ordinary) & set(helper) == {"descriptor.mod"}, "Test script conflict")
         names = actual
@@ -479,7 +577,7 @@ def verify_box(box, live=False, logs=None, since=0):
                 cw_station_errors=[s.split("]: ", 1)[-1] for s in error_lines
                                    if "cw_superevents_stations_entry" in s],
                 eaw_warnings=dict(Counter(s.split("]: ", 1)[-1].strip() for s in error_lines
-                                          if plan["kind"] in ("eaw", "eaw-control") and
+                                          if plan["kind"] in ("eaw", "eaw-control", "single-eaw") and
                                           any(x in s for x in ("secret_songs.txt", ": _stations_entry",
                                                                "No font with name")))),
                 game_hash=digest(logs / "game.log"),
@@ -490,12 +588,30 @@ def verify_box(box, live=False, logs=None, since=0):
                 icon=sum("texticon" in l.lower() or "text icon" in l.lower() for l in error_lines),
                 version=re.findall(r"Version: (Operation Postern v\S+ \([^)]+\))", system)[0],
                 session="singleplayer" in game_log.lower() or "single player" in game_log.lower(),
+                achievement_mode=re.findall(r"NBV_ACHIEVEMENTS ([^\n]+)", game_log),
+                technology_check=re.findall(r"NBV_CHECK technologies=(\d+)", game_log),
                 clock=game_log.count("NBV_CLOCK_DAY"))
+
+
+def verify_switch(kind, markers):
+    """Check the in-game decision, never determine it from a playset."""
+    if kind in ("single", "gate-tech"):
+        require(markers == ["vanilla"],
+                "Expected one reviewed vanilla achievement marker")
+    elif kind.startswith("single-") or kind == "gate-custom":
+        require(markers == ["off"],
+            "Expected one disabled overhaul achievement marker")
+    elif kind in OFF_CASES or kind == "managed-off" or kind.endswith("-control"):
+        require(not markers, "Unexpected active achievement script")
 
 
 def campaign_evidence(box, plan, report):
     """Bind a one-shot campaign scan to the verified launch before cleanup."""
     kind = plan["kind"]
+    if report["session"]:
+        verify_switch(kind, report.get("achievement_mode", []))
+        if kind in ("gate-tech", "gate-custom"):
+            require(report.get("technology_check") == ["555"], "Test technology was not loaded")
     if not report["session"] or kind not in ("english", "chinese", "kr", "eaw", "tno", "cw"):
         return {}
     require(report["kind"] == kind and report["ui"] == topbar.RELEASE, "Wrong campaign")
@@ -625,6 +741,13 @@ def guarded_home(root, parent, prefix):
             "Wrong private test home")
 
 
+def lane_parent(kind):
+    # A real managed profile must be outside steamapps, workshop and mod.
+    # Stay on the same volume so the guard can exchange its two test files
+    # without copying over the originals.
+    return APPS.parent if kind == "managed-off" else GAME.parent
+
+
 class Session:
     def __init__(self, daily, kind, key):
         require(re.fullmatch(r"[0-9a-f]{32}", key) and kind in CASES, "Invalid session")
@@ -642,7 +765,8 @@ class Session:
         self.started = self.ended = None
         self.expected_acf = self.acf
         self.pids = []
-        self.lane = tempfile.TemporaryDirectory(prefix=f"NBV-test-{key}-", dir=plain(GAME.parent),
+        self.launcher_pids = []
+        self.lane = tempfile.TemporaryDirectory(prefix=f"NBV-test-{key}-", dir=plain(lane_parent(kind)),
                                                 delete=False)
         self.lane_root = Path(self.lane.name)
         self.box = self.lane_root / ("NBV-check-" + key)
@@ -660,7 +784,7 @@ class Session:
              original_dlc=self.baseline[str(daily / "dlc_load.json")])
 
     def homes(self):
-        guarded_home(self.lane_root, GAME.parent, "NBV-test-" + self.key + "-")
+        guarded_home(self.lane_root, lane_parent(self.kind), "NBV-test-" + self.key + "-")
         guarded_home(self.keep, Path(tempfile.gettempdir()), "nbv-launch-" + self.key + "-")
         require(plain(self.box) == self.lane_root / ("NBV-check-" + self.key), "Wrong test home")
 
@@ -675,6 +799,12 @@ class Session:
         self.plan = prepare(self.box, self.daily, self.kind, self.conf)
         self.test_config = digest(self.images[-1])
         verify_box(self.box)
+        if self.kind == "single":
+            self.check_command = [sys.executable, "-B", "-X", "utf8", launch.__file__,
+                                  str(self.box), "ae", "--game-source", str(GAME)]
+            before = subprocess.check_output(self.check_command, text=True, encoding="utf8")
+            self.prelaunch_ns, = re.findall(r"--since-ns (\d+)", before)
+            emit(prelaunch=before.strip())
         for i, source in enumerate(self.roots):
             shutil.copytree(plain(source), self.images[i])
             require(filemap(self.images[i]) == self.launcher[i], "Changed launcher source")
@@ -708,6 +838,10 @@ class Session:
         while True:
             process = active()
             for pid, name in process.items():
+                if name == "paradox launcher.exe" and pid not in self.launcher_pids:
+                    self.launcher_pids.append(pid)
+                    if self.started is None:
+                        self.started = launched_after
                 if name == "hoi4.exe" and pid not in self.pids:
                     created = game_created(pid)
                     if (created is None or created < launched_after or len(self.pids) >= count
@@ -749,6 +883,18 @@ class Session:
             held.rename(actual)
             require(plain(actual).stat().st_ino == original, "Original not restored")
         self.states.clear()
+        if not self.pids and self.launcher_pids and not self.steam_note:
+            # A launcher-only exit can also update LastPlayed. Only use
+            # the Steam-recorded exit of a process seen in this isolated run.
+            self.steam_note = "Unconfirmed launcher exit"
+            for pid in self.launcher_pids:
+                try:
+                    self.expected_acf, self.steam_changes = restore_time(
+                        self.acf, [pid], started=self.started, ended=self.ended)
+                    self.steam_note = None
+                    break
+                except KeepSteamTime:
+                    continue
         if self.pids and not self.steam_note:
             # A launch stopped by the main-menu checks still belongs to this
             # run. Require a fresh private log, not a successful campaign.
@@ -793,6 +939,12 @@ class Session:
             log = self.box / "profile/logs" if i == len(self.pids) else self.box / "first-logs"
             since = int((datetime.fromisoformat(info["start"]).timestamp() - 1) * 1e9)
             report = verify_box(self.box, False, log, since)
+            if self.kind == "single":
+                post = subprocess.run([*self.check_command, "--since-ns", self.prelaunch_ns],
+                                      text=True, encoding="utf8", capture_output=True)
+                emit(postlaunch=(post.stderr or post.stdout).strip())
+                require(not post.returncode or (report["warning"] and
+                        post.stderr.strip().endswith(report["warning"])), "Post-launch verification failed")
             reports.append({**report, **info, **campaign_evidence(self.box, self.plan, report)})
         emit(reports=reports)
 
