@@ -57,6 +57,57 @@ size={{width=228 height=42}} background={{ quadTextureSprite="GFX_playlist_bg" }
     return top.replace("\n", "\r\n").encode("utf-8-sig"), alerts.encode()
 
 
+def assert_overview_row(test, files, *, tno=False):
+    """Measure the actual entry, player and service controls in the same topbar."""
+    one, named, point = check_layout.one, check_layout.named, check_layout.point
+
+    def root(key, node="guiTypes"):
+        return one(layout.parse_script(files[key].decode("utf-8-sig")), node)
+
+    def xy(nodes, name):
+        return point(named(nodes, name))
+
+    binding = one(root(build.GUI, "scripted_gui"), "nbv_entry")
+    test.assertEqual(one(binding, "parent_window_name"), "topbar")
+    entry = named(root(build.UI), one(binding, "window_name"))
+    test.assertEqual(one(entry, "orientation").lower(), "upper_right")
+    test.assertEqual(xy(entry, "nbv_open_button"), (0, 0))
+    size = one(entry, "size")
+    test.assertEqual((int(one(size, "width")), int(one(size, "height"))), (38, 38))
+    stats, sy = point(entry)
+    bar = named(root(layout.TOPBAR), "topbar")
+    menu = named(bar, "country_menu_window")
+    music, my = xy(bar, "playlist_button")
+    previous = stats
+    for button in ("army_button", "navy_button", "air_button"):
+        x, y = xy(menu, button)
+        # Only the TNO air icon sits one pixel below the other two.
+        offset = int(tno and button == "air_button")
+        test.assertEqual(sy + offset, point(menu)[1] + y, button)
+        test.assertLess(previous + 38, x, button)
+        previous = x
+    test.assertLessEqual(abs(my + 16 - sy - 19), 1)
+    test.assertLess(music + 33, stats)
+
+    drawer = named(bar, "toggle_music_commands_win")
+    opened = int(one(one(drawer, "show_position"), "x"))
+    edge = opened + int(one(one(drawer, "size"), "width"))
+    for name, width in (("music_pause_button", 33), ("music_next_button", 33), ("musicplayer_button", 32)):
+        test.assertLess(edge + xy(drawer, name)[0] + width, music, name)
+    if not tno:
+        alerts = root(layout.ALERTS)
+        right = -xy(alerts, "alerticon_endposition")[0]
+        start = xy(alerts, "alerticon_startposition_extended")[0]
+        pitch = xy(alerts, "alerticon_offset")[0]
+        pause = edge + xy(drawer, "music_pause_button")[0]
+        test.assertLess(right, pause)
+        for width in (1280, 1366, 1440, 1600, 1920, 2560):
+            columns = (width + right - start) // pitch
+            test.assertGreaterEqual(columns, 2, width)
+            last_edge = start + (columns - 1) * pitch + 43
+            test.assertLess(last_edge, width + pause - 4, width)
+
+
 class Topbar(unittest.TestCase):
     def setUp(self):
         tmp = TemporaryDirectory()
@@ -144,34 +195,7 @@ class Topbar(unittest.TestCase):
                 self.put(mod, layout.TOPBAR, top)
                 self.put(mod, layout.ALERTS, alerts)
             _, files = build.make_payload(self.game, mod)
-            def root(key):
-                return check_layout.one(layout.parse_script(files[key].decode("utf-8-sig")), "guiTypes")
-            def xy(nodes, name):
-                return check_layout.point(check_layout.named(nodes, name))
-            bar = check_layout.named(root(layout.TOPBAR), "topbar")
-            menu = check_layout.named(bar, "country_menu_window")
-            music, my = xy(bar, "playlist_button")
-            stats, sy = xy(root(build.UI), "nbv_entry_window")
-            army, ay = xy(menu, "army_button")
-            self.assertEqual(sy, ay + xy(bar, "country_menu_window")[1])
-            self.assertLessEqual(abs(my + 16 - sy - 19), 1)
-            self.assertLess(music + 33, stats)
-            self.assertLess(stats + 38, army)
-            drawer = check_layout.named(bar, "toggle_music_commands_win")
-            opened = int(check_layout.one(check_layout.one(drawer, "show_position"), "x"))
-            self.assertLess(opened + 228 + xy(drawer, "musicplayer_button")[0] + 32, music)
-            if not tno:
-                alerts = root(layout.ALERTS)
-                right = -xy(alerts, "alerticon_endposition")[0]
-                start = xy(alerts, "alerticon_startposition_extended")[0]
-                pitch = xy(alerts, "alerticon_offset")[0]
-                pause = opened + 228 + xy(drawer, "music_pause_button")[0]
-                self.assertLess(right, pause)
-                for width in (1280, 1366, 1440, 1600, 1920, 2560):
-                    columns = (width + right - start) // pitch
-                    self.assertGreaterEqual(columns, 2)
-                    last_edge = start + (columns - 1) * pitch + 43
-                    self.assertLess(last_edge, width + pause - 4)
+            assert_overview_row(self, files, tno=tno)
 
     def test_local_output_verifies_and_will_not_overwrite_changes(self):
         dest = self.root / "build"

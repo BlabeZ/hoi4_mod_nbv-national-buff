@@ -129,7 +129,7 @@ internal static class ManagedMods
         Need(!names.Contains("mod/nbv-native/common/achievements.txt") &&
              Descriptors.All(files.ContainsKey) && files.ContainsKey(Achievement.Substring(4)) &&
              files.ContainsKey(Trigger.Substring(4)) && files.ContainsKey(Ui + "interface/nbv.gui") &&
-             !files.ContainsKey(Ui + "interface/topbar.gui") && !files.ContainsKey(Ui + "interface/alerts.gui"),
+             files.ContainsKey(Ui + "interface/topbar.gui") && files.ContainsKey(Ui + "interface/alerts.gui"),
              "incomplete-managed-mods");
         return files;
     }

@@ -74,6 +74,7 @@ class ManagedMods(unittest.TestCase):
         self.manifest = self.package / "manifest.json"
         self.descriptors = {UI + "/descriptor.mod": UI.encode()}
         self.files = {**self.descriptors, GUI: b"topbar", UI + "/localisation/test.yml": b"labels",
+                      UI + "/interface/topbar.gui": b"bar", UI + "/interface/alerts.gui": b"alerts",
                       RULES: b"rules",
                       UI + "/common/scripted_triggers/nbv_achievements.txt": b"trigger"}
         self.publish()
@@ -179,10 +180,24 @@ class ManagedMods(unittest.TestCase):
                                  b"invalid-mod-file" if suffix == "payload.exe" else b"invalid-mod-path")
                 self.assertEqual(snapshot(self.active), self.descriptors)
 
+    def test_reject_missing_overview_layout_without_removing_working_files(self):
+        self.call_tool("init")
+        self.call_tool("on")
+        enabled = snapshot(self.active)
+        for missing in (("topbar",), ("alerts",), ("topbar", "alerts")):
+            with self.subTest(missing=missing):
+                self.publish()
+                manifest = json.loads(self.manifest.read_bytes())
+                for name in missing:
+                    del manifest["sha256"][f"mod/{UI}/interface/{name}.gui"]
+                self.manifest.write_text(json.dumps(manifest), encoding="utf-8")
+                self.assertEqual(self.call_tool("on", reject=True), b"incomplete-managed-mods")
+                self.assertEqual(snapshot(self.active), enabled)
+
     def test_reject_legacy_split_missing_switch_and_extra_descriptors(self):
         self.call_tool("init")
         for key in ("mod/nbv-vanilla-achievements.mod", "mod/extra/descriptor.mod",
-                    "mod/nbv-native/extra/descriptor.mod", "mod/nbv-native/interface/topbar.gui"):
+                    "mod/nbv-native/extra/descriptor.mod"):
             self.publish(**{key: "a"*64})
             self.call_tool("on", reject=True)
             self.assertEqual(snapshot(self.active), self.descriptors)

@@ -12,12 +12,76 @@ import build_achievement as ae
 import build_current as base
 import build_integrated as combined
 import build_topbar as ui
+import overview_art
 import release_target as target
 
 
 GAME = Path("E:/Steam/steamapps/common/Hearts of Iron IV")
 HAS_RUNTIME = (base.OUTPUT / ae.FOLDER / "manifest.json").is_file()
 HAS_RELEASE = (base.OUTPUT / combined.AE_FOLDER / "manifest.json").is_file()
+
+
+class OverviewButton(unittest.TestCase):
+    def test_merge_refuses_a_displaced_entry_or_partial_native_layout(self):
+        from test_topbar_layout import _fixture
+
+        prefix = f"mod/{base.MOD}/"
+        _, payload = ui.core()
+        with TemporaryDirectory() as tmp:
+            game = Path(tmp)
+            (game / "interface").mkdir()
+            for name, data in zip((ui.layout.TOPBAR, ui.layout.ALERTS), _fixture()):
+                (game / name).write_bytes(data)
+            payload.update(ui.layout.overlays(game))
+        for name, before, after in (
+            (ui.UI, b"x=-323 y=44", b"x=-323 y=88"),
+            (ui.GUI, b"parent_window_name=topbar", b"parent_window_name=other"),
+            (ui.layout.TOPBAR, b"x=-359 y=46", b"x=-311 y=46"),
+            (ui.layout.TOPBAR, b"x=-498 y=39", b"x=-450 y=39"),
+            (ui.layout.ALERTS, b"x=472", b"x=315"),
+            (ui.layout.TOPBAR, None, None),
+            (ui.layout.ALERTS, None, None),
+        ):
+            with self.subTest(name=name, before=before):
+                files = {prefix + k: v for k, v in payload.items()}
+                if before is None:
+                    del files[prefix + name]
+                else:
+                    self.assertIn(before, payload[name])
+                    files[prefix + name] = payload[name].replace(before, after)
+                with patch.object(ae, "RULES", sha256(b"rules").hexdigest()), \
+                        patch.object(combined.gate, "guard", return_value=b"guarded"), \
+                        self.assertRaisesRegex(ValueError, "Review|Missing overview layout"):
+                    combined.merge(files, b"rules")
+
+    def test_service_button_bevel_chart_and_open_book(self):
+        # BGRA8 on disk. Compare light direction and contrast, not exact pixels.
+        def pixel(dds, x, y):
+            offset = 128 + 4 * (38*y + x)
+            b, g, r, a = dds[offset:offset+4]
+            return r, g, b, a
+
+        for selected in (False, True):
+            with self.subTest(selected=selected):
+                dds = overview_art.service_texture(selected)
+                old = overview_art.texture(selected)
+                self.assertEqual((dds[:128], len(dds)), (old[:128], len(old)))
+                self.assertEqual(pixel(dds, 0, 0)[3], 0)
+                self.assertLess(pixel(dds, 18, 1)[3], pixel(dds, 18, 2)[3])
+                top, bottom = (pixel(dds, 18, y)[1] for y in (2, 35))
+                self.assertGreater(bottom - top if selected else top - bottom, 15)
+                # All three steps and both pages share the active metal tint.
+                for x, y in ((7, 18), (13, 13), (19, 8), (25, 14), (30, 16)):
+                    r, g, b, a = pixel(dds, x, y)
+                    self.assertEqual(a, 255)
+                    self.assertGreater(g - r if selected else r - g, 10)
+                    self.assertGreater(g, b)
+                for x, y in ((10, 18), (16, 14)):
+                    self.assertLess(pixel(dds, x, y)[1], pixel(dds, 13, y)[1] / 2)
+                # The diagonal fold and the page edges must read at 38 px.
+                left, right = pixel(dds, 25, 14)[1], pixel(dds, 30, 16)[1]
+                self.assertGreater(min(left, right), pixel(dds, 27, 16)[1] + 50)
+                self.assertGreater(right, pixel(dds, 29, 24)[1] + 70)
 
 
 class InputSafety(unittest.TestCase):
@@ -152,7 +216,7 @@ class IntegratedPackages(unittest.TestCase):
                                  (archive / combined.AE_FOLDER / "manifest.json").read_bytes())
                 self.assertEqual([p.name for p in out.iterdir()], [combined.AE_FOLDER])
 
-    def test_single_mod_selects_private_rules_and_has_no_topbar_overrides(self):
+    def test_single_mod_selects_private_rules_and_preserves_the_complete_topbar(self):
         topbar = ui.plan(GAME, "base", None)
         ui_digest = sha256(topbar.pop("manifest.json")).hexdigest()
         topbar.pop("README.txt")
@@ -188,16 +252,21 @@ class IntegratedPackages(unittest.TestCase):
             self.assertEqual(combined.gate.verify_guard(combined.verified_rules(GAME),
                                                         payload[combined.RULE_FILE]), 298)
             for name in combined.STOCK_GUI:
-                self.assertNotIn(prefix + name, payload)
+                self.assertIn(prefix + name, payload.keys())
+            art = prefix + "gfx/interface/nbv/overview"
+            topbar[art + ".dds"] = overview_art.service_texture()
+            topbar[art + "_selected.dds"] = overview_art.service_texture(selected=True)
+            topbar[art + "_socket.dds"] = overview_art.socket(service=True)
+            combined.seven_panel.apply(topbar, prefix)
             for name, data in topbar.items():
-                if name.endswith(".mod") or name.endswith(".gui"):
+                if name.endswith(".mod"):
                     continue
                 self.assertEqual(sha256(payload[name]).digest(), sha256(data).digest(), name)
             self.assertEqual(set(manifest["sha256"]), payload.keys() | {"README.txt", combined.EXE})
             self.assertEqual(result["files"], len(payload) + 3)
             notes = (folder / "README.txt").read_text("utf-8-sig")
             for phrase in ("右上角", "柱状图", "一次", "Steam", "Paradox", "未签名",
-                           "无需切换文件", "加载齐全", "AGENTS.md"):
+                           "音乐键和陆军键之间", "加载齐全", "AGENTS.md"):
                 self.assertIn(phrase, notes)
             with patch.object(base, "OUTPUT", out / "no-intermediate-builds"):
                 self.assertEqual(result, combined.build(GAME, root=out, verify_only=True))

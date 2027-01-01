@@ -15,7 +15,7 @@ import build_integrated as integrated
 import build_topbar
 from check_launcher_run import check_logs, check_playset, check_stage, main
 import release_target as target
-from test_topbar_layout import _fixture
+from test_topbar_layout import _fixture, assert_overview_row
 
 
 class LauncherRun(unittest.TestCase):
@@ -171,6 +171,16 @@ class LauncherUI(unittest.TestCase):
         self.stage(topbar=False, split=False)
         with self.assertRaisesRegex(ValueError, "Changed files"):
             check_stage(self.root, "stats")
+
+    def test_merged_ae_keeps_statistics_between_music_and_army(self):
+        self.stage("ae", split=False)
+        # Check what the game loads after merge, falling back to the stock
+        # control positions if an overlay was stripped during packaging.
+        files = {}
+        for name in (build_topbar.GUI, build_topbar.UI, "interface/topbar.gui", "interface/alerts.gui"):
+            path = self.mod / name
+            files[name] = (path if path.is_file() else self.game / name).read_bytes()
+        assert_overview_row(self, files)
 
     def test_full_topbar_default_requires_exact_file_set(self):
         self.stage(split=False)

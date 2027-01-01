@@ -41,6 +41,8 @@ CASES = {
     "chinese": ("ae", "simp_chinese", []),
     "vanilla": ("ae", "simp_chinese", []),
     "single": ("ae", "simp_chinese", []),
+    "stock-ui": ("ae", "simp_chinese", []),
+    "extra-ui": ("ae", "simp_chinese", []),
     "gate-tech": ("ae", "simp_chinese", []),
     "gate-custom": ("ae", "simp_chinese", []),
     "kr": ("ae", "english", [1521695605]),
@@ -433,6 +435,12 @@ hints=no
                                     version=integrated.RELEASE, catalogue=probe_current.catalogue)
         shutil.copytree(box / "probe/fixture", mods / "nbv-audit")
         selected.append("nbv-audit")
+    if kind in ("stock-ui", "extra-ui"):
+        import extra_fixture
+        sample = extra_fixture.payload() if kind == "extra-ui" else extra_fixture.baseline()
+        for rel, content in sample.items():
+            write(mods / extra_fixture.FOLDER / rel, content)
+        selected.insert(0, extra_fixture.FOLDER)
     if kind in ("gate-tech", "gate-custom"):
         # Same isolated extension for both runs. The only difference is an
         # unattainable custom achievement. Neither touches the stock file.
@@ -595,7 +603,7 @@ def verify_box(box, live=False, logs=None, since=0):
 
 def verify_switch(kind, markers):
     """Check the in-game decision, never determine it from a playset."""
-    if kind in ("single", "gate-tech"):
+    if kind in ("single", "gate-tech", "stock-ui", "extra-ui"):
         require(markers == ["vanilla"],
                 "Expected one reviewed vanilla achievement marker")
     elif kind.startswith("single-") or kind == "gate-custom":
@@ -610,6 +618,11 @@ def campaign_evidence(box, plan, report):
     kind = plan["kind"]
     if report["session"]:
         verify_switch(kind, report.get("achievement_mode", []))
+        if kind == "extra-ui":
+            import extra_fixture
+            raw = plain(box / "profile/logs/game.log").read_bytes()
+            require(hashlib.sha256(raw).hexdigest() == report["game_hash"], "Campaign log changed")
+            return {"extensions": extra_fixture.check_log(raw.decode("utf-8-sig"))}
         if kind in ("gate-tech", "gate-custom"):
             require(report.get("technology_check") == ["555"], "Test technology was not loaded")
     if not report["session"] or kind not in ("english", "chinese", "kr", "eaw", "tno", "cw"):

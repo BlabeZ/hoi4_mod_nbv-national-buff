@@ -16,10 +16,13 @@ import build_achievement as ae
 import build_current as base
 import build_topbar as ui
 from live_image import require
+import overview_art
 import release_target as target
+import seven_panel
+import seven_runtime
 
-RELEASE = "0.9.1"
-PROGRAM = runtime.PROGRAM
+RELEASE = "0.9.5"
+PROGRAM = seven_runtime.PROGRAM
 TITLE = "国家修正统计"
 RULE_FILE = f"mod/{base.MOD}/{gate.RULE_PATH}"
 FOLDER = f"NBV-Native-{ui.RELEASE}-dev"
@@ -48,7 +51,7 @@ def verify_archive(root, edition):
 
 def _readme():
     text = f"""国家修正统计 {RELEASE} · Windows 原版成就整合版
-只适配游戏 {target.VERSION}，构建 {target.BUILD}，全 DLC。程序 {RELEASE}，顶栏沿用 {ui.RELEASE}。
+只适配游戏 {target.VERSION}，构建 {target.BUILD}，全 DLC。统计入口位于右上角音乐键和陆军键之间，面板打开时柱状图和书页一起变绿。
 包含本机游戏文件，仅限隔离测试。游戏程序未签名，勿上传和分发。
 
 手动安装
@@ -59,9 +62,15 @@ def _readme():
 4. 先到主菜单查看本次日志。逐包核对 {len(target.APPIDS)} 个 DLC 和模组顺序。加载齐全仍有校验或归属警告时请记录。
 5. 进入单人局，点击右上角的柱状图查看统计和明细。开关只控制外置内容，不会还原程序。
 
+统计面板
+原六页保留常用和其他修正。模组新增的国家修正按领域排在页末，无法唯一归类的放入「其他」页。
+打开面板或点击「刷新」时更新列表。「仅看非零」按合计筛选，空的扩展栏目自动隐藏。
+悬停查看来源，点击打开明细。模组明确标注的领域优先，缺少标注时按内部名称的完整关键词判断。
+
 大型模组
 游戏读取本次实际加载的文件。其他模组自带成就、覆盖原版成就文件或替换成就目录时，保留对方规则和统计。
-统计排在大型模组及其汉化后。无需切换文件或选择配置。游戏日志中的 NBV_ACHIEVEMENTS 可核对判断结果。
+本包调整原版顶栏和通知位置。请勿与改写这两处布局的模组叠加，以免遮住专用按钮。
+游戏日志中的 NBV_ACHIEVEMENTS 可核对成就规则的选用结果。
 单独增加科技、地区等内容不再关闭整套成就。原版各项成就自身的日期、国策等要求仍在。
 
 游戏更新后应先停用。只使用核对过的同版备份，切勿拿旧程序覆盖新版本。
@@ -82,13 +91,17 @@ def merge(files, rules):
     require('remote_file_id' not in desc and 'path=' not in desc, "Unexpected registration")
     files[key] = desc.encode()
     files[f"mod/{base.MOD}.mod"] = (desc + f'path="mod/{base.MOD}"\n').encode()
-    for overlay in STOCK_GUI:
-        del files[prefix + overlay]
-    # A separate child window keeps other mods' top bars and music drawers intact.
-    ui.style(files, prefix + ui.UI, lambda text: ui.once(text, "x=-323 y=44", "x=-322 y=88"))
+    # Apply the new finish here so the standalone topbar remains reproducible.
+    art = prefix + "gfx/interface/nbv/overview"
+    files[art + ".dds"] = overview_art.service_texture()
+    files[art + "_selected.dds"] = overview_art.service_texture(selected=True)
+    files[art + "_socket.dds"] = overview_art.socket(service=True)
     files[RULE_FILE] = gate.guard(rules)
     files[prefix + gate.TRIGGER_PATH] = gate.TRIGGER
     files[prefix + gate.LOG_PATH] = gate.LOG
+    # Music, the expanded player and notifications must move with the entry.
+    ui.layout.check_overview(files, prefix, ui.UI, ui.GUI)
+    seven_panel.apply(files, prefix)
 
 
 def verified_rules(game):
@@ -174,7 +187,7 @@ def build(game, edition="ae", *, root=base.OUTPUT, verify_only=False, from_packa
 
     expected = inspect_source()
     program = (ae.checked_file(folder / EXE, PROGRAM) if folder.name == AE_FOLDER else
-               runtime.compose(ae.checked_file(folder / EXE, ae.PROGRAM)))
+               seven_runtime.compose(runtime.compose(ae.checked_file(folder / EXE, ae.PROGRAM))))
 
     def check_sources():
         require(inspect_source() == expected, "Input changed during build")

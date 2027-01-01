@@ -5,6 +5,7 @@
 
 #define FOUR(a,b,c,d) ((uint32_t)(a) | ((uint32_t)(b)<<8) | ((uint32_t)(c)<<16) | ((uint32_t)(d)<<24))
 
+#ifndef NBX_SEVEN
 /* Entry has already checked length == 9 and the NBVX prefix. */
 uint32_t nbx_property(const uint8_t *key) {
     const uint32_t mode = FOUR(key[4],key[5],key[6],key[7]);
@@ -19,6 +20,7 @@ uint32_t nbx_property(const uint8_t *key) {
     return UINT32_MAX;
 }
 
+#endif
 /* Exactly eight ASCII characters per variable, inline in the game's Text. */
 static int64_t variable(Context *ctx, uint32_t tail) {
     if (!ctx || !ctx->methods || !ctx->methods[4]) return 0;
@@ -37,6 +39,7 @@ static const char *data(const Text *t) {
     return t->capacity > 15 ? t->s.heap : t->s.local;
 }
 
+#ifndef NBX_SEVEN
 static unsigned inferred(const char *key, size_t len) {
     const uint8_t *terms = nbx_words() + 4 * BOOK;
     unsigned result = 1;
@@ -103,6 +106,7 @@ static int eligible(const Modifier *m, const Tokens *tokens, unsigned id, unsign
     return 1;
 }
 
+#endif
 static unsigned decimal(char *out, unsigned n) {
     char digits[10];
     unsigned count = 0;
@@ -114,6 +118,9 @@ static unsigned decimal(char *out, unsigned n) {
     return count;
 }
 
+#ifdef NBX_SEVEN
+#include "seven_catalog.h"
+#else
 /* Read the same saved integer used by the ordinary list. Pass a borrowed
    name to the variable getter, never a saved pointer or a new allocation. */
 int64_t nbx_snapshot(Context *ctx, unsigned metric) {
@@ -144,15 +151,21 @@ static uint32_t book(Text *out, unsigned page, unsigned pages) {
     return 0;
 }
 
+#endif
 /* Return a resolved original query, or zero if the text was supplied here.
    Each visible slot is resolved from the live registry in its original order.
    A regular forward page stops as soon as that slot has been found. */
 uint32_t nbx_select(const void *country, Text *out, uint32_t request, Context *ctx,
                     const Registry *registry, const Tokens *tokens) {
-    const unsigned mode = (request >> 8) & 255;
+    unsigned mode = (request >> 8) & 255;
     unsigned slot = request & 255;
     if (!country || !registry || !tokens || !tokens->ready ||
         !registry->data || registry->count > 1000000 || out->capacity != 15 || out->length) return 0;
+#ifdef NBX_SEVEN
+    mode &= 127;
+    if (mode == NEXT) return next_item(country, out, ctx, registry, tokens);
+    const Modifier *found = resolve_item(ctx, registry, tokens, slot);
+#else
     int64_t page = variable(ctx, FOUR('p','a','g','e'));
     int64_t group = variable(ctx, FOUR('k','i','n','d'));
     if (group < 0 || group > 6) group = 0;
@@ -193,6 +206,7 @@ uint32_t nbx_select(const void *country, Text *out, uint32_t request, Context *c
     }
     nbx_unlock();
     if (mode == BOOK) return book(out, (unsigned)page, pages);
+#endif
     if (!found) return 0;
     if (mode == NAME) {
         const char *key = data(&found->label);

@@ -94,6 +94,7 @@ class Integrated(unittest.TestCase):
         cls.master = Path(tmp.name).resolve()
         cls.retail, cls.output = b"fixture official", b"fixture integrated program"
         cls.files = {"game/hoi4.exe":cls.output, RULES:b"rules", UI:b"interface", TRIGGER:b"gate",
+                     "mod/nbv-native/interface/topbar.gui":b"bar", "mod/nbv-native/interface/alerts.gui":b"alerts",
                      "mod/nbv-native/gfx/overview.dds":b"art", "mod/nbv-native/events/events.txt":b"events",
                      "mod/nbv-native/localisation/text.yml":b"labels", **descriptor("0.9.0",t.VERSION)}
 

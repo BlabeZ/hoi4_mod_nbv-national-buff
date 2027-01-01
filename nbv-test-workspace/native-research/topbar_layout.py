@@ -138,6 +138,39 @@ def _edit(path, change, tno):
     return "".join(lines).encode("utf-8")
 
 
+def check_overview(files, prefix, ui, script):
+    """Check the shipped row after integration, including its native neighbours."""
+    def root(path, kind="guiTypes"):
+        if prefix + path not in files:
+            raise ValueError(f"Missing overview layout: {path}")
+        text = files[prefix + path].decode("utf-8-sig")
+        return one(parse_script(text, path), kind).value
+
+    binding = one(root(script, "scripted_gui"), "nbv_entry")
+    _expect(binding, parent_window_name="topbar", window_name="nbv_entry_window")
+    entry = _right(_named(root(ui), "containerWindowType", "nbv_entry_window"))
+    _point(entry, (-323, 44))
+    _expect(one(entry.value, "size"), width="38", height="38")
+    button = _named(entry.value, "buttonType", "nbv_open_button")
+    _point(button, (0, 0))
+    _expect(button, quadTextureSprite="GFX_nbv_overview")
+
+    bar = _named(root(TOPBAR), "containerWindowType", "topbar").value
+    menu = _named(bar, "containerWindowType", "country_menu_window")
+    _point(menu, (217, 36))
+    for branch, x in (("army", -275), ("navy", -226), ("air", -180)):
+        _point(_right(_named(menu.value, "buttonType", branch + "_button")), (x, 8))
+    _point(_right(_named(bar, "buttonType", "playlist_button")), (-359, 46))
+    drawer = _right(_named(bar, "containerWindowType", "toggle_music_commands_win"))
+    _point(drawer, (-498, 39), key="show_position")
+    plate = _right(_named(bar, "iconType", "nbv_overview_backplate"))
+    _expect(plate, alwaystransparent="yes")
+    _point(plate, (-360, 39))
+    alerts = root(ALERTS)
+    _point(_named(alerts, "positionType", "alerticon_endposition"), (472, 0))
+    _point(_named(alerts, "positionType", "alerticon_startposition_extended"), (710, 38))
+
+
 def overlays(game: Path, mod: Path | None = None) -> dict[str, bytes]:
     """Read one known layout, returning only files changed for that playset."""
     profile = mod.name if mod is not None else None
